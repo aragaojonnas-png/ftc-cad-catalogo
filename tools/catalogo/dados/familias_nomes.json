@@ -782,7 +782,25 @@
   }
  },
  "ION-Bearings": {
-  "titulo": "ION Bearings"
+  "titulo": "ION Bearings",
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "comum": {
+   "material": "aço",
+   "medida": "Ø externo 25,4 mm (1 in)"
+  },
+  "linhas": {
+   "REV-21-3197 - ION Bearings [REV-21-3197]": {
+    "eixo": "hex arredondado 1/2 in (furo 13,75 mm)",
+    "outros": "flangeado",
+    "pacote": "4 un."
+   },
+   "REV-21-2386 - ION Bearings [REV-21-2386]": {
+    "eixo": "furo 3/4 in (19,05 mm)",
+    "outros": "de agulha"
+   }
+  }
  },
  "ION-Traction-Wheels": {
   "titulo": "ION Traction Wheels",
@@ -794,16 +812,27 @@
   ]
  },
  "ION-Compliant-Wheels": {
-  "titulo": "ION Compliant Wheels",
+  "titulo": "ION Compliant Wheel",
   "regex_cod": [
    [
     "^Compliant-Wheel-(\\d+in)-(\\w+)$",
     "{0} · {1}"
    ]
-  ]
+  ],
+  "comum": {
+   "eixo": "MAXSpline"
+  },
+  "linhas": {
+   "Compliant-Wheel-3in-MAXSpline - ION Compliant Wheels [Compliant-Wheel-3in-MAXSpline]": {
+    "medida": "3 in"
+   },
+   "Compliant-Wheel-4in-MAXSpline - ION Compliant Wheels [Compliant-Wheel-4in-MAXSpline]": {
+    "medida": "4 in"
+   }
+  }
  },
  "ION-Grip-Wheels": {
-  "titulo": "ION Grip Wheels",
+  "titulo": "ION Grip Wheel",
   "regex_cod": [
    [
     "^Grip-Wheel-(\\d+in)-(\\w+)$",
@@ -817,6 +846,68 @@
    "REV-21-2026": "2in · 1/2in Hex · 60A",
    "REV-21-2043": "2in · 1/2in Hex · 45A",
    "REV-21-2044": "2in · 1/2in Hex · 30A"
+  },
+  "comum": {
+   "material": "nylon + TPR"
+  },
+  "linhas": {
+   "REV-21-2048 - ION Grip Wheels [REV-21-2048]": {
+    "medida": "1 in",
+    "eixo": "hex 1/2 in",
+    "material": "30A (macia)",
+    "pacote": "4 un."
+   },
+   "REV-21-2047 - ION Grip Wheels [REV-21-2047]": {
+    "medida": "1 in",
+    "eixo": "hex 1/2 in",
+    "material": "45A (média)",
+    "pacote": "4 un."
+   },
+   "REV-21-2024 - ION Grip Wheels [REV-21-2024]": {
+    "medida": "1 in",
+    "eixo": "hex 1/2 in",
+    "material": "60A (dura)",
+    "pacote": "4 un."
+   },
+   "REV-21-2044 - ION Grip Wheels [REV-21-2044]": {
+    "medida": "2 in",
+    "eixo": "hex 1/2 in",
+    "material": "30A (macia)",
+    "pacote": "4 un."
+   },
+   "REV-21-2043 - ION Grip Wheels [REV-21-2043]": {
+    "medida": "2 in",
+    "eixo": "hex 1/2 in",
+    "material": "45A (média)",
+    "pacote": "4 un."
+   },
+   "REV-21-2026 - ION Grip Wheels [REV-21-2026]": {
+    "medida": "2 in",
+    "eixo": "hex 1/2 in",
+    "material": "60A (dura)",
+    "pacote": "4 un."
+   },
+   "Grip-Wheel-2in-MAXSpline - ION Grip Wheels [Grip-Wheel-2in-MAXSpline]": {
+    "medida": "2 in",
+    "eixo": "MAXSpline",
+    "pacote": "4 un."
+   },
+   "Grip-Wheel-3in-MAXSpline - ION Grip Wheels [Grip-Wheel-3in-MAXSpline]": {
+    "medida": "3 in",
+    "eixo": "MAXSpline"
+   },
+   "Grip-Wheel-4in-MAXSpline - ION Grip Wheels [Grip-Wheel-4in-MAXSpline]": {
+    "medida": "4 in",
+    "eixo": "MAXSpline"
+   },
+   "Grip-Wheel-5in-MAXSpline - ION Grip Wheels [Grip-Wheel-5in-MAXSpline]": {
+    "medida": "5 in",
+    "eixo": "MAXSpline"
+   },
+   "Grip-Wheel-6in-MAXSpline - ION Grip Wheels [Grip-Wheel-6in-MAXSpline]": {
+    "medida": "6 in",
+    "eixo": "MAXSpline"
+   }
   }
  },
  "ion-flap-wheels": {
@@ -1954,6 +2045,204 @@
    },
    "REV-41-1740 - 45mm U Channels [REV-41-1740]": {
     "medida": "1 m"
+   }
+  }
+ },
+ "45mm-x-15mm-C-Channels": {
+  "titulo": "45mm x 15mm C Channel",
+  "comum": {
+   "material": "alumínio 6063",
+   "outros": "45 × 15 mm (seção)"
+  },
+  "linhas": {
+   "REV-41-1772 - 45mm x 15mm C Channels [REV-41-1772]": {
+    "medida": "88 mm"
+   },
+   "REV-41-1770 - 45mm x 15mm C Channels [REV-41-1770]": {
+    "medida": "152 mm"
+   },
+   "REV-41-1767 - 45mm x 15mm C Channels [REV-41-1767]": {
+    "medida": "248 mm"
+   },
+   "REV-41-1765 - 45mm x 15mm C Channels [REV-41-1765]": {
+    "medida": "312 mm"
+   },
+   "REV-41-1763 - 45mm x 15mm C Channels [REV-41-1763]": {
+    "medida": "376 mm"
+   },
+   "REV-41-1762 - 45mm x 15mm C Channels [REV-41-1762]": {
+    "medida": "408 mm"
+   },
+   "REV-41-1761 - 45mm x 15mm C Channels [REV-41-1761]": {
+    "medida": "440 mm"
+   },
+   "REV-41-1760 - 45mm x 15mm C Channels [REV-41-1760]": {
+    "medida": "1 m"
+   }
+  }
+ },
+ "45mm-flat-plates": {
+  "titulo": "45mm Flat Plate",
+  "comum": {
+   "outros": "largura 45 mm"
+  },
+  "linhas": {
+   "REV-41-1793 - 45mm Flat Plates [REV-41-1793]": {
+    "medida": "24 mm"
+   },
+   "REV-41-1791 - 45mm Flat Plates [REV-41-1791]": {
+    "medida": "88 mm"
+   },
+   "REV-41-1787 - 45mm Flat Plates [REV-41-1787]": {
+    "medida": "216 mm"
+   },
+   "REV-41-1785 - 45mm Flat Plates [REV-41-1785]": {
+    "medida": "280 mm"
+   },
+   "REV-41-1782 - 45mm Flat Plates [REV-41-1782]": {
+    "medida": "376 mm"
+   },
+   "REV-41-1780 - 45mm Flat Plates [REV-41-1780]": {
+    "medida": "440 mm"
+   }
+  }
+ },
+ "auto-resetting-breakers": {
+  "titulo": "ATO Auto-resetting Breaker",
+  "nomes": {
+   "outros": "Corrente"
+  },
+  "comum": {
+   "pacote": "4 un.",
+   "outros": "12 V DC · norma SAE J553"
+  },
+  "linhas": {
+   "REV-11-1860 - ATO Auto-resetting Breakers [REV-11-1860]": {
+    "outros": "10 A"
+   },
+   "REV-11-1861 - ATO Auto-resetting Breakers [REV-11-1861]": {
+    "outros": "20 A"
+   },
+   "REV-11-1862 - ATO Auto-resetting Breakers [REV-11-1862]": {
+    "outros": "30 A"
+   },
+   "REV-11-1863 - ATO Auto-resetting Breakers [REV-11-1863]": {
+    "outros": "40 A"
+   }
+  }
+ },
+ "20DP-Gears-0.5-Hex": {
+  "titulo": "20DP Gear - 1/2in Hex",
+  "comum": {
+   "eixo": "hex 1/2 in",
+   "outros": "engrenagem 20DP"
+  },
+  "linhas": {
+   "REV-21-1920 - 20DP Gears - 1 2in Hex [REV-21-1920]": {
+    "medida": "18T"
+   },
+   "REV-21-1921 - 20DP Gears - 1 2in Hex [REV-21-1921]": {
+    "medida": "20T"
+   },
+   "REV-21-1922 - 20DP Gears - 1 2in Hex [REV-21-1922]": {
+    "medida": "22T"
+   },
+   "REV-21-1923 - 20DP Gears - 1 2in Hex [REV-21-1923]": {
+    "medida": "24T"
+   },
+   "REV-21-1924 - 20DP Gears - 1 2in Hex [REV-21-1924]": {
+    "medida": "26T"
+   },
+   "REV-21-1925 - 20DP Gears - 1 2in Hex [REV-21-1925]": {
+    "medida": "28T"
+   },
+   "REV-21-1926 - 20DP Gears - 1 2in Hex [REV-21-1926]": {
+    "medida": "30T"
+   },
+   "REV-21-1927 - 20DP Gears - 1 2in Hex [REV-21-1927]": {
+    "medida": "32T"
+   },
+   "REV-21-1928 - 20DP Gears - 1 2in Hex [REV-21-1928]": {
+    "medida": "34T"
+   },
+   "REV-21-1929 - 20DP Gears - 1 2in Hex [REV-21-1929]": {
+    "medida": "36T"
+   },
+   "REV-21-1930 - 20DP Gears - 1 2in Hex [REV-21-1930]": {
+    "medida": "38T"
+   },
+   "REV-21-1931 - 20DP Gears - 1 2in Hex [REV-21-1931]": {
+    "medida": "40T"
+   },
+   "REV-21-1932 - 20DP Gears - 1 2in Hex [REV-21-1932]": {
+    "medida": "42T"
+   },
+   "REV-21-1934 - 20DP Gears - 1 2in Hex [REV-21-1934]": {
+    "medida": "46T"
+   },
+   "REV-21-1935 - 20DP Gears - 1 2in Hex [REV-21-1935]": {
+    "medida": "48T"
+   },
+   "REV-21-1936 - 20DP Gears - 1 2in Hex [REV-21-1936]": {
+    "medida": "50T"
+   },
+   "REV-21-1937 - 20DP Gears - 1 2in Hex [REV-21-1937]": {
+    "medida": "52T"
+   },
+   "REV-21-1938 - 20DP Gears - 1 2in Hex [REV-21-1938]": {
+    "medida": "54T"
+   },
+   "REV-21-1939 - 20DP Gears - 1 2in Hex [REV-21-1939]": {
+    "medida": "56T"
+   },
+   "REV-21-1940 - 20DP Gears - 1 2in Hex [REV-21-1940]": {
+    "medida": "58T"
+   },
+   "REV-21-1941 - 20DP Gears - 1 2in Hex [REV-21-1941]": {
+    "medida": "60T"
+   },
+   "REV-21-1942 - 20DP Gears - 1 2in Hex [REV-21-1942]": {
+    "medida": "62T"
+   },
+   "REV-21-1943 - 20DP Gears - 1 2in Hex [REV-21-1943]": {
+    "medida": "64T"
+   },
+   "REV-21-1944 - 20DP Gears - 1 2in Hex [REV-21-1944]": {
+    "medida": "66T"
+   },
+   "REV-21-1945 - 20DP Gears - 1 2in Hex [REV-21-1945]": {
+    "medida": "68T"
+   },
+   "REV-21-1947 - 20DP Gears - 1 2in Hex [REV-21-1947]": {
+    "medida": "72T"
+   },
+   "REV-21-1951 - 20DP Gears - 1 2in Hex [REV-21-1951]": {
+    "medida": "80T"
+   },
+   "REV-21-2196 - 20DP Gears - 1 2in Hex [REV-21-2196]": {
+    "medida": "16T",
+    "eixo": "hex arredondado 1/2 in"
+   }
+  }
+ },
+ "rev-25-3062": {
+  "titulo": "Bumper Bracket Kit",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "REV-21-3067 - Differential Drivetrain Bumper Bracket Kit [REV-21-3067]": {
+    "outros": "adaptador AM14U5"
+   },
+   "REV-21-3065 - Differential Drivetrain Bumper Bracket Kit [REV-21-3065]": {
+    "outros": "suporte de canto",
+    "lado": "esquerdo (LH)",
+    "material": "alumínio 5052"
+   },
+   "REV-21-3066 - Differential Drivetrain Bumper Bracket Kit [REV-21-3066]": {
+    "outros": "suporte de canto",
+    "lado": "direito (RH)",
+    "material": "alumínio 5052"
    }
   }
  }

@@ -20,4 +20,28 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] HLS12 Hardware Accessory Pack aparece como variação do servo linear; é um acessório, não um servo.
 
 ## Revisão das famílias
-- [ ] Revisar as 104 famílias olhando o cartão de cada uma e escrever `titulo`/`comum`/`linhas` à mão em `dados/familias_nomes.json` (medida, eixo/furo, material/dureza, lado/versão/posição, pacote, outros). Feitas até agora: cerca de 30 por regra, nenhuma ainda com todos os atributos revisados.
+- [ ] Revisar as 104 famílias olhando o cartão de cada uma e escrever `titulo`/`comum`/`linhas` à mão em `dados/familias_nomes.json` (medida, eixo/furo, material/dureza, lado/versão/posição, pacote, outros). Revisadas à mão até agora: famílias 1–74 de 104 (continua).
+
+## Achados na revisão peça por peça (não são de nome)
+**Dados que não consegui confirmar (deixei de fora de propósito)**
+- [ ] Fusíveis CTR (25-656610…40): o código→amperagem não foi confirmado; o cartão diz só "10/20/30/40 A" sem ligar a cada código.
+- [ ] GripForce 3625-0001 / 0100: esquerda/direita não confirmado.
+- [ ] REV-41-1604: nome não achado.
+- [ ] ATO Breakers: a stemOS dá 10 A e 40 A com a mesma cor (laranja); provável erro da loja, cor não usada.
+- [ ] ION Grip Wheels em MAXSpline (2–6 in): o STEP não diz a dureza (loja vende 30/45/60A); o cartão não informa dureza nelas.
+
+**Arquivos / duplicatas**
+- [ ] Nomes de arquivo "Stretched over…" ficam cortados em 120 caracteres.
+- [ ] Famílias que são kit/pacote (M4 assortment, goRAIL assortment, U-channel bundle, UltraPlanetary kit, MAXPlanetary kit) trazem peças que também existem soltas → duplicadas; decidir se saem ou se marcam como "conteúdo de kit".
+- [ ] goBILDA Mecanum 100 mm: as linhas soltas repetem o conteúdo dos conjuntos.
+- [ ] goBILDA odometry pods: 3 poses da mesma montagem, 42,5 MB cada.
+- [ ] Vortex: a linha "NEO Vortex Solo Adapter" é o motor NEO Vortex + SPARK Flex inteiro (21,5 MB), agrupado com o eixo Vortex (produtos diferentes).
+- [ ] U-channel bundle: o 18º item (456 mm) não está na descrição de 17 peças da loja.
+- [ ] Hitec 100 mm: a foto/produto só tem o STEP do pacote de acessórios.
+- [ ] Sport Shaft Motor Block: a foto mostra o kit, não só o bloco.
+- [ ] REV-21-6534 (escova do conveyor): tamanho do arquivo aparece em branco na lista.
+
+**Fotos / PDFs**
+- [ ] Fotos que não carregaram no meu teste (conferir os links reais): ELP mount, NeveRest, fusíveis CTR, Ball Joint Rod End M3, 5mm Metal Hex Bore Gear.
+- [ ] am-3654: os PDFs mostram também curvas de outros motores.
+- [ ] Sem PDF: 20DP spline 4012/4013/4014…, REV-21-4012/4013, vigas/canais 45 mm (U e C), 45mm Flat Plates, ION Compliant Wheels.
