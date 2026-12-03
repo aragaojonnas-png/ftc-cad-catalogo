@@ -6096,5 +6096,508 @@
     "outros": "Orbital 264"
    }
   }
+ },
+ "rev-ga": {
+  "titulo": "REV MAXPlanetary Cartridge",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-2140|REV-21-2101|REV-21-2102|REV-21-2103|REV-21-2129)$"
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "linhas": {
+   "REV-21-2140": {
+    "outros": "2:1"
+   },
+   "REV-21-2101": {
+    "outros": "3:1"
+   },
+   "REV-21-2102": {
+    "outros": "4:1"
+   },
+   "REV-21-2103": {
+    "outros": "5:1"
+   },
+   "REV-21-2129": {
+    "outros": "9:1"
+   }
+  }
+ },
+ "rev-gb": {
+  "titulo": "REV UltraPlanetary Cartridge",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-41-1601|REV-41-1602|REV-41-1603)$"
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "linhas": {
+   "REV-41-1601": {
+    "outros": "3:1"
+   },
+   "REV-41-1602": {
+    "outros": "4:1"
+   },
+   "REV-41-1603": {
+    "outros": "5:1"
+   }
+  }
+ },
+ "rev-gc": {
+  "titulo": "REV Chain Turnbuckle",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-2617|REV-21-3705)$"
+  },
+  "nomes": {
+   "outros": "Corrente"
+  },
+  "linhas": {
+   "REV-21-2617": {
+    "outros": "corrente #25"
+   },
+   "REV-21-3705": {
+    "outros": "corrente #35"
+   }
+  }
+ },
+ "rev-gd": {
+  "titulo": "REV MAXPlanetary Input Kit",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-2117|REV-21-2118)$"
+  },
+  "nomes": {
+   "outros": "Motor"
+  },
+  "linhas": {
+   "REV-21-2117": {
+    "outros": "motor 550"
+   },
+   "REV-21-2118": {
+    "outros": "motor 775"
+   }
+  }
+ },
+ "rev-ge": {
+  "titulo": "REV Vortex Shaft",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-2849|REV-21-2827)$"
+  },
+  "linhas": {
+   "REV-21-2849": {
+    "eixo": "15T Spline"
+   },
+   "REV-21-2827": {
+    "eixo": "spline compatível com Falcon"
+   }
+  }
+ },
+ "gb-eixo6": {
+  "titulo": "goBILDA eixo redondo Ø 6 mm (aço inoxidável)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2100-0006-"
+  },
+  "comum": {
+   "material": "aço inoxidável"
+  },
+  "linhas": {
+   "2100-0006-0025": {
+    "medida": "Ø 6 × 25 mm"
+   },
+   "2100-0006-0050": {
+    "medida": "Ø 6 × 50 mm"
+   },
+   "2100-0006-0100": {
+    "medida": "Ø 6 × 100 mm"
+   },
+   "2100-0006-0150": {
+    "medida": "Ø 6 × 150 mm"
+   },
+   "2100-0006-0200": {
+    "medida": "Ø 6 × 200 mm"
+   },
+   "2100-0006-0250": {
+    "medida": "Ø 6 × 250 mm"
+   },
+   "2100-0006-0300": {
+    "medida": "Ø 6 × 300 mm"
+   }
+  }
+ },
+ "gb-eixo8": {
+  "titulo": "goBILDA eixo redondo Ø 8 mm (aço inoxidável)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2100-0008-"
+  },
+  "comum": {
+   "material": "aço inoxidável"
+  },
+  "linhas": {
+   "2100-0008-0025": {
+    "medida": "Ø 8 × 25 mm"
+   },
+   "2100-0008-0050": {
+    "medida": "Ø 8 × 50 mm"
+   },
+   "2100-0008-0100": {
+    "medida": "Ø 8 × 100 mm"
+   },
+   "2100-0008-0150": {
+    "medida": "Ø 8 × 150 mm"
+   },
+   "2100-0008-0200": {
+    "medida": "Ø 8 × 200 mm"
+   },
+   "2100-0008-0250": {
+    "medida": "Ø 8 × 250 mm"
+   },
+   "2100-0008-0300": {
+    "medida": "Ø 8 × 300 mm"
+   }
+  }
+ },
+ "gb-eixo12": {
+  "titulo": "goBILDA eixo redondo Ø 12 mm (aço inoxidável)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2100-0012-"
+  },
+  "comum": {
+   "material": "aço inoxidável"
+  },
+  "linhas": {
+   "2100-0012-0025": {
+    "medida": "Ø 12 × 25 mm"
+   },
+   "2100-0012-0050": {
+    "medida": "Ø 12 × 50 mm"
+   },
+   "2100-0012-0100": {
+    "medida": "Ø 12 × 100 mm"
+   },
+   "2100-0012-0150": {
+    "medida": "Ø 12 × 150 mm"
+   },
+   "2100-0012-0200": {
+    "medida": "Ø 12 × 200 mm"
+   },
+   "2100-0012-0250": {
+    "medida": "Ø 12 × 250 mm"
+   },
+   "2100-0012-0300": {
+    "medida": "Ø 12 × 300 mm"
+   }
+  }
+ },
+ "gb-eixod6": {
+  "titulo": "goBILDA eixo D Ø 6 mm (aço inoxidável)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2101-0006-"
+  },
+  "comum": {
+   "material": "aço inoxidável",
+   "outros": "eixo D"
+  },
+  "linhas": {
+   "2101-0006-0020": {
+    "medida": "Ø 6 × 20 mm"
+   },
+   "2101-0006-0030": {
+    "medida": "Ø 6 × 30 mm"
+   },
+   "2101-0006-0040": {
+    "medida": "Ø 6 × 40 mm"
+   },
+   "2101-0006-0050": {
+    "medida": "Ø 6 × 50 mm"
+   },
+   "2101-0006-0060": {
+    "medida": "Ø 6 × 60 mm"
+   },
+   "2101-0006-0070": {
+    "medida": "Ø 6 × 70 mm"
+   },
+   "2101-0006-0080": {
+    "medida": "Ø 6 × 80 mm"
+   },
+   "2101-0006-0090": {
+    "medida": "Ø 6 × 90 mm"
+   },
+   "2101-0006-0100": {
+    "medida": "Ø 6 × 100 mm"
+   },
+   "2101-0006-0120": {
+    "medida": "Ø 6 × 120 mm"
+   },
+   "2101-0006-0140": {
+    "medida": "Ø 6 × 140 mm"
+   },
+   "2101-0006-0160": {
+    "medida": "Ø 6 × 160 mm"
+   },
+   "2101-0006-0180": {
+    "medida": "Ø 6 × 180 mm"
+   },
+   "2101-0006-0200": {
+    "medida": "Ø 6 × 200 mm"
+   },
+   "2101-0006-0220": {
+    "medida": "Ø 6 × 220 mm"
+   },
+   "2101-0006-0260": {
+    "medida": "Ø 6 × 260 mm"
+   },
+   "2101-0006-0300": {
+    "medida": "Ø 6 × 300 mm"
+   }
+  }
+ },
+ "gb-rex8inox": {
+  "titulo": "goBILDA eixo REX Ø 8 mm (aço inoxidável)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2102-0008-"
+  },
+  "comum": {
+   "material": "aço inoxidável"
+  },
+  "linhas": {
+   "2102-0008-0040": {
+    "medida": "Ø 8 × 40 mm"
+   },
+   "2102-0008-0050": {
+    "medida": "Ø 8 × 50 mm"
+   },
+   "2102-0008-0060": {
+    "medida": "Ø 8 × 60 mm"
+   },
+   "2102-0008-0070": {
+    "medida": "Ø 8 × 70 mm"
+   },
+   "2102-0008-0080": {
+    "medida": "Ø 8 × 80 mm"
+   },
+   "2102-0008-0090": {
+    "medida": "Ø 8 × 90 mm"
+   },
+   "2102-0008-0100": {
+    "medida": "Ø 8 × 100 mm"
+   },
+   "2102-0008-0110": {
+    "medida": "Ø 8 × 110 mm"
+   },
+   "2102-0008-0120": {
+    "medida": "Ø 8 × 120 mm"
+   },
+   "2102-0008-0140": {
+    "medida": "Ø 8 × 140 mm"
+   },
+   "2102-0008-0160": {
+    "medida": "Ø 8 × 160 mm"
+   },
+   "2102-0008-0180": {
+    "medida": "Ø 8 × 180 mm"
+   },
+   "2102-0008-0200": {
+    "medida": "Ø 8 × 200 mm"
+   },
+   "2102-0008-0220": {
+    "medida": "Ø 8 × 220 mm"
+   },
+   "2102-0008-0260": {
+    "medida": "Ø 8 × 260 mm"
+   },
+   "2102-0008-0300": {
+    "medida": "Ø 8 × 300 mm"
+   },
+   "2102-0008-0600": {
+    "medida": "Ø 8 × 600 mm"
+   }
+  }
+ },
+ "gb-rex12inox": {
+  "titulo": "goBILDA eixo REX Ø 12 mm (aço inoxidável)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2102-0012-"
+  },
+  "comum": {
+   "material": "aço inoxidável"
+  },
+  "linhas": {
+   "2102-0012-0080": {
+    "medida": "Ø 12 × 80 mm"
+   },
+   "2102-0012-0100": {
+    "medida": "Ø 12 × 100 mm"
+   },
+   "2102-0012-0120": {
+    "medida": "Ø 12 × 120 mm"
+   },
+   "2102-0012-0140": {
+    "medida": "Ø 12 × 140 mm"
+   },
+   "2102-0012-0160": {
+    "medida": "Ø 12 × 160 mm"
+   },
+   "2102-0012-0180": {
+    "medida": "Ø 12 × 180 mm"
+   },
+   "2102-0012-0200": {
+    "medida": "Ø 12 × 200 mm"
+   },
+   "2102-0012-0300": {
+    "medida": "Ø 12 × 300 mm"
+   },
+   "2102-0012-0600": {
+    "medida": "Ø 12 × 600 mm"
+   }
+  }
+ },
+ "gb-rex12alu": {
+  "titulo": "goBILDA eixo REX Ø 12 mm (alumínio)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2104-0012-"
+  },
+  "comum": {
+   "material": "alumínio"
+  },
+  "linhas": {
+   "2104-0012-0043": {
+    "medida": "Ø 12 × 43 mm"
+   },
+   "2104-0012-0048": {
+    "medida": "Ø 12 × 48 mm"
+   },
+   "2104-0012-0056": {
+    "medida": "Ø 12 × 56 mm"
+   },
+   "2104-0012-0064": {
+    "medida": "Ø 12 × 64 mm"
+   },
+   "2104-0012-0072": {
+    "medida": "Ø 12 × 72 mm"
+   },
+   "2104-0012-0080": {
+    "medida": "Ø 12 × 80 mm"
+   },
+   "2104-0012-0088": {
+    "medida": "Ø 12 × 88 mm"
+   },
+   "2104-0012-0096": {
+    "medida": "Ø 12 × 96 mm"
+   },
+   "2104-0012-0104": {
+    "medida": "Ø 12 × 104 mm"
+   },
+   "2104-0012-0112": {
+    "medida": "Ø 12 × 112 mm"
+   },
+   "2104-0012-0120": {
+    "medida": "Ø 12 × 120 mm"
+   },
+   "2104-0012-0144": {
+    "medida": "Ø 12 × 144 mm"
+   },
+   "2104-0012-0192": {
+    "medida": "Ø 12 × 192 mm"
+   },
+   "2104-0012-0240": {
+    "medida": "Ø 12 × 240 mm"
+   },
+   "2104-0012-0288": {
+    "medida": "Ø 12 × 288 mm"
+   },
+   "2104-0012-0336": {
+    "medida": "Ø 12 × 336 mm"
+   },
+   "2104-0012-0384": {
+    "medida": "Ø 12 × 384 mm"
+   },
+   "2104-0012-0432": {
+    "medida": "Ø 12 × 432 mm"
+   },
+   "2104-0012-0528": {
+    "medida": "Ø 12 × 528 mm"
+   },
+   "2104-0012-0624": {
+    "medida": "Ø 12 × 624 mm"
+   },
+   "2104-0012-1200": {
+    "medida": "Ø 12 × 1200 mm"
+   }
+  }
+ },
+ "gb-saturn24": {
+  "titulo": "Saturn Planetary Gear Motor, série 5303-2402 (24 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^5303-2402-"
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "medida": "24 mm",
+   "eixo": "REX 8 mm",
+   "outros": "com encoder 3,3–5 V"
+  },
+  "linhas": {
+   "5303-2402-0051": {
+    "outros": "50,9:1 · 360 rpm"
+   },
+   "5303-2402-0071": {
+    "outros": "71,2:1 · 260 rpm"
+   },
+   "5303-2402-0100": {
+    "outros": "99,5:1 · 180 rpm"
+   },
+   "5303-2402-0139": {
+    "outros": "139:1 · 130 rpm"
+   },
+   "5303-2402-0188": {
+    "outros": "188:1 · 100 rpm"
+   }
+  }
+ },
+ "gb-saturn80": {
+  "titulo": "Saturn Planetary Gear Motor, série 5304-8002 (80 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^5304-8002-"
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "medida": "80 mm",
+   "eixo": "REX 8 mm",
+   "outros": "com encoder 3,3–5 V"
+  },
+  "linhas": {
+   "5304-8002-0051": {
+    "outros": "50,9:1 · 360 rpm"
+   },
+   "5304-8002-0071": {
+    "outros": "71,2:1 · 260 rpm"
+   },
+   "5304-8002-0100": {
+    "outros": "99,5:1 · 180 rpm"
+   },
+   "5304-8002-0139": {
+    "outros": "139:1 · 130 rpm"
+   },
+   "5304-8002-0188": {
+    "outros": "188:1 · 100 rpm"
+   }
+  }
  }
 }
