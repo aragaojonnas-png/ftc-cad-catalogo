@@ -3156,5 +3156,335 @@
     "eixo": "hex 1/2 in"
    }
   }
+ },
+ "gb-espacadores-id-od": {
+  "titulo": "goBILDA Spacer",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^\\d+mm ID Spacer \\("
+  },
+  "nomes": {
+   "outros": "Série"
+  },
+  "linhas": {
+   "1502-0006-0100": {
+    "medida": "Ø ext. 6 × 10 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1506-0032-0004": {
+    "medida": "Ø ext. 36 × 4 mm",
+    "eixo": "furo 32 mm",
+    "pacote": "2 un.",
+    "outros": "1506"
+   },
+   "1506-0032-0006": {
+    "medida": "Ø ext. 36 × 6 mm",
+    "eixo": "furo 32 mm",
+    "pacote": "2 un.",
+    "outros": "1506"
+   },
+   "1502-0005-0100": {
+    "medida": "Ø ext. 5 × 10 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1512-0008-0040": {
+    "medida": "Ø ext. 8 × 4 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1512"
+   },
+   "1512-0008-0060": {
+    "medida": "Ø ext. 8 × 6 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1512"
+   },
+   "1512-0008-0080": {
+    "medida": "Ø ext. 8 × 8 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1512"
+   },
+   "1512-0008-0120": {
+    "medida": "Ø ext. 8 × 12 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1512"
+   },
+   "1514-0010-0040": {
+    "medida": "Ø ext. 10 × 4 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1514"
+   },
+   "1514-0010-0060": {
+    "medida": "Ø ext. 10 × 6 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1514"
+   },
+   "1514-0010-0080": {
+    "medida": "Ø ext. 10 × 8 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1514"
+   },
+   "1514-0010-0120": {
+    "medida": "Ø ext. 10 × 12 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1514"
+   },
+   "1502-0006-0010": {
+    "medida": "Ø ext. 6 × 1 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0020": {
+    "medida": "Ø ext. 6 × 2 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0030": {
+    "medida": "Ø ext. 6 × 3 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0040": {
+    "medida": "Ø ext. 6 × 4 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0050": {
+    "medida": "Ø ext. 6 × 5 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0060": {
+    "medida": "Ø ext. 6 × 6 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0070": {
+    "medida": "Ø ext. 6 × 7 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0080": {
+    "medida": "Ø ext. 6 × 8 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0090": {
+    "medida": "Ø ext. 6 × 9 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0110": {
+    "medida": "Ø ext. 6 × 11 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0120": {
+    "medida": "Ø ext. 6 × 12 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0140": {
+    "medida": "Ø ext. 6 × 14 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0160": {
+    "medida": "Ø ext. 6 × 16 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0165": {
+    "medida": "Ø ext. 6 × 16,5 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0180": {
+    "medida": "Ø ext. 6 × 18 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0190": {
+    "medida": "Ø ext. 6 × 19 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0200": {
+    "medida": "Ø ext. 6 × 20 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0220": {
+    "medida": "Ø ext. 6 × 22 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0240": {
+    "medida": "Ø ext. 6 × 24 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0270": {
+    "medida": "Ø ext. 6 × 27 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0300": {
+    "medida": "Ø ext. 6 × 30 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0320": {
+    "medida": "Ø ext. 6 × 32 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0360": {
+    "medida": "Ø ext. 6 × 36 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0400": {
+    "medida": "Ø ext. 6 × 40 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0430": {
+    "medida": "Ø ext. 6 × 43 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0480": {
+    "medida": "Ø ext. 6 × 48 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0500": {
+    "medida": "Ø ext. 6 × 50 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1502-0006-0560": {
+    "medida": "Ø ext. 6 × 56 mm",
+    "eixo": "furo 4 mm",
+    "pacote": "4 un.",
+    "outros": "1502"
+   },
+   "1521-0008-0020": {
+    "medida": "Ø ext. 8 × 2 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1521"
+   },
+   "1521-0008-0040": {
+    "medida": "Ø ext. 8 × 4 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1521"
+   },
+   "1521-0008-0060": {
+    "medida": "Ø ext. 8 × 6 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1521"
+   },
+   "1521-0008-0080": {
+    "medida": "Ø ext. 8 × 8 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1521"
+   },
+   "1521-0008-0120": {
+    "medida": "Ø ext. 8 × 12 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1521"
+   },
+   "1522-0010-0020": {
+    "medida": "Ø ext. 10 × 2 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1522"
+   },
+   "1522-0010-0030": {
+    "medida": "Ø ext. 10 × 3 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1522"
+   },
+   "1522-0010-0040": {
+    "medida": "Ø ext. 10 × 4 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1522"
+   },
+   "1522-0010-0060": {
+    "medida": "Ø ext. 10 × 6 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1522"
+   },
+   "1522-0010-0070": {
+    "medida": "Ø ext. 10 × 7 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1522"
+   },
+   "1522-0010-0080": {
+    "medida": "Ø ext. 10 × 8 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1522"
+   },
+   "1522-0010-0090": {
+    "medida": "Ø ext. 10 × 9 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1522"
+   },
+   "1522-0010-0120": {
+    "medida": "Ø ext. 10 × 12 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1522"
+   }
+  }
  }
 }

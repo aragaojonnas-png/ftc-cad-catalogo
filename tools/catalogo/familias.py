@@ -102,6 +102,13 @@ def agrupar(linhas, alt=None):
             ts = [codigo_e_titulo(r)[1].split() for r in v]
             if all(t[:2] == ts[0][:2] for t in ts): fam[k] = v
     ajustes = _ajustes()
+    for chave, a in ajustes.items():                              # familias formadas a mao: "agrupar": {"fab": ..., "regex": ...} diz quais pecas avulsas entram
+        g = a.get("agrupar")
+        if not g: continue
+        usadas = {id(r) for v in fam.values() for r in v}
+        pat = re.compile(g["regex"])
+        v = [r for r in cand if id(r) not in usadas and r["m"] == g["fab"] and pat.search(codigo_e_titulo(r)[1])]
+        if len(v) > 1: fam[("m", g["fab"], chave)] = v
     saida = {}
     for k, v in fam.items():
         fid = "|".join(k)
