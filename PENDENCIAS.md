@@ -20,7 +20,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] HLS12 Hardware Accessory Pack aparece como variação do servo linear; é um acessório, não um servo.
 
 ## Revisão das famílias
-- [ ] Revisar as 104 famílias olhando o cartão de cada uma e escrever `titulo`/`comum`/`linhas` à mão em `dados/familias_nomes.json` (medida, eixo/furo, material/dureza, lado/versão/posição, pacote, outros). Revisadas à mão até agora: famílias 1–90 de 104 (continua).
+- [x] Revisar as 104 famílias olhando o cartão de cada uma e escrever `titulo`/`comum`/`linhas` à mão em `dados/familias_nomes.json` (medida, eixo/furo, material/dureza, lado/versão/posição, pacote, outros). Feito: as 104 famílias revisadas à mão (todas as linhas têm atributos escritos por mim em `dados/familias_nomes.json`).
 
 ## Achados na revisão peça por peça (não são de nome)
 **Dados que não consegui confirmar (deixei de fora de propósito)**
@@ -46,3 +46,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] am-3654: os PDFs mostram também curvas de outros motores.
 - [ ] Sem PDF: 20DP spline 4012/4013/4014…, REV-21-4012/4013, vigas/canais 45 mm (U e C), 45mm Flat Plates, ION Compliant Wheels.
 - [ ] REV-21-2896 (ION Servo Face Mount Bracket): 21,8 MB para um suporte simples; conferir se o STEP está certo.
+- [ ] Sem PDF também: MAXTube 2x2, 45mm C Channel, várias peças WCP-1810/2072/2113 (PDFs existem, conferir se aparecem em cada variação).
+- [ ] WCP Swerve X2c: 8 linhas com o mesmo código WCP-2091 (variações de canto/tubo, esquerda/direita, inferior/superior); 4 PDFs ligados a todas, sem separar por variação.
+- [ ] Dureza só em palavras (dura/média/macia) nas rodas ION Flap e Cone; os números (A) só foram confirmados em alguns modelos (ex.: Cone 3–4 in: média 50A, macia 35A; Flap 4 in hex dura 60A).
+- [ ] Famílias dos "Pacotes" em que o nome REV não traz "4 Pack" (conferido na stemOS: REV-21-2047 é kit com 4).

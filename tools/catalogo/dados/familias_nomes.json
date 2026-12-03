@@ -936,32 +936,143 @@
   }
  },
  "ion-flap-wheels": {
-  "titulo": "ION Flap Wheels",
+  "titulo": "ION Flap Wheel",
   "regex": [
    [
     "^(\\d+in) - (.+?) - 2F - (\\w+)(?: - (.+))?$",
     "{0} {1} · {2} · {3}"
    ]
-  ]
+  ],
+  "comum": {
+   "material": "polipropileno + TPR",
+   "outros": "2 flanges (2F)"
+  },
+  "linhas": {
+   "REV-21-2706 - ION Flap Wheels [REV-21-2706]": {
+    "medida": "4 in",
+    "eixo": "hex 1/2 in",
+    "material": "dura (hard)",
+    "pacote": "4 un."
+   },
+   "REV-21-2705 - ION Flap Wheels [REV-21-2705]": {
+    "medida": "4 in",
+    "eixo": "hex 1/2 in",
+    "material": "média (medium)",
+    "pacote": "4 un."
+   },
+   "REV-21-2704 - ION Flap Wheels [REV-21-2704]": {
+    "medida": "4 in",
+    "eixo": "hex 1/2 in",
+    "material": "macia (soft)",
+    "pacote": "4 un."
+   },
+   "REV-21-6559 - ION Flap Wheels [REV-21-6559]": {
+    "medida": "6 in",
+    "eixo": "MAXSpline",
+    "material": "dura (hard)"
+   },
+   "REV-21-6568 - ION Flap Wheels [REV-21-6568]": {
+    "medida": "6 in",
+    "eixo": "MAXSpline",
+    "material": "média (medium)"
+   },
+   "REV-21-6567 - ION Flap Wheels [REV-21-6567]": {
+    "medida": "6 in",
+    "eixo": "MAXSpline",
+    "material": "macia (soft)"
+   }
+  }
  },
  "ION-cone-wheels": {
-  "titulo": "ION Cone Wheels - MAXSpline"
+  "titulo": "ION Cone Wheel",
+  "comum": {
+   "eixo": "MAXSpline",
+   "material": "polipropileno + TPR",
+   "outros": "roda cônica"
+  },
+  "linhas": {
+   "REV-21-6550 - ION Cone Wheels [REV-21-6550]": {
+    "medida": "2 → 3 in",
+    "material": "dura (hard)"
+   },
+   "REV-21-6564 - ION Cone Wheels [REV-21-6564]": {
+    "medida": "2 → 3 in",
+    "material": "média (medium)"
+   },
+   "REV-21-6563 - ION Cone Wheels [REV-21-6563]": {
+    "medida": "2 → 3 in",
+    "material": "macia (soft)"
+   },
+   "REV-21-6566 - ION Cone Wheels [REV-21-6566]": {
+    "medida": "3 → 4 in",
+    "material": "média (medium)"
+   },
+   "REV-21-6565 - ION Cone Wheels [REV-21-6565]": {
+    "medida": "3 → 4 in",
+    "material": "macia (soft)"
+   }
+  }
  },
  "caixa-de-reducao-wcp-rotation-ss": {
   "titulo": "Rotation SS Gearbox (2 Stages)",
   "rotulos": {
    "WCP-0225-Rotation SS Gearbox (2 Stages)": "Padrão",
    "WCP-0225-Rotation SS Gearbox (2 Stages, Brake)": "Brake"
+  },
+  "comum": {
+   "material": "6061-T6",
+   "outros": "2 estágios"
+  },
+  "linhas": {
+   "WCP-0225-Rotation SS Gearbox (2 Stages)": {
+    "lado": "padrão"
+   },
+   "WCP-0225-Rotation SS Gearbox (2 Stages, Brake)": {
+    "lado": "com freio (brake)"
+   }
   }
  },
  "stemos.com.br/produto/11044001/": {
-  "titulo": "Elevator Corner Bearing Block (Tube Plug) - Spacers"
+  "titulo": "Elevator Corner Bearing Block (Tube Plug) - Spacers",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "WCP-1810 - Long Spacers": {
+    "outros": "espaçadores longos (long)"
+   },
+   "WCP-1810 - Short Spacers": {
+    "outros": "espaçadores curtos (short)"
+   }
+  }
  },
  "stemos.com.br/produto/11044002/": {
-  "titulo": "Elevator Corner Bearing Block - Spacers"
+  "titulo": "Elevator Corner Bearing Block - Spacers",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "WCP-2072 - Long Spacers": {
+    "outros": "espaçadores longos (long)"
+   },
+   "WCP-2072 - Short Spacers": {
+    "outros": "espaçadores curtos (short)"
+   }
+  }
  },
  "stemos.com.br/produto/11044003/": {
-  "titulo": "Elevator Tube Belt Block - Pulley"
+  "titulo": "Elevator Tube Belt Block - Pulley",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "WCP-2113 - Smooth Pulley": {
+    "outros": "polia lisa (smooth)"
+   },
+   "WCP-2113 - Toothed Pulley": {
+    "outros": "polia dentada (toothed)"
+   }
+  }
  },
  "stemos.com.br/produto/x2c/": {
   "titulo": "Swerve X2c",
@@ -970,7 +1081,44 @@
     "^Swerve X2c \\((\\w+) Mount, (\\w+)\\)(?: - (\\w+) Mount)?$",
     "{0} · {1} · {2}"
    ]
-  ]
+  ],
+  "nomes": {
+   "outros": "Montagem"
+  },
+  "linhas": {
+   "WCP-2091 - Swerve X2c (Corner Mount, Left)": {
+    "lado": "esquerdo",
+    "outros": "canto (corner)"
+   },
+   "WCP-2091 - Swerve X2c (Corner Mount, Left) - Bottom Mount": {
+    "lado": "esquerdo",
+    "outros": "canto · inferior (bottom)"
+   },
+   "WCP-2091 - Swerve X2c (Corner Mount, Left) - Top Mount": {
+    "lado": "esquerdo",
+    "outros": "canto · superior (top)"
+   },
+   "WCP-2091 - Swerve X2c (Corner Mount, Right)": {
+    "lado": "direito",
+    "outros": "canto (corner)"
+   },
+   "WCP-2091 - Swerve X2c (Corner Mount, Right) - Bottom Mount": {
+    "lado": "direito",
+    "outros": "canto · inferior (bottom)"
+   },
+   "WCP-2091 - Swerve X2c (Corner Mount, Right) - Top Mount": {
+    "lado": "direito",
+    "outros": "canto · superior (top)"
+   },
+   "WCP-2091 - Swerve X2c (Tube Mount, Left)": {
+    "lado": "esquerdo",
+    "outros": "tubo (tube)"
+   },
+   "WCP-2091 - Swerve X2c (Tube Mount, Right)": {
+    "lado": "direito",
+    "outros": "tubo (tube)"
+   }
+  }
  },
  "produto/nectar": {
   "titulo": "Alliance Nectar",
@@ -2825,6 +2973,187 @@
    },
    "REV-21-2581 - ION MAXSpline Shaft Collars [REV-21-2581]": {
     "outros": "padrão"
+   }
+  }
+ },
+ "20DP-Gears-Maxspline": {
+  "titulo": "20DP Gear - MAXSpline",
+  "comum": {
+   "eixo": "MAXSpline",
+   "outros": "engrenagem 20DP"
+  },
+  "linhas": {
+   "REV-21-3010 - 20DP Gears - MAXSpline [REV-21-3010]": {
+    "medida": "32T"
+   },
+   "REV-21-3011 - 20DP Gears - MAXSpline [REV-21-3011]": {
+    "medida": "34T"
+   },
+   "REV-21-3012 - 20DP Gears - MAXSpline [REV-21-3012]": {
+    "medida": "36T"
+   },
+   "REV-21-3013 - 20DP Gears - MAXSpline [REV-21-3013]": {
+    "medida": "38T"
+   },
+   "REV-21-3014 - 20DP Gears - MAXSpline [REV-21-3014]": {
+    "medida": "40T"
+   },
+   "REV-21-3015 - 20DP Gears - MAXSpline [REV-21-3015]": {
+    "medida": "42T"
+   },
+   "REV-21-3016 - 20DP Gears - MAXSpline [REV-21-3016]": {
+    "medida": "44T"
+   },
+   "REV-21-3017 - 20DP Gears - MAXSpline [REV-21-3017]": {
+    "medida": "46T"
+   },
+   "REV-21-3018 - 20DP Gears - MAXSpline [REV-21-3018]": {
+    "medida": "48T"
+   },
+   "REV-21-3019 - 20DP Gears - MAXSpline [REV-21-3019]": {
+    "medida": "50T"
+   },
+   "REV-21-3020 - 20DP Gears - MAXSpline [REV-21-3020]": {
+    "medida": "52T"
+   },
+   "REV-21-3021 - 20DP Gears - MAXSpline [REV-21-3021]": {
+    "medida": "54T"
+   },
+   "REV-21-3022 - 20DP Gears - MAXSpline [REV-21-3022]": {
+    "medida": "56T"
+   },
+   "REV-21-3023 - 20DP Gears - MAXSpline [REV-21-3023]": {
+    "medida": "58T"
+   },
+   "REV-21-3024 - 20DP Gears - MAXSpline [REV-21-3024]": {
+    "medida": "60T"
+   },
+   "REV-21-3025 - 20DP Gears - MAXSpline [REV-21-3025]": {
+    "medida": "62T"
+   },
+   "REV-21-3026 - 20DP Gears - MAXSpline [REV-21-3026]": {
+    "medida": "64T"
+   },
+   "REV-21-3027 - 20DP Gears - MAXSpline [REV-21-3027]": {
+    "medida": "66T"
+   },
+   "REV-21-3028 - 20DP Gears - MAXSpline [REV-21-3028]": {
+    "medida": "68T"
+   },
+   "REV-21-3030 - 20DP Gears - MAXSpline [REV-21-3030]": {
+    "medida": "72T"
+   },
+   "REV-21-3034 - 20DP Gears - MAXSpline [REV-21-3034]": {
+    "medida": "80T"
+   }
+  }
+ },
+ "ION-Motor-Brackets": {
+  "titulo": "ION Motor Brackets",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "REV-21-2046 - ION Motor Brackets [REV-21-2046]": {
+    "outros": "suporte frontal ION UltraPlanetary",
+    "pacote": "2 un."
+   },
+   "REV-21-4444 - ION Motor Brackets [REV-21-4444]": {
+    "outros": "placa adaptadora MAXPlanetary p/ Kraken X44 e Minion"
+   },
+   "REV-21-2361 - ION Motor Brackets [REV-21-2361]": {
+    "outros": "suporte MAXSpline p/ motor",
+    "lado": "dobrado (bent)",
+    "pacote": "2 un."
+   },
+   "REV-21-2360 - ION Motor Brackets [REV-21-2360]": {
+    "outros": "suporte MAXSpline p/ motor",
+    "lado": "plano (flat)",
+    "pacote": "2 un."
+   },
+   "REV-21-2804 - ION Motor Brackets [REV-21-2804]": {
+    "outros": "suporte universal de motor"
+   }
+  }
+ },
+ "MAXTube-2x2": {
+  "titulo": "MAXTube 2x2",
+  "comum": {
+   "medida": "47 in",
+   "outros": "seção 2 × 2 in"
+  },
+  "linhas": {
+   "REV-21-3288 - MAXTube - 2x2 [REV-21-3288]": {
+    "lado": "padrão Grid nos 4 lados"
+   },
+   "REV-21-3286 - MAXTube - 2x2 [REV-21-3286]": {
+    "lado": "padrão MAX nos 4 lados"
+   },
+   "REV-21-3287 - MAXTube - 2x2 [REV-21-3287]": {
+    "lado": "padrão MAX + Grid"
+   }
+  }
+ },
+ "ion-round-belt-system": {
+  "titulo": "6mm Round Belt Pulley",
+  "comum": {
+   "medida": "Ø externo 2 in",
+   "outros": "correia redonda 6 mm",
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "REV-21-4018 - ION Round Belt System [REV-21-4018]": {
+    "eixo": "hex 1/2 in"
+   },
+   "REV-21-4019 - ION Round Belt System [REV-21-4019]": {
+    "eixo": "MAXSpline"
+   }
+  }
+ },
+ "wp-content/uploads/2024/07/wcp26.jpg": {
+  "titulo": "Roda Flexível 1,625″, Eixo Hexagonal 0,5″",
+  "comum": {
+   "medida": "Ø 1,625 in",
+   "eixo": "hex 1/2 in",
+   "outros": "borracha de silicone"
+  },
+  "linhas": {
+   "WCP-1281 - Roda Flexível 1,625″, 30A, Eixo Hexagonal 0,5″": {
+    "material": "30A"
+   },
+   "WCP-1283 - Roda Flexível 1,625″, 45A, Eixo Hexagonal 0,5″": {
+    "material": "45A"
+   }
+  }
+ },
+ "WCP-Product-Launch-Photo-34.png": {
+  "titulo": "Engrenagem Cilíndrica de Alumínio (20 DP, Eixo Hexagonal de 0,5″)",
+  "comum": {
+   "eixo": "hex 1/2 in",
+   "material": "alumínio 7075-T6",
+   "outros": "engrenagem 20DP"
+  },
+  "linhas": {
+   "WCP-0721 - Engrenagem Cilíndrica de Alumínio 62 dentes (20 DP, Eixo Hexagonal de 0,5″)": {
+    "medida": "62T"
+   },
+   "WCP-0722 - Engrenagem Cilíndrica de Alumínio 64 dentes (20 DP, Eixo Hexagonal de 0,5″)": {
+    "medida": "64T"
+   }
+  }
+ },
+ "engrenagens-conicas-aco": {
+  "titulo": "Engrenagens Cônicas de aço",
+  "comum": {
+   "material": "aço",
+   "outros": "par de engrenagens cônicas (transmissão a 90°)"
+  },
+  "linhas": {
+   "WCP-0751 - Engrenagens Cônicas de aço": {
+    "eixo": "hex 3/8 in"
+   },
+   "WCP-0752 - Engrenagens Cônicas de aço": {
+    "eixo": "hex 1/2 in"
    }
   }
  }
