@@ -20,7 +20,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] HLS12 Hardware Accessory Pack aparece como variação do servo linear; é um acessório, não um servo.
 
 ## Revisão das famílias
-- [ ] Revisar as 104 famílias olhando o cartão de cada uma e escrever `titulo`/`comum`/`linhas` à mão em `dados/familias_nomes.json` (medida, eixo/furo, material/dureza, lado/versão/posição, pacote, outros). Revisadas à mão até agora: famílias 1–74 de 104 (continua).
+- [ ] Revisar as 104 famílias olhando o cartão de cada uma e escrever `titulo`/`comum`/`linhas` à mão em `dados/familias_nomes.json` (medida, eixo/furo, material/dureza, lado/versão/posição, pacote, outros). Revisadas à mão até agora: famílias 1–82 de 104 (continua).
 
 ## Achados na revisão peça por peça (não são de nome)
 **Dados que não consegui confirmar (deixei de fora de propósito)**
@@ -45,3 +45,4 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] Fotos que não carregaram no meu teste (conferir os links reais): ELP mount, NeveRest, fusíveis CTR, Ball Joint Rod End M3, 5mm Metal Hex Bore Gear.
 - [ ] am-3654: os PDFs mostram também curvas de outros motores.
 - [ ] Sem PDF: 20DP spline 4012/4013/4014…, REV-21-4012/4013, vigas/canais 45 mm (U e C), 45mm Flat Plates, ION Compliant Wheels.
+- [ ] REV-21-2896 (ION Servo Face Mount Bracket): 21,8 MB para um suporte simples; conferir se o STEP está certo.
