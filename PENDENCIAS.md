@@ -78,3 +78,10 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - goBILDA V1 (Servo Commander 3109-0004-0001, Mecanum Mixer 3109-0001-0001, XT30 PDB 3108-2833-0801, Servo Monitor 3109-0005-0001): descontinuados, substituídos pelos -0002; o nome já traz "[V1]".
 - REV: REV-41-2080 x 2082 e REV-21-2110 x 2124 já aparecem com o nome da variante da REV (2082 é, na página da REV, o UltraPlanetary Face Mount Spacer, apesar do nome do catálogo); REV-41-1452 são duas peças diferentes com o mesmo código (suporte de rolamento 12 mm e Punch Tube 1 m), os nomes já diferem.
 - Ainda por conferir: 2800-0004-0016 ("250 Pack", provável erro de digitação no nome) e Swerve X2c (8 linhas com o mesmo código).
+
+### Famílias de peças avulsas goBILDA/REV/WCP/AndyMark/Axon (segunda rodada) — Claude
+- Criei ~150 famílias novas a partir das peças que estavam sozinhas (servos, ServoBlocks, suportes, cubos, mancais, espaçadores, calços, rolamentos, colares, acopladores, rodas dentadas, polias, engrenagens, rodas, fusos, barras roscadas, parafusos, BECs, placas de energia etc.). Chaves `gbz-NNN` e `oth-NNN` em `familias_nomes.json`.
+- Hitec servo linear HLS12: o nome da loja diz "16.1mm sec"; interpretei como mm/s (a velocidade cai quando o empuxo sobe), mas não confirmei na página.
+- Os nomes do manifesto dos reguladores BEC e de alguns itens terminam cortados ("[V1", "Connecto"). A versão (V1/V2) dos 3119-2829-0206/-0030/-4444-0206 não aparece; ficaram sem versão.
+- Pares V1/atual (Mecanum Mixer, Servo Commander, Servo Monitor, PDB XT30, Pinpoint V1/V2) agora estão no mesmo cartão com o rótulo; não conferi uma a uma a diferença física.
+- Ficaram avulsas de propósito (sem par parecido): câmeras, baterias, sensores, pneus (Leopard, Cougar, Paddle, Truggy: aparências diferentes), porcas de fuso (5 tipos diferentes), dobradiças, correntes, kits e motores 5000-x, além da maioria de REV/AndyMark/CTR/SDS (produtos únicos). REV-41-2080 x 2082 e REV-41-1452 seguem com o nome da variante.
