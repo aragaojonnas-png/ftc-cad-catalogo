@@ -100,7 +100,10 @@ _fam = familias.agrupar(rows, {id(r): r["_sn"] for r in rows if "_sn" in r})
 _ids = {}
 for r in rows:
     f = _fam.get(id(r))
-    if f: r["fa"] = _ids.setdefault(f[0], "f%d" % (len(_ids) + 1)); r["ft"] = f[1]; r["vl"] = f[2]; r["vo"] = f[3]
+    if f:
+        r["fa"] = _ids.setdefault(f[0], "f%d" % (len(_ids) + 1)); r["ft"] = f[1]; r["vl"] = f[2]; r["vo"] = f[3]
+        if f[4]: r["fc"] = f[4]                                   # atributos iguais em toda a familia (etiquetas do cartao)
+        r["va"] = f[5] or [["Variação", f[2]]]                    # o que muda nesta peca, cada coisa no seu lugar
     r.pop("_sn", None)
 print("familias:", len(_ids), "| pecas em familias:", sum(1 for r in rows if "fa" in r))
 rows.sort(key=lambda r: (r["p"].lower(), r["n"].lower()))
@@ -175,6 +178,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 #toast.on{opacity:.97}
 .empty{grid-column:1/-1;color:var(--mute);text-align:center;padding:48px 16px}
 [hidden]{display:none!important}
+.card.fam .name{min-height:0;margin-bottom:2px}
 .card.fam{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--line)}
 .card.fam:hover,.card.fam:focus-visible{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--btn),0 4px 18px rgba(124,58,237,.30)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
@@ -182,7 +186,12 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .chip.more{background:transparent;border:1px dashed var(--line);color:var(--mute)}
 .fl .vl{font-weight:600;flex:0 1 auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl .cd{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#dlg .box.fam{max-width:660px}
+#dlg .box.fam{max-width:700px}
+.at{display:inline-block;font-size:11.5px;line-height:1.35;background:var(--accbg);color:#e6dcff;border-radius:5px;padding:1px 6px;margin:0 4px 4px 0}
+.at i,.vs i{font-style:normal;color:var(--mute);margin-right:3px}
+.at.com{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.vs{font-size:12px;color:var(--ink);margin-top:2px}
+.fl .ats{flex:1 1 220px;min-width:0}
 .views{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
 .vw{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .vw:hover{color:var(--ink)}
@@ -353,14 +362,21 @@ function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/')
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
       <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
     </div>`; }
+const CATORD = ['Medida', 'Eixo/furo', 'Material/dureza', 'Lado/versão/posição', 'Pacote', 'Outros', 'Variação'];
+const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i>') + esc(p[1]) + '</span>').join('');
+function varSummary(c){   // uma linha por categoria que muda: valores diferentes, na ordem das variacoes
+  const cats = CATORD.filter(k => c.rows.some(r => (r.va || []).some(p => p[0] === k)));
+  return cats.slice(0, 3).map(k => { const vals = []; c.rows.forEach(r => (r.va || []).forEach(p => { if (p[0] === k && !vals.includes(p[1])) vals.push(p[1]); }));
+    return '<div class="vs">' + (k === 'Variação' ? '' : '<i>' + esc(k) + '</i>') + vals.slice(0, 4).map(esc).join(' · ') + (vals.length > 4 ? ' · +' + (vals.length - 4) : '') + '</div>'; }).join('');
+}
 function famHtml(c, i){   // cartao de familia: titulo sem o numero, variacoes em etiquetas, clique abre a lista
   const r0 = c.rows[0], n = c.rows.length, last = r0.p.split('/').pop();
-  const chips = c.rows.slice(0, 6).map(r => '<span class="chip" title="' + esc(r.vl) + '">' + esc(r.vl) + '</span>').join('') + (n > 6 ? '<span class="chip more">+' + (n - 6) + '</span>' : '');
+  const chips = atChips(r0.fc || [], 'com') + varSummary(c);
   const sz = c.rows.map(r => r.s).filter(x => x), lo = Math.min(...sz), hi = Math.max(...sz), dl = dlMode() ? c.rows.filter(isDL).length : -1;
   return `<div class="card fam" data-i="${i}" tabindex="0" role="button" title="Clique para ver as ${n} variações">
     <div class="ph ${r0.i ? '' : 'none'}">${r0.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r0.i)}" alt="">` : 'sem foto'}</div>
     <div class="b"><div class="code">${n} variações</div><div class="name">${esc(c.ft)}</div>
-      <div class="chips">${chips}</div>
+      <div class="chips" style="display:block">${chips}</div>
       <div class="path">${esc(r0.m)} · ${esc(r0.g === last ? r0.p.split('/').slice(-2).join(' / ') : last)}</div>
       <div class="meta">${c.rows.some(r => r.l) ? '<span class="tag shop">stemOS</span>' : ''}${c.rows.every(r => r.f) ? '<span class="tag">FRC</span>' : ''}${dl >= 0 ? '<span class="dl ' + (dl === n ? 'ok' : 'no') + '">' + dl + '/' + n + ' no PC</span>' : ''}<span class="sz">${sz.length ? (lo === hi ? lo : lo + '-' + hi) + ' MB' : ''}</span></div></div>
   </div>`;
@@ -418,8 +434,8 @@ function copyCard(c){
 const codeOf = r => { const m = r.n.match(/^(am-[0-9A-Za-z_-]+)\\s+/i) || r.n.match(/^(.+?) - /); return m ? m[1].replace(/%20/g, ' ') : ''; };
 function showFamily(c){   // lista das variacoes: rotulo, codigo, tamanho, estado e acao de cada uma
   FAM = c;
-  $('dlg').innerHTML = '<div class="box fam" role="dialog" aria-label="Variações"><h2>' + esc(c.ft) + '</h2><div class="sub">' + esc(c.rows[0].m) + ' · ' + c.rows.length + ' variações</div><div class="files">'
-    + c.rows.map((r, i) => '<div class="fl"><span class="vl" title="' + esc(r.vl) + '">' + esc(r.vl) + '</span><span class="cd" title="' + esc(r.n) + '">' + esc(codeOf(r)) + '</span><span class="fz">' + (r.s ? r.s + ' MB' : '') + '</span>'
+  $('dlg').innerHTML = '<div class="box fam" role="dialog" aria-label="Variações"><h2>' + esc(c.ft) + '</h2><div class="sub">' + esc(c.rows[0].m) + ' · ' + c.rows.length + ' variações<div style="margin-top:6px">' + atChips(c.rows[0].fc || [], 'com') + '</div></div><div class="files">'
+    + c.rows.map((r, i) => '<div class="fl"><span class="ats">' + atChips(r.va || []) + '</span><span class="cd" title="' + esc(r.n) + '">' + esc(codeOf(r)) + '</span><span class="fz">' + (r.s ? r.s + ' MB' : '') + '</span>'
       + (dlMode() ? (isDL(r) ? '<span class="dl ok">no PC</span>' : '<span class="dl no">baixar</span>') : '') + (estMode() ? estChip(r, 'data-vi="' + i + '"') : '')
       + '<button type="button" class="btn2" data-cv="' + i + '">' + (isDL(r) ? 'copiar caminho' : 'baixar') + '</button></div>').join('')
     + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';

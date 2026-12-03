@@ -4,6 +4,8 @@ Correcoes feitas a mao ficam em dados/familias_nomes.json (ver aplicar_ajustes).
 import collections, json, os, re
 
 _AQUI = os.path.dirname(os.path.abspath(__file__))
+# lugares do cartao onde cada atributo aparece (chaves usadas em dados/familias_nomes.json, na ordem de exibicao)
+CATEGORIAS = [("medida", "Medida"), ("eixo", "Eixo/furo"), ("material", "Material/dureza"), ("lado", "Lado/versão/posição"), ("pacote", "Pacote"), ("outros", "Outros")]
 _DEPOIS = {"pack", "packs", "tooth", "teeth", "dentes", "dente", "pcs", "pc", "pos", "stage", "stages", "pol", "degree", "degrees"}   # "50 Pack", "18 Tooth", "62 dentes"
 _ANTES = {"série", "serie", "series", "qty", "stage", "length", "width"}                                                     # "Série 1512", "QTY 2"
 _CODIGO = re.compile(r"^(\d{4}-\d{4}-\d{4}|REV-\d\d-\d{4}[\w-]*|[A-Z]{2,5}-\d{3,5})\b[\s·-]*")
@@ -133,9 +135,16 @@ def agrupar(linhas, alt=None):
             cont = collections.Counter(rot)
             rot = [x if cont[x] == 1 else (x + " · " + _sufixo_codigo(r, c)).strip(" ·") for x, r, c in zip(rot, v, cods)]
         tit = aj.get("titulo", tit)
+        comum = [[nome, aj["comum"][k]] for k, nome in CATEGORIAS if aj.get("comum", {}).get(k)]
+        linhas_aj = aj.get("linhas", {})
+        va = []
+        for i, r in enumerate(v):                                 # atributos escritos a mao, um lugar para cada coisa
+            lin = next((linhas_aj[c] for c in (r["n"], cods[i], _sufixo_codigo(r, cods[i])) if c in linhas_aj), None)
+            va.append([[nome, lin[k]] for k, nome in CATEGORIAS if lin and lin.get(k)] if lin else [])
+            if va[-1]: rot[i] = " · ".join(x[1] for x in va[-1])
         rot = [re.sub(r"%20", " ", x) for x in rot]
         ordem = {i: n for n, i in enumerate(sorted(range(len(rot)), key=lambda i: _natural(rot[i])))}
-        for i, r in enumerate(v): saida[id(r)] = (fid, tit, rot[i], ordem[i])
+        for i, r in enumerate(v): saida[id(r)] = (fid, tit, rot[i], ordem[i], comum, va[i])
     return saida
 
 
