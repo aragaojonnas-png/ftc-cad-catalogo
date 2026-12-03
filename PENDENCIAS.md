@@ -91,7 +91,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - Ficaram avulsas de propósito (sem par parecido): câmeras, baterias, sensores, pneus (Leopard, Cougar, Paddle, Truggy: aparências diferentes), porcas de fuso (5 tipos diferentes), dobradiças, correntes, kits e motores 5000-x, além da maioria de REV/AndyMark/CTR/SDS (produtos únicos). REV-41-2080 x 2082 e REV-41-1452 seguem com o nome da variante.
 
 ### Achados na revisão dos títulos das famílias (lotes 13–24) — Claude
-- [ ] Fotos que não carregam: REV-41-1608, Studica 70018, Axon MK2, fusíveis CTR.
+- [ ] Fotos que não carregam: REV-41-1608, Studica 70018, Axon MK2, fusíveis CTR, eixo MAXSpline 47 in (REV-21-2520/6520).
 - [ ] Tamanho 0 no manifesto: REV-41-1846, REV-41-1907, REV-41-1368, REV-21-3640, REV-21-3535.
 - [ ] Colares para fuso 3504: os dois arquivos têm 23,1 MB iguais e estão na categoria "Screws".
 - [ ] Open goRAIL usa as mesmas fotos do goRAIL.
@@ -99,3 +99,4 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] Servo gearbox Stingray/Shark: o torque estava no campo "Material" e a rotação em "Eixo"; agora tudo fica em "Medida" (torque · RPM · s/60° · curso).
 - [ ] Controlador 2×40 A (3105-0201-0040): a goBILDA diz que **não é permitido na FTC**; o cartão avisa.
 - [ ] Peças descontinuadas encontradas nesta etapa (cartão avisa): controlador 1×15 A, colar de alumínio 2906, grampos de correia 3409-0001/0003, polia tensora GT2 3427-0001, Pinpoint V1 (o V2 tem porta USB), Mecanum 100 mm.
+- [ ] Fotos herdadas da página do kit depois da separação: motor NEO Vortex (foto mostra o eixo), insertos do Through Bore Encoder (foto mostra o encoder), saída MAXPlanetary REV-21-2104, estágio de entrada e acopladores MAXPlanetary (foto do redutor inteiro), acessórios do HLS12 (foto do servo), chaveta × anel de retenção 8 mm, acessórios de servo ION, adaptador de para-choque AM14U5. Precisam de foto própria.

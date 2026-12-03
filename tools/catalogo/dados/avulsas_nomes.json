@@ -398,5 +398,48 @@
  "REV-21-2104 - MAXPlanetary System Kit [REV-21-2104]": {
   "titulo": "REV saída MAXPlanetary",
   "eixo": "soquete hex 1/2 in"
+ },
+ "REV-21-2046 - ION Motor Brackets [REV-21-2046]": {
+  "titulo": "REV suporte frontal ION para UltraPlanetary"
+ },
+ "REV-21-4444 - ION Motor Brackets [REV-21-4444]": {
+  "titulo": "REV placa adaptadora MAXPlanetary para Kraken X44 e Minion"
+ },
+ "REV-21-2804 - ION Motor Brackets [REV-21-2804]": {
+  "titulo": "REV suporte universal de motor"
+ },
+ "REV-21-3197 - ION Bearings [REV-21-3197]": {
+  "titulo": "REV rolamento flangeado ION",
+  "medida": "Ø ext. 25,4 mm (1 in)",
+  "eixo": "hex arredondado 1/2 in (furo 13,75 mm)",
+  "material": "aço"
+ },
+ "REV-21-2386 - ION Bearings [REV-21-2386]": {
+  "titulo": "REV rolamento de agulhas ION",
+  "medida": "Ø ext. 25,4 mm (1 in)",
+  "eixo": "3/4 in (19,05 mm)",
+  "material": "aço"
+ },
+ "REV-21-2599 - 8mm Keyed Shaft Retaining Hardware Pack [REV-21-2599]": {
+  "titulo": "REV chaveta para eixo de 8 mm",
+  "medida": "2 × 2 × 20 mm"
+ },
+ "REV-29-2598 - 8mm Keyed Shaft Retaining Hardware Pack [REV-29-2598]": {
+  "titulo": "REV anel de retenção de encaixe (push-on)",
+  "eixo": "8 mm"
+ },
+ "REV-21-2895 - ION Servo Accessories [REV-21-2895]": {
+  "titulo": "REV braço de ligação para servo ION (Linkage Arm)",
+  "eixo": "hex 1/2 in"
+ },
+ "REV-21-2892 - ION Servo Accessories [REV-21-2892]": {
+  "titulo": "REV eixo de saída para servo ION",
+  "eixo": "hex arredondado 1/2 in"
+ },
+ "REV-21-2896 - ION Servo Accessories [REV-21-2896]": {
+  "titulo": "REV suporte de fixação frontal para servo ION"
+ },
+ "REV-21-3067 - Differential Drivetrain Bumper Bracket Kit [REV-21-3067]": {
+  "titulo": "REV adaptador de para-choque AM14U5"
  }
 }

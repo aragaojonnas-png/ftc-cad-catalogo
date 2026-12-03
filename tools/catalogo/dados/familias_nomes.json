@@ -404,47 +404,42 @@
   }
  },
  "MAXSpline-shafts-47in": {
-  "titulo": "MAXSpline Shaft - 47in",
-  "rotulos": {
-   "REV-21-2520": "Padrão",
-   "REV-21-6520": "Polycarbonate"
-  },
+  "titulo": "REV eixo MAXSpline",
   "comum": {
-   "medida": "47 in",
+   "medida": "comp. 47 in (1193,8 mm) · furo interno 1 in",
    "eixo": "MAXSpline"
   },
   "linhas": {
    "REV-21-2520 - MAXSpline Shafts - 47in [REV-21-2520]": {
-    "material": "padrão"
+    "material": "alumínio 6061 · 571 g"
    },
    "REV-21-6520 - MAXSpline Shafts - 47in [REV-21-6520]": {
-    "material": "policarbonato"
+    "material": "policarbonato preto · 247 g"
    }
   }
  },
  "ION-Motor-Mounting-Blocks": {
-  "titulo": "ION Motor Mounting Blocks",
-  "rotulos": {
-   "REV-21-3662_4Post": "3662 · 4 Post",
-   "REV-21-3663_3Post": "3663 · 3 Post",
-   "REV-21-3663_4Post": "3663 · 4 Post"
-  },
+  "titulo": "REV bloco de fixação de motor ION",
   "nomes": {
-   "outros": "Modelo"
+   "outros": "Tipo"
   },
   "linhas": {
    "REV-21-3662_4Post - ION Motor Mounting Blocks [REV-21-3662_4Post]": {
-    "outros": "3662",
-    "lado": "4 postes"
+    "outros": "com aperto (prende em tubo 2×1 ou 1×1, posição ajustável)",
+    "lado": "4 colunas"
    },
    "REV-21-3663_3Post - ION Motor Mounting Blocks [REV-21-3663_3Post]": {
-    "outros": "3663",
-    "lado": "3 postes"
+    "outros": "fixo (duas placas espaçadas, na estrutura)",
+    "lado": "3 colunas (mais estreito, passa corrente/correia)"
    },
    "REV-21-3663_4Post - ION Motor Mounting Blocks [REV-21-3663_4Post]": {
-    "outros": "3663",
-    "lado": "4 postes"
+    "outros": "fixo (duas placas espaçadas, na estrutura)",
+    "lado": "4 colunas"
    }
+  },
+  "comum": {
+   "eixo": "MAXSpline com alojamento de rolamento",
+   "material": "alumínio"
   }
  },
  "15mm-extrusions": {
@@ -506,27 +501,10 @@
   "desfazer": true
  },
  "ION-Bearings": {
-  "titulo": "ION Bearings",
-  "nomes": {
-   "outros": "Tipo"
-  },
-  "comum": {
-   "material": "aço",
-   "medida": "Ø externo 25,4 mm (1 in)"
-  },
-  "linhas": {
-   "REV-21-3197 - ION Bearings [REV-21-3197]": {
-    "eixo": "hex arredondado 1/2 in (furo 13,75 mm)",
-    "outros": "flangeado"
-   },
-   "REV-21-2386 - ION Bearings [REV-21-2386]": {
-    "eixo": "3/4 in (19,05 mm)",
-    "outros": "de agulha"
-   }
-  }
+  "desfazer": true
  },
  "ION-Traction-Wheels": {
-  "titulo": "ION Traction Wheel",
+  "titulo": "REV roda de tração ION",
   "regex_cod": [
    [
     "^Traction_Wheel-(\\d+in)-(\\w+)$",
@@ -652,7 +630,7 @@
   }
  },
  "ion-flap-wheels": {
-  "titulo": "ION Flap Wheel",
+  "titulo": "REV roda de abas ION (Flap Wheel)",
   "regex": [
    [
     "^(\\d+in) - (.+?) - 2F - (\\w+)(?: - (.+))?$",
@@ -1281,9 +1259,9 @@
   }
  },
  "Tube-Nuts-for-3/4in-Dead-Axle-Tube": {
-  "titulo": "Tube Nut for 3/4in Dead Axle Tube",
+  "titulo": "REV porca para tubo de eixo fixo (Dead Axle)",
   "comum": {
-   "medida": "tubo de eixo fixo 3/4 in"
+   "medida": "tubo 3/4 in"
   },
   "linhas": {
    "REV-21-2382 - Tube Nuts for 3 4in Dead Axle Tube [REV-21-2382]": {
@@ -1298,7 +1276,7 @@
   "desfazer": true
  },
  "ratio-plates": {
-  "titulo": "Ratio Plate",
+  "titulo": "REV placa de redução (Ratio Plate)",
   "nomes": {
    "outros": "Redução"
   },
@@ -2005,25 +1983,7 @@
   }
  },
  "rev-25-3062": {
-  "titulo": "Bumper Bracket Kit",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "linhas": {
-   "REV-21-3067 - Differential Drivetrain Bumper Bracket Kit [REV-21-3067]": {
-    "outros": "adaptador AM14U5"
-   },
-   "REV-21-3065 - Differential Drivetrain Bumper Bracket Kit [REV-21-3065]": {
-    "outros": "suporte de canto",
-    "lado": "esquerdo (LH)",
-    "material": "alumínio 5052"
-   },
-   "REV-21-3066 - Differential Drivetrain Bumper Bracket Kit [REV-21-3066]": {
-    "outros": "suporte de canto",
-    "lado": "direito (RH)",
-    "material": "alumínio 5052"
-   }
-  }
+  "desfazer": true
  },
  "10-32-Socket-Head-Screws": {
   "titulo": "REV parafuso de cabeça cilíndrica (socket head)",
@@ -2085,77 +2045,16 @@
   }
  },
  "rev-21-2907": {
-  "titulo": "8mm Keyed Shaft Retaining Hardware Pack",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "comum": {
-   "eixo": "8 mm"
-  },
-  "linhas": {
-   "REV-21-2599 - 8mm Keyed Shaft Retaining Hardware Pack [REV-21-2599]": {
-    "medida": "2×2×20 mm",
-    "outros": "chaveta do eixo (shaft key)"
-   },
-   "REV-29-2598 - 8mm Keyed Shaft Retaining Hardware Pack [REV-29-2598]": {
-    "outros": "anel de retenção de encaixe (push-on)"
-   }
-  }
+  "desfazer": true
  },
  "maxspline-shaft-bearing-blocks": {
-  "titulo": "MAXSpline Bearings",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "comum": {
-   "eixo": "MAXSpline"
-  },
-  "linhas": {
-   "REV-29-3295 - MAXSpline Shaft Bearing Blocks [REV-29-3295]": {
-    "outros": "rolamento flangeado"
-   },
-   "REV-29-3296 - MAXSpline Shaft Bearing Blocks [REV-29-3296]": {
-    "outros": "rolamento radial"
-   },
-   "REV-21-3299 - MAXSpline Shaft Bearing Blocks [REV-21-3299]": {
-    "outros": "bloco de rolamento",
-    "lado": "montagem paralela"
-   },
-   "REV-21-3300 - MAXSpline Shaft Bearing Blocks [REV-21-3300]": {
-    "outros": "bloco de rolamento",
-    "lado": "montagem perpendicular"
-   },
-   "REV-21-3298 - MAXSpline Shaft Bearing Blocks [REV-21-3298]": {
-    "outros": "bloco de rolamento",
-    "lado": "montagem lateral"
-   },
-   "REV-21-3297 - MAXSpline Shaft Bearing Blocks [REV-21-3297]": {
-    "outros": "bloco de rolamento",
-    "lado": "montagem superior"
-   }
-  }
+  "desfazer": true
  },
  "ION-Servo-Accessories": {
-  "titulo": "ION Servo Accessories",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "linhas": {
-   "REV-21-2895 - ION Servo Accessories [REV-21-2895]": {
-    "eixo": "hex 1/2 in",
-    "outros": "braço de ligação (linkage arm)"
-   },
-   "REV-21-2892 - ION Servo Accessories [REV-21-2892]": {
-    "eixo": "hex arredondado 1/2 in",
-    "outros": "eixo do servo"
-   },
-   "REV-21-2896 - ION Servo Accessories [REV-21-2896]": {
-    "outros": "suporte de fixação frontal do servo"
-   }
-  }
+  "desfazer": true
  },
  "ION-Omni-Wheels": {
-  "titulo": "ION Omni Wheel",
+  "titulo": "REV roda Omni ION",
   "linhas": {
    "REV-21-2472 - ION Omni Wheels [REV-21-2472]": {
     "medida": "2 in",
@@ -2180,7 +2079,7 @@
   }
  },
  "MAXSpline-Brackets": {
-  "titulo": "MAXSpline Bracket",
+  "titulo": "REV suporte MAXSpline",
   "comum": {
    "eixo": "MAXSpline"
   },
@@ -2200,7 +2099,7 @@
   }
  },
  "MAXSpline-Bearing-Blocks": {
-  "titulo": "MAXSpline Bearing Block",
+  "titulo": "REV bloco de rolamento MAXSpline",
   "comum": {
    "eixo": "MAXSpline"
   },
@@ -2214,7 +2113,7 @@
   }
  },
  "MAXLift-Bearing-Blocks": {
-  "titulo": "MAXLift Bearing Block",
+  "titulo": "REV bloco de rolamento MAXLift",
   "linhas": {
    "REV-21-2618 - MAXLift Bearing Blocks [REV-21-2618]": {
     "lado": "montagem de ponta (end-mount)"
@@ -2225,7 +2124,7 @@
   }
  },
  "MAX-Pattern-Plates": {
-  "titulo": "MAX Pattern Plate",
+  "titulo": "REV placa com padrão MAX",
   "nomes": {
    "outros": "Posições"
   },
@@ -2287,7 +2186,7 @@
   }
  },
  "/MAXHubs/": {
-  "titulo": "MAXHub",
+  "titulo": "REV cubo MAXHub",
   "nomes": {
    "outros": "Tipo"
   },
@@ -2313,7 +2212,7 @@
   }
  },
  "MAXSpline-Spacers": {
-  "titulo": "MAXSpline Spacer",
+  "titulo": "REV espaçador MAXSpline",
   "comum": {
    "eixo": "MAXSpline"
   },
@@ -2333,7 +2232,7 @@
   }
  },
  "ION-MAXSpline-Shaft-Collars": {
-  "titulo": "MAXSpline Shaft Collar",
+  "titulo": "REV colar de eixo MAXSpline",
   "nomes": {
    "outros": "Versão"
   },
@@ -2423,35 +2322,12 @@
   }
  },
  "ION-Motor-Brackets": {
-  "titulo": "ION Motor Brackets",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "linhas": {
-   "REV-21-2046 - ION Motor Brackets [REV-21-2046]": {
-    "outros": "suporte frontal ION UltraPlanetary"
-   },
-   "REV-21-4444 - ION Motor Brackets [REV-21-4444]": {
-    "outros": "placa adaptadora MAXPlanetary p/ Kraken X44 e Minion"
-   },
-   "REV-21-2361 - ION Motor Brackets [REV-21-2361]": {
-    "outros": "suporte MAXSpline p/ motor",
-    "lado": "dobrado (bent)"
-   },
-   "REV-21-2360 - ION Motor Brackets [REV-21-2360]": {
-    "outros": "suporte MAXSpline p/ motor",
-    "lado": "plano (flat)"
-   },
-   "REV-21-2804 - ION Motor Brackets [REV-21-2804]": {
-    "outros": "suporte universal de motor"
-   }
-  }
+  "desfazer": true
  },
  "MAXTube-2x2": {
-  "titulo": "MAXTube 2x2",
+  "titulo": "REV tubo MAXTube",
   "comum": {
-   "medida": "47 in",
-   "outros": "seção 2 × 2 in"
+   "medida": "seção 2 × 2 in · comp. 47 in"
   },
   "linhas": {
    "REV-21-3288 - MAXTube - 2x2 [REV-21-3288]": {
@@ -4262,149 +4138,117 @@
   }
  },
  "ion35-hub": {
-  "titulo": "ION #35 Sprocket com hub (9 a 24 dentes)",
+  "titulo": "REV coroa #35 ION com cubo (hub)",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-21-3706|REV-21-3707|REV-21-3708|REV-21-3709|REV-21-3710|REV-21-3711|REV-21-3712|REV-21-3713|REV-21-3714|REV-21-3715|REV-21-3716|REV-21-3717)$",
    "tomar": true
   },
-  "nomes": {
-   "outros": "Tipo"
-  },
   "linhas": {
    "REV-21-3706 - ION #35 Sprockets [REV-21-3706]": {
     "medida": "9T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-3707 - ION #35 Sprockets [REV-21-3707]": {
     "medida": "10T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-3708 - ION #35 Sprockets [REV-21-3708]": {
     "medida": "11T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-3709 - ION #35 Sprockets [REV-21-3709]": {
     "medida": "12T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-3710 - ION #35 Sprockets [REV-21-3710]": {
     "medida": "16T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-3711 - ION #35 Sprockets [REV-21-3711]": {
     "medida": "18T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-3712 - ION #35 Sprockets [REV-21-3712]": {
     "medida": "20T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-3713 - ION #35 Sprockets [REV-21-3713]": {
     "medida": "24T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-3714 - ION #35 Sprockets [REV-21-3714]": {
     "medida": "16T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
+    "eixo": "MAXSpline"
    },
    "REV-21-3715 - ION #35 Sprockets [REV-21-3715]": {
     "medida": "18T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
+    "eixo": "MAXSpline"
    },
    "REV-21-3716 - ION #35 Sprockets [REV-21-3716]": {
     "medida": "20T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
+    "eixo": "MAXSpline"
    },
    "REV-21-3717 - ION #35 Sprockets [REV-21-3717]": {
     "medida": "24T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
+    "eixo": "MAXSpline"
    }
   }
  },
  "ion35-billet": {
-  "titulo": "ION #35 Sprocket usinada / billet (28 a 80 dentes)",
+  "titulo": "REV coroa #35 ION usinada (billet)",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-21-3718|REV-21-3719|REV-21-3720|REV-21-3721|REV-21-3722|REV-21-3723|REV-21-3724|REV-21-3725|REV-21-3726|REV-21-3727|REV-21-3728|REV-21-3729|REV-21-3730|REV-21-3731)$",
    "tomar": true
   },
-  "nomes": {
-   "outros": "Tipo"
-  },
   "linhas": {
    "REV-21-3718 - ION #35 Sprockets [REV-21-3718]": {
-    "medida": "28T",
-    "outros": "usinada (billet)"
+    "medida": "28T"
    },
    "REV-21-3719 - ION #35 Sprockets [REV-21-3719]": {
-    "medida": "32T",
-    "outros": "usinada (billet)"
+    "medida": "32T"
    },
    "REV-21-3720 - ION #35 Sprockets [REV-21-3720]": {
-    "medida": "36T",
-    "outros": "usinada (billet)"
+    "medida": "36T"
    },
    "REV-21-3721 - ION #35 Sprockets [REV-21-3721]": {
-    "medida": "40T",
-    "outros": "usinada (billet)"
+    "medida": "40T"
    },
    "REV-21-3722 - ION #35 Sprockets [REV-21-3722]": {
-    "medida": "44T",
-    "outros": "usinada (billet)"
+    "medida": "44T"
    },
    "REV-21-3723 - ION #35 Sprockets [REV-21-3723]": {
-    "medida": "48T",
-    "outros": "usinada (billet)"
+    "medida": "48T"
    },
    "REV-21-3724 - ION #35 Sprockets [REV-21-3724]": {
-    "medida": "52T",
-    "outros": "usinada (billet)"
+    "medida": "52T"
    },
    "REV-21-3725 - ION #35 Sprockets [REV-21-3725]": {
-    "medida": "56T",
-    "outros": "usinada (billet)"
+    "medida": "56T"
    },
    "REV-21-3726 - ION #35 Sprockets [REV-21-3726]": {
-    "medida": "60T",
-    "outros": "usinada (billet)"
+    "medida": "60T"
    },
    "REV-21-3727 - ION #35 Sprockets [REV-21-3727]": {
-    "medida": "64T",
-    "outros": "usinada (billet)"
+    "medida": "64T"
    },
    "REV-21-3728 - ION #35 Sprockets [REV-21-3728]": {
-    "medida": "68T",
-    "outros": "usinada (billet)"
+    "medida": "68T"
    },
    "REV-21-3729 - ION #35 Sprockets [REV-21-3729]": {
-    "medida": "72T",
-    "outros": "usinada (billet)"
+    "medida": "72T"
    },
    "REV-21-3730 - ION #35 Sprockets [REV-21-3730]": {
-    "medida": "76T",
-    "outros": "usinada (billet)"
+    "medida": "76T"
    },
    "REV-21-3731 - ION #35 Sprockets [REV-21-3731]": {
-    "medida": "80T",
-    "outros": "usinada (billet)"
+    "medida": "80T"
    }
   }
  },
  "ion25-hub": {
-  "titulo": "ION #25 Sprocket com hub (12 a 32 dentes)",
+  "titulo": "REV coroa #25 ION com cubo (hub)",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-21-2012|REV-21-2014|REV-21-2015|REV-21-2016|REV-21-2017|REV-21-2018|REV-21-2019)$",
@@ -4416,95 +4260,77 @@
   "linhas": {
    "REV-21-2014 - ION #25 Sprockets [REV-21-2014]": {
     "medida": "12T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-2016 - ION #25 Sprockets [REV-21-2016]": {
     "medida": "16T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-2012 - ION #25 Sprockets [REV-21-2012]": {
     "medida": "16T",
     "eixo": "hex 1/2 in",
-    "outros": "com hub · dupla"
+    "outros": "dupla"
    },
    "REV-21-2017 - ION #25 Sprockets [REV-21-2017]": {
     "medida": "24T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-2018 - ION #25 Sprockets [REV-21-2018]": {
     "medida": "32T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
+    "eixo": "hex 1/2 in"
    },
    "REV-21-2015 - ION #25 Sprockets [REV-21-2015]": {
     "medida": "24T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
+    "eixo": "MAXSpline"
    },
    "REV-21-2019 - ION #25 Sprockets [REV-21-2019]": {
     "medida": "32T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
+    "eixo": "MAXSpline"
    }
   }
  },
  "ion25-billet": {
-  "titulo": "ION #25 Sprocket usinada / billet (40 a 72 dentes)",
+  "titulo": "REV coroa #25 ION usinada (billet)",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-21-3370|REV-21-3374|REV-21-3378|REV-21-3382|REV-21-3386)$",
    "tomar": true
   },
-  "nomes": {
-   "outros": "Tipo"
-  },
   "linhas": {
    "REV-21-3370 - ION #25 Sprockets [REV-21-3370]": {
-    "medida": "40T",
-    "outros": "usinada (billet)"
+    "medida": "40T"
    },
    "REV-21-3374 - ION #25 Sprockets [REV-21-3374]": {
-    "medida": "48T",
-    "outros": "usinada (billet)"
+    "medida": "48T"
    },
    "REV-21-3378 - ION #25 Sprockets [REV-21-3378]": {
-    "medida": "56T",
-    "outros": "usinada (billet)"
+    "medida": "56T"
    },
    "REV-21-3382 - ION #25 Sprockets [REV-21-3382]": {
-    "medida": "64T",
-    "outros": "usinada (billet)"
+    "medida": "64T"
    },
    "REV-21-3386 - ION #25 Sprockets [REV-21-3386]": {
-    "medida": "72T",
-    "outros": "usinada (billet)"
+    "medida": "72T"
    }
   }
  },
  "ion25-placa": {
-  "titulo": "ION #25 Sprocket placa MAXSpline (48 e 64 dentes)",
+  "titulo": "REV coroa #25 ION em placa",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-21-1964|REV-21-1972)$",
    "tomar": true
   },
-  "nomes": {
-   "outros": "Tipo"
-  },
   "linhas": {
    "REV-21-1964 - ION #25 Sprockets [REV-21-1964]": {
-    "medida": "48T",
-    "eixo": "MAXSpline",
-    "outros": "placa (plate)"
+    "medida": "48T"
    },
    "REV-21-1972 - ION #25 Sprockets [REV-21-1972]": {
-    "medida": "64T",
-    "eixo": "MAXSpline",
-    "outros": "placa (plate)"
+    "medida": "64T"
    }
+  },
+  "comum": {
+   "eixo": "MAXSpline"
   }
  },
  "stealth-wheel": {
@@ -5648,7 +5474,7 @@
   }
  },
  "rev-gc": {
-  "titulo": "REV Chain Turnbuckle",
+  "titulo": "REV esticador de corrente (Turnbuckle)",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-21-2617|REV-21-3705)$"
@@ -5666,7 +5492,7 @@
   }
  },
  "rev-gd": {
-  "titulo": "REV MAXPlanetary Input Kit",
+  "titulo": "REV kit de entrada MAXPlanetary",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-21-2117|REV-21-2118)$"
@@ -12051,6 +11877,81 @@
    },
    "REV-21-1845": {
     "eixo": "redondo 1/4 in → hex 1/2 in"
+   }
+  }
+ },
+ "rev-sup-motor-maxspline": {
+  "titulo": "REV suporte de motor MAXSpline",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^REV-21-236[01]$"
+  },
+  "linhas": {
+   "REV-21-2360": {
+    "lado": "plano"
+   },
+   "REV-21-2361": {
+    "lado": "dobrado"
+   }
+  }
+ },
+ "rev-bumper-canto": {
+  "titulo": "REV suporte de canto do para-choque (Bumper Bracket)",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^REV-21-306[56]$"
+  },
+  "comum": {
+   "material": "alumínio 5052"
+  },
+  "linhas": {
+   "REV-21-3065": {
+    "lado": "esquerdo (LH)"
+   },
+   "REV-21-3066": {
+    "lado": "direito (RH)"
+   }
+  }
+ },
+ "rev-maxspl-blocos": {
+  "titulo": "REV bloco de rolamento para eixo MAXSpline",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^REV-21-(3297|3298|3299|3300)$"
+  },
+  "comum": {
+   "eixo": "MAXSpline"
+  },
+  "linhas": {
+   "REV-21-3297": {
+    "lado": "montagem superior"
+   },
+   "REV-21-3298": {
+    "lado": "montagem lateral"
+   },
+   "REV-21-3299": {
+    "lado": "montagem paralela"
+   },
+   "REV-21-3300": {
+    "lado": "montagem perpendicular"
+   }
+  }
+ },
+ "rev-maxspl-rolam": {
+  "titulo": "REV rolamento para eixo MAXSpline",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^REV-29-329[56]$"
+  },
+  "comum": {
+   "eixo": "MAXSpline"
+  },
+  "linhas": {
+   "REV-29-3295": {
+    "lado": "flangeado"
+   },
+   "REV-29-3296": {
+    "lado": "radial (sem flange)"
    }
   }
  }
