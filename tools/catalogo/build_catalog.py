@@ -1,5 +1,5 @@
 """Gera catalogo.html: foto + nome + caminho de cada STEP, com busca e filtros."""
-import json, os, re, html, gzip
+import json, os, re, html, gzip, urllib.parse
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dados"))
 
 man = json.load(open("manifesto_full.json"))          # d (relativo a FTC_CAD), u, c, s
@@ -11,6 +11,8 @@ for pg in pages:
     for l in pg["links"]:
         by_link[l.replace("/content/cad/#", "/content/cad/")] = pg
 
+def _ukq(u):
+    return re.sub(r"\.(step|stp|zip)", "", urllib.parse.unquote(u.split("?")[0].split("#")[0].rstrip("/").rsplit("/", 1)[-1]), flags=re.I).upper()
 EXCL = re.compile(r"kit|bundle|starter|chassis|platform|resource guide|everybot|strafer|starter bot|robot-in", re.I)
 # ---- stemOS: indice por URL do STEP e por codigo da peca ----
 _st = json.load(gzip.open("stemos.json.gz", "rt", encoding="utf-8"))
@@ -23,6 +25,15 @@ for _x in _st:
         if re.search(r"/content/(cad|step_files)/", _l): _byurl.setdefault(_ukey(_l), _x)
     _txt = _x["name"] + " " + _x["sku"]
     for _c in {m.upper() for m in _CODE.findall(_txt)}: _bycode.setdefault(_c, _x)
+# pecas que a stemOS vende (fora da categoria Kits) entram mesmo que o STEP esteja numa pasta de "Starter Bot"/"Everybot"/"kit" da REV:
+# o filtro EXCL e para tirar robos e kits inteiros, nao as pecas soltas que moram dentro deles
+_alinks = json.load(open("andymark_links.json", encoding="utf-8"))
+_liberados = set()
+for _x in _st:
+    if any(c["name"] == "Kits" for c in _x["categories"]): continue
+    for _l in set(re.findall(r'href=\\?"([^"\\]+)"', _x["description"])):
+        _l = html.unescape(_l); _l = _alinks.get(_l, _l)
+        if re.search(r"\.(step|stp|zip)$", _l.split("?")[0], re.I): _liberados.add(_ukq(_l))
 def _loja(e, name):
     x = _byurl.get(_ukey(e["u"]))
     if not x:
@@ -30,12 +41,12 @@ def _loja(e, name):
             x = _bycode.get(c.upper())
             if x: break
     if not x: return {}
-    return {"l": 1}
+    return {"l": 1, "_sn": html.unescape(x["name"]), "_x": x}      # _sn: nome da loja (so para nomear familias); _x: produto da loja (so para achar PDFs); saem antes de gravar
 rows = []
 man_ok = []        # entradas do manifesto que viram pecas do catalogo (vai para ../../../manifesto.json)
 excl = 0
 for e in man:
-    if EXCL.search(e["d"]):
+    if EXCL.search(e["d"]) and _ukq(e["u"]) not in _liberados:
         excl += 1
         continue
     man_ok.append(e)
@@ -53,6 +64,7 @@ for e in man:
         "u": pg["url"] if pg else "",
         "f": 1 if frc else 0,
         "m": d.split("/")[0],
+        "_k": _ukq(e["u"]),
         **_loja(e, fname),
     })
 man_ok += json.load(open("andymark_manifesto.json", encoding="utf-8"))
@@ -61,8 +73,9 @@ for e in _estemos:
     folder, fname = e["d"].rsplit("/", 1)
     man_ok.append({"u": e["u"], "c": e["c"], "d": e["d"], "s": e["s"]})
     rows.append({"n": fname[:-5], "p": folder, "s": round(e["s"] / 1048576, 1) or 0.1, "i": e["i"], "t": e["t"] + " " + " ".join(e["tags"]),
-                 "u": e["w"], "f": e["f"], "m": e["m"], "l": 1, "_e": 1})
+                 "u": e["w"], "f": e["f"], "m": e["m"], "l": 1, "_e": 1, "_k": _ukq(e["u"])})
 rows += json.load(open("andymark_rows.json", encoding="utf-8"))   # fotos da AndyMark (Stealth e Sushi), guardadas em dados/
+for r in rows: r.setdefault("_k", r["n"].upper())
 from tipos import tipo, tipo_stemos
 for r in rows: r["g"] = tipo_stemos(r["p"], r["n"]) if r.pop("_e", 0) else tipo(r["p"], r["n"])
 # ---- pecas com o mesmo titulo: "dn" e o nome diferenciado, mostrado como titulo do cartao (REV: nome da variante; goBILDA: titulo + serie) ----
@@ -83,6 +96,45 @@ for g in _grupos.values():
     vs = [r.get("dn") for r in g]
     if len(set(vs)) < len(vs):                      # nao diferenciou: melhor nao mostrar nada
         for r in g: r.pop("dn", None)
+# ---- PDFs (desenhos, datasheets): pdfs.json (REV e AndyMark, por arquivo STEP; buscar_pdfs.py) + os PDFs que a stemOS poe na pagina do produto ----
+from buscar_pdfs import nome_pdf
+_pdfs = json.load(open("pdfs.json", encoding="utf-8"))
+_prod_do_step = {}                                    # chave do STEP -> produto da stemOS (para as pecas que entraram pelos links da loja)
+for _x in _st:
+    for _l in set(re.findall(r'href=\\?"([^"\\]+)"', _x["description"])):
+        _l = html.unescape(_l); _l = _alinks.get(_l, _l)
+        if re.search(r"\.(step|stp|zip)$", _l.split("?")[0], re.I): _prod_do_step.setdefault(_ukq(_l), _x)
+def _pdfs_loja(x, r):
+    out = []
+    for l in re.findall(r'href=\\?"([^"\\]+)"', x["description"]):
+        l = html.unescape(l)
+        if re.search(r"\.pdf(\?|$)", l, re.I) and "cdn.andymark.com" not in l and [l, ] not in out: out.append(l)
+    cod = (re.match(r"[A-Za-z0-9]+-[0-9A-Za-z-]+", r["n"]) or [""])[0].lower()
+    if len(out) > 6: out = [l for l in out if cod and cod in urllib.parse.unquote(l).lower()]      # produto com PDF de muitas pecas: so o do mesmo codigo
+    return [[nome_pdf(l), l] for l in out]
+for r in rows:
+    lst = list(_pdfs.get(r["_k"], []))
+    x = r.get("_x") or _prod_do_step.get(r["_k"])
+    if x and not r.get("x"): lst += _pdfs_loja(x, r)
+    vistos, fim = set(), []
+    for n, u in lst:                                  # sem repetir o mesmo arquivo (REV aparece na pagina da REV e na da stemOS)
+        k = urllib.parse.unquote(u.split("?")[0].rsplit("/", 1)[-1]).replace("+", " ").lower()
+        if k not in vistos: vistos.add(k); fim.append([n, u])
+    if fim: r["pdf"] = fim
+    r.pop("_k", None); r.pop("_x", None)
+print("pecas com PDF:", sum(1 for r in rows if "pdf" in r))
+# ---- familias: variacoes do mesmo produto (18T/20T/22T, 440mm/408mm...) viram um cartao so (ver familias.py e dados/familias_nomes.json) ----
+import familias
+_fam = familias.agrupar(rows, {id(r): r["_sn"] for r in rows if "_sn" in r})
+_ids = {}
+for r in rows:
+    f = _fam.get(id(r))
+    if f:
+        r["fa"] = _ids.setdefault(f[0], "f%d" % (len(_ids) + 1)); r["ft"] = f[1]; r["vl"] = f[2]; r["vo"] = f[3]
+        if f[4]: r["fc"] = f[4]                                   # atributos iguais em toda a familia (etiquetas do cartao)
+        r["va"] = f[5] or [["Variação", f[2]]]                    # o que muda nesta peca, cada coisa no seu lugar
+    r.pop("_sn", None)
+print("familias:", len(_ids), "| pecas em familias:", sum(1 for r in rows if "fa" in r))
 rows.sort(key=lambda r: (r["p"].lower(), r["n"].lower()))
 cats = sorted({"/".join(r["p"].split("/")[:2]) for r in rows})
 print("removidas (kits/robos):", excl)
@@ -154,21 +206,60 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--btn);color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;max-width:90vw}
 #toast.on{opacity:.97}
 .empty{grid-column:1/-1;color:var(--mute);text-align:center;padding:48px 16px}
+[hidden]{display:none!important}
+.card.fam .name{min-height:0;margin-bottom:2px}
+.card.fam{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--line)}
+.card.fam:hover,.card.fam:focus-visible{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--btn),0 4px 18px rgba(124,58,237,.30)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chip{font-size:11.5px;line-height:1.3;background:var(--accbg);color:#e6dcff;border-radius:5px;padding:1px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip.more{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.fl .vl{font-weight:600;flex:0 1 auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl .cd{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dlg .box.fam{max-width:700px}
+.at{display:inline-block;font-size:11.5px;line-height:1.35;background:var(--accbg);color:#e6dcff;border-radius:5px;padding:1px 6px;margin:0 4px 4px 0}
+.at i,.vs i{font-style:normal;color:var(--mute);margin-right:3px}
+.at.com{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.vs{font-size:12px;color:var(--ink);margin-top:2px}
+.fl .ats{flex:1 1 220px;min-width:0}
+.views{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.vw{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.vw:hover{color:var(--ink)}
+.vw.on{background:var(--btn);color:#fff}
+.vw small{margin-left:5px;font-size:12px;opacity:.8}
+.tag.ex{background:#1e2a4d;color:#a9c4ff}
+.tag.n{background:transparent;border:1px solid var(--line);color:var(--mute)}
+#dlg{position:fixed;inset:0;background:rgba(8,5,18,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+#dlg .box{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+#dlg h2{font-size:15px;margin:0;padding:14px 16px 4px;color:#fff}
+#dlg .sub{padding:0 16px 10px;color:var(--mute);font-size:12.5px}
+#dlg .files{overflow:auto;padding:0 8px;border-top:1px solid var(--line)}
+.fl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
+@media (max-width:520px){.fl .cd{flex:1 1 100%;order:5}.fl .btn2{margin-left:auto}}
+.fl .fn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl .fz{color:var(--mute);font-size:12px;white-space:nowrap}
+.btn2{font:inherit;font-size:12px;color:var(--ink);background:var(--accbg);border:1px solid #4a3a80;border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn2:hover{background:#3a2a6a}
+.pdf{font:inherit;font-size:11px;font-weight:600;color:#ffd9a8;background:#3a2615;border:1px solid #6b4620;border-radius:5px;padding:1px 7px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pdf:hover{background:#4d3219}
+.fl .pdf{font-size:12px;padding:3px 9px;border-radius:6px}
+#dlg .foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <h1>Catálogo FTC_CAD</h1>
+    <nav class="views" id="views" aria-label="Visão"><button type="button" class="vw on" data-v="cat">Catálogo</button><button type="button" class="vw" data-v="eq">Peças da equipe<small id="eqcount"></small></button></nav>
     <input id="q" type="search" placeholder="Buscar por nome ou código (ex.: servo, 2101-0006, hub 8mm)" aria-label="Buscar" autofocus>
     <span id="count" aria-live="polite"></span>
-    <a id="add" href="ftccad://adicionar" title="Adicionar uma peça nova à pasta compartilhada da equipe">+ Adicionar peça</a>
+    <a id="add" href="ftccad://adicionar" hidden title="Adicionar uma peça nova à pasta compartilhada da equipe">+ Adicionar peça</a>
   </div>
   <div class="filters">
     <select id="mfr" aria-label="Fabricante ou loja"></select>
     <select id="cat" aria-label="Categoria"></select>
     <select id="sz" aria-label="Tamanho do arquivo"><option value="0">qualquer tamanho</option><option value="5">até 5 MB</option><option value="20">até 20 MB</option></select>
-    <label><input id="frc" type="checkbox"> mostrar FRC</label>
+    <select id="ft" hidden aria-label="Tipo de arquivo"></select>
+    <label id="frcbox"><input id="frc" type="checkbox"> mostrar FRC</label>
     <label id="dlbox" hidden><input id="onlydl" type="checkbox"> só as que já estão no PC</label>
     <label id="estbox" hidden><input id="onlyest" type="checkbox"> só as disponíveis na equipe</label>
   </div>
@@ -177,6 +268,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 <main id="grid"></main>
 <button id="more" hidden>Mostrar mais</button>
 <div id="toast"></div>
+<div id="dlg" hidden></div>
 <script src="extras.js"></script>
 <script src="baixadas.js"></script>
 <script src="estoque.js"></script>
@@ -184,23 +276,40 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
 const $ = id => document.getElementById(id);
-const BASE = {rows: D.rows.slice(), mfrs: D.mfrs.slice(), tipos: D.tipos.slice(), cats: D.cats.slice()};
+const BASE = {rows: D.rows.slice(), tipos: D.tipos.slice()};
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
-const mfrOk = (r, m) => !m || (m === 'stemOS' ? r.l : m === '__eq' ? r.x : r.m === m);
+const mfrOk = (r, m) => !m || (m === 'stemOS' ? r.l : r.m === m);
+// duas visoes: "cat" = catalogo (goBILDA, REV, WCP...) e "eq" = pecas da equipe (pasta compartilhada, varios arquivos de qualquer tipo)
+let VIEW = 'cat';
+const inView = r => VIEW === 'eq' ? !!r.x : !r.x;
+const exts = r => r.ex && r.ex.length ? r.ex : ['STEP'];
+const nf = r => (r.fs && r.fs.length) || 1;
 let EXJ = '';
+function buildFilters(){   // fabricantes, categorias e tipos de arquivo so da visao atual
+  const rows = D.rows.filter(inView), eq = VIEW === 'eq';
+  const m0 = $('mfr').value, c0 = $('cat').value, f0 = $('ft').value;
+  const uniq = a => Array.from(new Set(a)).sort();
+  const mfrs = uniq(rows.map(r => r.m)), cats = uniq(rows.map(r => r.p.split('/').slice(0, 2).join('/'))), fts = uniq([].concat(...rows.map(exts)));
+  const opts = (first, a) => '<option value="">' + first + '</option>' + a.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  $('mfr').innerHTML = opts(eq ? 'todos os grupos e fabricantes' : 'todos os fabricantes e lojas', eq ? mfrs : mfrs.concat(['stemOS']));
+  $('cat').innerHTML = opts('todas as categorias', cats);
+  $('ft').innerHTML = opts('todos os tipos de arquivo', fts);
+  $('mfr').value = m0; $('cat').value = c0; $('ft').value = f0;
+  ['mfr', 'cat', 'ft'].forEach(id => { if ($(id).selectedIndex < 0) $(id).value = ''; });
+}
+function chrome(){   // o que aparece em cada visao
+  const eq = VIEW === 'eq';
+  $('add').hidden = !eq; $('ft').hidden = !eq; $('frcbox').hidden = eq; $('dlbox').hidden = eq || !dlMode(); $('estbox').hidden = !estMode();
+  $('q').placeholder = eq ? 'Buscar nas peças da equipe (nome, código, tipo de arquivo)' : 'Buscar por nome ou código (ex.: servo, 2101-0006, hub 8mm)';
+}
+function setView(v){ VIEW = v; TIPO = ''; document.querySelectorAll('.vw').forEach(b => b.classList.toggle('on', b.dataset.v === v)); buildFilters(); chrome(); filter(); }
 function mergeExtras(){
   const ex = window.EXTRAS || []; EXJ = JSON.stringify(ex);
-  D.rows = BASE.rows.concat(ex); D.mfrs = BASE.mfrs.slice(); D.tipos = BASE.tipos.slice(); D.cats = BASE.cats.slice();
-  ex.forEach(e => {
-    if (!D.mfrs.includes(e.m)) D.mfrs.push(e.m);
-    if (!D.tipos.includes(e.g)) D.tipos.splice(Math.max(0, D.tipos.length - 1), 0, e.g);
-    const c = e.p.split('/').slice(0, 2).join('/'); if (!D.cats.includes(c)) D.cats.push(c); });
-  D.mfrs.sort(); D.cats.sort();
-  D.rows.forEach(r => { if (!r.k) r.k = norm(r.n + ' ' + r.p + ' ' + r.t + ' ' + r.g + ' ' + (r.dn || '')); });
-  const m0 = $('mfr').value, c0 = $('cat').value;
-  $('mfr').innerHTML = '<option value="">todos os fabricantes e lojas</option>' + D.mfrs.concat(['stemOS']).concat(ex.length ? ['__eq'] : []).map(c => `<option value="${c}">${c === '__eq' ? 'adicionadas pela equipe' : c}</option>`).join('');
-  $('cat').innerHTML = '<option value="">todas as categorias</option>' + D.cats.map(c => `<option>${c}</option>`).join('');
-  $('mfr').value = m0; $('cat').value = c0;
+  D.rows = BASE.rows.concat(ex); D.tipos = BASE.tipos.slice();
+  ex.forEach(e => { if (!D.tipos.includes(e.g)) D.tipos.splice(Math.max(0, D.tipos.length - 1), 0, e.g); });
+  D.rows.forEach(r => { if (!r.k) r.k = norm(r.n + ' ' + r.p + ' ' + r.t + ' ' + r.g + ' ' + (r.dn || '') + ' ' + (r.vl || '') + ' ' + (r.ft || '') + ' ' + (r.x ? exts(r).join(' ') : '')); });
+  $('eqcount').textContent = ex.length || '';
+  buildFilters();
 }
 // pecas baixadas no PC (baixadas.js gerado pelo instalador); sem esse arquivo o catalogo age como antes
 const DL = new Set();
@@ -212,10 +321,10 @@ const EST = new Map();
 const estMode = () => !!window.ESTOQUE && typeof window.ESTOQUE === 'object';
 let ESTJ = '';
 function loadEst(){ EST.clear(); const o = window.ESTOQUE || {}; Object.keys(o).forEach(k => EST.set(k, (o[k] && o[k].q) || 0)); ESTJ = JSON.stringify(window.ESTOQUE || null);
-  const lb = $('estbox'); if (lb) lb.hidden = !estMode(); }
+  chrome(); }
 let DLJ = '';
 function loadDL(){ DL.clear(); (window.BAIXADAS || []).forEach(x => DL.add(String(x).toLowerCase())); DLJ = JSON.stringify(window.BAIXADAS || null);
-  const lb = $('dlbox'); if (lb) lb.hidden = !dlMode(); }
+  chrome(); }
 // ao voltar para a janela (depois de adicionar/remover/baixar uma peca), recarrega as listas sozinho
 let _ex = 0;
 function loadScript(src){ return new Promise(ok => { const sc = document.createElement('script'); sc.src = src + '?t=' + Date.now();
@@ -231,8 +340,10 @@ window.addEventListener('focus', async () => {
 });
 const PAGE = 200; let shown = PAGE, list = [];
 let TIPO = '';
+let CARDS = [];
+let FAM = null;
 function buildTabs(){
-  const cnt = {}; D.rows.forEach(r => { if ((frcOn() || !r.f) && mfrOk(r, $('mfr').value)) cnt[r.g] = (cnt[r.g] || 0) + 1; });
+  const cnt = {}; D.rows.forEach(r => { if (inView(r) && (frcOn() || !r.f) && mfrOk(r, $('mfr').value)) cnt[r.g] = (cnt[r.g] || 0) + 1; });
   if (TIPO && !cnt[TIPO]) { TIPO = ''; filter(); return; }
   const total = Object.values(cnt).reduce((a, b) => a + b, 0);
   $('tabs').innerHTML = [['', 'Todos', total]].concat(D.tipos.filter(t => cnt[t]).map(t => [t, t, cnt[t]]))
@@ -241,20 +352,30 @@ function buildTabs(){
 function frcOn(){ return $('frc').checked; }
 $('tabs').addEventListener('click', ev => { const t = ev.target.closest('.tab'); if (!t) return; TIPO = t.dataset.t; filter(); });
 function esc(s){return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function buildCards(){   // varias pecas da mesma familia (que passaram nos filtros) viram um cartao so; uma sozinha continua cartao normal
+  const fam = new Map(), out = [];
+  list.forEach(r => {
+    if (!r.fa) { out.push({r: r}); return; }
+    let c = fam.get(r.fa); if (!c) { c = {ft: r.ft, rows: []}; fam.set(r.fa, c); out.push(c); }
+    c.rows.push(r);
+  });
+  out.forEach((c, k) => { if (c.rows && c.rows.length === 1) out[k] = {r: c.rows[0]}; else if (c.rows) c.rows.sort((a, b) => a.vo - b.vo); });
+  CARDS = out;
+}
 function filter(){
-  const terms = norm($('q').value).split(/\\s+/).filter(Boolean), cat = $('cat').value, mfr = $('mfr').value, tp = TIPO, frc = $('frc').checked, sz = +$('sz').value;
-  list = D.rows.filter(r => (frc || !r.f) && mfrOk(r, mfr) && (!tp || r.g === tp) && (!cat || r.p.startsWith(cat)) && (!sz || r.s <= sz) && (!$('onlydl').checked || isDL(r)) && (!$('onlyest').checked || EST.has(keyOf(r))) && terms.every(t => r.k.includes(t)));
-  shown = PAGE; buildTabs(); draw();
+  const terms = norm($('q').value).split(/\\s+/).filter(Boolean), cat = $('cat').value, mfr = $('mfr').value, tp = TIPO, frc = $('frc').checked, sz = +$('sz').value, ft = $('ft').value, eq = VIEW === 'eq';
+  list = D.rows.filter(r => inView(r) && (frc || !r.f) && mfrOk(r, mfr) && (!tp || r.g === tp) && (!cat || r.p.startsWith(cat)) && (!ft || exts(r).includes(ft)) && (!sz || r.s <= sz) && (eq || !$('onlydl').checked || isDL(r)) && (!$('onlyest').checked || EST.has(keyOf(r))) && terms.every(t => r.k.includes(t)));
+  shown = PAGE; buildCards(); buildTabs(); draw();
 }
 function split(n){ const m = n.match(/^(.+?) - (.+)$/); let code = m ? m[1] : '', t = m ? m[2] : n;
   t = t.replace(/ \[([^\]]+)\]$/, (s, x) => x === code ? '' : s); return [code, t]; }
-function estChip(r){ const k = keyOf(r), has = EST.has(k), q = EST.get(k);
-  return '<button type="button" class="es' + (has ? ' on' : '') + '" title="' + (has ? 'A equipe tem esta peça. Clique para mudar a quantidade ou tirar.' : 'Marcar como disponível na equipe') + '">'
+function estChip(r, at){ const k = keyOf(r), has = EST.has(k), q = EST.get(k);
+  return '<button type="button"' + (at ? ' ' + at : '') + ' class="es' + (has ? ' on' : '') + '" title="' + (has ? 'A equipe tem esta peça. Clique para mudar a quantidade ou tirar.' : 'Marcar como disponível na equipe') + '">'
     + (has ? '✓ disponível' + (q ? ' · ' + q : '') : '+ tenho') + '</button>'; }
 // marcar/desmarcar como disponivel (quantidade opcional); mostra na hora e o app grava no estoque.json da pasta da equipe
-function setEst(c){
-  if (!c) return;
-  const r = list[+c.dataset.i], k = keyOf(r), has = EST.has(k), q = EST.get(k) || 0;
+function setEst(c){ if (!c) return; setEstRow(CARDS[+c.dataset.i].r); }
+function setEstRow(r){
+  const k = keyOf(r), has = EST.has(k), q = EST.get(k) || 0;
   const t = window.prompt(has ? 'Quantas a equipe tem? Deixe vazio para só marcar como disponível. Digite 0 para tirar da lista de disponíveis.'
                               : 'Marcar como disponível na equipe. Quantas a equipe tem? (pode deixar vazio)', has && q ? String(q) : '');
   if (t === null) return;
@@ -266,15 +387,48 @@ function setEst(c){
   toast(tem ? 'Marcada como disponível' + (qtd ? ' (' + qtd + ')' : '') + '. Salvando para a equipe...' : 'Tirada da lista de disponíveis. Salvando...');
   location.href = 'ftccad://estoque?arquivo=' + encodeURIComponent(k) + '&tem=' + (tem ? 1 : 0) + '&qtd=' + qtd;
 }
-function draw(){
-  const part = list.slice(0, shown);
-  $('grid').innerHTML = part.length ? part.map((r, i) => { const [code, title] = split(r.n), last = r.p.split('/').pop();
-    return `<div class="card" data-i="${i}" tabindex="0" role="button" title="Clique para copiar o caminho do arquivo">
+// PDF (desenho, datasheet): um so vira link direto; varios abrem a lista
+function pdfChip(r, at){ const l = r.pdf; if (!l || !l.length) return '';
+  return l.length === 1 ? '<a class="pdf" href="' + esc(l[0][1]) + '" target="_blank" rel="noopener" title="Abrir ' + esc(l[0][0]) + ' (PDF)">PDF</a>'
+    : '<button type="button" class="pdf pdfm"' + (at ? ' ' + at : '') + ' title="' + l.length + ' PDFs desta peça">PDF · ' + l.length + '</button>'; }
+function showPdfs(r, volta){
+  PDFV = volta || null;
+  const [code, title] = split(r.n);
+  $('dlg').innerHTML = '<div class="box" role="dialog" aria-label="PDFs"><h2>' + esc(r.dn || title) + '</h2><div class="sub">' + (code ? esc(code) + ' · ' : '') + r.pdf.length + ' PDFs (abrem no navegador)</div><div class="files">'
+    + r.pdf.map(p => '<div class="fl"><span class="fn" title="' + esc(p[0]) + '">' + esc(p[0]) + '</span><a class="pdf" href="' + esc(p[1]) + '" target="_blank" rel="noopener">abrir PDF</a></div>').join('')
+    + '</div><div class="foot">' + (volta ? '<button type="button" class="btn2" data-back="1">Voltar</button>' : '') + '<button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
+  $('dlg').hidden = false;
+}
+let PDFV = null;
+function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/').pop();
+    return `<div class="card" data-i="${i}" tabindex="0" role="button" title="${r.x && nf(r) > 1 ? 'Clique para ver os arquivos da peça' : 'Clique para copiar o caminho do arquivo'}">
       <div class="ph ${r.i ? '' : 'none'}">${r.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.i)}" alt="">` : 'sem foto'}</div>
       <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(r.dn || title)}</div>
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
-      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
-    </div>`; }).join('') : '<div class="empty">Nenhuma peça encontrada. Tente outra palavra ou limpe os filtros.</div>';
+      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
+    </div>`; }
+const CATORD = ['Medida', 'Eixo/furo', 'Material/dureza', 'Lado/versão/posição', 'Pacote', 'Outros', 'Variação'];
+const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i>') + esc(p[1]) + '</span>').join('');
+function varSummary(c){   // uma linha por categoria que muda: valores diferentes, na ordem das variacoes
+  const cats = CATORD.filter(k => c.rows.some(r => (r.va || []).some(p => p[0] === k)));
+  return cats.slice(0, 3).map(k => { const vals = []; c.rows.forEach(r => (r.va || []).forEach(p => { if (p[0] === k && !vals.includes(p[1])) vals.push(p[1]); }));
+    return '<div class="vs">' + (k === 'Variação' ? '' : '<i>' + esc(k) + '</i>') + vals.slice(0, 4).map(esc).join(' · ') + (vals.length > 4 ? ' · +' + (vals.length - 4) : '') + '</div>'; }).join('');
+}
+function famHtml(c, i){   // cartao de familia: titulo sem o numero, variacoes em etiquetas, clique abre a lista
+  const r0 = c.rows[0], n = c.rows.length, last = r0.p.split('/').pop();
+  const chips = atChips(r0.fc || [], 'com') + varSummary(c);
+  const sz = c.rows.map(r => r.s).filter(x => x), lo = Math.min(...sz), hi = Math.max(...sz), dl = dlMode() ? c.rows.filter(isDL).length : -1;
+  return `<div class="card fam" data-i="${i}" tabindex="0" role="button" title="Clique para ver as ${n} variações">
+    <div class="ph ${r0.i ? '' : 'none'}">${r0.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r0.i)}" alt="">` : 'sem foto'}</div>
+    <div class="b"><div class="code">${n} variações</div><div class="name">${esc(c.ft)}</div>
+      <div class="chips" style="display:block">${chips}</div>
+      <div class="path">${esc(r0.m)} · ${esc(r0.g === last ? r0.p.split('/').slice(-2).join(' / ') : last)}</div>
+      <div class="meta">${c.rows.some(r => r.l) ? '<span class="tag shop">stemOS</span>' : ''}${c.rows.every(r => r.f) ? '<span class="tag">FRC</span>' : ''}${dl >= 0 ? '<span class="dl ' + (dl === n ? 'ok' : 'no') + '">' + dl + '/' + n + ' no PC</span>' : ''}<span class="sz">${sz.length ? (lo === hi ? lo : lo + '-' + hi) + ' MB' : ''}</span></div></div>
+  </div>`;
+}
+function draw(){
+  const part = CARDS.slice(0, shown);
+  $('grid').innerHTML = part.length ? part.map((c, i) => c.rows ? famHtml(c, i) : cardHtml(c.r, i)).join('') : '<div class="empty">' + (VIEW === 'eq' && !D.rows.some(inView) ? 'Nenhuma peça da equipe ainda.<br>Use <b>+ Adicionar peça</b> para guardar arquivos (STEP, F3D, STL, PDF...) que ficam compartilhados com a equipe.' : 'Nenhuma peça encontrada. Tente outra palavra ou limpe os filtros.') + '</div>';
   $('count').textContent = list.length.toLocaleString('pt-BR') + ' peças';
   $('more').hidden = shown >= list.length;
   const on = document.querySelector('.tab.on'); if (on) on.scrollIntoView({inline:'nearest', block:'nearest'});
@@ -289,21 +443,62 @@ function copyText(t){
   return new Promise((ok, no) => { try { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
     document.body.appendChild(a); a.select(); const r = document.execCommand('copy'); a.remove(); r ? ok() : no(); } catch (e) { no(); } });
 }
-function copyCard(c){
-  if (!c) return;
-  const r = list[+c.dataset.i];
+let FILES = null;
+function showFiles(r){   // peca da equipe com varios arquivos: lista, copiar caminho de cada um, abrir a pasta
+  const [code, title] = split(r.n), dir = r.fs[0].a.replace(/[\\\\/][^\\\\/]*$/, '');
+  FILES = {r: r, dir: dir};
+  $('dlg').innerHTML = '<div class="box" role="dialog" aria-label="Arquivos da peça"><h2>' + esc(code ? code + ' - ' + title : title) + '</h2><div class="sub">' + r.fs.length + ' arquivos' + (r.s ? ' · ' + r.s + ' MB no total' : '') + '</div><div class="files">'
+    + r.fs.map((f, i) => '<div class="fl"><span class="tag ex">' + esc(f.e || '?') + '</span><span class="fn" title="' + esc(f.n) + '">' + esc(f.n) + '</span><span class="fz">' + f.s + ' MB</span><button type="button" class="btn2" data-cp="' + i + '">copiar caminho</button></div>').join('')
+    + '</div><div class="foot"><a class="btn2" href="ftccad://abrir?arquivo=' + encodeURIComponent(r.o || r.a) + '">Abrir pasta</a><button type="button" class="btn2" data-dir="1">Copiar caminho da pasta</button><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
+  $('dlg').hidden = false;
+}
+$('dlg').addEventListener('click', ev => {
+  if (ev.target === $('dlg') || ev.target.closest('[data-x]')) { $('dlg').hidden = true; return; }
+  if (ev.target.closest('a.pdf')) return;
+  const pv = ev.target.closest('[data-pv]');
+  if (pv) { showPdfs(FAM.rows[+pv.dataset.pv], () => showFamily(FAM)); return; }
+  if (ev.target.closest('[data-back]')) { if (PDFV) PDFV(); return; }
+  const cv = ev.target.closest('[data-cv]'), vi = ev.target.closest('[data-vi]');
+  if (cv) { copyRow(FAM.rows[+cv.dataset.cv]); return; }
+  if (vi) { setEstRow(FAM.rows[+vi.dataset.vi]); showFamily(FAM); return; }
+  const cp = ev.target.closest('[data-cp]'), dr = ev.target.closest('[data-dir]');
+  const path = cp ? FILES.r.fs[+cp.dataset.cp].a : dr ? FILES.dir : null;
+  if (path) copyText(path).then(() => toast('Caminho copiado: ' + path), () => { window.prompt('Copie o caminho (Ctrl+C):', path); });
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') $('dlg').hidden = true; });
+$('views').addEventListener('click', ev => { const b = ev.target.closest('.vw'); if (b && b.dataset.v !== VIEW) setView(b.dataset.v); });
+function copyRow(r){   // copia o caminho do arquivo (ou baixa so essa peca, se ainda nao esta no PC)
   if (!isDL(r)) { toast('Baixando ' + (r.s ? r.s + ' MB' : 'a peça') + '... uma janela vai abrir e o caminho é copiado no fim'); location.href = 'ftccad://baixar?arquivo=' + encodeURIComponent(r.p + '/' + r.n); return; }
   const path = r.a ? r.a : baseDir() + r.p.replace(/\//g, '\\\\') + '\\\\' + r.n + '.step';
   copyText(path).then(() => toast('Caminho copiado: ' + path), () => { window.prompt('Copie o caminho (Ctrl+C):', path); });
 }
-$('grid').addEventListener('click', ev => { if (ev.target.closest('.rm, .ed')) return; const es = ev.target.closest('.es'); if (es) { setEst(es.closest('.card')); return; } copyCard(ev.target.closest('.card')); });
-$('grid').addEventListener('keydown', ev => { if (ev.target.closest('.es, .rm, .ed')) return; if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); copyCard(ev.target.closest('.card')); } });
+function copyCard(c){
+  if (!c) return;
+  const k = CARDS[+c.dataset.i];
+  if (k.rows) { showFamily(k); return; }
+  const r = k.r;
+  if (r.x && nf(r) > 1) { showFiles(r); return; }
+  copyRow(r);
+}
+const codeOf = r => { const m = r.n.match(/^(am-[0-9A-Za-z_-]+)\\s+/i) || r.n.match(/^(.+?) - /); return m ? m[1].replace(/%20/g, ' ') : ''; };
+function showFamily(c){   // lista das variacoes: rotulo, codigo, tamanho, estado e acao de cada uma
+  FAM = c;
+  $('dlg').innerHTML = '<div class="box fam" role="dialog" aria-label="Variações"><h2>' + esc(c.ft) + '</h2><div class="sub">' + esc(c.rows[0].m) + ' · ' + c.rows.length + ' variações<div style="margin-top:6px">' + atChips(c.rows[0].fc || [], 'com') + '</div></div><div class="files">'
+    + c.rows.map((r, i) => '<div class="fl"><span class="ats">' + atChips(r.va || []) + '</span><span class="cd" title="' + esc(r.n) + '">' + esc(codeOf(r)) + '</span><span class="fz">' + (r.s ? r.s + ' MB' : '') + '</span>'
+      + (dlMode() ? (isDL(r) ? '<span class="dl ok">no PC</span>' : '<span class="dl no">baixar</span>') : '') + (estMode() ? estChip(r, 'data-vi="' + i + '"') : '') + pdfChip(r, 'data-pv="' + i + '"')
+      + '<button type="button" class="btn2" data-cv="' + i + '">' + (isDL(r) ? 'copiar caminho' : 'baixar') + '</button></div>').join('')
+    + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
+  $('dlg').hidden = false;
+}
+$('grid').addEventListener('click', ev => { if (ev.target.closest('.rm, .ed, a.pdf')) return; const pm = ev.target.closest('.pdfm'); if (pm) { showPdfs(CARDS[+pm.closest('.card').dataset.i].r); return; } const es = ev.target.closest('.es'); if (es) { setEst(es.closest('.card')); return; } copyCard(ev.target.closest('.card')); });
+$('grid').addEventListener('keydown', ev => { if (ev.target.closest('.es, .rm, .ed, .pdf')) return; if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); copyCard(ev.target.closest('.card')); } });
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3500)}
 $('more').onclick = () => { shown += PAGE; draw(); };
-['q','mfr','cat','frc','sz','onlydl','onlyest'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', filter));
+['q','mfr','cat','ft','frc','sz','onlydl','onlyest'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', filter));
 loadDL();
 loadEst();
 mergeExtras();
+chrome();
 filter();
 </script>
 </body>
