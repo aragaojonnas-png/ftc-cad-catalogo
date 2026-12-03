@@ -3878,5 +3878,444 @@
     "outros": "188:1 · 30 rpm"
    }
   }
+ },
+ "gb-standoffs-m4": {
+  "titulo": "goBILDA Standoff M4 × 0,7",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^(Stainless Steel )?M4 x 0\\.7mm Standoff \\("
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "1501-0006-0030": {
+    "medida": "Ø ext. 6 × 3 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0040": {
+    "medida": "Ø ext. 6 × 4 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0050": {
+    "medida": "Ø ext. 6 × 5 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0060": {
+    "medida": "Ø ext. 6 × 6 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0070": {
+    "medida": "Ø ext. 6 × 7 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0080": {
+    "medida": "Ø ext. 6 × 8 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0090": {
+    "medida": "Ø ext. 6 × 9 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0100": {
+    "medida": "Ø ext. 6 × 10 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0110": {
+    "medida": "Ø ext. 6 × 11 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0120": {
+    "medida": "Ø ext. 6 × 12 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0140": {
+    "medida": "Ø ext. 6 × 14 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0160": {
+    "medida": "Ø ext. 6 × 16 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0180": {
+    "medida": "Ø ext. 6 × 18 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0190": {
+    "medida": "Ø ext. 6 × 19 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0200": {
+    "medida": "Ø ext. 6 × 20 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0220": {
+    "medida": "Ø ext. 6 × 22 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0240": {
+    "medida": "Ø ext. 6 × 24 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0260": {
+    "medida": "Ø ext. 6 × 26 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0270": {
+    "medida": "Ø ext. 6 × 27 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0280": {
+    "medida": "Ø ext. 6 × 28 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0300": {
+    "medida": "Ø ext. 6 × 30 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0320": {
+    "medida": "Ø ext. 6 × 32 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0340": {
+    "medida": "Ø ext. 6 × 34 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0360": {
+    "medida": "Ø ext. 6 × 36 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0380": {
+    "medida": "Ø ext. 6 × 38 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0400": {
+    "medida": "Ø ext. 6 × 40 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0420": {
+    "medida": "Ø ext. 6 × 42 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0430": {
+    "medida": "Ø ext. 6 × 43 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0440": {
+    "medida": "Ø ext. 6 × 44 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0460": {
+    "medida": "Ø ext. 6 × 46 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0480": {
+    "medida": "Ø ext. 6 × 48 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0500": {
+    "medida": "Ø ext. 6 × 50 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0520": {
+    "medida": "Ø ext. 6 × 52 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0540": {
+    "medida": "Ø ext. 6 × 54 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0560": {
+    "medida": "Ø ext. 6 × 56 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0580": {
+    "medida": "Ø ext. 6 × 58 mm",
+    "pacote": "4 un."
+   },
+   "1501-0006-0600": {
+    "medida": "Ø ext. 6 × 60 mm",
+    "pacote": "4 un."
+   },
+   "1523-0008-0430": {
+    "medida": "Ø ext. 8 × 43 mm",
+    "material": "aço inoxidável"
+   }
+  }
+ },
+ "gb-standoffs-rex": {
+  "titulo": "goBILDA Standoff REX 8 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^8mm REX Standoff \\("
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm",
+   "outros": "perfil REX 8 mm",
+   "pacote": "4 un."
+  },
+  "linhas": {
+   "1516-4008-0060": {
+    "medida": "6 mm"
+   },
+   "1516-4008-0080": {
+    "medida": "8 mm"
+   },
+   "1516-4008-0100": {
+    "medida": "10 mm"
+   },
+   "1516-4008-0120": {
+    "medida": "12 mm"
+   },
+   "1516-4008-0140": {
+    "medida": "14 mm"
+   },
+   "1516-4008-0160": {
+    "medida": "16 mm"
+   },
+   "1516-4008-0180": {
+    "medida": "18 mm"
+   },
+   "1516-4008-0190": {
+    "medida": "19 mm"
+   },
+   "1516-4008-0200": {
+    "medida": "20 mm"
+   },
+   "1516-4008-0220": {
+    "medida": "22 mm"
+   },
+   "1516-4008-0240": {
+    "medida": "24 mm"
+   },
+   "1516-4008-0260": {
+    "medida": "26 mm"
+   },
+   "1516-4008-0270": {
+    "medida": "27 mm"
+   },
+   "1516-4008-0280": {
+    "medida": "28 mm"
+   },
+   "1516-4008-0300": {
+    "medida": "30 mm"
+   },
+   "1516-4008-0320": {
+    "medida": "32 mm"
+   },
+   "1516-4008-0360": {
+    "medida": "36 mm"
+   },
+   "1516-4008-0400": {
+    "medida": "40 mm"
+   },
+   "1516-4008-0430": {
+    "medida": "43 mm"
+   },
+   "1516-4008-0480": {
+    "medida": "48 mm"
+   },
+   "1516-4008-0500": {
+    "medida": "50 mm"
+   },
+   "1516-4008-0560": {
+    "medida": "56 mm"
+   },
+   "1516-4008-0640": {
+    "medida": "64 mm"
+   },
+   "1516-4008-0720": {
+    "medida": "72 mm"
+   },
+   "1516-4008-0800": {
+    "medida": "80 mm"
+   },
+   "1516-4008-0880": {
+    "medida": "88 mm"
+   },
+   "1516-4008-0960": {
+    "medida": "96 mm"
+   },
+   "1516-4008-1200": {
+    "medida": "120 mm"
+   },
+   "1516-4008-1440": {
+    "medida": "144 mm"
+   },
+   "1516-4008-1680": {
+    "medida": "168 mm"
+   },
+   "1516-4008-1920": {
+    "medida": "192 mm"
+   },
+   "1516-4008-2160": {
+    "medida": "216 mm"
+   },
+   "1516-4008-2400": {
+    "medida": "240 mm"
+   },
+   "1516-4008-2640": {
+    "medida": "264 mm"
+   },
+   "1516-4008-2880": {
+    "medida": "288 mm"
+   }
+  }
+ },
+ "gb-standoffs-ombro": {
+  "titulo": "goBILDA Standoff com ombro M4 × 0,7",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^M4 x 0\\.7mm Shoulder Standoff \\("
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm",
+   "pacote": "4 un."
+  },
+  "linhas": {
+   "1503-6100-8080": {
+    "medida": "OD 6-8 mm · comp. 10-8 mm"
+   },
+   "1503-6100-8190": {
+    "medida": "OD 6-8 mm · comp. 10-19 mm"
+   },
+   "1503-5100-6080": {
+    "medida": "OD 5-6 mm · comp. 10-8 mm"
+   },
+   "1503-5100-6165": {
+    "medida": "OD 5-6 mm · comp. 10-16,5 mm"
+   },
+   "1503-5100-6190": {
+    "medida": "OD 5-6 mm · comp. 10-19 mm"
+   }
+  }
+ },
+ "gb-corrente-8mm": {
+  "titulo": "goBILDA corrente de aço, passo 8 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "Pitch Steel Chain"
+  },
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "comum": {
+   "outros": "passo 8 mm",
+   "material": "aço"
+  },
+  "linhas": {
+   "3315-0008-0022": {
+    "medida": "22 elos · 176 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0026": {
+    "medida": "26 elos · 208 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0028": {
+    "medida": "28 elos · 224 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0032": {
+    "medida": "32 elos · 256 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0034": {
+    "medida": "34 elos · 272 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0038": {
+    "medida": "38 elos · 304 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0040": {
+    "medida": "40 elos · 320 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0044": {
+    "medida": "44 elos · 352 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0046": {
+    "medida": "46 elos · 368 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0050": {
+    "medida": "50 elos · 400 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0052": {
+    "medida": "52 elos · 416 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0056": {
+    "medida": "56 elos · 448 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0058": {
+    "medida": "58 elos · 464 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0062": {
+    "medida": "62 elos · 496 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0064": {
+    "medida": "64 elos · 512 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0068": {
+    "medida": "68 elos · 544 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0070": {
+    "medida": "70 elos · 560 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0074": {
+    "medida": "74 elos · 592 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0080": {
+    "medida": "80 elos · 640 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0086": {
+    "medida": "86 elos · 688 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0092": {
+    "medida": "92 elos · 736 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0098": {
+    "medida": "98 elos · 784 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0104": {
+    "medida": "104 elos · 832 mm",
+    "outros": "anel fechado"
+   },
+   "3315-0008-0110": {
+    "medida": "110 elos · 880 mm",
+    "outros": "anel fechado"
+   },
+   "3308-0008-0001": {
+    "outros": "elo de conexão",
+    "pacote": "6 un."
+   },
+   "3308-0008-0002": {
+    "outros": "elo add-&-connect",
+    "pacote": "6 un."
+   },
+   "3308-0008-0003": {
+    "outros": "Grid-Link",
+    "pacote": "6 un."
+   },
+   "3308-0008-1000": {
+    "medida": "1000 mm (1 m)",
+    "outros": "corrente avulsa"
+   }
+  }
  }
 }

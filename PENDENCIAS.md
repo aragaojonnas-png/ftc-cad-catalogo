@@ -50,3 +50,10 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] WCP Swerve X2c: 8 linhas com o mesmo código WCP-2091 (variações de canto/tubo, esquerda/direita, inferior/superior); 4 PDFs ligados a todas, sem separar por variação.
 - [ ] Dureza só em palavras (dura/média/macia) nas rodas ION Flap e Cone; os números (A) só foram confirmados em alguns modelos (ex.: Cone 3–4 in: média 50A, macia 35A; Flap 4 in hex dura 60A).
 - [ ] Famílias dos "Pacotes" em que o nome REV não traz "4 Pack" (conferido na stemOS: REV-21-2047 é kit com 4).
+
+### Achados nas famílias montadas à mão (peças fora de família) — Claude
+- Standoff com ombro M4 (1503-xxxx): nomes trazem dois números para OD e para comprimento ("6-8mm OD, 10-8mm Length"); o significado de cada número não foi confirmado, então o cartão mostra os números como estão no nome.
+- Espaçadores (séries 1502/1506/1512/1514/1521/1522): significado de cada série não confirmado; fica como campo "Série".
+- Yellow Jacket 5202-0002-00xx (7,2 MB) e 5202-2402-00xx (11,9 MB) podem ser o mesmo produto em duas páginas; conferir.
+- Standoff inox 1523-0008-0430 entrou na família dos standoffs M4; o nome não diz o tamanho do pacote (os outros são 4 un.).
+- goBILDA: muitos arquivos mostram 0,0 MB (tamanho zero no manifesto).
