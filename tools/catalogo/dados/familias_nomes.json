@@ -2997,63 +2997,60 @@
    "fab": "goBILDA",
    "regex_cod": "^(1512|1521)-0008-"
   },
-  "nomes": {
-   "outros": "Série"
-  },
   "linhas": {
    "1512-0008-0040": {
     "medida": "Ø ext. 8 × 4 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1512"
+    "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0060": {
     "medida": "Ø ext. 8 × 6 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1512"
+    "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0080": {
     "medida": "Ø ext. 8 × 8 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1512"
+    "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0120": {
     "medida": "Ø ext. 8 × 12 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1512"
+    "material": "alumínio anodizado (descontinuado)"
    },
    "1521-0008-0020": {
     "medida": "Ø ext. 8 × 2 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1521"
+    "material": "aço zincado"
    },
    "1521-0008-0040": {
     "medida": "Ø ext. 8 × 4 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1521"
+    "material": "aço zincado"
    },
    "1521-0008-0060": {
     "medida": "Ø ext. 8 × 6 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1521"
+    "material": "aço zincado"
    },
    "1521-0008-0080": {
     "medida": "Ø ext. 8 × 8 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1521"
+    "material": "aço zincado"
    },
    "1521-0008-0120": {
     "medida": "Ø ext. 8 × 12 mm",
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
-    "outros": "1521"
+    "material": "aço zincado"
    }
   }
  },
@@ -3063,81 +3060,78 @@
    "fab": "goBILDA",
    "regex_cod": "^(1514|1522)-0010-"
   },
-  "nomes": {
-   "outros": "Série"
-  },
   "linhas": {
    "1514-0010-0040": {
     "medida": "Ø ext. 10 × 4 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1514"
+    "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0060": {
     "medida": "Ø ext. 10 × 6 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1514"
+    "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0080": {
     "medida": "Ø ext. 10 × 8 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1514"
+    "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0120": {
     "medida": "Ø ext. 10 × 12 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1514"
+    "material": "alumínio anodizado (descontinuado)"
    },
    "1522-0010-0020": {
     "medida": "Ø ext. 10 × 2 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1522"
+    "material": "aço zincado"
    },
    "1522-0010-0030": {
     "medida": "Ø ext. 10 × 3 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1522"
+    "material": "aço zincado"
    },
    "1522-0010-0040": {
     "medida": "Ø ext. 10 × 4 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1522"
+    "material": "aço zincado"
    },
    "1522-0010-0060": {
     "medida": "Ø ext. 10 × 6 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1522"
+    "material": "aço zincado"
    },
    "1522-0010-0070": {
     "medida": "Ø ext. 10 × 7 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1522"
+    "material": "aço zincado"
    },
    "1522-0010-0080": {
     "medida": "Ø ext. 10 × 8 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1522"
+    "material": "aço zincado"
    },
    "1522-0010-0090": {
     "medida": "Ø ext. 10 × 9 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1522"
+    "material": "aço zincado"
    },
    "1522-0010-0120": {
     "medida": "Ø ext. 10 × 12 mm",
     "eixo": "furo 8 mm",
     "pacote": "4 un.",
-    "outros": "1522"
+    "material": "aço zincado"
    }
   }
  },
@@ -5719,73 +5713,33 @@
   }
  },
  "am-ga": {
-  "titulo": "AndyMark Engrenagem 20 DP (375 FW)",
+  "titulo": "AndyMark Engrenagem 20 DP (375 FW), com alívio de peso",
   "agrupar": {
    "fab": "AndyMark",
-   "regex_cod": "^(am-3535|am-4212|am-4213|am-4214|am-4215|am-3815|am-3486|am-3816|am-3487|am-4393|am-4711|am-4712|am-3819|am-4714|am-3488|am-3821|am-3822|am-3645|am-3646)$"
+   "regex_cod": "^(am-3486|am-3488|am-3815|am-3816|am-3819|am-3821|am-3822|am-4215|am-4393)$"
   },
   "comum": {
-   "outros": "20 DP · FW 375"
+   "outros": "20 DP · FW 375 · com alívio de peso"
   },
   "linhas": {
-   "am-3535": {
-    "medida": "25T",
+   "am-3486": {
+    "medida": "35T",
     "eixo": "hex 1/2 in"
    },
-   "am-4212": {
-    "medida": "18T",
-    "eixo": "hex 1/2 in"
-   },
-   "am-4213": {
-    "medida": "20T",
-    "eixo": "hex 1/2 in"
-   },
-   "am-4214": {
-    "medida": "24T",
-    "eixo": "hex 1/2 in"
-   },
-   "am-4215": {
-    "medida": "30T",
+   "am-3488": {
+    "medida": "50T",
     "eixo": "hex 1/2 in"
    },
    "am-3815": {
     "medida": "32T",
     "eixo": "hex 1/2 in"
    },
-   "am-3486": {
-    "medida": "35T",
-    "eixo": "hex 1/2 in"
-   },
    "am-3816": {
     "medida": "36T",
     "eixo": "hex 1/2 in"
    },
-   "am-3487": {
-    "medida": "40T",
-    "eixo": "hex 1/2 in"
-   },
-   "am-4393": {
-    "medida": "43T",
-    "eixo": "hex 1/2 in"
-   },
-   "am-4711": {
-    "medida": "43T",
-    "eixo": "hex 1/2 in"
-   },
-   "am-4712": {
-    "medida": "45T",
-    "eixo": "hex 1/2 in"
-   },
    "am-3819": {
     "medida": "46T",
-    "eixo": "hex 1/2 in"
-   },
-   "am-4714": {
-    "medida": "48T",
-    "eixo": "hex 1/2 in"
-   },
-   "am-3488": {
-    "medida": "50T",
     "eixo": "hex 1/2 in"
    },
    "am-3821": {
@@ -5796,24 +5750,24 @@
     "medida": "56T",
     "eixo": "hex 1/2 in"
    },
-   "am-3645": {
-    "medida": "19T",
-    "eixo": "hex 3/8 in"
+   "am-4215": {
+    "medida": "30T",
+    "eixo": "hex 1/2 in"
    },
-   "am-3646": {
-    "medida": "21T",
-    "eixo": "hex 3/8 in"
+   "am-4393": {
+    "medida": "43T",
+    "eixo": "hex 1/2 in"
    }
   }
  },
  "am-gb": {
-  "titulo": "AndyMark Engrenagem 20 DP, furo Kraken Spline",
+  "titulo": "AndyMark Engrenagem 20 DP, furo SplineXS (Kraken)",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-5628|am-5629|am-5631|am-5633)$"
   },
   "comum": {
-   "eixo": "Kraken Spline",
+   "eixo": "SplineXS (Kraken)",
    "outros": "20 DP"
   },
   "linhas": {
@@ -5835,7 +5789,7 @@
   "titulo": "AndyMark Engrenagem 20 DP, furo com chaveta de 8 mm",
   "agrupar": {
    "fab": "AndyMark",
-   "regex_cod": "^(am-0741|am-0034|am-4075|am-4880)$"
+   "regex_cod": "^(am-0741|am-0034|am-4075|am-4880|am-0259|am-2357)$"
   },
   "nomes": {
    "outros": "Nome da loja"
@@ -5859,6 +5813,13 @@
    },
    "am-4880": {
     "medida": "18T"
+   },
+   "am-0259": {
+    "medida": "15T",
+    "outros": "GEM · CIM Gear"
+   },
+   "am-2357": {
+    "medida": "17T"
    }
   }
  },
@@ -5983,10 +5944,10 @@
   },
   "linhas": {
    "am-4117": {
-    "eixo": "bearing"
+    "eixo": "furo para rolamento"
    },
    "am-4118": {
-    "eixo": "blank"
+    "eixo": "sem furo (blank)"
    },
    "am-4119": {
     "eixo": "chaveta 8 mm"
@@ -6016,7 +5977,7 @@
     "eixo": "chaveta 8 mm"
    },
    "am-5657": {
-    "eixo": "Kraken Spline"
+    "eixo": "SplineXS (Kraken)"
    }
   }
  },
@@ -6423,7 +6384,7 @@
   }
  },
  "gb-rex12inox": {
-  "titulo": "goBILDA eixo REX Ø 12 mm (aço inoxidável)",
+  "titulo": "goBILDA eixo REX Ø 12 mm (aço inoxidável, sem anel E)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2102-0012-"
@@ -6433,13 +6394,15 @@
   },
   "linhas": {
    "2102-0012-0080": {
-    "medida": "Ø 12 × 80 mm"
+    "medida": "Ø 12 × 80 mm",
+    "outros": "descontinuado"
    },
    "2102-0012-0100": {
     "medida": "Ø 12 × 100 mm"
    },
    "2102-0012-0120": {
-    "medida": "Ø 12 × 120 mm"
+    "medida": "Ø 12 × 120 mm",
+    "outros": "descontinuado"
    },
    "2102-0012-0140": {
     "medida": "Ø 12 × 140 mm"
@@ -6597,6 +6560,1916 @@
    },
    "5304-8002-0188": {
     "outros": "188:1 · 100 rpm"
+   }
+  }
+ },
+ "gb-bmu-a": {
+  "titulo": "goBILDA U-Beam (1 a 9 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1101-000[1-9]-"
+  },
+  "linhas": {
+   "1101-0001-0008": {
+    "medida": "1 furo · 8 mm"
+   },
+   "1101-0002-0016": {
+    "medida": "2 furos · 16 mm"
+   },
+   "1101-0003-0024": {
+    "medida": "3 furos · 24 mm"
+   },
+   "1101-0004-0032": {
+    "medida": "4 furos · 32 mm"
+   },
+   "1101-0005-0040": {
+    "medida": "5 furos · 40 mm"
+   },
+   "1101-0006-0048": {
+    "medida": "6 furos · 48 mm"
+   },
+   "1101-0007-0056": {
+    "medida": "7 furos · 56 mm"
+   },
+   "1101-0008-0064": {
+    "medida": "8 furos · 64 mm"
+   },
+   "1101-0009-0072": {
+    "medida": "9 furos · 72 mm"
+   }
+  }
+ },
+ "gb-bmu-b": {
+  "titulo": "goBILDA U-Beam (10 a 41 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1101-00([1-4]\\d)-"
+  },
+  "linhas": {
+   "1101-0010-0080": {
+    "medida": "10 furos · 80 mm"
+   },
+   "1101-0011-0088": {
+    "medida": "11 furos · 88 mm"
+   },
+   "1101-0012-0096": {
+    "medida": "12 furos · 96 mm"
+   },
+   "1101-0013-0104": {
+    "medida": "13 furos · 104 mm"
+   },
+   "1101-0015-0120": {
+    "medida": "15 furos · 120 mm"
+   },
+   "1101-0017-0136": {
+    "medida": "17 furos · 136 mm"
+   },
+   "1101-0019-0152": {
+    "medida": "19 furos · 152 mm"
+   },
+   "1101-0021-0168": {
+    "medida": "21 furos · 168 mm"
+   },
+   "1101-0023-0184": {
+    "medida": "23 furos · 184 mm"
+   },
+   "1101-0029-0232": {
+    "medida": "29 furos · 232 mm"
+   },
+   "1101-0035-0280": {
+    "medida": "35 furos · 280 mm"
+   },
+   "1101-0041-0328": {
+    "medida": "41 furos · 328 mm"
+   }
+  }
+ },
+ "gb-bml-a": {
+  "titulo": "goBILDA L-Beam (1 a 9 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1103-000[1-9]-"
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "1103-0001-0008": {
+    "medida": "1 furo · 8 mm"
+   },
+   "1103-0002-0016": {
+    "medida": "2 furos · 16 mm"
+   },
+   "1103-0003-0024": {
+    "medida": "3 furos · 24 mm"
+   },
+   "1103-0004-0032": {
+    "medida": "4 furos · 32 mm"
+   },
+   "1103-0005-0040": {
+    "medida": "5 furos · 40 mm"
+   },
+   "1103-0006-0048": {
+    "medida": "6 furos · 48 mm"
+   },
+   "1103-0007-0056": {
+    "medida": "7 furos · 56 mm"
+   },
+   "1103-0008-0064": {
+    "medida": "8 furos · 64 mm"
+   },
+   "1103-0009-0072": {
+    "medida": "9 furos · 72 mm"
+   }
+  }
+ },
+ "gb-bml-b": {
+  "titulo": "goBILDA L-Beam (10 a 41 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1103-00([1-4]\\d)-"
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "1103-0010-0080": {
+    "medida": "10 furos · 80 mm"
+   },
+   "1103-0011-0088": {
+    "medida": "11 furos · 88 mm"
+   },
+   "1103-0012-0096": {
+    "medida": "12 furos · 96 mm"
+   },
+   "1103-0013-0104": {
+    "medida": "13 furos · 104 mm"
+   },
+   "1103-0015-0120": {
+    "medida": "15 furos · 120 mm"
+   },
+   "1103-0017-0136": {
+    "medida": "17 furos · 136 mm"
+   },
+   "1103-0019-0152": {
+    "medida": "19 furos · 152 mm"
+   },
+   "1103-0021-0168": {
+    "medida": "21 furos · 168 mm"
+   },
+   "1103-0023-0184": {
+    "medida": "23 furos · 184 mm"
+   },
+   "1103-0029-0232": {
+    "medida": "29 furos · 232 mm"
+   },
+   "1103-0035-0280": {
+    "medida": "35 furos · 280 mm"
+   },
+   "1103-0041-0328": {
+    "medida": "41 furos · 328 mm"
+   }
+  }
+ },
+ "gb-bms-a": {
+  "titulo": "goBILDA Square Beam (2 a 9 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1106-000[1-9]-"
+  },
+  "linhas": {
+   "1106-0002-0016": {
+    "medida": "2 furos · 16 mm"
+   },
+   "1106-0003-0024": {
+    "medida": "3 furos · 24 mm"
+   },
+   "1106-0004-0032": {
+    "medida": "4 furos · 32 mm"
+   },
+   "1106-0005-0040": {
+    "medida": "5 furos · 40 mm"
+   },
+   "1106-0006-0048": {
+    "medida": "6 furos · 48 mm"
+   },
+   "1106-0007-0056": {
+    "medida": "7 furos · 56 mm"
+   },
+   "1106-0008-0064": {
+    "medida": "8 furos · 64 mm"
+   },
+   "1106-0009-0072": {
+    "medida": "9 furos · 72 mm"
+   }
+  }
+ },
+ "gb-bms-b": {
+  "titulo": "goBILDA Square Beam (10 a 41 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1106-00([1-4]\\d)-"
+  },
+  "linhas": {
+   "1106-0010-0080": {
+    "medida": "10 furos · 80 mm"
+   },
+   "1106-0011-0088": {
+    "medida": "11 furos · 88 mm"
+   },
+   "1106-0012-0096": {
+    "medida": "12 furos · 96 mm"
+   },
+   "1106-0013-0104": {
+    "medida": "13 furos · 104 mm"
+   },
+   "1106-0015-0120": {
+    "medida": "15 furos · 120 mm"
+   },
+   "1106-0017-0136": {
+    "medida": "17 furos · 136 mm"
+   },
+   "1106-0019-0152": {
+    "medida": "19 furos · 152 mm"
+   },
+   "1106-0021-0168": {
+    "medida": "21 furos · 168 mm"
+   },
+   "1106-0023-0184": {
+    "medida": "23 furos · 184 mm"
+   },
+   "1106-0029-0232": {
+    "medida": "29 furos · 232 mm"
+   },
+   "1106-0033-0264": {
+    "medida": "33 furos · 264 mm"
+   },
+   "1106-0035-0280": {
+    "medida": "35 furos · 280 mm"
+   },
+   "1106-0041-0328": {
+    "medida": "41 furos · 328 mm"
+   }
+  }
+ },
+ "gb-bmh-a": {
+  "titulo": "goBILDA Shaft Beam (2 a 9 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1119-000[1-9]-"
+  },
+  "linhas": {
+   "1119-0002-0016": {
+    "medida": "2 furos · 16 mm"
+   },
+   "1119-0003-0024": {
+    "medida": "3 furos · 24 mm"
+   },
+   "1119-0004-0032": {
+    "medida": "4 furos · 32 mm"
+   },
+   "1119-0005-0040": {
+    "medida": "5 furos · 40 mm"
+   },
+   "1119-0006-0048": {
+    "medida": "6 furos · 48 mm"
+   },
+   "1119-0007-0056": {
+    "medida": "7 furos · 56 mm"
+   },
+   "1119-0008-0064": {
+    "medida": "8 furos · 64 mm"
+   },
+   "1119-0009-0072": {
+    "medida": "9 furos · 72 mm"
+   }
+  }
+ },
+ "gb-bmh-b": {
+  "titulo": "goBILDA Shaft Beam (10 a 41 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1119-00([1-4]\\d)-"
+  },
+  "linhas": {
+   "1119-0010-0080": {
+    "medida": "10 furos · 80 mm"
+   },
+   "1119-0011-0088": {
+    "medida": "11 furos · 88 mm"
+   },
+   "1119-0012-0096": {
+    "medida": "12 furos · 96 mm"
+   },
+   "1119-0013-0104": {
+    "medida": "13 furos · 104 mm"
+   },
+   "1119-0015-0120": {
+    "medida": "15 furos · 120 mm"
+   },
+   "1119-0017-0136": {
+    "medida": "17 furos · 136 mm"
+   },
+   "1119-0019-0152": {
+    "medida": "19 furos · 152 mm"
+   },
+   "1119-0021-0168": {
+    "medida": "21 furos · 168 mm"
+   },
+   "1119-0023-0184": {
+    "medida": "23 furos · 184 mm"
+   },
+   "1119-0029-0232": {
+    "medida": "29 furos · 232 mm"
+   },
+   "1119-0035-0280": {
+    "medida": "35 furos · 280 mm"
+   },
+   "1119-0041-0328": {
+    "medida": "41 furos · 328 mm"
+   }
+  }
+ },
+ "gb-bmf-a": {
+  "titulo": "goBILDA Flat Beam (2 a 9 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1102-000[1-9]-"
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "1102-0002-0016": {
+    "medida": "2 furos · 16 mm"
+   },
+   "1102-0003-0024": {
+    "medida": "3 furos · 24 mm"
+   },
+   "1102-0004-0032": {
+    "medida": "4 furos · 32 mm"
+   },
+   "1102-0005-0040": {
+    "medida": "5 furos · 40 mm"
+   },
+   "1102-0006-0048": {
+    "medida": "6 furos · 48 mm"
+   },
+   "1102-0007-0056": {
+    "medida": "7 furos · 56 mm"
+   },
+   "1102-0008-0064": {
+    "medida": "8 furos · 64 mm"
+   },
+   "1102-0009-0072": {
+    "medida": "9 furos · 72 mm"
+   }
+  }
+ },
+ "gb-bmf-b": {
+  "titulo": "goBILDA Flat Beam (10 a 41 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1102-00([1-4]\\d)-"
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "1102-0010-0080": {
+    "medida": "10 furos · 80 mm"
+   },
+   "1102-0011-0088": {
+    "medida": "11 furos · 88 mm"
+   },
+   "1102-0012-0096": {
+    "medida": "12 furos · 96 mm"
+   },
+   "1102-0013-0104": {
+    "medida": "13 furos · 104 mm"
+   },
+   "1102-0015-0120": {
+    "medida": "15 furos · 120 mm"
+   },
+   "1102-0017-0136": {
+    "medida": "17 furos · 136 mm"
+   },
+   "1102-0019-0152": {
+    "medida": "19 furos · 152 mm"
+   },
+   "1102-0021-0168": {
+    "medida": "21 furos · 168 mm"
+   },
+   "1102-0023-0184": {
+    "medida": "23 furos · 184 mm"
+   },
+   "1102-0029-0232": {
+    "medida": "29 furos · 232 mm"
+   },
+   "1102-0035-0280": {
+    "medida": "35 furos · 280 mm"
+   },
+   "1102-0041-0328": {
+    "medida": "41 furos · 328 mm"
+   }
+  }
+ },
+ "gb-gotube-a": {
+  "titulo": "goBILDA goTUBE (comp. 43 a 216 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^4103-0032-(0043|0048|0072|0096|0120|0144|0168|0192|0216)"
+  },
+  "linhas": {
+   "4103-0032-0043": {
+    "medida": "43 mm"
+   },
+   "4103-0032-0048": {
+    "medida": "48 mm"
+   },
+   "4103-0032-0072": {
+    "medida": "72 mm"
+   },
+   "4103-0032-0096-updated": {
+    "medida": "96 mm"
+   },
+   "4103-0032-0120": {
+    "medida": "120 mm"
+   },
+   "4103-0032-0144": {
+    "medida": "144 mm"
+   },
+   "4103-0032-0168": {
+    "medida": "168 mm"
+   },
+   "4103-0032-0192": {
+    "medida": "192 mm"
+   },
+   "4103-0032-0216": {
+    "medida": "216 mm"
+   }
+  }
+ },
+ "gb-gotube-b": {
+  "titulo": "goBILDA goTUBE (comp. 240 a 384 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^4103-0032-(0240|0264|0288|0312|0336|0360|0384)"
+  },
+  "linhas": {
+   "4103-0032-0240": {
+    "medida": "240 mm"
+   },
+   "4103-0032-0264": {
+    "medida": "264 mm"
+   },
+   "4103-0032-0288": {
+    "medida": "288 mm"
+   },
+   "4103-0032-0312": {
+    "medida": "312 mm"
+   },
+   "4103-0032-0336": {
+    "medida": "336 mm"
+   },
+   "4103-0032-0360": {
+    "medida": "360 mm"
+   },
+   "4103-0032-0384": {
+    "medida": "384 mm"
+   }
+  }
+ },
+ "gb-gotube-c": {
+  "titulo": "goBILDA goTUBE (comp. 432 a 1200 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^4103-0032-(0432|0528|0624|0912|1200)"
+  },
+  "linhas": {
+   "4103-0032-0432": {
+    "medida": "432 mm"
+   },
+   "4103-0032-0528": {
+    "medida": "528 mm"
+   },
+   "4103-0032-0624": {
+    "medida": "624 mm"
+   },
+   "4103-0032-0912": {
+    "medida": "912 mm"
+   },
+   "4103-0032-1200": {
+    "medida": "1200 mm"
+   }
+  }
+ },
+ "gb-gorail-a": {
+  "titulo": "goBILDA goRAIL (comp. 43 a 168 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1109-0024-(0043|0048|0072|0096|0120|0144|0168)"
+  },
+  "linhas": {
+   "1109-0024-0043": {
+    "medida": "43 mm"
+   },
+   "1109-0024-0048": {
+    "medida": "48 mm"
+   },
+   "1109-0024-0072": {
+    "medida": "72 mm"
+   },
+   "1109-0024-0096": {
+    "medida": "96 mm"
+   },
+   "1109-0024-0120": {
+    "medida": "120 mm"
+   },
+   "1109-0024-0144": {
+    "medida": "144 mm"
+   },
+   "1109-0024-0168": {
+    "medida": "168 mm"
+   }
+  }
+ },
+ "gb-gorail-b": {
+  "titulo": "goBILDA goRAIL (comp. 192 a 336 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1109-0024-(0192|0216|0240|0264|0288|0336)"
+  },
+  "linhas": {
+   "1109-0024-0192": {
+    "medida": "192 mm"
+   },
+   "1109-0024-0216": {
+    "medida": "216 mm"
+   },
+   "1109-0024-0240": {
+    "medida": "240 mm"
+   },
+   "1109-0024-0264": {
+    "medida": "264 mm"
+   },
+   "1109-0024-0288": {
+    "medida": "288 mm"
+   },
+   "1109-0024-0336": {
+    "medida": "336 mm"
+   }
+  }
+ },
+ "gb-gorail-c": {
+  "titulo": "goBILDA goRAIL (comp. 384 a 1200 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1109-0024-(0384|0432|0528|0624|0912|1200)"
+  },
+  "linhas": {
+   "1109-0024-0384": {
+    "medida": "384 mm"
+   },
+   "1109-0024-0432": {
+    "medida": "432 mm"
+   },
+   "1109-0024-0528": {
+    "medida": "528 mm"
+   },
+   "1109-0024-0624": {
+    "medida": "624 mm"
+   },
+   "1109-0024-0912": {
+    "medida": "912 mm"
+   },
+   "1109-0024-1200": {
+    "medida": "1200 mm"
+   }
+  }
+ },
+ "gb-ogorail-a": {
+  "titulo": "goBILDA Open goRAIL (comp. 43 a 144 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1118-0024-(0043|0048|0072|0096|0120|0144)"
+  },
+  "linhas": {
+   "1118-0024-0043": {
+    "medida": "43 mm"
+   },
+   "1118-0024-0048": {
+    "medida": "48 mm"
+   },
+   "1118-0024-0072": {
+    "medida": "72 mm"
+   },
+   "1118-0024-0096": {
+    "medida": "96 mm"
+   },
+   "1118-0024-0120": {
+    "medida": "120 mm"
+   },
+   "1118-0024-0144": {
+    "medida": "144 mm"
+   }
+  }
+ },
+ "gb-ogorail-b": {
+  "titulo": "goBILDA Open goRAIL (comp. 192 a 384 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1118-0024-(0192|0240|0288|0336|0384)"
+  },
+  "linhas": {
+   "1118-0024-0192": {
+    "medida": "192 mm"
+   },
+   "1118-0024-0240": {
+    "medida": "240 mm"
+   },
+   "1118-0024-0288": {
+    "medida": "288 mm"
+   },
+   "1118-0024-0336": {
+    "medida": "336 mm"
+   },
+   "1118-0024-0384": {
+    "medida": "384 mm"
+   }
+  }
+ },
+ "gb-ogorail-c": {
+  "titulo": "goBILDA Open goRAIL (comp. 432 a 1200 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1118-0024-(0432|0528|0624|0912|1200)"
+  },
+  "linhas": {
+   "1118-0024-0432": {
+    "medida": "432 mm"
+   },
+   "1118-0024-0528": {
+    "medida": "528 mm"
+   },
+   "1118-0024-0624": {
+    "medida": "624 mm"
+   },
+   "1118-0024-0912": {
+    "medida": "912 mm"
+   },
+   "1118-0024-1200": {
+    "medida": "1200 mm"
+   }
+  }
+ },
+ "gb-cm1a": {
+  "titulo": "goBILDA Clamping Mount 1-Side, 1-Post",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1403-0024-0006|1403-0024-0008|1403-0024-0012|1403-0024-0015|1403-0024-0021)$"
+  },
+  "linhas": {
+   "1403-0024-0006": {
+    "eixo": "furo 6 mm"
+   },
+   "1403-0024-0008": {
+    "eixo": "furo 8 mm"
+   },
+   "1403-0024-0012": {
+    "eixo": "furo 12 mm"
+   },
+   "1403-0024-0015": {
+    "eixo": "furo 15 mm"
+   },
+   "1403-0024-0021": {
+    "eixo": "furo 21 mm"
+   }
+  }
+ },
+ "gb-cm1b": {
+  "titulo": "goBILDA Clamping Mount 1-Side, 2-Post",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1400-0032-0006|1400-0032-0008|1400-0032-0012|1400-0032-0014|1400-0032-0015|1400-0032-0021|1400-0032-0022|1400-0032-0025|1400-0032-0032|1400-0032-0036|1400-0032-0037)$"
+  },
+  "linhas": {
+   "1400-0032-0006": {
+    "eixo": "furo 6 mm"
+   },
+   "1400-0032-0008": {
+    "eixo": "furo 8 mm"
+   },
+   "1400-0032-0012": {
+    "eixo": "furo 12 mm"
+   },
+   "1400-0032-0014": {
+    "eixo": "furo 14 mm"
+   },
+   "1400-0032-0015": {
+    "eixo": "furo 15 mm"
+   },
+   "1400-0032-0021": {
+    "eixo": "furo 21 mm"
+   },
+   "1400-0032-0022": {
+    "eixo": "furo 22 mm"
+   },
+   "1400-0032-0025": {
+    "eixo": "furo 25 mm"
+   },
+   "1400-0032-0032": {
+    "eixo": "furo 32 mm"
+   },
+   "1400-0032-0036": {
+    "eixo": "furo 36 mm"
+   },
+   "1400-0032-0037": {
+    "eixo": "furo 37 mm"
+   }
+  }
+ },
+ "gb-cm2a": {
+  "titulo": "goBILDA Clamping Mount 2-Side, 1-Post",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1402-0043-0006|1402-0043-0008|1402-0043-0012|1402-0043-0014)$"
+  },
+  "comum": {
+   "medida": "largura 43 mm"
+  },
+  "linhas": {
+   "1402-0043-0006": {
+    "eixo": "furo 6 mm"
+   },
+   "1402-0043-0008": {
+    "eixo": "furo 8 mm"
+   },
+   "1402-0043-0012": {
+    "eixo": "furo 12 mm"
+   },
+   "1402-0043-0014": {
+    "eixo": "furo 14 mm"
+   }
+  }
+ },
+ "gb-cm2b": {
+  "titulo": "goBILDA Clamping Mount 2-Side, 2-Post",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1401-0043-0022|1401-0043-0032|1401-0043-0036)$"
+  },
+  "comum": {
+   "medida": "largura 43 mm"
+  },
+  "linhas": {
+   "1401-0043-0022": {
+    "eixo": "furo 22 mm"
+   },
+   "1401-0043-0032": {
+    "eixo": "furo 32 mm"
+   },
+   "1401-0043-0036": {
+    "eixo": "furo 36 mm"
+   }
+  }
+ },
+ "gb-pp43": {
+  "titulo": "goBILDA Pattern Plate, largura 43 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1123-0043-0048|1123-0043-0072|1123-0043-0096|1123-0043-0144|1123-0043-0192|1123-0043-0240)$"
+  },
+  "linhas": {
+   "1123-0043-0048": {
+    "medida": "1 × 1 furos · 43 × 48 mm"
+   },
+   "1123-0043-0072": {
+    "medida": "1 × 2 furos · 43 × 72 mm"
+   },
+   "1123-0043-0096": {
+    "medida": "1 × 3 furos · 43 × 96 mm"
+   },
+   "1123-0043-0144": {
+    "medida": "1 × 5 furos · 43 × 144 mm"
+   },
+   "1123-0043-0192": {
+    "medida": "1 × 7 furos · 43 × 192 mm"
+   },
+   "1123-0043-0240": {
+    "medida": "1 × 9 furos · 43 × 240 mm"
+   }
+  }
+ },
+ "gb-pp48": {
+  "titulo": "goBILDA Pattern Plate, largura 48 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1123-0048-0048|1123-0048-0072|1123-0048-0096|1123-0048-0144|1123-0048-0192|1123-0048-0240|1123-0048-0384)$"
+  },
+  "linhas": {
+   "1123-0048-0048": {
+    "medida": "1 × 1 furos · 48 × 48 mm"
+   },
+   "1123-0048-0072": {
+    "medida": "1 × 2 furos · 48 × 72 mm"
+   },
+   "1123-0048-0096": {
+    "medida": "1 × 3 furos · 48 × 96 mm"
+   },
+   "1123-0048-0144": {
+    "medida": "1 × 5 furos · 48 × 144 mm"
+   },
+   "1123-0048-0192": {
+    "medida": "1 × 7 furos · 48 × 192 mm"
+   },
+   "1123-0048-0240": {
+    "medida": "1 × 9 furos · 48 × 240 mm"
+   },
+   "1123-0048-0384": {
+    "medida": "1 × 15 furos · 48 × 384 mm"
+   }
+  }
+ },
+ "gb-pp96": {
+  "titulo": "goBILDA Pattern Plate, largura 96 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1123-0096-0096|1123-0096-0192|1123-0096-0240|1123-0096-0432)$"
+  },
+  "linhas": {
+   "1123-0096-0096": {
+    "medida": "3 × 3 furos · 96 × 96 mm"
+   },
+   "1123-0096-0192": {
+    "medida": "3 × 7 furos · 96 × 192 mm"
+   },
+   "1123-0096-0240": {
+    "medida": "3 × 9 furos · 96 × 240 mm"
+   },
+   "1123-0096-0432": {
+    "medida": "3 × 17 furos · 96 × 432 mm"
+   }
+  }
+ },
+ "gb-ppr": {
+  "titulo": "goBILDA Round-End Pattern Plate",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1105-0002-0056|1105-0003-0080|1105-0004-0104|1105-0005-0128|1105-0006-0152|1105-0007-0176)$"
+  },
+  "linhas": {
+   "1105-0002-0056": {
+    "medida": "2 furos · 56 mm"
+   },
+   "1105-0003-0080": {
+    "medida": "3 furos · 80 mm"
+   },
+   "1105-0004-0104": {
+    "medida": "4 furos · 104 mm"
+   },
+   "1105-0005-0128": {
+    "medida": "5 furos · 128 mm"
+   },
+   "1105-0006-0152": {
+    "medida": "6 furos · 152 mm"
+   },
+   "1105-0007-0176": {
+    "medida": "7 furos · 176 mm"
+   }
+  }
+ },
+ "gb-pps": {
+  "titulo": "goBILDA Servo Pattern Plate",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1800-0040-0001|1800-0040-0002)$"
+  },
+  "nomes": {
+   "outros": "Para"
+  },
+  "linhas": {
+   "1800-0040-0001": {
+    "outros": "servos padrão"
+   },
+   "1800-0040-0002": {
+    "outros": "servos grandes"
+   }
+  }
+ },
+ "gb-gp1": {
+  "titulo": "goBILDA Grid Plate",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1116-0024-0040|1116-0040-0040|1116-0040-0056|1116-0040-0072|1116-0040-0088|1116-0040-0136|1116-0056-0056|1116-0056-0088|1116-0088-0232|1116-0136-0232|1116-0232-0424)$"
+  },
+  "linhas": {
+   "1116-0024-0040": {
+    "medida": "3 × 5 furos · 24 × 40 mm"
+   },
+   "1116-0040-0040": {
+    "medida": "5 × 5 furos · 40 × 40 mm"
+   },
+   "1116-0040-0056": {
+    "medida": "5 × 7 furos · 40 × 56 mm"
+   },
+   "1116-0040-0072": {
+    "medida": "5 × 9 furos · 40 × 72 mm"
+   },
+   "1116-0040-0088": {
+    "medida": "5 × 11 furos · 40 × 88 mm"
+   },
+   "1116-0040-0136": {
+    "medida": "5 × 17 furos · 40 × 136 mm"
+   },
+   "1116-0056-0056": {
+    "medida": "7 × 7 furos · 56 × 56 mm"
+   },
+   "1116-0056-0088": {
+    "medida": "7 × 11 furos · 56 × 88 mm"
+   },
+   "1116-0088-0232": {
+    "medida": "11 × 29 furos · 88 × 232 mm"
+   },
+   "1116-0136-0232": {
+    "medida": "17 × 29 furos · 136 × 232 mm"
+   },
+   "1116-0232-0424": {
+    "medida": "29 × 53 furos · 232 × 424 mm"
+   }
+  }
+ },
+ "gb-gp2": {
+  "titulo": "goBILDA Grid Plate de policarbonato transparente",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1117-0040-0352|1117-0088-0352|1117-0216-0352)$"
+  },
+  "comum": {
+   "material": "policarbonato transparente",
+   "outros": "espessura 1,5 mm"
+  },
+  "linhas": {
+   "1117-0040-0352": {
+    "medida": "5 × 44 furos · 40 × 352 mm"
+   },
+   "1117-0088-0352": {
+    "medida": "11 × 44 furos · 88 × 352 mm"
+   },
+   "1117-0216-0352": {
+    "medida": "27 × 44 furos · 216 × 352 mm"
+   }
+  }
+ },
+ "gb-gp3": {
+  "titulo": "goBILDA Grid Plate de policarbonato preto translúcido",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1127-0040-0352|1127-0088-0352|1127-0216-0352)$"
+  },
+  "comum": {
+   "material": "policarbonato preto translúcido",
+   "outros": "espessura 1,5 mm"
+  },
+  "linhas": {
+   "1127-0040-0352": {
+    "medida": "5 × 44 furos · 40 × 352 mm"
+   },
+   "1127-0088-0352": {
+    "medida": "11 × 44 furos · 88 × 352 mm"
+   },
+   "1127-0216-0352": {
+    "medida": "27 × 44 furos · 216 × 352 mm"
+   }
+  }
+ },
+ "gb-gp4": {
+  "titulo": "goBILDA Grid Plate de aço",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1139-0024-0056|1139-0040-0056)$"
+  },
+  "comum": {
+   "material": "aço",
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "1139-0024-0056": {
+    "medida": "3 × 7 furos · 24 × 56 mm"
+   },
+   "1139-0040-0056": {
+    "medida": "5 × 7 furos · 40 × 56 mm"
+   }
+  }
+ },
+ "gb-tsca": {
+  "titulo": "goBILDA Parafuso M4 cabeça cilíndrica (socket) zincado (comp. 5 a 12 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2800-0004-0005|2800-0004-0006|2800-0004-0007|2800-0004-0008|2800-0004-0009|2800-0004-0010|2800-0004-0011|2800-0004-0012)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2800-0004-0005": {
+    "medida": "5 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0006": {
+    "medida": "6 mm"
+   },
+   "2800-0004-0007": {
+    "medida": "7 mm"
+   },
+   "2800-0004-0008": {
+    "medida": "8 mm"
+   },
+   "2800-0004-0009": {
+    "medida": "9 mm"
+   },
+   "2800-0004-0010": {
+    "medida": "10 mm"
+   },
+   "2800-0004-0011": {
+    "medida": "11 mm"
+   },
+   "2800-0004-0012": {
+    "medida": "12 mm"
+   }
+  }
+ },
+ "gb-tscb": {
+  "titulo": "goBILDA Parafuso M4 cabeça cilíndrica (socket) zincado (comp. 14 a 25 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2800-0004-0014|2800-0004-0016|2800-0004-0018|2800-0004-0020|2800-0004-0022|2800-0004-0025)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2800-0004-0014": {
+    "medida": "14 mm"
+   },
+   "2800-0004-0016": {
+    "medida": "16 mm",
+    "pacote": "250 un."
+   },
+   "2800-0004-0018": {
+    "medida": "18 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0020": {
+    "medida": "20 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0022": {
+    "medida": "22 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0025": {
+    "medida": "25 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-tscc": {
+  "titulo": "goBILDA Parafuso M4 cabeça cilíndrica (socket) zincado (comp. 30 a 75 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2800-0004-0030|2800-0004-0035|2800-0004-0040|2800-0004-0045|2800-0004-0050|2800-0004-0055|2800-0004-0060|2800-0004-0075)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2800-0004-0030": {
+    "medida": "30 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0035": {
+    "medida": "35 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0040": {
+    "medida": "40 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0045": {
+    "medida": "45 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0050": {
+    "medida": "50 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0055": {
+    "medida": "55 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0060": {
+    "medida": "60 mm",
+    "pacote": "25 un."
+   },
+   "2800-0004-0075": {
+    "medida": "75 mm",
+    "pacote": "10 un."
+   }
+  }
+ },
+ "gb-lpca": {
+  "titulo": "goBILDA Parafuso M4 socket baixo (low profile) zincado (comp. 5 a 16 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2804-0004-0005|2804-0004-0006|2804-0004-0008|2804-0004-0010|2804-0004-0012|2804-0004-0014|2804-0004-0016)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2804-0004-0005": {
+    "medida": "5 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0006": {
+    "medida": "6 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0008": {
+    "medida": "8 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0010": {
+    "medida": "10 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0012": {
+    "medida": "12 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0014": {
+    "medida": "14 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0016": {
+    "medida": "16 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-lpcb": {
+  "titulo": "goBILDA Parafuso M4 socket baixo (low profile) zincado (comp. 18 a 30 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2804-0004-0018|2804-0004-0020|2804-0004-0022|2804-0004-0025|2804-0004-0030)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2804-0004-0018": {
+    "medida": "18 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0020": {
+    "medida": "20 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0022": {
+    "medida": "22 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0025": {
+    "medida": "25 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0030": {
+    "medida": "30 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-lpcc": {
+  "titulo": "goBILDA Parafuso M4 socket baixo (low profile) zincado (comp. 35 a 60 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2804-0004-0035|2804-0004-0040|2804-0004-0045|2804-0004-0050|2804-0004-0055|2804-0004-0060)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2804-0004-0035": {
+    "medida": "35 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0040": {
+    "medida": "40 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0045": {
+    "medida": "45 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0050": {
+    "medida": "50 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0055": {
+    "medida": "55 mm",
+    "pacote": "25 un."
+   },
+   "2804-0004-0060": {
+    "medida": "60 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-bhca": {
+  "titulo": "goBILDA Parafuso M4 cabeça abaulada (button) zincado (comp. 5 a 16 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2802-0004-0005|2802-0004-0006|2802-0004-0008|2802-0004-0010|2802-0004-0012|2802-0004-0014|2802-0004-0016)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2802-0004-0005": {
+    "medida": "5 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0006": {
+    "medida": "6 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0008": {
+    "medida": "8 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0010": {
+    "medida": "10 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0012": {
+    "medida": "12 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0014": {
+    "medida": "14 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0016": {
+    "medida": "16 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-bhcb": {
+  "titulo": "goBILDA Parafuso M4 cabeça abaulada (button) zincado (comp. 18 a 30 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2802-0004-0018|2802-0004-0020|2802-0004-0022|2802-0004-0025|2802-0004-0030)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2802-0004-0018": {
+    "medida": "18 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0020": {
+    "medida": "20 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0022": {
+    "medida": "22 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0025": {
+    "medida": "25 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0030": {
+    "medida": "30 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-bhcc": {
+  "titulo": "goBILDA Parafuso M4 cabeça abaulada (button) zincado (comp. 35 a 60 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2802-0004-0035|2802-0004-0040|2802-0004-0045|2802-0004-0050|2802-0004-0055|2802-0004-0060)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2802-0004-0035": {
+    "medida": "35 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0040": {
+    "medida": "40 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0045": {
+    "medida": "45 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0050": {
+    "medida": "50 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0055": {
+    "medida": "55 mm",
+    "pacote": "25 un."
+   },
+   "2802-0004-0060": {
+    "medida": "60 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-hxh": {
+  "titulo": "goBILDA Parafuso M4 cabeça sextavada zincado",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2813-0004-0008|2813-0004-0010|2813-0004-0012|2813-0004-0016)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
+   "2813-0004-0008": {
+    "medida": "8 mm",
+    "pacote": "25 un."
+   },
+   "2813-0004-0010": {
+    "medida": "10 mm",
+    "pacote": "25 un."
+   },
+   "2813-0004-0012": {
+    "medida": "12 mm",
+    "pacote": "25 un."
+   },
+   "2813-0004-0016": {
+    "medida": "16 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-tfs": {
+  "titulo": "goBILDA Parafuso M4 autoatarraxante (thread-forming) zincado",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2815-0004-0006|2815-0004-0008|2815-0004-0010|2815-0004-0012|2815-0004-0016)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M4"
+  },
+  "linhas": {
+   "2815-0004-0006": {
+    "medida": "6 mm",
+    "pacote": "25 un."
+   },
+   "2815-0004-0008": {
+    "medida": "8 mm",
+    "pacote": "25 un."
+   },
+   "2815-0004-0010": {
+    "medida": "10 mm",
+    "pacote": "25 un."
+   },
+   "2815-0004-0012": {
+    "medida": "12 mm",
+    "pacote": "25 un."
+   },
+   "2815-0004-0016": {
+    "medida": "16 mm",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "gb-m3s": {
+  "titulo": "goBILDA Parafuso M3 cabeça cilíndrica (socket) zincado",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2800-0003-0006|2800-0003-0008|2800-0003-0010|2800-0003-0012)$"
+  },
+  "comum": {
+   "material": "aço zincado",
+   "eixo": "rosca M3 × 0,5 mm"
+  },
+  "linhas": {
+   "2800-0003-0006": {
+    "medida": "6 mm",
+    "pacote": "6 un."
+   },
+   "2800-0003-0008": {
+    "medida": "8 mm",
+    "pacote": "6 un."
+   },
+   "2800-0003-0010": {
+    "medida": "10 mm",
+    "pacote": "6 un."
+   },
+   "2800-0003-0012": {
+    "medida": "12 mm",
+    "pacote": "6 un."
+   }
+  }
+ },
+ "gb-acga": {
+  "titulo": "goBILDA Engrenagem de acetal com hub, MOD 0,8 (45 a 58 dentes)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2312-0414-0045|2312-0414-0046|2312-0414-0048|2312-0414-0050|2312-0414-0052|2312-0414-0054|2312-0414-0056|2312-0414-0058)$"
+  },
+  "comum": {
+   "material": "acetal",
+   "outros": "MOD 0,8 · 4 mm de espessura"
+  },
+  "linhas": {
+   "2312-0414-0045": {
+    "medida": "45T"
+   },
+   "2312-0414-0046": {
+    "medida": "46T"
+   },
+   "2312-0414-0048": {
+    "medida": "48T"
+   },
+   "2312-0414-0050": {
+    "medida": "50T"
+   },
+   "2312-0414-0052": {
+    "medida": "52T"
+   },
+   "2312-0414-0054": {
+    "medida": "54T"
+   },
+   "2312-0414-0056": {
+    "medida": "56T"
+   },
+   "2312-0414-0058": {
+    "medida": "58T"
+   }
+  }
+ },
+ "gb-acgb": {
+  "titulo": "goBILDA Engrenagem de acetal com hub, MOD 0,8 (60 a 74 dentes)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2312-0414-0060|2312-0414-0062|2312-0414-0064|2312-0414-0066|2312-0414-0068|2312-0414-0070|2312-0414-0072|2312-0414-0074)$"
+  },
+  "comum": {
+   "material": "acetal",
+   "outros": "MOD 0,8 · 4 mm de espessura"
+  },
+  "linhas": {
+   "2312-0414-0060": {
+    "medida": "60T"
+   },
+   "2312-0414-0062": {
+    "medida": "62T"
+   },
+   "2312-0414-0064": {
+    "medida": "64T"
+   },
+   "2312-0414-0066": {
+    "medida": "66T"
+   },
+   "2312-0414-0068": {
+    "medida": "68T"
+   },
+   "2312-0414-0070": {
+    "medida": "70T"
+   },
+   "2312-0414-0072": {
+    "medida": "72T"
+   },
+   "2312-0414-0074": {
+    "medida": "74T"
+   }
+  }
+ },
+ "gb-acgc": {
+  "titulo": "goBILDA Engrenagem de acetal com hub, MOD 0,8 (80 a 100 dentes)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2312-0414-0080|2312-0414-0090|2312-0414-0096|2312-0414-0100)$"
+  },
+  "comum": {
+   "material": "acetal",
+   "outros": "MOD 0,8 · 4 mm de espessura"
+  },
+  "linhas": {
+   "2312-0414-0080": {
+    "medida": "80T"
+   },
+   "2312-0414-0090": {
+    "medida": "90T"
+   },
+   "2312-0414-0096": {
+    "medida": "96T"
+   },
+   "2312-0414-0100": {
+    "medida": "100T"
+   }
+  }
+ },
+ "gb-alg14": {
+  "titulo": "goBILDA Engrenagem de alumínio com hub, MOD 0,8, furo 14 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2302-0014-0048|2302-0014-0060|2302-0014-0080|2302-0014-0090|2302-0014-0096|2302-0014-0100|2302-0014-0105|2302-0014-0108)$"
+  },
+  "comum": {
+   "material": "alumínio",
+   "eixo": "furo 14 mm",
+   "outros": "MOD 0,8"
+  },
+  "linhas": {
+   "2302-0014-0048": {
+    "medida": "48T"
+   },
+   "2302-0014-0060": {
+    "medida": "60T"
+   },
+   "2302-0014-0080": {
+    "medida": "80T"
+   },
+   "2302-0014-0090": {
+    "medida": "90T"
+   },
+   "2302-0014-0096": {
+    "medida": "96T"
+   },
+   "2302-0014-0100": {
+    "medida": "100T"
+   },
+   "2302-0014-0105": {
+    "medida": "105T"
+   },
+   "2302-0014-0108": {
+    "medida": "108T"
+   }
+  }
+ },
+ "gb-alg32": {
+  "titulo": "goBILDA Engrenagem de alumínio com hub, MOD 0,8, furo 32 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(2302-0032-0080|2302-0032-0090|2302-0032-0096|2302-0032-0100|2302-0032-0105|2302-0032-0108)$"
+  },
+  "comum": {
+   "material": "alumínio",
+   "eixo": "furo 32 mm",
+   "outros": "MOD 0,8"
+  },
+  "linhas": {
+   "2302-0032-0080": {
+    "medida": "80T"
+   },
+   "2302-0032-0090": {
+    "medida": "90T"
+   },
+   "2302-0032-0096": {
+    "medida": "96T"
+   },
+   "2302-0032-0100": {
+    "medida": "100T"
+   },
+   "2302-0032-0105": {
+    "medida": "105T"
+   },
+   "2302-0032-0108": {
+    "medida": "108T"
+   }
+  }
+ },
+ "gb-hh1310": {
+  "titulo": "goBILDA Hyper Hub, série 1310 (25 g)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1310-0016-0008|1310-0016-0012|1310-0016-0250|1310-0016-0375|1310-0016-0500|1310-0016-1006|1310-0016-1250|1310-0016-2005|1310-0016-2375|1310-0016-2500|1310-0016-4008|1310-0016-4012|1310-0016-5008)$"
+  },
+  "linhas": {
+   "1310-0016-0008": {
+    "eixo": "8 mm"
+   },
+   "1310-0016-0012": {
+    "eixo": "12 mm"
+   },
+   "1310-0016-0250": {
+    "eixo": "1/4 in"
+   },
+   "1310-0016-0375": {
+    "eixo": "3/8 in"
+   },
+   "1310-0016-0500": {
+    "eixo": "1/2 in"
+   },
+   "1310-0016-1006": {
+    "eixo": "D 6 mm"
+   },
+   "1310-0016-1250": {
+    "eixo": "D 1/4 in"
+   },
+   "1310-0016-2005": {
+    "eixo": "hex 5 mm"
+   },
+   "1310-0016-2375": {
+    "eixo": "hex 3/8 in"
+   },
+   "1310-0016-2500": {
+    "eixo": "hex 1/2 in"
+   },
+   "1310-0016-4008": {
+    "eixo": "REX 8 mm"
+   },
+   "1310-0016-4012": {
+    "eixo": "REX 12 mm"
+   },
+   "1310-0016-5008": {
+    "eixo": "fuso de 8 mm, 4 entradas"
+   }
+  }
+ },
+ "gb-hh1313": {
+  "titulo": "goBILDA Hyper Hub reforçado, série 1313 (mais longo, 4 furos extras no padrão 32 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1313-1632-4008|1313-1632-4012)$"
+  },
+  "linhas": {
+   "1313-1632-4008": {
+    "eixo": "REX 8 mm"
+   },
+   "1313-1632-4012": {
+    "eixo": "REX 12 mm"
+   }
+  }
+ },
+ "gb-polia5htd": {
+  "titulo": "goBILDA polia dentada 5 mm HTD, furo REX 8 mm (parafuso de fixação)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(3414|3417)-(4008-00(16|24)|1006-0016)$"
+  },
+  "linhas": {
+   "3414-1006-0016": {
+    "medida": "16 dentes",
+    "eixo": "furo D 6 mm",
+    "lado": "série 3414 (descontinuada)",
+    "material": "alumínio anodizado"
+   },
+   "3417-1006-0016": {
+    "medida": "16 dentes",
+    "eixo": "furo D 6 mm",
+    "lado": "série 3417 (atual)",
+    "material": "alumínio anodizado"
+   },
+   "3414-4008-0016": {
+    "eixo": "furo REX 8 mm",
+    "medida": "16 dentes",
+    "lado": "série 3414 (descontinuada, sem furos no padrão 16 mm)",
+    "material": "alumínio anodizado"
+   },
+   "3414-4008-0024": {
+    "eixo": "furo REX 8 mm",
+    "medida": "24 dentes",
+    "lado": "série 3414 (descontinuada, sem furos no padrão 16 mm)",
+    "material": "alumínio anodizado"
+   },
+   "3417-4008-0016": {
+    "eixo": "furo REX 8 mm",
+    "medida": "16 dentes",
+    "lado": "série 3417 (atual, com 4 furos no padrão 16 mm)",
+    "material": "alumínio anodizado"
+   },
+   "3417-4008-0024": {
+    "eixo": "furo REX 8 mm",
+    "medida": "24 dentes",
+    "lado": "série 3417 (atual, com 4 furos no padrão 16 mm)",
+    "material": "alumínio anodizado"
+   }
+  }
+ },
+ "gb-rolfl614": {
+  "titulo": "goBILDA rolamento com flange, Ø externo 14 mm (pacote com 2)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1601-0014-(0004|0005|0006|0008)|1611-0514-(0006|0008|4008))$"
+  },
+  "linhas": {
+   "1601-0014-0004": {
+    "eixo": "furo 4 mm",
+    "medida": "espessura 5 mm"
+   },
+   "1601-0014-0005": {
+    "eixo": "furo 5 mm",
+    "medida": "espessura 5 mm"
+   },
+   "1601-0014-0006": {
+    "eixo": "furo 6 mm",
+    "medida": "espessura 5 mm",
+    "material": "aço inoxidável",
+    "lado": "série 1601 (descontinuada)"
+   },
+   "1601-0014-0008": {
+    "eixo": "furo 8 mm",
+    "medida": "espessura 4 mm",
+    "lado": "série 1601 (descontinuada)"
+   },
+   "1611-0514-0006": {
+    "eixo": "furo 6 mm",
+    "medida": "espessura 5 mm",
+    "lado": "série 1611 (atual)"
+   },
+   "1611-0514-0008": {
+    "eixo": "furo 8 mm",
+    "medida": "espessura 5 mm",
+    "lado": "série 1611 (atual)"
+   },
+   "1611-0514-4008": {
+    "eixo": "furo REX 8 mm",
+    "medida": "espessura 5 mm",
+    "lado": "série 1611 (atual)"
+   }
+  },
+  "comum": {
+   "material": "aço de alto carbono",
+   "pacote": "2 un."
+  }
+ },
+ "gb-hcoup": {
+  "titulo": "goBILDA Hyper Coupler (acoplador entre dois eixos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(4006|4007)-"
+  },
+  "linhas": {
+   "4006-1006-2005": {
+    "eixo": "D 6 mm → hex 5 mm",
+    "lado": "série 4006 (descontinuada, 26 g)"
+   },
+   "4007-1006-2005": {
+    "eixo": "D 6 mm → hex 5 mm",
+    "lado": "série 4007 (atual, 16 g)"
+   },
+   "4006-0008-1006": {
+    "eixo": "redondo 8 mm → D 6 mm",
+    "lado": "série 4006 (36 g)"
+   },
+   "4007-2005-4008": {
+    "eixo": "hex 5 mm → REX 8 mm",
+    "lado": "série 4007"
+   },
+   "4007-2500-4008": {
+    "eixo": "hex 1/2 in → REX 8 mm",
+    "lado": "série 4007"
+   },
+   "4007-4012-4012": {
+    "eixo": "REX 12 mm → REX 12 mm",
+    "lado": "série 4007"
+   },
+   "4007-0006-0006": {
+    "eixo": "redondo 6 mm → redondo 6 mm",
+    "lado": "série 4007"
+   },
+   "4007-0008-4008": {
+    "eixo": "redondo 8 mm → REX 8 mm",
+    "lado": "série 4007"
+   },
+   "4007-1006-1006": {
+    "eixo": "D 6 mm → D 6 mm",
+    "lado": "série 4007"
+   },
+   "4007-1006-4008": {
+    "eixo": "D 6 mm → REX 8 mm",
+    "lado": "série 4007"
+   },
+   "4007-4008-4008": {
+    "eixo": "REX 8 mm → REX 8 mm",
+    "lado": "série 4007"
+   },
+   "4007-4008-4012": {
+    "eixo": "REX 8 mm → REX 12 mm",
+    "lado": "série 4007"
+   }
+  }
+ },
+ "gb-rex12eclip-a": {
+  "titulo": "REX Shaft Ø 12 mm com E-Clip (comp. 32 a 120 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2109-4012-(0320|0400|0480|0560|0640|0720|0800|0880|0960|1040|1120|1200)$",
+   "tomar": true
+  },
+  "linhas": {
+   "2109-4012-0320": {
+    "medida": "Ø 12 × 32 mm"
+   },
+   "2109-4012-0400": {
+    "medida": "Ø 12 × 40 mm"
+   },
+   "2109-4012-0480": {
+    "medida": "Ø 12 × 48 mm"
+   },
+   "2109-4012-0560": {
+    "medida": "Ø 12 × 56 mm"
+   },
+   "2109-4012-0640": {
+    "medida": "Ø 12 × 64 mm"
+   },
+   "2109-4012-0720": {
+    "medida": "Ø 12 × 72 mm"
+   },
+   "2109-4012-0800": {
+    "medida": "Ø 12 × 80 mm"
+   },
+   "2109-4012-0880": {
+    "medida": "Ø 12 × 88 mm"
+   },
+   "2109-4012-0960": {
+    "medida": "Ø 12 × 96 mm"
+   },
+   "2109-4012-1040": {
+    "medida": "Ø 12 × 104 mm"
+   },
+   "2109-4012-1120": {
+    "medida": "Ø 12 × 112 mm"
+   },
+   "2109-4012-1200": {
+    "medida": "Ø 12 × 120 mm"
+   }
+  }
+ },
+ "am-gz": {
+  "titulo": "AndyMark Engrenagem 20 DP (375 FW), maciça",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-3487|am-3535|am-3645|am-3646|am-4212|am-4213|am-4214|am-4711|am-4712|am-4714)$"
+  },
+  "comum": {
+   "outros": "20 DP · FW 375 · maciça (sem alívio)"
+  },
+  "linhas": {
+   "am-3487": {
+    "medida": "40T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3535": {
+    "medida": "25T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3645": {
+    "medida": "19T",
+    "eixo": "hex 3/8 in"
+   },
+   "am-3646": {
+    "medida": "21T",
+    "eixo": "hex 3/8 in"
+   },
+   "am-4212": {
+    "medida": "18T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4213": {
+    "medida": "20T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4214": {
+    "medida": "24T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4711": {
+    "medida": "43T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4712": {
+    "medida": "45T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4714": {
+    "medida": "48T",
+    "eixo": "hex 1/2 in"
    }
   }
  }

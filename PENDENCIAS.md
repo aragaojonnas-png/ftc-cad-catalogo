@@ -53,16 +53,27 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 
 ### Achados nas famílias montadas à mão (peças fora de família) — Claude
 - Standoff com ombro M4 (1503-xxxx): nomes trazem dois números para OD e para comprimento ("6-8mm OD, 10-8mm Length"); o significado de cada número não foi confirmado, então o cartão mostra os números como estão no nome.
-- Espaçadores (séries 1502/1506/1512/1514/1521/1522): significado de cada série não confirmado; fica como campo "Série".
+- Espaçadores: resolvido pelas páginas da goBILDA. 1512/1514 = alumínio anodizado (descontinuados); 1521/1522 = aço zincado (atuais). Séries 1502/1506 não conferidas uma a uma.
 - Yellow Jacket 5202-0002-00xx (7,2 MB) e 5202-2402-00xx (11,9 MB) podem ser o mesmo produto em duas páginas; conferir.
 - Standoff inox 1523-0008-0430 entrou na família dos standoffs M4; o nome não diz o tamanho do pacote (os outros são 4 un.).
 - goBILDA: muitos arquivos mostram 0,0 MB (tamanho zero no manifesto).
-- Famílias grandes foram quebradas em cartões de 5 a 12 variações (espaçadores por furo×Ø ext. e faixa de comprimento; eixos REX E-clip por Ø e comprimento; Yellow Jacket por série; standoffs por faixa de comprimento; corrente em anéis e elos; tubos por diâmetro; canais por nº de furos). Ficaram avulsos: standoff inox 1523-0008-0430, corrente de 1 m 3308-0008-1000, espaçador 1502-0005-0100, tubo p/ porca quadrada 4101-1014-0300 e os dois eixos REX inox 12 mm sem E-clip (2109-4012-0880 e -1200).
+- Famílias grandes foram quebradas em cartões de 5 a 12 variações (espaçadores por furo×Ø ext. e faixa de comprimento; eixos REX E-clip por Ø e comprimento; Yellow Jacket por série; standoffs por faixa de comprimento; corrente em anéis e elos; tubos por diâmetro; canais por nº de furos). Ficaram avulsos: standoff inox 1523-0008-0430, corrente de 1 m 3308-0008-1000, espaçador 1502-0005-0100 e tubo p/ porca quadrada 4101-1014-0300. (2109-4012-0880 e -1200 entraram na família do eixo REX 12 mm com E-clip: a página confirma o E-clip, só o nome da loja não diz.)
 - Famílias automáticas divididas por tipo (aparência diferente): ION #35 (com hub x usinada), ION #25 (com hub x usinada x placa MAXSpline), Stealth Wheel x Sushi Roller, NeveRest Hex por comprimento de eixo. Os cartões novos ainda usam a foto única da página original, que mostra os tipos juntos; foto própria por tipo fica pendente. Ficaram grandes de propósito (só mudam o número): 20DP 1/2" Hex (28), 20DP MAXSpline (21), parafuso #10-32 (17), U-Channel Bundle (18, itens do kit).
 
 ### Achados nas famílias de peças avulsas WCP e AndyMark — Claude
 - AndyMark "375 FW" (engrenagens 20 DP): o cartão mostra "FW 375" como está no nome da loja; a busca sugere largura de face de 0,375 in, mas não confirmei para cada código.
-- am-4393 e am-4711 têm o mesmo nome ("43T 20DP 500hex 375 FW"); conferir se são a mesma peça.
-- Cubos AndyMark: "bearing" e "blank" ficaram como estão no nome (significado não confirmado). am-4124 tem 2 PDFs; não conferi se são dele.
+- am-4393 e am-4711 (mesmo nome): são peças diferentes. Pelos PDFs/stemOS, am-4393 é com alívio de peso (95,2 g) e am-4711 é maciça (167,8 g); a família das engrenagens 375 FW foi separada em "com alívio de peso" e "maciça" (19 códigos). Erro da stemOS: am-3646 aparece como 24T, mas o PDF diz 21T (o catálogo usa 21T).
+- Cubos AndyMark: "bearing" = furo para rolamento; "blank" = sem furo (rótulos corrigidos). am-4124 tem 2 PDFs; não conferi se são dele. Inserto "Kraken Spline" = SplineXS Kraken (rótulo corrigido).
 - Engrenagens com chaveta de 8 mm: "500FW", "14.5PA" e "CIM Gear" aparecem como "Nome da loja", sem interpretar.
 - WCP: pinhões 1006–1016 trazem "distância entre centros N dentes"; mostrei como está. WCP-1016 tem furo redondo de 8 mm (os outros, SplineXS 8 mm).
+
+### Peças que só diferiam pelo código — conferidas nas páginas da goBILDA — Claude
+- Muitas dessas são a mesma peça em versão antiga (descontinuada) e nova; a página da goBILDA diz "DISCONTINUED / replaced by". Os cartões agora mostram "série XXXX (descontinuada)" ou "(atual)" e a diferença real:
+  - Polia dentada 5 mm HTD (3414 → 3417): a nova tem 4 furos no padrão 16 mm, contrafuros e ressalto para rolamento; a antiga é lisa (24T: 31 g → 3417 mais leve/diferente). Entraram também as de furo D 6 mm.
+  - Rolamento com flange 14 mm: 1601-0014-0006 (inox, 3,3 g, descontinuado) → 1611-0514-0006 (aço de alto carbono, 3 g); 1601-0014-0008 (4 mm de espessura, descontinuado) → 1611-0514-0008 (5 mm).
+  - Hyper Coupler D 6 mm → hex 5 mm: 4006 (26 g, descontinuado) → 4007 (16 g). Os demais 4006/4007 foram juntos num cartão só.
+  - Hyper Hub: 1310 (25 g) x 1313 (31 g, mais longo, braços com ombro e 4 furos extras no padrão 32 mm). São duas famílias, com o título dizendo isso.
+  - Eixo REX 12 mm inox: 2102-0012-0120 e -0080 descontinuados; a série 2109 (com E-clip) é a atual.
+  - 1505 (espaçador de padrão, alumínio) e 1511 (descontinuado; substituído pelo adaptador Tetrix 1206-0016-0011): não conferi se estão no mesmo cartão.
+- goBILDA V1 (Servo Commander 3109-0004-0001, Mecanum Mixer 3109-0001-0001, XT30 PDB 3108-2833-0801, Servo Monitor 3109-0005-0001): descontinuados, substituídos pelos -0002; o nome já traz "[V1]".
+- Ainda por conferir nos PDFs/páginas: REV-41-2080 x 2082 (Ultra 90 Degree Gearbox), REV-21-2110 x 2124 (MAXPlanetary Input Couplers, mesmo nome), REV-41-1452 (duas peças diferentes com o mesmo código), 2800-0004-0016 ("250 Pack", provável erro de digitação no nome) e Swerve X2c (8 linhas com o mesmo código).
