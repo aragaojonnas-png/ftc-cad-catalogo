@@ -5717,5 +5717,384 @@
     "eixo": "rosca 5/16-18"
    }
   }
+ },
+ "am-ga": {
+  "titulo": "AndyMark Engrenagem 20 DP (375 FW)",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-3535|am-4212|am-4213|am-4214|am-4215|am-3815|am-3486|am-3816|am-3487|am-4393|am-4711|am-4712|am-3819|am-4714|am-3488|am-3821|am-3822|am-3645|am-3646)$"
+  },
+  "comum": {
+   "outros": "20 DP · FW 375"
+  },
+  "linhas": {
+   "am-3535": {
+    "medida": "25T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4212": {
+    "medida": "18T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4213": {
+    "medida": "20T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4214": {
+    "medida": "24T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4215": {
+    "medida": "30T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3815": {
+    "medida": "32T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3486": {
+    "medida": "35T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3816": {
+    "medida": "36T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3487": {
+    "medida": "40T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4393": {
+    "medida": "43T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4711": {
+    "medida": "43T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4712": {
+    "medida": "45T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3819": {
+    "medida": "46T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4714": {
+    "medida": "48T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3488": {
+    "medida": "50T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3821": {
+    "medida": "52T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3822": {
+    "medida": "56T",
+    "eixo": "hex 1/2 in"
+   },
+   "am-3645": {
+    "medida": "19T",
+    "eixo": "hex 3/8 in"
+   },
+   "am-3646": {
+    "medida": "21T",
+    "eixo": "hex 3/8 in"
+   }
+  }
+ },
+ "am-gb": {
+  "titulo": "AndyMark Engrenagem 20 DP, furo Kraken Spline",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-5628|am-5629|am-5631|am-5633)$"
+  },
+  "comum": {
+   "eixo": "Kraken Spline",
+   "outros": "20 DP"
+  },
+  "linhas": {
+   "am-5628": {
+    "medida": "12T"
+   },
+   "am-5629": {
+    "medida": "14T"
+   },
+   "am-5631": {
+    "medida": "16T"
+   },
+   "am-5633": {
+    "medida": "18T"
+   }
+  }
+ },
+ "am-gc": {
+  "titulo": "AndyMark Engrenagem 20 DP, furo com chaveta de 8 mm",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-0741|am-0034|am-4075|am-4880)$"
+  },
+  "nomes": {
+   "outros": "Nome da loja"
+  },
+  "comum": {
+   "eixo": "chaveta 8 mm",
+   "outros": "20 DP"
+  },
+  "linhas": {
+   "am-0741": {
+    "medida": "12T",
+    "outros": "500FW · REV 3"
+   },
+   "am-0034": {
+    "medida": "14T",
+    "outros": "14.5PA"
+   },
+   "am-4075": {
+    "medida": "16T",
+    "outros": "CIM Gear"
+   },
+   "am-4880": {
+    "medida": "18T"
+   }
+  }
+ },
+ "am-gd": {
+  "titulo": "AndyMark Coroa #25, hex 0,5 in simétrica",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-4773|am-4775|am-4777|am-4779)$"
+  },
+  "comum": {
+   "eixo": "hex 1/2 in",
+   "outros": "corrente #25 · simétrica"
+  },
+  "linhas": {
+   "am-4773": {
+    "medida": "14T"
+   },
+   "am-4775": {
+    "medida": "18T"
+   },
+   "am-4777": {
+    "medida": "22T"
+   },
+   "am-4779": {
+    "medida": "26T"
+   }
+  }
+ },
+ "am-ge": {
+  "titulo": "AndyMark Coroa #25, 1125in Plate",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-4781|am-4782|am-4783|am-4784|am-4786|am-4787)$"
+  },
+  "comum": {
+   "outros": "corrente #25 · 1125in Plate"
+  },
+  "linhas": {
+   "am-4781": {
+    "medida": "32T"
+   },
+   "am-4782": {
+    "medida": "38T"
+   },
+   "am-4783": {
+    "medida": "44T"
+   },
+   "am-4784": {
+    "medida": "50T"
+   },
+   "am-4786": {
+    "medida": "62T"
+   },
+   "am-4787": {
+    "medida": "68T"
+   }
+  }
+ },
+ "am-gf": {
+  "titulo": "AndyMark Coroa #35, hex 0,5 in simétrica",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-4789|am-4790|am-4791)$"
+  },
+  "comum": {
+   "eixo": "hex 1/2 in",
+   "outros": "corrente #35 · simétrica"
+  },
+  "linhas": {
+   "am-4789": {
+    "medida": "10T"
+   },
+   "am-4790": {
+    "medida": "14T"
+   },
+   "am-4791": {
+    "medida": "18T"
+   }
+  }
+ },
+ "am-gg": {
+  "titulo": "AndyMark Coroa #35, 1125in Plate",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-4792|am-4793|am-4794|am-4795|am-4796|am-4797|am-4798|am-4799)$"
+  },
+  "comum": {
+   "outros": "corrente #35 · 1125in Plate"
+  },
+  "linhas": {
+   "am-4792": {
+    "medida": "22T"
+   },
+   "am-4793": {
+    "medida": "28T"
+   },
+   "am-4794": {
+    "medida": "34T"
+   },
+   "am-4795": {
+    "medida": "40T"
+   },
+   "am-4796": {
+    "medida": "46T"
+   },
+   "am-4797": {
+    "medida": "52T"
+   },
+   "am-4798": {
+    "medida": "58T"
+   },
+   "am-4799": {
+    "medida": "64T"
+   }
+  }
+ },
+ "am-gh": {
+  "titulo": "AndyMark Hub",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-4117|am-4118|am-4119|am-4123|am-4124)$"
+  },
+  "linhas": {
+   "am-4117": {
+    "eixo": "bearing"
+   },
+   "am-4118": {
+    "eixo": "blank"
+   },
+   "am-4119": {
+    "eixo": "chaveta 8 mm"
+   },
+   "am-4123": {
+    "eixo": "hex 3/8 in"
+   },
+   "am-4124": {
+    "eixo": "hex 1/2 in"
+   }
+  }
+ },
+ "am-gi": {
+  "titulo": "AndyMark inserto para impressão 3D",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-5654|am-5655|am-5656|am-5657)$"
+  },
+  "linhas": {
+   "am-5654": {
+    "eixo": "hex 1/2 in"
+   },
+   "am-5655": {
+    "eixo": "hex 3/8 in"
+   },
+   "am-5656": {
+    "eixo": "chaveta 8 mm"
+   },
+   "am-5657": {
+    "eixo": "Kraken Spline"
+   }
+  }
+ },
+ "am-gj": {
+  "titulo": "AndyMark Tube Plug",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-4762|am-4819)$"
+  },
+  "linhas": {
+   "am-4762": {
+    "medida": "tubo 2 × 1 × 0,125 in"
+   },
+   "am-4819": {
+    "medida": "tubo 1 × 1 × 0,125 in"
+   }
+  }
+ },
+ "am-gk": {
+  "titulo": "AndyMark Compliant Star",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-5709|am-5740|am-5124|am-5123)$"
+  },
+  "linhas": {
+   "am-5709": {
+    "medida": "3 in",
+    "eixo": "hex 3/8 in"
+   },
+   "am-5740": {
+    "medida": "3 in",
+    "eixo": "hex 1/2 in"
+   },
+   "am-5124": {
+    "medida": "5 in",
+    "eixo": "hex 3/8 in"
+   },
+   "am-5123": {
+    "medida": "5 in",
+    "eixo": "hex 1/2 in"
+   }
+  }
+ },
+ "am-gl": {
+  "titulo": "AndyMark HiGrip Wheel",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-2256|am-0940b)$"
+  },
+  "linhas": {
+   "am-2256": {
+    "medida": "4 in"
+   },
+   "am-0940b": {
+    "medida": "6 in"
+   }
+  }
+ },
+ "am-gm": {
+  "titulo": "AndyMark NeveRest Orbital Gearmotor",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-5185b|am-3637|am-4608b)$"
+  },
+  "nomes": {
+   "outros": "Modelo"
+  },
+  "linhas": {
+   "am-5185b": {
+    "outros": "Orbital 1.0"
+   },
+   "am-3637": {
+    "outros": "Orbital 20",
+    "lado": "rev. 2"
+   },
+   "am-4608b": {
+    "outros": "Orbital 264"
+   }
+  }
  }
 }
