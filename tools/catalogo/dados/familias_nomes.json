@@ -167,12 +167,7 @@
   "desfazer": true
  },
  "ION-Hub-Adapters": {
-  "titulo": "Hub Adapter - MAXSpline to 1/2in Hex",
-  "rotulos": {
-   "REV-21-6535": "1/2in",
-   "REV-21-6536": "1in",
-   "REV-21-6537": "1-1/2in"
-  },
+  "titulo": "REV adaptador de cubo ION (Hub Adapter)",
   "comum": {
    "eixo": "MAXSpline → hex 1/2 in"
   },
@@ -189,7 +184,7 @@
   }
  },
  "rev-25-2741": {
-  "titulo": "MAX 180 Degree Gearbox",
+  "titulo": "REV caixa de redução 180° MAX",
   "rotulos": {
    "REV-25-2741-1to1": "1:1",
    "REV-25-2741-2to1": "2:1"
@@ -207,50 +202,7 @@
   }
  },
  "rev-41-1600": {
-  "titulo": "UltraPlanetary Gearbox Kit - peças do kit",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "comum": {
-   "outros": "UltraPlanetary (REV) · cartuchos, placa do motor, pinhão e parafusos"
-  },
-  "linhas": {
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X10]": {
-    "medida": "10 mm",
-    "outros": "parafuso M3"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X20]": {
-    "medida": "20 mm",
-    "outros": "parafuso M3"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X30]": {
-    "medida": "30 mm",
-    "outros": "parafuso M3"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X40]": {
-    "medida": "40 mm",
-    "outros": "parafuso M3"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1601]": {
-    "outros": "cartucho 3:1"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1602]": {
-    "outros": "cartucho 4:1"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1603]": {
-    "outros": "cartucho 5:1"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1604]": {
-    "outros": "REV-41-1604 (nome não encontrado)"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1607]": {
-    "outros": "placa do motor 550"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1608]": {
-    "medida": "13 dentes",
-    "outros": "pinhão do motor 550"
-   }
-  }
+  "desfazer": true
  },
  "15mm-Metal-Motion-Brackets": {
   "titulo": "REV suporte Motion",
@@ -258,8 +210,8 @@
    "outros": "Para"
   },
   "comum": {
-   "medida": "15 mm",
-   "material": "metal"
+   "material": "metal",
+   "outros": "sistema de 15 mm"
   },
   "linhas": {
    "REV-41-1566 - 15mm Metal Motion Brackets [REV-41-1566]": {
@@ -675,11 +627,10 @@
   }
  },
  "ION-cone-wheels": {
-  "titulo": "ION Cone Wheel",
+  "titulo": "REV roda cônica ION",
   "comum": {
    "eixo": "MAXSpline",
-   "material": "polipropileno + TPR",
-   "outros": "roda cônica"
+   "material": "polipropileno + TPR"
   },
   "linhas": {
    "REV-21-6550 - ION Cone Wheels [REV-21-6550]": {
@@ -1293,7 +1244,7 @@
   }
  },
  "HD-Hex-Spacers": {
-  "titulo": "HD Hex Spacer",
+  "titulo": "REV espaçador para motor HD Hex",
   "nomes": {
    "outros": "Usado em"
   },
@@ -1307,7 +1258,7 @@
   }
  },
  "550-motor-pinions": {
-  "titulo": "REV pinhões para motor 550",
+  "titulo": "REV pinhão para motor 550",
   "nomes": {
    "outros": "Tipo"
   },
@@ -1318,12 +1269,28 @@
    },
    "550-Motor-Pinions-STEP - 550 Motor Pinions [REV-41-1608]": {
     "medida": "13 dentes",
-    "outros": "engrenagem UltraPlanetary"
+    "outros": "engrenagem UltraPlanetary",
+    "lado": "arquivo do conjunto de pinhões"
    },
    "550-Motor-Pinions-STEP - 550 Motor Pinions [REV-41-1660]": {
     "medida": "12 dentes",
     "outros": "engrenagem 32DP"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1608]": {
+    "medida": "13 dentes",
+    "outros": "engrenagem UltraPlanetary",
+    "lado": "arquivo do kit UltraPlanetary"
+   },
+   "REV-41-1608 - UltraPlanetary 550 Motor Pinion Gear - 13 Tooth - 2 Pack": {
+    "medida": "13 dentes",
+    "outros": "engrenagem UltraPlanetary",
+    "lado": "arquivo avulso"
    }
+  },
+  "agrupar": {
+   "fab": "REV",
+   "regex_n": "(550 Motor Pinions \\[REV-\\d+-\\d+\\]|\\[REV-41-1608\\]|^REV-41-1608 - .*)$",
+   "tomar": true
   }
  },
  "Smart-servo-v2": {
@@ -1347,8 +1314,8 @@
    "outros": "Tipo"
   },
   "comum": {
-   "medida": "15 mm",
-   "material": "plástico"
+   "material": "plástico",
+   "outros": "sistema de 15 mm"
   },
   "linhas": {
    "REV-41-1315 - 15mm Plastic Motion Brackets [REV-41-1315]": {
@@ -1369,7 +1336,7 @@
   }
  },
  "5mm-Hex-Spacers": {
-  "titulo": "5mm Hex Shaft Spacer",
+  "titulo": "REV espaçador de eixo",
   "comum": {
    "eixo": "hex 5 mm"
   },
@@ -1386,7 +1353,7 @@
   }
  },
  "Through-Bore-Bearings": {
-  "titulo": "Through Bore Bearing",
+  "titulo": "REV rolamento Through Bore",
   "comum": {
    "eixo": "hex 5 mm",
    "outros": "cabe em suporte de 3 mm com furo Ø9 mm"
@@ -1401,7 +1368,7 @@
   }
  },
  "DUO-Plastic-25-Sprockets": {
-  "titulo": "Plastic #25 Sprocket",
+  "titulo": "REV coroa DUO",
   "comum": {
    "eixo": "hex 5 mm",
    "material": "acetal (Delrin/POM)",
@@ -1426,56 +1393,57 @@
   }
  },
  "5mm-Hex-Shafts": {
-  "titulo": "5mm x Hex Shaft",
+  "titulo": "REV eixo hexagonal",
   "comum": {
    "eixo": "hex 5 mm"
   },
   "linhas": {
    "REV-41-1347 - 5mm Hex Shafts [REV-41-1347]": {
-    "medida": "75 mm"
+    "medida": "comp. 75 mm"
    },
    "REV-41-1348 - 5mm Hex Shafts [REV-41-1348]": {
-    "medida": "90 mm"
+    "medida": "comp. 90 mm"
    },
    "REV-41-1349 - 5mm Hex Shafts [REV-41-1349]": {
-    "medida": "135 mm"
+    "medida": "comp. 135 mm"
    },
    "REV-41-1362 - 5mm Hex Shafts [REV-41-1362]": {
-    "medida": "400 mm"
+    "medida": "comp. 400 mm"
    }
   }
  },
  "M3-Standoffs": {
-  "titulo": "M3 Standoff",
+  "titulo": "REV espaçador roscado (standoff)",
   "comum": {
-   "eixo": "rosca M3"
+   "eixo": "rosca M3",
+   "material": "alumínio 6063 anodizado preto"
   },
   "linhas": {
    "REV-41-1489 - M3 Standoffs [REV-41-1489]": {
-    "medida": "15 mm"
+    "medida": "comp. 15 mm"
    },
    "REV-41-1490 - M3 Standoffs [REV-41-1490]": {
-    "medida": "25 mm"
+    "medida": "comp. 25 mm"
    },
    "REV-41-1491 - M3 Standoffs [REV-41-1491]": {
-    "medida": "30 mm"
+    "medida": "comp. 30 mm"
    },
    "REV-41-1492 - M3 Standoffs [REV-41-1492]": {
-    "medida": "40 mm"
+    "medida": "comp. 40 mm"
    },
    "REV-41-1493 - M3 Standoffs [REV-41-1493]": {
-    "medida": "45 mm"
+    "medida": "comp. 45 mm"
    },
    "REV-41-1494 - M3 Standoffs [REV-41-1494]": {
-    "medida": "60 mm"
+    "medida": "comp. 60 mm"
    },
    "REV-41-1495 - M3 Standoffs [REV-41-1495]": {
-    "medida": "420 mm"
+    "medida": "comp. 420 mm"
    }
   }
  },
  "UltraPlanetary-Brackets": {
-  "titulo": "UltraPlanetary Mounting Bracket",
+  "titulo": "REV suporte do UltraPlanetary",
   "linhas": {
    "REV-41-1623 - UltraPlanetary Brackets [REV-41-1623]": {
     "lado": "dobrado"
@@ -1494,7 +1462,7 @@
  "15mm-corner-brackets": {
   "titulo": "REV suporte de canto",
   "comum": {
-   "medida": "15 mm"
+   "outros": "sistema de 15 mm"
   },
   "linhas": {
    "REV-41-1688 - 15mm Corner Brackets [REV-41-1688]": {
@@ -1518,9 +1486,9 @@
  "15mm-Metal-Brackets": {
   "titulo": "REV suporte",
   "comum": {
-   "medida": "15 mm",
    "material": "metal",
-   "lado": "V2"
+   "lado": "V2",
+   "outros": "sistema de 15 mm"
   },
   "linhas": {
    "REV-41-1476 - 15mm Metal Brackets [REV-41-1476]": {
@@ -1547,22 +1515,19 @@
   }
  },
  "m3-nut-strips": {
-  "titulo": "M3 Nut Strip",
-  "comum": {
-   "eixo": "porcas M3 em tira"
-  },
+  "titulo": "REV tira de porcas M3",
   "linhas": {
    "REV-41-1731 - M3 Nut Strips [REV-41-1731]": {
-    "medida": "32 mm"
+    "medida": "comp. 32 mm"
    },
    "REV-41-1732 - M3 Nut Strips [REV-41-1732]": {
-    "medida": "40 mm"
+    "medida": "comp. 40 mm"
    },
    "REV-41-1733 - M3 Nut Strips [REV-41-1733]": {
-    "medida": "56 mm"
+    "medida": "comp. 56 mm"
    },
    "REV-41-1738 - M3 Nut Strips [REV-41-1738]": {
-    "medida": "136 mm"
+    "medida": "comp. 136 mm"
    }
   }
  },
@@ -1587,24 +1552,7 @@
   }
  },
  "ion-conveyor-brush-system": {
-  "titulo": "ION Conveyor Brush System",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "linhas": {
-   "REV-21-6534 - ION Conveyor Brush System [REV-21-6534]": {
-    "medida": "24 in",
-    "outros": "escova (conveyor brush)"
-   },
-   "REV-21-6562 - ION Conveyor Brush System [REV-21-6562]": {
-    "eixo": "hex 1/2 in",
-    "outros": "hub da escova"
-   },
-   "REV-21-6561 - ION Cone Wheels [REV-21-6561]": {
-    "eixo": "MAXSpline",
-    "outros": "hub da escova"
-   }
-  }
+  "desfazer": true
  },
  "rev-21-6801": {
   "desfazer": true
@@ -1624,7 +1572,7 @@
   }
  },
  "DUO-Round-Belt-Pulleys": {
-  "titulo": "DUO Round Belt Pulley",
+  "titulo": "REV polia para correia redonda DUO",
   "linhas": {
    "REV-41-1344 - DUO Round Belt Pulleys [REV-41-1344]": {
     "medida": "30 mm"
@@ -1638,9 +1586,10 @@
   }
  },
  "5mm-Metal-Hex-Bore-Gears": {
-  "titulo": "5mm Metal Hex Bore Gear",
+  "titulo": "REV engrenagem",
   "comum": {
-   "eixo": "hex 5 mm"
+   "eixo": "hex 5 mm",
+   "material": "metal"
   },
   "linhas": {
    "REV-41-1666 - 5mm Metal Hex Bore Gears [REV-41-1666]": {
@@ -1652,7 +1601,7 @@
   }
  },
  "DUO-25-metal-sprockets": {
-  "titulo": "DUO Metal #25 Sprocket",
+  "titulo": "REV coroa DUO",
   "comum": {
    "material": "alumínio 6061",
    "eixo": "0,36 in (furo central)",
@@ -1677,7 +1626,7 @@
   }
  },
  "DUO-Traction-Wheels": {
-  "titulo": "DUO Traction Wheel",
+  "titulo": "REV roda de tração DUO",
   "nomes": {
    "outros": "Furos"
   },
@@ -1701,7 +1650,7 @@
   }
  },
  "rev-45-1655": {
-  "titulo": "DUO Mecanum Wheel",
+  "titulo": "REV roda Mecanum DUO",
   "linhas": {
    "REV-41-1656 - DUO Mecanum Wheel Set [REV-41-1656]": {
     "lado": "esquerda (left)"
@@ -1712,7 +1661,7 @@
   }
  },
  "DUO-Flat-Beams": {
-  "titulo": "DUO Flat Beam",
+  "titulo": "REV viga plana DUO",
   "linhas": {
    "REV-41-1698 - DUO Flat Beams [REV-41-1698]": {
     "medida": "40 mm"
@@ -1741,7 +1690,7 @@
   }
  },
  "DUO-L-Beams": {
-  "titulo": "DUO L Beam",
+  "titulo": "REV viga em L DUO",
   "linhas": {
    "REV-41-1709 - DUO L Beams [REV-41-1709]": {
     "medida": "24 mm"
@@ -1767,7 +1716,7 @@
   }
  },
  "45mm-u-channels": {
-  "titulo": "45mm U Channel",
+  "titulo": "REV perfil U",
   "nomes": {
    "outros": "Perfil"
   },
@@ -2156,10 +2105,9 @@
   }
  },
  "M3-Hex-Cap-Screws": {
-  "titulo": "M3 Hex Cap Screw",
+  "titulo": "REV parafuso de cabeça sextavada",
   "comum": {
-   "eixo": "M3",
-   "outros": "cabeça sextavada (hex cap)"
+   "eixo": "M3"
   },
   "linhas": {
    "REV-41-1713 - M3 Hex Cap Screws [REV-41-1713]": {
@@ -2342,7 +2290,7 @@
   }
  },
  "ion-round-belt-system": {
-  "titulo": "6mm Round Belt Pulley",
+  "titulo": "REV polia para correia redonda ION",
   "comum": {
    "medida": "Ø externo 2 in",
    "outros": "correia redonda 6 mm"
@@ -5453,23 +5401,39 @@
   }
  },
  "rev-gb": {
-  "titulo": "REV UltraPlanetary Cartridge",
+  "titulo": "REV cartucho de redução UltraPlanetary",
   "agrupar": {
    "fab": "REV",
-   "regex_cod": "^(REV-41-1601|REV-41-1602|REV-41-1603)$"
+   "regex_cod": "^(REV-41-1601|REV-41-1602|REV-41-1603|REV-41-1600-ALL-PARTS)$",
+   "regex_n": "(REV-41-160[123])\\]?$"
   },
   "nomes": {
    "outros": "Redução"
   },
   "linhas": {
    "REV-41-1601": {
-    "outros": "3:1"
+    "outros": "3:1",
+    "lado": "arquivo avulso"
    },
    "REV-41-1602": {
-    "outros": "4:1"
+    "outros": "4:1",
+    "lado": "arquivo avulso"
    },
    "REV-41-1603": {
-    "outros": "5:1"
+    "outros": "5:1",
+    "lado": "arquivo avulso"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1601]": {
+    "outros": "3:1",
+    "lado": "arquivo do kit UltraPlanetary"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1602]": {
+    "outros": "4:1",
+    "lado": "arquivo do kit UltraPlanetary"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1603]": {
+    "outros": "5:1",
+    "lado": "arquivo do kit UltraPlanetary"
    }
   }
  },
@@ -11705,25 +11669,10 @@
     "lado": "cabeça abaulada, sextavado interno"
    },
    "REV-29-1223": {
-    "lado": "cabeça chata, 1/2 in"
+    "lado": "cabeça chata (escareada) · comp. 1/2 in"
    },
    "REV-29-2941": {
     "lado": "cabeça abaulada, chave sextavada"
-   }
-  }
- },
- "oth-004": {
-  "titulo": "REV roda Spiky de 4 in",
-  "agrupar": {
-   "fab": "REV",
-   "regex_cod": "^(REV-21-4418|REV-21-4419)$"
-  },
-  "linhas": {
-   "REV-21-4418": {
-    "outros": "cubo de alumínio"
-   },
-   "REV-21-4419": {
-    "outros": "banda de rodagem (pacote com 8)"
    }
   }
  },
@@ -11952,6 +11901,64 @@
    },
    "REV-29-3296": {
     "lado": "radial (sem flange)"
+   }
+  }
+ },
+ "rev-cubo-escova": {
+  "titulo": "REV cubo da escova do transportador ION",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^REV-21-656[12]$"
+  },
+  "linhas": {
+   "REV-21-6562": {
+    "eixo": "hex 1/2 in"
+   },
+   "REV-21-6561": {
+    "eixo": "MAXSpline"
+   }
+  }
+ },
+ "rev-up-parafusos": {
+  "titulo": "REV parafuso M3 cabeça cilíndrica",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^REV-41-1600-ALL-PARTS$",
+   "regex_n": "\\[M3X\\d+\\]$"
+  },
+  "linhas": {
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X10]": {
+    "medida": "comp. 10 mm"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X20]": {
+    "medida": "comp. 20 mm"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X30]": {
+    "medida": "comp. 30 mm"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X40]": {
+    "medida": "comp. 40 mm"
+   }
+  },
+  "comum": {
+   "outros": "arquivo do kit UltraPlanetary"
+  }
+ },
+ "rev-up-saida": {
+  "titulo": "REV cartucho de saída UltraPlanetary",
+  "agrupar": {
+   "fab": "REV",
+   "regex_n": "(\\[REV-41-1604\\]|^REV-41-1615 - .*)$"
+  },
+  "comum": {
+   "eixo": "hex 5 mm fêmea"
+  },
+  "linhas": {
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1604]": {
+    "lado": "V1 (arquivo do kit; trocada pela V2)"
+   },
+   "REV-41-1615 - UltraPlanetary Female 5mm Hex Output V2": {
+    "lado": "V2"
    }
   }
  }

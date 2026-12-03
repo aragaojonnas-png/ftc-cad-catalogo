@@ -111,8 +111,9 @@ def agrupar(linhas, alt=None):
         usadas = {id(r) for v in fam.values() for r in v}
         pat = re.compile(g.get("regex") or "")                      # regex sobre o titulo (sem o codigo)
         pc = re.compile(g.get("regex_cod") or "")                   # regex sobre o codigo da peca (opcional); as duas valem juntas
+        pn = re.compile(g.get("regex_n") or "")                     # regex sobre o nome completo (n), para pecas do mesmo arquivo que so diferem pelo [codigo] do fim
         tomar = g.get("tomar")                                      # "tomar": true -> tambem pega pecas que ja estao numa familia automatica (para dividir uma familia em dois tipos)
-        v = [r for r in cand if (tomar or id(r) not in usadas) and r["m"] == g["fab"] and pat.search(codigo_e_titulo(r)[1]) and pc.search(codigo_e_titulo(r)[0])]
+        v = [r for r in cand if (tomar or id(r) not in usadas) and r["m"] == g["fab"] and pat.search(codigo_e_titulo(r)[1]) and pc.search(codigo_e_titulo(r)[0]) and pn.search(r["n"])]
         if len(v) > 1:
             if tomar:
                 ids = {id(r) for r in v}

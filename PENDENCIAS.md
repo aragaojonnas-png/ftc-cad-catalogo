@@ -92,11 +92,12 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 
 ### Achados na revisão dos títulos das famílias (lotes 13–24) — Claude
 - [ ] Fotos que não carregam: REV-41-1608, Studica 70018, Axon MK2, fusíveis CTR, eixo MAXSpline 47 in (REV-21-2520/6520).
-- [ ] Tamanho 0 no manifesto: REV-41-1846, REV-41-1907, REV-41-1368, REV-21-3640, REV-21-3535.
+- [ ] Tamanho 0 no manifesto: REV-41-1846, REV-41-1907, REV-41-1368, REV-21-3640, REV-21-3535, REV-41-1600 (o arquivo baixado tem 37 MB; o cartão mostra 0,1 MB).
 - [ ] Colares para fuso 3504: os dois arquivos têm 23,1 MB iguais e estão na categoria "Screws".
 - [ ] Open goRAIL usa as mesmas fotos do goRAIL.
 - [ ] Roda dentada 3306-1006-0008: material não informado na página.
 - [ ] Servo gearbox Stingray/Shark: o torque estava no campo "Material" e a rotação em "Eixo"; agora tudo fica em "Medida" (torque · RPM · s/60° · curso).
 - [ ] Controlador 2×40 A (3105-0201-0040): a goBILDA diz que **não é permitido na FTC**; o cartão avisa.
 - [ ] Peças descontinuadas encontradas nesta etapa (cartão avisa): controlador 1×15 A, colar de alumínio 2906, grampos de correia 3409-0001/0003, polia tensora GT2 3427-0001, Pinpoint V1 (o V2 tem porta USB), Mecanum 100 mm.
-- [ ] Fotos herdadas da página do kit depois da separação: motor NEO Vortex (foto mostra o eixo), insertos do Through Bore Encoder (foto mostra o encoder), saída MAXPlanetary REV-21-2104, estágio de entrada e acopladores MAXPlanetary (foto do redutor inteiro), acessórios do HLS12 (foto do servo), chaveta × anel de retenção 8 mm, acessórios de servo ION, adaptador de para-choque AM14U5. Precisam de foto própria.
+- [ ] Fotos herdadas da página do kit depois da separação: motor NEO Vortex (foto mostra o eixo), insertos do Through Bore Encoder (foto mostra o encoder), saída MAXPlanetary REV-21-2104, estágio de entrada e acopladores MAXPlanetary (foto do redutor inteiro), acessórios do HLS12 (foto do servo), chaveta × anel de retenção 8 mm, acessórios de servo ION, adaptador de para-choque AM14U5, parafusos M3, cartucho de saída V1 e placa do motor 550 do kit UltraPlanetary (foto do motor com redutor). Precisam de foto própria.
+- [ ] Kit UltraPlanetary (REV-41-1600-ALL-PARTS): o arquivo REV-41-1604 é o cartucho de saída antigo (2019). Hoje o kit vem com o REV-41-1615 (saída V2), que tem a mesma forma. Os dois ficaram numa família (V1/V2).

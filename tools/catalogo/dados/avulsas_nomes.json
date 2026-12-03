@@ -376,10 +376,6 @@
   "titulo": "REV colar de eixo com trava",
   "eixo": "MAXSpline"
  },
- "REV-41-1608": {
-  "titulo": "REV pinhão do motor 550 do UltraPlanetary",
-  "medida": "13 dentes"
- },
  "70018": {
   "titulo": "Studica bateria NiMH 12 V"
  },
@@ -441,5 +437,25 @@
  },
  "REV-21-3067 - Differential Drivetrain Bumper Bracket Kit [REV-21-3067]": {
   "titulo": "REV adaptador de para-choque AM14U5"
+ },
+ "REV-21-4418": {
+  "titulo": "REV cubo da roda Spiky",
+  "medida": "roda de 4 in",
+  "material": "alumínio"
+ },
+ "REV-21-4419": {
+  "titulo": "REV banda de rodagem da roda Spiky",
+  "medida": "roda de 4 in"
+ },
+ "REV-21-6534 - ION Conveyor Brush System [REV-21-6534]": {
+  "titulo": "REV escova do transportador ION (Conveyor Brush)",
+  "medida": "24 in"
+ },
+ "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1607]": {
+  "titulo": "REV placa do motor 550 UltraPlanetary",
+  "outros": "arquivo do kit UltraPlanetary"
+ },
+ "REV-41-1600 - UltraPlanetary Gearbox Kit & HD Hex Motor": {
+  "titulo": "REV motor HD Hex com redutor UltraPlanetary"
  }
 }
