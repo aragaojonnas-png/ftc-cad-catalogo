@@ -242,8 +242,7 @@
    "REV-21-6537": "1-1/2in"
   },
   "comum": {
-   "eixo": "MAXSpline → hex 1/2 in",
-   "pacote": "4 adaptadores"
+   "eixo": "MAXSpline → hex 1/2 in"
   },
   "linhas": {
    "REV-21-6535 - ION Hub Adapters [REV-21-6535]": {
@@ -328,8 +327,7 @@
   },
   "comum": {
    "medida": "15 mm",
-   "material": "metal",
-   "pacote": "4 unidades"
+   "material": "metal"
   },
   "linhas": {
    "REV-41-1566 - 15mm Metal Motion Brackets [REV-41-1566]": {
@@ -536,8 +534,7 @@
    "REV-41-1587 - 15mm Extrusions [REV-41-1587]": {
     "medida": "420 mm",
     "outros": "15×30 mm",
-    "lado": "pontas 90°",
-    "pacote": "4 un."
+    "lado": "pontas 90°"
    },
    "REV-41-1093 - 15mm Extrusions [REV-41-1093]": {
     "medida": "1 m",
@@ -548,26 +545,22 @@
    "REV-41-1568 - 15mm Extrusions [REV-41-1568]": {
     "medida": "120 mm",
     "outros": "15×15 mm",
-    "lado": "pontas 90°",
-    "pacote": "2 un."
+    "lado": "pontas 90°"
    },
    "REV-41-1430 - 15mm Extrusions [REV-41-1430]": {
     "medida": "150 mm",
     "outros": "15×15 mm",
-    "lado": "pontas 45°",
-    "pacote": "2 un."
+    "lado": "pontas 45°"
    },
    "REV-41-1431 - 15mm Extrusions [REV-41-1431]": {
     "medida": "225 mm",
     "outros": "15×15 mm",
-    "lado": "pontas 90°",
-    "pacote": "2 un."
+    "lado": "pontas 90°"
    },
    "REV-41-1432 - 15mm Extrusions [REV-41-1432]": {
     "medida": "420 mm",
     "outros": "15×15 mm",
-    "lado": "pontas 90°",
-    "pacote": "4 un."
+    "lado": "pontas 90°"
    },
    "REV-41-1017 - 15mm Extrusions [REV-41-1017]": {
     "medida": "1 m",
@@ -618,8 +611,7 @@
   "linhas": {
    "REV-21-3197 - ION Bearings [REV-21-3197]": {
     "eixo": "hex arredondado 1/2 in (furo 13,75 mm)",
-    "outros": "flangeado",
-    "pacote": "4 un."
+    "outros": "flangeado"
    },
    "REV-21-2386 - ION Bearings [REV-21-2386]": {
     "eixo": "3/4 in (19,05 mm)",
@@ -704,43 +696,36 @@
    "REV-21-2048 - ION Grip Wheels [REV-21-2048]": {
     "medida": "1 in",
     "eixo": "hex 1/2 in",
-    "material": "30A (macia)",
-    "pacote": "4 un."
+    "material": "30A (macia)"
    },
    "REV-21-2047 - ION Grip Wheels [REV-21-2047]": {
     "medida": "1 in",
     "eixo": "hex 1/2 in",
-    "material": "45A (média)",
-    "pacote": "4 un."
+    "material": "45A (média)"
    },
    "REV-21-2024 - ION Grip Wheels [REV-21-2024]": {
     "medida": "1 in",
     "eixo": "hex 1/2 in",
-    "material": "60A (dura)",
-    "pacote": "4 un."
+    "material": "60A (dura)"
    },
    "REV-21-2044 - ION Grip Wheels [REV-21-2044]": {
     "medida": "2 in",
     "eixo": "hex 1/2 in",
-    "material": "30A (macia)",
-    "pacote": "4 un."
+    "material": "30A (macia)"
    },
    "REV-21-2043 - ION Grip Wheels [REV-21-2043]": {
     "medida": "2 in",
     "eixo": "hex 1/2 in",
-    "material": "45A (média)",
-    "pacote": "4 un."
+    "material": "45A (média)"
    },
    "REV-21-2026 - ION Grip Wheels [REV-21-2026]": {
     "medida": "2 in",
     "eixo": "hex 1/2 in",
-    "material": "60A (dura)",
-    "pacote": "4 un."
+    "material": "60A (dura)"
    },
    "Grip-Wheel-2in-MAXSpline - ION Grip Wheels [Grip-Wheel-2in-MAXSpline]": {
     "medida": "2 in",
-    "eixo": "MAXSpline",
-    "pacote": "4 un."
+    "eixo": "MAXSpline"
    },
    "Grip-Wheel-3in-MAXSpline - ION Grip Wheels [Grip-Wheel-3in-MAXSpline]": {
     "medida": "3 in",
@@ -776,20 +761,17 @@
    "REV-21-2706 - ION Flap Wheels [REV-21-2706]": {
     "medida": "4 in",
     "eixo": "hex 1/2 in",
-    "material": "dura (hard)",
-    "pacote": "4 un."
+    "material": "dura (hard)"
    },
    "REV-21-2705 - ION Flap Wheels [REV-21-2705]": {
     "medida": "4 in",
     "eixo": "hex 1/2 in",
-    "material": "média (medium)",
-    "pacote": "4 un."
+    "material": "média (medium)"
    },
    "REV-21-2704 - ION Flap Wheels [REV-21-2704]": {
     "medida": "4 in",
     "eixo": "hex 1/2 in",
-    "material": "macia (soft)",
-    "pacote": "4 un."
+    "material": "macia (soft)"
    },
    "REV-21-6559 - ION Flap Wheels [REV-21-6559]": {
     "medida": "6 in",
@@ -1058,9 +1040,6 @@
   "nomes": {
    "outros": "Peça"
   },
-  "comum": {
-   "pacote": "2 pods + 1 computador Pinpoint"
-  },
   "linhas": {
    "3110-0001-0001": {
     "outros": "Swingarm Pod (roda 48 mm)"
@@ -1074,9 +1053,6 @@
   "titulo": "4-Bar Odometry Pack (2 Pods, 1 Pinpoint Computer)",
   "nomes": {
    "outros": "Peça"
-  },
-  "comum": {
-   "pacote": "2 pods + 1 computador Pinpoint"
   },
   "linhas": {
    "3110-0001-0002 (0°) (FOR Ø96mm DRIVE WHEELS)": {
@@ -1098,9 +1074,6 @@
  },
  "rubber-grommet-14-3-4-pack": {
   "titulo": "Rubber Grommet (14-3)",
-  "comum": {
-   "pacote": "4 unidades"
-  },
   "linhas": {
    "2911-0014-0003 - Rubber Grommet (14-3) - 4 Pack [2911-0014-0003 In Channel]": {
     "lado": "montada no canal (In Channel)"
@@ -1114,9 +1087,6 @@
   "titulo": "M4 Assortment Pack (600 Pcs) - peças do kit",
   "nomes": {
    "outros": "Peça"
-  },
-  "comum": {
-   "pacote": "kit com mais de 600 parafusos, porcas e arruelas M4"
   },
   "linhas": {
    "2800-0004-0006": {
@@ -1142,14 +1112,12 @@
    "2800-0004-0016": {
     "medida": "16 mm",
     "material": "aço zincado",
-    "outros": "parafuso M4×0,7 cab. cilíndrica",
-    "pacote": "250 un."
+    "outros": "parafuso M4×0,7 cab. cilíndrica"
    },
    "2800-0004-0055": {
     "medida": "55 mm",
     "material": "aço zincado",
-    "outros": "parafuso M4×0,7 cab. cilíndrica",
-    "pacote": "25 un."
+    "outros": "parafuso M4×0,7 cab. cilíndrica"
    },
    "2801-0004-0008": {
     "medida": "furo 4 × ext. 8 mm",
@@ -1159,14 +1127,12 @@
    "2809-0004-0007": {
     "medida": "furo 4 × ext. 7 mm",
     "material": "aço zincado",
-    "outros": "arruela de pressão",
-    "pacote": "25 un."
+    "outros": "arruela de pressão"
    },
    "2811-0004-0007": {
     "medida": "sextavado 7 mm",
     "material": "aço zincado",
-    "outros": "porca sextavada M4×0,7",
-    "pacote": "25 un."
+    "outros": "porca sextavada M4×0,7"
    },
    "2812-0004-0007": {
     "outros": "porca nylock M4×0,7"
@@ -1269,8 +1235,7 @@
   "comum": {
    "medida": "Ø12 mm × 16 mm",
    "eixo": "REX 8 mm",
-   "material": "30A",
-   "pacote": "8 unidades"
+   "material": "30A"
   },
   "linhas": {
    "3618-4008-0012 - Intake Roller Wheel (8mm REX, 12mm Diameter, 16mm Width, 30A Durometer) - 8 Pack [3618-4008-0012]": {
@@ -1286,8 +1251,7 @@
   "comum": {
    "medida": "Ø16 mm × 16 mm",
    "eixo": "REX 8 mm",
-   "material": "silicone 30A",
-   "pacote": "8 unidades"
+   "material": "silicone 30A"
   },
   "linhas": {
    "3618-4008-0016 - Intake Roller Wheel (8mm REX, 16mm Diameter, 16mm Width, 30A Durometer) - 8 Pack [3618-4008-0016]": {
@@ -1350,8 +1314,7 @@
   "titulo": "GripForce Mecanum Wheel Set (Ø104mm, 40A)",
   "comum": {
    "medida": "Ø104 mm",
-   "material": "roletes 40A com textura GripForce",
-   "pacote": "conjunto de 4 rodas + 4 Sonic Hubs hex 5 mm + 16 parafusos M4"
+   "material": "roletes 40A com textura GripForce"
   },
   "linhas": {
    "3625-0202-0104 - GripForce Mecanum Wheel Set (Ø104mm, 40A Durometer Rollers) [3625-0001-0104]": {
@@ -1367,40 +1330,30 @@
   "nomes": {
    "outros": "Peça"
   },
-  "comum": {
-   "pacote": "kit com 202 peças de fixação goRAIL"
-  },
   "linhas": {
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1126-0001-0001]": {
-    "outros": "Steel Flat Bracket (1-1)",
-    "pacote": "2 un."
+    "outros": "Steel Flat Bracket (1-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0001-0001]": {
-    "outros": "Steel Flat Grid Bracket (1-1)",
-    "pacote": "2 un."
+    "outros": "Steel Flat Grid Bracket (1-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0001-0002]": {
-    "outros": "Steel Flat Grid Bracket (1-2)",
-    "pacote": "2 un."
+    "outros": "Steel Flat Grid Bracket (1-2)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0002-0001]": {
-    "outros": "Steel Flat Grid Bracket (2-1)",
-    "pacote": "2 un."
+    "outros": "Steel Flat Grid Bracket (2-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1201-0024-0001]": {
     "outros": "Quad Block Pattern Mount (24-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0001]": {
-    "outros": "Gusseted Angle Mount (1-1)",
-    "pacote": "2 un."
+    "outros": "Gusseted Angle Mount (1-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0002]": {
-    "outros": "Gusseted Angle Mount (1-2)",
-    "pacote": "2 un."
+    "outros": "Gusseted Angle Mount (1-2)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0003]": {
-    "outros": "Gusseted Angle Mount (1-3)",
-    "pacote": "2 un."
+    "outros": "Gusseted Angle Mount (1-3)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1208-0001-0001]": {
     "outros": "Surface Mount (1-1)"
@@ -1411,20 +1364,17 @@
     "material": "aço zincado"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [2805-0004-0038]": {
-    "outros": "goRAIL Nut (5 furos)",
-    "pacote": "2 un."
+    "outros": "goRAIL Nut (5 furos)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [2805-0004-0108]": {
-    "outros": "Hurricane Nut para goRAIL",
-    "pacote": "25 un."
+    "outros": "Hurricane Nut para goRAIL"
    }
   }
  },
  "Tube-Nuts-for-3/4in-Dead-Axle-Tube": {
   "titulo": "Tube Nut for 3/4in Dead Axle Tube",
   "comum": {
-   "medida": "tubo de eixo fixo 3/4 in",
-   "pacote": "10 unidades"
+   "medida": "tubo de eixo fixo 3/4 in"
   },
   "linhas": {
    "REV-21-2382 - Tube Nuts for 3 4in Dead Axle Tube [REV-21-2382]": {
@@ -1455,9 +1405,6 @@
   "nomes": {
    "outros": "Redução"
   },
-  "comum": {
-   "pacote": "2 placas"
-  },
   "linhas": {
    "REV-21-2567 - Ratio Plates [REV-21-2567]": {
     "outros": "2:1"
@@ -1474,9 +1421,6 @@
   "titulo": "HD Hex Spacer",
   "nomes": {
    "outros": "Usado em"
-  },
-  "comum": {
-   "pacote": "2 unidades"
   },
   "linhas": {
    "REV-41-1667 - HD Hex Spacers [REV-41-1667]": {
@@ -1499,13 +1443,11 @@
    },
    "550-Motor-Pinions-STEP - 550 Motor Pinions [REV-41-1608]": {
     "medida": "13 dentes",
-    "outros": "engrenagem UltraPlanetary",
-    "pacote": "2 un."
+    "outros": "engrenagem UltraPlanetary"
    },
    "550-Motor-Pinions-STEP - 550 Motor Pinions [REV-41-1660]": {
     "medida": "12 dentes",
-    "outros": "engrenagem 32DP",
-    "pacote": "2 un."
+    "outros": "engrenagem 32DP"
    }
   }
  },
@@ -1535,24 +1477,19 @@
   },
   "linhas": {
    "REV-41-1315 - 15mm Plastic Motion Brackets [REV-41-1315]": {
-    "outros": "Gearbox Motion",
-    "pacote": "4 un."
+    "outros": "Gearbox Motion"
    },
    "REV-41-1313 - 15mm Plastic Motion Brackets [REV-41-1313]": {
-    "outros": "Indexable Motion",
-    "pacote": "4 un."
+    "outros": "Indexable Motion"
    },
    "REV-41-1303 - 15mm Plastic Motion Brackets [REV-41-1303]": {
-    "outros": "Motion",
-    "pacote": "8 un."
+    "outros": "Motion"
    },
    "REV-41-1304 - 15mm Plastic Motion Brackets [REV-41-1304]": {
-    "outros": "Rod End",
-    "pacote": "8 un."
+    "outros": "Rod End"
    },
    "REV-41-1319 - 15mm Plastic Motion Brackets [REV-41-1319]": {
-    "outros": "Servo",
-    "pacote": "2 un."
+    "outros": "Servo"
    }
   }
  },
@@ -1563,16 +1500,13 @@
   },
   "linhas": {
    "REV-41-1325 - 5mm Hex Spacers [REV-41-1325]": {
-    "medida": "1,5 mm",
-    "pacote": "28 un."
+    "medida": "1,5 mm"
    },
    "REV-41-1324 - 5mm Hex Spacers [REV-41-1324]": {
-    "medida": "3 mm",
-    "pacote": "16 un."
+    "medida": "3 mm"
    },
    "REV-41-1323 - 5mm Hex Spacers [REV-41-1323]": {
-    "medida": "15 mm",
-    "pacote": "12 un."
+    "medida": "15 mm"
    }
   }
  },
@@ -1580,7 +1514,6 @@
   "titulo": "Through Bore Bearing",
   "comum": {
    "eixo": "hex 5 mm",
-   "pacote": "12 unidades",
    "outros": "cabe em suporte de 3 mm com furo Ø9 mm"
   },
   "linhas": {
@@ -1601,32 +1534,26 @@
   },
   "linhas": {
    "REV-41-1338 - DUO Plastic #25 Sprockets [REV-41-1338]": {
-    "medida": "10 dentes",
-    "pacote": "4 un."
+    "medida": "10 dentes"
    },
    "REV-41-1339 - DUO Plastic #25 Sprockets [REV-41-1339]": {
-    "medida": "15 dentes",
-    "pacote": "4 un."
+    "medida": "15 dentes"
    },
    "REV-41-1340 - DUO Plastic #25 Sprockets [REV-41-1340]": {
-    "medida": "20 dentes",
-    "pacote": "4 un."
+    "medida": "20 dentes"
    },
    "REV-41-1342 - DUO Plastic #25 Sprockets [REV-41-1342]": {
-    "medida": "26 dentes",
-    "pacote": "4 un."
+    "medida": "26 dentes"
    },
    "REV-41-1343 - DUO Plastic #25 Sprockets [REV-41-1343]": {
-    "medida": "40 dentes",
-    "pacote": "2 un."
+    "medida": "40 dentes"
    }
   }
  },
  "5mm-Hex-Shafts": {
   "titulo": "5mm x Hex Shaft",
   "comum": {
-   "eixo": "hex 5 mm",
-   "pacote": "4 unidades"
+   "eixo": "hex 5 mm"
   },
   "linhas": {
    "REV-41-1347 - 5mm Hex Shafts [REV-41-1347]": {
@@ -1646,8 +1573,7 @@
  "M3-Standoffs": {
   "titulo": "M3 Standoff",
   "comum": {
-   "eixo": "rosca M3",
-   "pacote": "4 unidades"
+   "eixo": "rosca M3"
   },
   "linhas": {
    "REV-41-1489 - M3 Standoffs [REV-41-1489]": {
@@ -1677,20 +1603,16 @@
   "titulo": "UltraPlanetary Mounting Bracket",
   "linhas": {
    "REV-41-1623 - UltraPlanetary Brackets [REV-41-1623]": {
-    "lado": "dobrado",
-    "pacote": "4 un."
+    "lado": "dobrado"
    },
    "REV-41-1624 - UltraPlanetary Brackets [REV-41-1624]": {
-    "lado": "reto",
-    "pacote": "4 un."
+    "lado": "reto"
    },
    "REV-41-1625 - UltraPlanetary Brackets [REV-41-1625]": {
-    "lado": "alcance longo",
-    "pacote": "2 un."
+    "lado": "alcance longo"
    },
    "REV-41-1621 - UltraPlanetary Brackets [REV-41-1621]": {
-    "lado": "externo",
-    "pacote": "4 un."
+    "lado": "externo"
    }
   }
  },
@@ -1702,23 +1624,19 @@
   "linhas": {
    "REV-41-1688 - 15mm Corner Brackets [REV-41-1688]": {
     "material": "metal HD",
-    "lado": "interno",
-    "pacote": "4 un."
+    "lado": "interno"
    },
    "REV-41-1479 - 15mm Corner Brackets [REV-41-1479]": {
     "material": "metal V2",
-    "lado": "interno",
-    "pacote": "8 un."
+    "lado": "interno"
    },
    "REV-41-1320 - 15mm Corner Brackets [REV-41-1320]": {
     "material": "plástico",
-    "lado": "interno",
-    "pacote": "8 un."
+    "lado": "interno"
    },
    "REV-41-1321 - 15mm Corner Brackets [REV-41-1321]": {
     "material": "plástico",
-    "lado": "sobreposto (lap)",
-    "pacote": "8 un."
+    "lado": "sobreposto (lap)"
    }
   }
  },
@@ -1726,8 +1644,7 @@
   "titulo": "15mm Metal Bracket V2",
   "comum": {
    "medida": "15 mm",
-   "material": "metal",
-   "pacote": "8 unidades"
+   "material": "metal"
   },
   "linhas": {
    "REV-41-1476 - 15mm Metal Brackets [REV-41-1476]": {
@@ -1834,8 +1751,7 @@
  "M3-Ball-Joint-Rod-Ends": {
   "titulo": "Ball Joint Rod End M3",
   "comum": {
-   "eixo": "M3",
-   "pacote": "4 unidades"
+   "eixo": "M3"
   },
   "linhas": {
    "REV-49-1560 - M3 Ball Joint Rod Ends [REV-49-1560]": {
@@ -1850,24 +1766,20 @@
   "titulo": "DUO Round Belt Pulley",
   "linhas": {
    "REV-41-1344 - DUO Round Belt Pulleys [REV-41-1344]": {
-    "medida": "30 mm",
-    "pacote": "4 un."
+    "medida": "30 mm"
    },
    "REV-41-1345 - DUO Round Belt Pulleys [REV-41-1345]": {
-    "medida": "60 mm",
-    "pacote": "4 un."
+    "medida": "60 mm"
    },
    "REV-41-1346 - DUO Round Belt Pulleys [REV-41-1346]": {
-    "medida": "90 mm",
-    "pacote": "2 un."
+    "medida": "90 mm"
    }
   }
  },
  "5mm-Metal-Hex-Bore-Gears": {
   "titulo": "5mm Metal Hex Bore Gear",
   "comum": {
-   "eixo": "hex 5 mm",
-   "pacote": "2 un."
+   "eixo": "hex 5 mm"
   },
   "linhas": {
    "REV-41-1666 - 5mm Metal Hex Bore Gears [REV-41-1666]": {
@@ -1915,26 +1827,20 @@
   },
   "linhas": {
    "REV-41-1353 - DUO Traction Wheels [REV-41-1353]": {
-    "medida": "30 mm",
-    "pacote": "4 un."
+    "medida": "30 mm"
    },
    "REV-41-1350 - DUO Traction Wheels [REV-41-1350]": {
     "medida": "60 mm",
-    "pacote": "4 un.",
     "outros": "M3, passo 8 mm"
    },
    "REV-41-1354 - DUO Traction Wheels [REV-41-1354]": {
     "medida": "90 mm",
-    "pacote": "2 un.",
     "outros": "M3, passo 8 mm"
    }
   }
  },
  "rev-45-1655": {
   "titulo": "DUO Mecanum Wheel",
-  "comum": {
-   "pacote": "2 rodas"
-  },
   "linhas": {
    "REV-41-1656 - DUO Mecanum Wheel Set [REV-41-1656]": {
     "lado": "esquerda (left)"
@@ -1946,9 +1852,6 @@
  },
  "DUO-Flat-Beams": {
   "titulo": "DUO Flat Beam",
-  "comum": {
-   "pacote": "2 un."
-  },
   "linhas": {
    "REV-41-1698 - DUO Flat Beams [REV-41-1698]": {
     "medida": "40 mm"
@@ -1978,9 +1881,6 @@
  },
  "DUO-L-Beams": {
   "titulo": "DUO L Beam",
-  "comum": {
-   "pacote": "2 un."
-  },
   "linhas": {
    "REV-41-1709 - DUO L Beams [REV-41-1709]": {
     "medida": "24 mm"
@@ -2111,7 +2011,6 @@
    "outros": "Corrente"
   },
   "comum": {
-   "pacote": "4 un.",
    "outros": "12 V DC · norma SAE J553"
   },
   "linhas": {
@@ -2252,72 +2151,55 @@
   },
   "linhas": {
    "REV-29-2910 - #10-32 Socket Head Screws [REV-29-2910]": {
-    "medida": "0,25 in (1/4)",
-    "pacote": "50 un."
+    "medida": "0,25 in (1/4)"
    },
    "REV-29-2911 - #10-32 Socket Head Screws [REV-29-2911]": {
-    "medida": "0,3125 in (5/16)",
-    "pacote": "50 un."
+    "medida": "0,3125 in (5/16)"
    },
    "REV-29-2912 - #10-32 Socket Head Screws [REV-29-2912]": {
-    "medida": "0,375 in (3/8)",
-    "pacote": "50 un."
+    "medida": "0,375 in (3/8)"
    },
    "REV-29-2914 - #10-32 Socket Head Screws [REV-29-2914]": {
-    "medida": "0,5 in (1/2)",
-    "pacote": "50 un."
+    "medida": "0,5 in (1/2)"
    },
    "REV-29-2916 - #10-32 Socket Head Screws [REV-29-2916]": {
-    "medida": "0,625 in (5/8)",
-    "pacote": "50 un."
+    "medida": "0,625 in (5/8)"
    },
    "REV-29-2918 - #10-32 Socket Head Screws [REV-29-2918]": {
-    "medida": "0,75 in (3/4)",
-    "pacote": "50 un."
+    "medida": "0,75 in (3/4)"
    },
    "REV-29-2922 - #10-32 Socket Head Screws [REV-29-2922]": {
-    "medida": "1 in",
-    "pacote": "50 un."
+    "medida": "1 in"
    },
    "REV-29-2924 - #10-32 Socket Head Screws [REV-29-2924]": {
-    "medida": "1,25 in (1-1/4)",
-    "pacote": "50 un."
+    "medida": "1,25 in (1-1/4)"
    },
    "REV-29-2926 - #10-32 Socket Head Screws [REV-29-2926]": {
-    "medida": "1,5 in (1-1/2)",
-    "pacote": "50 un."
+    "medida": "1,5 in (1-1/2)"
    },
    "REV-29-2928 - #10-32 Socket Head Screws [REV-29-2928]": {
-    "medida": "1,75 in (1-3/4)",
-    "pacote": "25 un."
+    "medida": "1,75 in (1-3/4)"
    },
    "REV-29-2930 - #10-32 Socket Head Screws [REV-29-2930]": {
-    "medida": "2 in",
-    "pacote": "25 un."
+    "medida": "2 in"
    },
    "REV-29-2931 - #10-32 Socket Head Screws [REV-29-2931]": {
-    "medida": "2,25 in (2-1/4)",
-    "pacote": "25 un."
+    "medida": "2,25 in (2-1/4)"
    },
    "REV-29-2932 - #10-32 Socket Head Screws [REV-29-2932]": {
-    "medida": "2,5 in (2-1/2)",
-    "pacote": "25 un."
+    "medida": "2,5 in (2-1/2)"
    },
    "REV-29-2933 - #10-32 Socket Head Screws [REV-29-2933]": {
-    "medida": "2,75 in (2-3/4)",
-    "pacote": "25 un."
+    "medida": "2,75 in (2-3/4)"
    },
    "REV-29-2934 - #10-32 Socket Head Screws [REV-29-2934]": {
-    "medida": "3 in",
-    "pacote": "25 un."
+    "medida": "3 in"
    },
    "REV-29-2936 - #10-32 Socket Head Screws [REV-29-2936]": {
-    "medida": "3,5 in (3-1/2)",
-    "pacote": "25 un."
+    "medida": "3,5 in (3-1/2)"
    },
    "REV-29-2938 - #10-32 Socket Head Screws [REV-29-2938]": {
-    "medida": "4 in",
-    "pacote": "25 un."
+    "medida": "4 in"
    }
   }
  },
@@ -2349,12 +2231,10 @@
   },
   "linhas": {
    "REV-29-3295 - MAXSpline Shaft Bearing Blocks [REV-29-3295]": {
-    "outros": "rolamento flangeado",
-    "pacote": "2 un."
+    "outros": "rolamento flangeado"
    },
    "REV-29-3296 - MAXSpline Shaft Bearing Blocks [REV-29-3296]": {
-    "outros": "rolamento radial",
-    "pacote": "2 un."
+    "outros": "rolamento radial"
    },
    "REV-21-3299 - MAXSpline Shaft Bearing Blocks [REV-21-3299]": {
     "outros": "bloco de rolamento",
@@ -2503,32 +2383,25 @@
   },
   "linhas": {
    "REV-41-1713 - M3 Hex Cap Screws [REV-41-1713]": {
-    "medida": "6 mm",
-    "pacote": "100 un."
+    "medida": "6 mm"
    },
    "REV-41-1359 - M3 Hex Cap Screws [REV-41-1359]": {
-    "medida": "8 mm",
-    "pacote": "100 un."
+    "medida": "8 mm"
    },
    "REV-41-1123 - M3 Hex Cap Screws [REV-41-1123]": {
-    "medida": "10 mm",
-    "pacote": "100 un."
+    "medida": "10 mm"
    },
    "REV-41-1360 - M3 Hex Cap Screws [REV-41-1360]": {
-    "medida": "16 mm",
-    "pacote": "100 un."
+    "medida": "16 mm"
    },
    "REV-41-1124 - M3 Hex Cap Screws [REV-41-1124]": {
-    "medida": "20 mm",
-    "pacote": "100 un."
+    "medida": "20 mm"
    },
    "REV-41-1715 - M3 Hex Cap Screws [REV-41-1715]": {
-    "medida": "25 mm",
-    "pacote": "100 un."
+    "medida": "25 mm"
    },
    "REV-41-1125 - M3 Hex Cap Screws [REV-41-1125]": {
-    "medida": "35 mm",
-    "pacote": "50 un."
+    "medida": "35 mm"
    }
   }
  },
@@ -2536,9 +2409,6 @@
   "titulo": "MAXHub",
   "nomes": {
    "outros": "Tipo"
-  },
-  "comum": {
-   "pacote": "2 un."
   },
   "linhas": {
    "REV-21-2037 - MAXHubs [REV-21-2037]": {
@@ -2568,20 +2438,16 @@
   },
   "linhas": {
    "REV-21-2543 - MAXSpline Spacers [REV-21-2543]": {
-    "medida": "0,5 in (1/2)",
-    "pacote": "5 un."
+    "medida": "0,5 in (1/2)"
    },
    "REV-21-2542 - MAXSpline Spacers [REV-21-2542]": {
-    "medida": "0,25 in (1/4)",
-    "pacote": "10 un."
+    "medida": "0,25 in (1/4)"
    },
    "REV-21-2541 - MAXSpline Spacers [REV-21-2541]": {
-    "medida": "0,125 in (1/8)",
-    "pacote": "10 un."
+    "medida": "0,125 in (1/8)"
    },
    "REV-21-2540 - MAXSpline Spacers [REV-21-2540]": {
-    "medida": "0,0625 in (1/16)",
-    "pacote": "10 un."
+    "medida": "0,0625 in (1/16)"
    }
   }
  },
@@ -2683,21 +2549,18 @@
   },
   "linhas": {
    "REV-21-2046 - ION Motor Brackets [REV-21-2046]": {
-    "outros": "suporte frontal ION UltraPlanetary",
-    "pacote": "2 un."
+    "outros": "suporte frontal ION UltraPlanetary"
    },
    "REV-21-4444 - ION Motor Brackets [REV-21-4444]": {
     "outros": "placa adaptadora MAXPlanetary p/ Kraken X44 e Minion"
    },
    "REV-21-2361 - ION Motor Brackets [REV-21-2361]": {
     "outros": "suporte MAXSpline p/ motor",
-    "lado": "dobrado (bent)",
-    "pacote": "2 un."
+    "lado": "dobrado (bent)"
    },
    "REV-21-2360 - ION Motor Brackets [REV-21-2360]": {
     "outros": "suporte MAXSpline p/ motor",
-    "lado": "plano (flat)",
-    "pacote": "2 un."
+    "lado": "plano (flat)"
    },
    "REV-21-2804 - ION Motor Brackets [REV-21-2804]": {
     "outros": "suporte universal de motor"
@@ -2726,8 +2589,7 @@
   "titulo": "6mm Round Belt Pulley",
   "comum": {
    "medida": "Ø externo 2 in",
-   "outros": "correia redonda 6 mm",
-   "pacote": "2 un."
+   "outros": "correia redonda 6 mm"
   },
   "linhas": {
    "REV-21-4018 - ION Round Belt System [REV-21-4018]": {
@@ -2760,8 +2622,7 @@
    "regex": "^M4 x 0\\.7mm Shoulder Standoff \\("
   },
   "comum": {
-   "eixo": "rosca M4 × 0,7 mm",
-   "pacote": "4 un."
+   "eixo": "rosca M4 × 0,7 mm"
   },
   "linhas": {
    "1503-6100-8080": {
@@ -2794,73 +2655,61 @@
    "1502-0006-0100": {
     "medida": "Ø ext. 6 × 10 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0010": {
     "medida": "Ø ext. 6 × 1 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0020": {
     "medida": "Ø ext. 6 × 2 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0030": {
     "medida": "Ø ext. 6 × 3 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0040": {
     "medida": "Ø ext. 6 × 4 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0050": {
     "medida": "Ø ext. 6 × 5 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0060": {
     "medida": "Ø ext. 6 × 6 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0070": {
     "medida": "Ø ext. 6 × 7 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0080": {
     "medida": "Ø ext. 6 × 8 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0090": {
     "medida": "Ø ext. 6 × 9 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0110": {
     "medida": "Ø ext. 6 × 11 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0120": {
     "medida": "Ø ext. 6 × 12 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    }
   }
@@ -2878,61 +2727,51 @@
    "1502-0006-0140": {
     "medida": "Ø ext. 6 × 14 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0160": {
     "medida": "Ø ext. 6 × 16 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0165": {
     "medida": "Ø ext. 6 × 16,5 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0180": {
     "medida": "Ø ext. 6 × 18 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0190": {
     "medida": "Ø ext. 6 × 19 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0200": {
     "medida": "Ø ext. 6 × 20 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0220": {
     "medida": "Ø ext. 6 × 22 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0240": {
     "medida": "Ø ext. 6 × 24 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0270": {
     "medida": "Ø ext. 6 × 27 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0300": {
     "medida": "Ø ext. 6 × 30 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    }
   }
@@ -2950,43 +2789,36 @@
    "1502-0006-0320": {
     "medida": "Ø ext. 6 × 32 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0360": {
     "medida": "Ø ext. 6 × 36 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0400": {
     "medida": "Ø ext. 6 × 40 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0430": {
     "medida": "Ø ext. 6 × 43 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0480": {
     "medida": "Ø ext. 6 × 48 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0500": {
     "medida": "Ø ext. 6 × 50 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0560": {
     "medida": "Ø ext. 6 × 56 mm",
     "eixo": "4 mm",
-    "pacote": "4 un.",
     "outros": "1502"
    }
   }
@@ -3001,55 +2833,46 @@
    "1512-0008-0040": {
     "medida": "Ø ext. 8 × 4 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0060": {
     "medida": "Ø ext. 8 × 6 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0080": {
     "medida": "Ø ext. 8 × 8 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0120": {
     "medida": "Ø ext. 8 × 12 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1521-0008-0020": {
     "medida": "Ø ext. 8 × 2 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1521-0008-0040": {
     "medida": "Ø ext. 8 × 4 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1521-0008-0060": {
     "medida": "Ø ext. 8 × 6 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1521-0008-0080": {
     "medida": "Ø ext. 8 × 8 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1521-0008-0120": {
     "medida": "Ø ext. 8 × 12 mm",
     "eixo": "6 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    }
   }
@@ -3064,73 +2887,61 @@
    "1514-0010-0040": {
     "medida": "Ø ext. 10 × 4 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0060": {
     "medida": "Ø ext. 10 × 6 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0080": {
     "medida": "Ø ext. 10 × 8 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0120": {
     "medida": "Ø ext. 10 × 12 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1522-0010-0020": {
     "medida": "Ø ext. 10 × 2 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0030": {
     "medida": "Ø ext. 10 × 3 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0040": {
     "medida": "Ø ext. 10 × 4 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0060": {
     "medida": "Ø ext. 10 × 6 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0070": {
     "medida": "Ø ext. 10 × 7 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0080": {
     "medida": "Ø ext. 10 × 8 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0090": {
     "medida": "Ø ext. 10 × 9 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0120": {
     "medida": "Ø ext. 10 × 12 mm",
     "eixo": "8 mm",
-    "pacote": "4 un.",
     "material": "aço zincado"
    }
   }
@@ -3148,13 +2959,11 @@
    "1506-0032-0004": {
     "medida": "Ø ext. 36 × 4 mm",
     "eixo": "32 mm",
-    "pacote": "2 un.",
     "outros": "1506"
    },
    "1506-0032-0006": {
     "medida": "Ø ext. 36 × 6 mm",
     "eixo": "32 mm",
-    "pacote": "2 un.",
     "outros": "1506"
    }
   }
@@ -3685,44 +3494,34 @@
   },
   "linhas": {
    "1501-0006-0030": {
-    "medida": "Ø ext. 6 × 3 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 3 mm"
    },
    "1501-0006-0040": {
-    "medida": "Ø ext. 6 × 4 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 4 mm"
    },
    "1501-0006-0050": {
-    "medida": "Ø ext. 6 × 5 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 5 mm"
    },
    "1501-0006-0060": {
-    "medida": "Ø ext. 6 × 6 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 6 mm"
    },
    "1501-0006-0070": {
-    "medida": "Ø ext. 6 × 7 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 7 mm"
    },
    "1501-0006-0080": {
-    "medida": "Ø ext. 6 × 8 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 8 mm"
    },
    "1501-0006-0090": {
-    "medida": "Ø ext. 6 × 9 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 9 mm"
    },
    "1501-0006-0100": {
-    "medida": "Ø ext. 6 × 10 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 10 mm"
    },
    "1501-0006-0110": {
-    "medida": "Ø ext. 6 × 11 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 11 mm"
    },
    "1501-0006-0120": {
-    "medida": "Ø ext. 6 × 12 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 12 mm"
    }
   }
  },
@@ -3737,44 +3536,34 @@
   },
   "linhas": {
    "1501-0006-0140": {
-    "medida": "Ø ext. 6 × 14 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 14 mm"
    },
    "1501-0006-0160": {
-    "medida": "Ø ext. 6 × 16 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 16 mm"
    },
    "1501-0006-0180": {
-    "medida": "Ø ext. 6 × 18 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 18 mm"
    },
    "1501-0006-0190": {
-    "medida": "Ø ext. 6 × 19 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 19 mm"
    },
    "1501-0006-0200": {
-    "medida": "Ø ext. 6 × 20 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 20 mm"
    },
    "1501-0006-0220": {
-    "medida": "Ø ext. 6 × 22 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 22 mm"
    },
    "1501-0006-0240": {
-    "medida": "Ø ext. 6 × 24 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 24 mm"
    },
    "1501-0006-0260": {
-    "medida": "Ø ext. 6 × 26 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 26 mm"
    },
    "1501-0006-0270": {
-    "medida": "Ø ext. 6 × 27 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 27 mm"
    },
    "1501-0006-0280": {
-    "medida": "Ø ext. 6 × 28 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 28 mm"
    }
   }
  },
@@ -3789,44 +3578,34 @@
   },
   "linhas": {
    "1501-0006-0300": {
-    "medida": "Ø ext. 6 × 30 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 30 mm"
    },
    "1501-0006-0320": {
-    "medida": "Ø ext. 6 × 32 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 32 mm"
    },
    "1501-0006-0340": {
-    "medida": "Ø ext. 6 × 34 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 34 mm"
    },
    "1501-0006-0360": {
-    "medida": "Ø ext. 6 × 36 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 36 mm"
    },
    "1501-0006-0380": {
-    "medida": "Ø ext. 6 × 38 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 38 mm"
    },
    "1501-0006-0400": {
-    "medida": "Ø ext. 6 × 40 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 40 mm"
    },
    "1501-0006-0420": {
-    "medida": "Ø ext. 6 × 42 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 42 mm"
    },
    "1501-0006-0430": {
-    "medida": "Ø ext. 6 × 43 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 43 mm"
    },
    "1501-0006-0440": {
-    "medida": "Ø ext. 6 × 44 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 44 mm"
    },
    "1501-0006-0460": {
-    "medida": "Ø ext. 6 × 46 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 46 mm"
    }
   }
  },
@@ -3841,32 +3620,25 @@
   },
   "linhas": {
    "1501-0006-0480": {
-    "medida": "Ø ext. 6 × 48 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 48 mm"
    },
    "1501-0006-0500": {
-    "medida": "Ø ext. 6 × 50 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 50 mm"
    },
    "1501-0006-0520": {
-    "medida": "Ø ext. 6 × 52 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 52 mm"
    },
    "1501-0006-0540": {
-    "medida": "Ø ext. 6 × 54 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 54 mm"
    },
    "1501-0006-0560": {
-    "medida": "Ø ext. 6 × 56 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 56 mm"
    },
    "1501-0006-0580": {
-    "medida": "Ø ext. 6 × 58 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 58 mm"
    },
    "1501-0006-0600": {
-    "medida": "Ø ext. 6 × 60 mm",
-    "pacote": "4 un."
+    "medida": "Ø ext. 6 × 60 mm"
    }
   }
  },
@@ -3878,8 +3650,7 @@
   },
   "comum": {
    "eixo": "rosca M4 × 0,7 mm",
-   "outros": "perfil REX 8 mm",
-   "pacote": "4 un."
+   "outros": "perfil REX 8 mm"
   },
   "linhas": {
    "1516-4008-0060": {
@@ -3922,8 +3693,7 @@
   },
   "comum": {
    "eixo": "rosca M4 × 0,7 mm",
-   "outros": "perfil REX 8 mm",
-   "pacote": "4 un."
+   "outros": "perfil REX 8 mm"
   },
   "linhas": {
    "1516-4008-0240": {
@@ -3966,8 +3736,7 @@
   },
   "comum": {
    "eixo": "rosca M4 × 0,7 mm",
-   "outros": "perfil REX 8 mm",
-   "pacote": "4 un."
+   "outros": "perfil REX 8 mm"
   },
   "linhas": {
    "1516-4008-0500": {
@@ -4001,8 +3770,7 @@
   },
   "comum": {
    "eixo": "rosca M4 × 0,7 mm",
-   "outros": "perfil REX 8 mm",
-   "pacote": "4 un."
+   "outros": "perfil REX 8 mm"
   },
   "linhas": {
    "1516-4008-1200": {
@@ -4167,16 +3935,13 @@
   },
   "linhas": {
    "3308-0008-0001": {
-    "outros": "elo de conexão",
-    "pacote": "6 un."
+    "outros": "elo de conexão"
    },
    "3308-0008-0002": {
-    "outros": "elo add-&-connect",
-    "pacote": "6 un."
+    "outros": "elo add-&-connect"
    },
    "3308-0008-0003": {
-    "outros": "Grid-Link",
-    "pacote": "6 un."
+    "outros": "Grid-Link"
    }
   }
  },
@@ -5548,8 +5313,7 @@
   "comum": {
    "material": "alumínio",
    "eixo": "DI 0,196 in",
-   "outros": "DE 0,375 in",
-   "pacote": "5 un."
+   "outros": "DE 0,375 in"
   },
   "linhas": {
    "WCP-0217": {
@@ -5570,9 +5334,6 @@
    "regex_cod": "^(WCP-0104|WCP-0475)$",
    "tomar": true
   },
-  "comum": {
-   "pacote": "2 un."
-  },
   "linhas": {
    "WCP-0104": {
     "medida": "rolamento 0,875 in"
@@ -5588,9 +5349,6 @@
    "fab": "WCP",
    "regex_cod": "^(WCP-0105|WCP-0476)$",
    "tomar": true
-  },
-  "comum": {
-   "pacote": "2 un."
   },
   "linhas": {
    "WCP-0105": {
@@ -6650,9 +6408,6 @@
    "fab": "goBILDA",
    "regex_cod": "^1103-000[1-9]-"
   },
-  "comum": {
-   "pacote": "2 un."
-  },
   "linhas": {
    "1103-0001-0008": {
     "medida": "1 furo · 8 mm"
@@ -6688,9 +6443,6 @@
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1103-00([1-4]\\d)-"
-  },
-  "comum": {
-   "pacote": "2 un."
   },
   "linhas": {
    "1103-0010-0080": {
@@ -6896,9 +6648,6 @@
    "fab": "goBILDA",
    "regex_cod": "^1102-000[1-9]-"
   },
-  "comum": {
-   "pacote": "2 un."
-  },
   "linhas": {
    "1102-0002-0016": {
     "medida": "2 furos · 16 mm"
@@ -6931,9 +6680,6 @@
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1102-00([1-4]\\d)-"
-  },
-  "comum": {
-   "pacote": "2 un."
   },
   "linhas": {
    "1102-0010-0080": {
@@ -7550,8 +7296,7 @@
    "regex_cod": "^(1139-0024-0056|1139-0040-0056)$"
   },
   "comum": {
-   "material": "aço",
-   "pacote": "2 un."
+   "material": "aço"
   },
   "linhas": {
    "1139-0024-0056": {
@@ -7574,8 +7319,7 @@
   },
   "linhas": {
    "2800-0004-0005": {
-    "medida": "5 mm",
-    "pacote": "25 un."
+    "medida": "5 mm"
    },
    "2800-0004-0006": {
     "medida": "6 mm"
@@ -7615,24 +7359,19 @@
     "medida": "14 mm"
    },
    "2800-0004-0016": {
-    "medida": "16 mm",
-    "pacote": "250 un."
+    "medida": "16 mm"
    },
    "2800-0004-0018": {
-    "medida": "18 mm",
-    "pacote": "25 un."
+    "medida": "18 mm"
    },
    "2800-0004-0020": {
-    "medida": "20 mm",
-    "pacote": "25 un."
+    "medida": "20 mm"
    },
    "2800-0004-0022": {
-    "medida": "22 mm",
-    "pacote": "25 un."
+    "medida": "22 mm"
    },
    "2800-0004-0025": {
-    "medida": "25 mm",
-    "pacote": "25 un."
+    "medida": "25 mm"
    }
   }
  },
@@ -7648,36 +7387,28 @@
   },
   "linhas": {
    "2800-0004-0030": {
-    "medida": "30 mm",
-    "pacote": "25 un."
+    "medida": "30 mm"
    },
    "2800-0004-0035": {
-    "medida": "35 mm",
-    "pacote": "25 un."
+    "medida": "35 mm"
    },
    "2800-0004-0040": {
-    "medida": "40 mm",
-    "pacote": "25 un."
+    "medida": "40 mm"
    },
    "2800-0004-0045": {
-    "medida": "45 mm",
-    "pacote": "25 un."
+    "medida": "45 mm"
    },
    "2800-0004-0050": {
-    "medida": "50 mm",
-    "pacote": "25 un."
+    "medida": "50 mm"
    },
    "2800-0004-0055": {
-    "medida": "55 mm",
-    "pacote": "25 un."
+    "medida": "55 mm"
    },
    "2800-0004-0060": {
-    "medida": "60 mm",
-    "pacote": "25 un."
+    "medida": "60 mm"
    },
    "2800-0004-0075": {
-    "medida": "75 mm",
-    "pacote": "10 un."
+    "medida": "75 mm"
    }
   }
  },
@@ -7693,32 +7424,25 @@
   },
   "linhas": {
    "2804-0004-0005": {
-    "medida": "5 mm",
-    "pacote": "25 un."
+    "medida": "5 mm"
    },
    "2804-0004-0006": {
-    "medida": "6 mm",
-    "pacote": "25 un."
+    "medida": "6 mm"
    },
    "2804-0004-0008": {
-    "medida": "8 mm",
-    "pacote": "25 un."
+    "medida": "8 mm"
    },
    "2804-0004-0010": {
-    "medida": "10 mm",
-    "pacote": "25 un."
+    "medida": "10 mm"
    },
    "2804-0004-0012": {
-    "medida": "12 mm",
-    "pacote": "25 un."
+    "medida": "12 mm"
    },
    "2804-0004-0014": {
-    "medida": "14 mm",
-    "pacote": "25 un."
+    "medida": "14 mm"
    },
    "2804-0004-0016": {
-    "medida": "16 mm",
-    "pacote": "25 un."
+    "medida": "16 mm"
    }
   }
  },
@@ -7734,24 +7458,19 @@
   },
   "linhas": {
    "2804-0004-0018": {
-    "medida": "18 mm",
-    "pacote": "25 un."
+    "medida": "18 mm"
    },
    "2804-0004-0020": {
-    "medida": "20 mm",
-    "pacote": "25 un."
+    "medida": "20 mm"
    },
    "2804-0004-0022": {
-    "medida": "22 mm",
-    "pacote": "25 un."
+    "medida": "22 mm"
    },
    "2804-0004-0025": {
-    "medida": "25 mm",
-    "pacote": "25 un."
+    "medida": "25 mm"
    },
    "2804-0004-0030": {
-    "medida": "30 mm",
-    "pacote": "25 un."
+    "medida": "30 mm"
    }
   }
  },
@@ -7767,28 +7486,22 @@
   },
   "linhas": {
    "2804-0004-0035": {
-    "medida": "35 mm",
-    "pacote": "25 un."
+    "medida": "35 mm"
    },
    "2804-0004-0040": {
-    "medida": "40 mm",
-    "pacote": "25 un."
+    "medida": "40 mm"
    },
    "2804-0004-0045": {
-    "medida": "45 mm",
-    "pacote": "25 un."
+    "medida": "45 mm"
    },
    "2804-0004-0050": {
-    "medida": "50 mm",
-    "pacote": "25 un."
+    "medida": "50 mm"
    },
    "2804-0004-0055": {
-    "medida": "55 mm",
-    "pacote": "25 un."
+    "medida": "55 mm"
    },
    "2804-0004-0060": {
-    "medida": "60 mm",
-    "pacote": "25 un."
+    "medida": "60 mm"
    }
   }
  },
@@ -7804,32 +7517,25 @@
   },
   "linhas": {
    "2802-0004-0005": {
-    "medida": "5 mm",
-    "pacote": "25 un."
+    "medida": "5 mm"
    },
    "2802-0004-0006": {
-    "medida": "6 mm",
-    "pacote": "25 un."
+    "medida": "6 mm"
    },
    "2802-0004-0008": {
-    "medida": "8 mm",
-    "pacote": "25 un."
+    "medida": "8 mm"
    },
    "2802-0004-0010": {
-    "medida": "10 mm",
-    "pacote": "25 un."
+    "medida": "10 mm"
    },
    "2802-0004-0012": {
-    "medida": "12 mm",
-    "pacote": "25 un."
+    "medida": "12 mm"
    },
    "2802-0004-0014": {
-    "medida": "14 mm",
-    "pacote": "25 un."
+    "medida": "14 mm"
    },
    "2802-0004-0016": {
-    "medida": "16 mm",
-    "pacote": "25 un."
+    "medida": "16 mm"
    }
   }
  },
@@ -7845,24 +7551,19 @@
   },
   "linhas": {
    "2802-0004-0018": {
-    "medida": "18 mm",
-    "pacote": "25 un."
+    "medida": "18 mm"
    },
    "2802-0004-0020": {
-    "medida": "20 mm",
-    "pacote": "25 un."
+    "medida": "20 mm"
    },
    "2802-0004-0022": {
-    "medida": "22 mm",
-    "pacote": "25 un."
+    "medida": "22 mm"
    },
    "2802-0004-0025": {
-    "medida": "25 mm",
-    "pacote": "25 un."
+    "medida": "25 mm"
    },
    "2802-0004-0030": {
-    "medida": "30 mm",
-    "pacote": "25 un."
+    "medida": "30 mm"
    }
   }
  },
@@ -7878,28 +7579,22 @@
   },
   "linhas": {
    "2802-0004-0035": {
-    "medida": "35 mm",
-    "pacote": "25 un."
+    "medida": "35 mm"
    },
    "2802-0004-0040": {
-    "medida": "40 mm",
-    "pacote": "25 un."
+    "medida": "40 mm"
    },
    "2802-0004-0045": {
-    "medida": "45 mm",
-    "pacote": "25 un."
+    "medida": "45 mm"
    },
    "2802-0004-0050": {
-    "medida": "50 mm",
-    "pacote": "25 un."
+    "medida": "50 mm"
    },
    "2802-0004-0055": {
-    "medida": "55 mm",
-    "pacote": "25 un."
+    "medida": "55 mm"
    },
    "2802-0004-0060": {
-    "medida": "60 mm",
-    "pacote": "25 un."
+    "medida": "60 mm"
    }
   }
  },
@@ -7915,20 +7610,16 @@
   },
   "linhas": {
    "2813-0004-0008": {
-    "medida": "8 mm",
-    "pacote": "25 un."
+    "medida": "8 mm"
    },
    "2813-0004-0010": {
-    "medida": "10 mm",
-    "pacote": "25 un."
+    "medida": "10 mm"
    },
    "2813-0004-0012": {
-    "medida": "12 mm",
-    "pacote": "25 un."
+    "medida": "12 mm"
    },
    "2813-0004-0016": {
-    "medida": "16 mm",
-    "pacote": "25 un."
+    "medida": "16 mm"
    }
   }
  },
@@ -7944,24 +7635,19 @@
   },
   "linhas": {
    "2815-0004-0006": {
-    "medida": "6 mm",
-    "pacote": "25 un."
+    "medida": "6 mm"
    },
    "2815-0004-0008": {
-    "medida": "8 mm",
-    "pacote": "25 un."
+    "medida": "8 mm"
    },
    "2815-0004-0010": {
-    "medida": "10 mm",
-    "pacote": "25 un."
+    "medida": "10 mm"
    },
    "2815-0004-0012": {
-    "medida": "12 mm",
-    "pacote": "25 un."
+    "medida": "12 mm"
    },
    "2815-0004-0016": {
-    "medida": "16 mm",
-    "pacote": "25 un."
+    "medida": "16 mm"
    }
   }
  },
@@ -7977,20 +7663,16 @@
   },
   "linhas": {
    "2800-0003-0006": {
-    "medida": "6 mm",
-    "pacote": "6 un."
+    "medida": "6 mm"
    },
    "2800-0003-0008": {
-    "medida": "8 mm",
-    "pacote": "6 un."
+    "medida": "8 mm"
    },
    "2800-0003-0010": {
-    "medida": "10 mm",
-    "pacote": "6 un."
+    "medida": "10 mm"
    },
    "2800-0003-0012": {
-    "medida": "12 mm",
-    "pacote": "6 un."
+    "medida": "12 mm"
    }
   }
  },
@@ -8314,8 +7996,7 @@
    }
   },
   "comum": {
-   "material": "aço de alto carbono",
-   "pacote": "2 un."
+   "material": "aço de alto carbono"
   }
  },
  "gb-hcoup": {
@@ -8798,9 +8479,6 @@
     "medida": "200 mm",
     "outros": "12 LEDs"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-010": {
@@ -8822,9 +8500,6 @@
    "3103-0001-0004": {
     "outros": "sem alavanca"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-011": {
@@ -9298,9 +8973,6 @@
     "outros": "2-1"
    }
   },
-  "comum": {
-   "pacote": "2 un."
-  },
   "nomes": {
    "outros": "Modelo"
   }
@@ -9313,19 +8985,15 @@
   },
   "linhas": {
    "1204-0001-0001": {
-    "pacote": "2 un.",
     "outros": "1-1"
    },
    "1204-0001-0002": {
-    "pacote": "2 un.",
     "outros": "1-2"
    },
    "1204-0001-0003": {
-    "pacote": "2 un.",
     "outros": "1-3"
    },
    "1204-0002-0001": {
-    "pacote": "",
     "outros": "2-1"
    }
   },
@@ -9368,9 +9036,6 @@
     "outros": "2-1"
    }
   },
-  "comum": {
-   "pacote": "2 un."
-  },
   "nomes": {
    "outros": "Modelo"
   }
@@ -9383,16 +9048,13 @@
   },
   "linhas": {
    "1147-0001-0001": {
-    "medida": "1 furo(s)",
-    "pacote": "12 un."
+    "medida": "1 furo(s)"
    },
    "1147-0001-0003": {
-    "medida": "3 furo(s)",
-    "pacote": "4 un."
+    "medida": "3 furo(s)"
    },
    "1147-0001-0005": {
-    "medida": "5 furo(s)",
-    "pacote": "4 un."
+    "medida": "5 furo(s)"
    }
   }
  },
@@ -9424,9 +9086,6 @@
    "1114-0090-0001": {
     "outros": "90-1"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   },
   "nomes": {
    "outros": "Modelo"
@@ -9564,31 +9223,24 @@
   },
   "linhas": {
    "1206-0016-0001": {
-    "pacote": "",
     "outros": "16-1"
    },
    "1206-0016-0002": {
-    "pacote": "",
     "outros": "16-2"
    },
    "1206-0016-0003": {
-    "pacote": "",
     "outros": "16-3"
    },
    "1206-0016-0004": {
-    "pacote": "",
     "outros": "16-4"
    },
    "1206-0016-0005": {
-    "pacote": "2 un.",
     "outros": "16-5"
    },
    "1206-0032-0005": {
-    "pacote": "",
     "outros": "32-5"
    },
    "1206-0032-0006": {
-    "pacote": "",
     "outros": "32-6"
    }
   },
@@ -9661,9 +9313,6 @@
     "outros": "32-2"
    }
   },
-  "comum": {
-   "pacote": "2 un."
-  },
   "nomes": {
    "outros": "Modelo"
   }
@@ -9681,9 +9330,6 @@
    "1616-0032-0002": {
     "medida": "padrão 32 mm"
    }
-  },
-  "comum": {
-   "pacote": "4 un."
   }
  },
  "gbz-047": {
@@ -9694,28 +9340,22 @@
   },
   "linhas": {
    "2803-0016-0024": {
-    "medida": "2 × 3 furos (16 × 24 mm)",
-    "pacote": "2 un."
+    "medida": "2 × 3 furos (16 × 24 mm)"
    },
    "2803-0023-0007": {
-    "medida": "1 × 3 furos (7 × 23 mm)",
-    "pacote": "4 un."
+    "medida": "1 × 3 furos (7 × 23 mm)"
    },
    "2803-0023-0023": {
-    "medida": "padrão quadrado de 16 mm",
-    "pacote": "2 un."
+    "medida": "padrão quadrado de 16 mm"
    },
    "2803-0039-0007": {
-    "medida": "1 × 5 furos (7 × 39 mm)",
-    "pacote": "2 un."
+    "medida": "1 × 5 furos (7 × 39 mm)"
    },
    "2803-0039-0022": {
-    "medida": "conector de canal",
-    "pacote": "2 un."
+    "medida": "conector de canal"
    },
    "2803-0039-0039": {
-    "medida": "padrão quadrado de 32 mm",
-    "pacote": "2 un."
+    "medida": "padrão quadrado de 32 mm"
    }
   }
  },
@@ -9732,9 +9372,6 @@
    "3704-0043-0002": {
     "outros": "bloco deslizante"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-049": {
@@ -10096,9 +9733,6 @@
    "1621-1632-4008": {
     "eixo": "REX 8 mm"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-063": {
@@ -10167,9 +9801,6 @@
     "eixo": "32 mm",
     "medida": "Ø ext. 34 mm"
    }
-  },
-  "comum": {
-   "pacote": "12 un."
   }
  },
  "gbz-065": {
@@ -10263,9 +9894,6 @@
    "1520-4012-0160": {
     "medida": "comp. 16 mm"
    }
-  },
-  "comum": {
-   "pacote": "12 un."
   }
  },
  "gbz-069": {
@@ -10311,9 +9939,6 @@
     "eixo": "8 mm",
     "medida": "Ø ext. 11 mm · esp. 1 mm"
    }
-  },
-  "comum": {
-   "pacote": "12 un."
   }
  },
  "gbz-070": {
@@ -10432,9 +10057,6 @@
     "eixo": "4 mm",
     "medida": "Ø ext. 13 × 6 mm"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-075": {
@@ -10464,9 +10086,6 @@
     "eixo": "12 mm",
     "medida": "Ø ext. 21 × comp. 57 mm"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-076": {
@@ -10541,9 +10160,6 @@
     "eixo": "REX 8 mm",
     "material": "aço"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-078": {
@@ -10794,9 +10410,6 @@
     "eixo": "REX 8 mm",
     "lado": "encaixe por pressão (pinhão)"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-088": {
@@ -10826,9 +10439,6 @@
     "material": "acetal",
     "outros": "Badlands e Grid-Track"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   },
   "nomes": {
    "outros": "Para esteira"
@@ -10932,9 +10542,6 @@
    "3413-0001-0002": {
     "medida": "largura 18 mm"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-094": {
@@ -10950,9 +10557,6 @@
    "3427-0002-0001": {
     "outros": "Idler Pulley"
    }
-  },
-  "comum": {
-   "pacote": "4 un."
   }
  },
  "gbz-095": {
@@ -11381,9 +10985,6 @@
     "medida": "Ø 120 mm",
     "eixo": "14 mm"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-114": {
@@ -11513,7 +11114,8 @@
   "linhas": {
    "3601-0014-0072": {
     "medida": "Ø 72 mm",
-    "eixo": "14 mm"
+    "eixo": "14 mm",
+    "material": "70A"
    },
    "3614-0014-0072": {
     "medida": "Ø 72 mm",
@@ -11522,7 +11124,8 @@
    },
    "3601-0014-0096": {
     "medida": "Ø 96 mm",
-    "eixo": "14 mm"
+    "eixo": "14 mm",
+    "material": "70A"
    },
    "3614-0014-0096": {
     "medida": "Ø 96 mm",
@@ -11531,15 +11134,18 @@
    },
    "3601-0014-0120": {
     "medida": "Ø 120 mm",
-    "eixo": "14 mm"
+    "eixo": "14 mm",
+    "material": "70A"
    },
    "3601-0032-0096": {
     "medida": "Ø 96 mm",
-    "eixo": "32 mm"
+    "eixo": "32 mm",
+    "material": "70A"
    },
    "3601-0032-0120": {
     "medida": "Ø 120 mm",
-    "eixo": "32 mm"
+    "eixo": "32 mm",
+    "material": "70A"
    }
   }
  },
@@ -11552,7 +11158,8 @@
   "linhas": {
    "3612-0014-0096": {
     "medida": "Ø 96 mm",
-    "eixo": "14 mm"
+    "eixo": "14 mm",
+    "material": "70A"
    },
    "3619-0014-0096": {
     "medida": "Ø 96 mm",
@@ -11569,12 +11176,10 @@
   },
   "linhas": {
    "3616-0014-0144": {
-    "medida": "Ø 144 mm",
-    "outros": "largura 52 mm"
+    "medida": "Ø 144 mm · largura 52 mm"
    },
    "3616-0014-0192": {
-    "medida": "Ø 192 mm",
-    "outros": "largura 72 mm"
+    "medida": "Ø 192 mm · largura 72 mm"
    }
   }
  },
@@ -11610,20 +11215,17 @@
   },
   "linhas": {
    "3627-0004-3212": {
-    "eixo": "rolamentos de furo 4 mm"
+    "eixo": "4 mm"
    },
    "3627-0006-3212": {
-    "eixo": "rolamentos de furo 6 mm"
+    "eixo": "6 mm"
    },
    "3627-0008-3212": {
-    "eixo": "rolamentos de furo 8 mm"
+    "eixo": "8 mm"
    },
    "3627-4008-3212": {
-    "eixo": "rolamentos de furo REX 8 mm"
+    "eixo": "REX 8 mm"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-123": {
@@ -11643,6 +11245,9 @@
     "outros": "152g · 1651 g·cm²",
     "eixo": "32 mm"
    }
+  },
+  "nomes": {
+   "outros": "Massa · inércia"
   }
  },
  "gbz-124": {
@@ -11668,9 +11273,6 @@
     "medida": "largura 112 mm",
     "lado": "Grid-Track"
    }
-  },
-  "comum": {
-   "pacote": "6 un."
   }
  },
  "gbz-125": {
@@ -11759,10 +11361,15 @@
   },
   "linhas": {
    "3504-0804-1808": {
-    "medida": "Ø ext. 18 × 8 mm"
+    "medida": "Ø ext. 18 mm · comp. 8 mm",
+    "eixo": "fuso de 8 mm",
+    "material": "alumínio anodizado",
+    "lado": "descontinuado (substituído pelo 3504-0804-2109)"
    },
    "3504-0804-2109": {
-    "medida": "Ø ext. 21 × 9 mm"
+    "medida": "Ø ext. 21 mm · comp. 9 mm",
+    "eixo": "fuso de 8 mm",
+    "material": "alumínio anodizado"
    }
   }
  },
@@ -11809,9 +11416,6 @@
    "2808-0004-0300": {
     "medida": "comp. 300 mm"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-130": {
@@ -11839,9 +11443,6 @@
    "2822-0004-0016": {
     "medida": "comp. 16 mm"
    }
-  },
-  "comum": {
-   "pacote": "25 un."
   }
  },
  "gbz-131": {
@@ -11863,9 +11464,6 @@
    "2806-0005-0008": {
     "medida": "comp. 8 mm"
    }
-  },
-  "comum": {
-   "pacote": "25 un."
   }
  },
  "gbz-132": {
@@ -11876,12 +11474,13 @@
   },
   "linhas": {
    "2805-0004-0008": {
-    "medida": "1 furo(s)",
-    "pacote": "4 un."
+    "medida": "1 furo",
+    "material": "aço zincado",
+    "lado": "descontinuada (substituída pela Hurricane 2805-0004-0108)"
    },
    "2805-0004-0038": {
-    "medida": "5 furo(s)",
-    "pacote": "2 un."
+    "medida": "5 furos",
+    "material": "aço zincado"
    }
   }
  },
@@ -11893,17 +11492,24 @@
   },
   "linhas": {
    "2915-0001-0001": {
-    "medida": "Ø ext. 8 mm · 80-120 mm",
-    "outros": "6,8 kg máx."
+    "medida": "Ø ext. 8 mm · comp. 80 a 120 mm",
+    "material": "aço-mola temperado",
+    "lado": "descontinuada (substituída pela 2915-0001-0002)",
+    "outros": "6,8 kg"
    },
    "2915-0001-0002": {
-    "medida": "Ø ext. 8 mm · 48-80 mm",
-    "outros": "8 kg máx."
+    "medida": "Ø ext. 8 mm · comp. 48 a 80 mm",
+    "material": "aço-mola temperado",
+    "outros": "8 kg"
    },
    "2915-0001-0003": {
-    "medida": "Ø ext. 6,5 mm · 39-72 mm",
-    "outros": "1,5 kg máx."
+    "medida": "Ø ext. 6,5 mm · comp. 39 a 72 mm",
+    "material": "aço",
+    "outros": "1,5 kg"
    }
+  },
+  "nomes": {
+   "outros": "Carga máx."
   }
  },
  "gbz-134": {
@@ -11914,12 +11520,10 @@
   },
   "linhas": {
    "2900-0120-0001": {
-    "medida": "comp. 120 mm",
-    "pacote": "2 un."
+    "medida": "comp. 120 mm"
    },
    "2900-0190-0001": {
-    "medida": "comp. 190 mm",
-    "pacote": "2 un."
+    "medida": "comp. 190 mm"
    }
   }
  },
@@ -11931,16 +11535,13 @@
   },
   "linhas": {
    "2904-0004-0014": {
-    "medida": "14 mm → 4 mm",
-    "pacote": "4 un."
+    "medida": "14 mm → 4 mm"
    },
    "2904-0008-0014": {
-    "medida": "14 mm → 8 mm",
-    "pacote": "4 un."
+    "medida": "14 mm → 8 mm"
    },
    "2904-1025-0014": {
-    "medida": "14 mm → 1/4 in",
-    "pacote": "2 un."
+    "medida": "14 mm → 1/4 in"
    }
   }
  },
@@ -12021,9 +11622,6 @@
     "lado": "macho M4",
     "medida": "comp. 29,4 mm"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-141": {
@@ -12162,9 +11760,6 @@
     "medida": "GT2 2 mm",
     "material": "aço"
    }
-  },
-  "comum": {
-   "pacote": "2 un."
   }
  },
  "gbz-148": {
@@ -12213,9 +11808,6 @@
    "REV-41-1629": {
     "outros": "fino (Slim)"
    }
-  },
-  "comum": {
-   "pacote": "10 un."
   }
  },
  "oth-003": {
@@ -12226,12 +11818,10 @@
   },
   "linhas": {
    "REV-29-1222": {
-    "lado": "cabeça abaulada, sextavado interno",
-    "pacote": "100 un."
+    "lado": "cabeça abaulada, sextavado interno"
    },
    "REV-29-1223": {
-    "lado": "cabeça chata, 1/2 in",
-    "pacote": "25 un."
+    "lado": "cabeça chata, 1/2 in"
    },
    "REV-29-2941": {
     "lado": "cabeça abaulada, chave sextavada"
