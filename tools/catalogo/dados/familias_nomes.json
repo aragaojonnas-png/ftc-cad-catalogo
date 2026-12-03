@@ -2738,38 +2738,6 @@
    }
   }
  },
- "wp-content/uploads/2024/07/wcp26.jpg": {
-  "titulo": "Roda Flexível 1,625″, Eixo Hexagonal 0,5″",
-  "comum": {
-   "medida": "Ø 1,625 in",
-   "eixo": "hex 1/2 in",
-   "outros": "borracha de silicone"
-  },
-  "linhas": {
-   "WCP-1281 - Roda Flexível 1,625″, 30A, Eixo Hexagonal 0,5″": {
-    "material": "30A"
-   },
-   "WCP-1283 - Roda Flexível 1,625″, 45A, Eixo Hexagonal 0,5″": {
-    "material": "45A"
-   }
-  }
- },
- "WCP-Product-Launch-Photo-34.png": {
-  "titulo": "Engrenagem Cilíndrica de Alumínio (20 DP, Eixo Hexagonal de 0,5″)",
-  "comum": {
-   "eixo": "hex 1/2 in",
-   "material": "alumínio 7075-T6",
-   "outros": "engrenagem 20DP"
-  },
-  "linhas": {
-   "WCP-0721 - Engrenagem Cilíndrica de Alumínio 62 dentes (20 DP, Eixo Hexagonal de 0,5″)": {
-    "medida": "62T"
-   },
-   "WCP-0722 - Engrenagem Cilíndrica de Alumínio 64 dentes (20 DP, Eixo Hexagonal de 0,5″)": {
-    "medida": "64T"
-   }
-  }
- },
  "engrenagens-conicas-aco": {
   "titulo": "Engrenagens Cônicas de aço",
   "comum": {
@@ -5204,6 +5172,549 @@
    },
    "am-5550_0300_051": {
     "outros": "50.9:1"
+   }
+  }
+ },
+ "wcp-ga": {
+  "titulo": "WCP Engrenagem cilíndrica de alumínio 20 DP, hex 0,5 in",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0700|WCP-0701|WCP-0702|WCP-0703|WCP-0704|WCP-0705|WCP-0706|WCP-0707|WCP-0708|WCP-0709|WCP-0710|WCP-0711|WCP-0712|WCP-0713|WCP-0714|WCP-0188|WCP-0715|WCP-0716|WCP-0717|WCP-0718|WCP-0719|WCP-0720|WCP-0721|WCP-0722|WCP-0171|WCP-0723|WCP-0172|WCP-0725|WCP-0727|WCP-0728|WCP-0729|WCP-0730)$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "alumínio",
+   "eixo": "hex 0,5 in",
+   "outros": "20 DP"
+  },
+  "linhas": {
+   "WCP-0700": {
+    "medida": "18T"
+   },
+   "WCP-0701": {
+    "medida": "20T"
+   },
+   "WCP-0702": {
+    "medida": "22T"
+   },
+   "WCP-0703": {
+    "medida": "24T"
+   },
+   "WCP-0704": {
+    "medida": "26T"
+   },
+   "WCP-0705": {
+    "medida": "28T"
+   },
+   "WCP-0706": {
+    "medida": "30T"
+   },
+   "WCP-0707": {
+    "medida": "32T"
+   },
+   "WCP-0708": {
+    "medida": "34T"
+   },
+   "WCP-0709": {
+    "medida": "36T"
+   },
+   "WCP-0710": {
+    "medida": "38T"
+   },
+   "WCP-0711": {
+    "medida": "40T"
+   },
+   "WCP-0712": {
+    "medida": "42T"
+   },
+   "WCP-0713": {
+    "medida": "44T"
+   },
+   "WCP-0714": {
+    "medida": "46T"
+   },
+   "WCP-0188": {
+    "medida": "48T"
+   },
+   "WCP-0715": {
+    "medida": "50T"
+   },
+   "WCP-0716": {
+    "medida": "52T"
+   },
+   "WCP-0717": {
+    "medida": "54T"
+   },
+   "WCP-0718": {
+    "medida": "56T"
+   },
+   "WCP-0719": {
+    "medida": "58T"
+   },
+   "WCP-0720": {
+    "medida": "60T"
+   },
+   "WCP-0721": {
+    "medida": "62T"
+   },
+   "WCP-0722": {
+    "medida": "64T"
+   },
+   "WCP-0171": {
+    "medida": "66T"
+   },
+   "WCP-0723": {
+    "medida": "68T"
+   },
+   "WCP-0172": {
+    "medida": "72T"
+   },
+   "WCP-0725": {
+    "medida": "76T"
+   },
+   "WCP-0727": {
+    "medida": "78T"
+   },
+   "WCP-0728": {
+    "medida": "80T"
+   },
+   "WCP-0729": {
+    "medida": "82T"
+   },
+   "WCP-0730": {
+    "medida": "84T"
+   }
+  }
+ },
+ "wcp-gb": {
+  "titulo": "WCP Engrenagem de aço com alívio de peso 20 DP, hex 0,5 in",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0553|WCP-0554|WCP-0548|WCP-0555|WCP-0556|WCP-0177|WCP-0178|WCP-0179|WCP-0180|WCP-0181|WCP-0182|WCP-0183|WCP-0184|WCP-0185|WCP-0186|WCP-1147)$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "aço",
+   "eixo": "hex 0,5 in",
+   "outros": "20 DP"
+  },
+  "linhas": {
+   "WCP-0553": {
+    "medida": "30T"
+   },
+   "WCP-0554": {
+    "medida": "32T"
+   },
+   "WCP-0548": {
+    "medida": "34T"
+   },
+   "WCP-0555": {
+    "medida": "36T"
+   },
+   "WCP-0556": {
+    "medida": "38T"
+   },
+   "WCP-0177": {
+    "medida": "40T"
+   },
+   "WCP-0178": {
+    "medida": "42T"
+   },
+   "WCP-0179": {
+    "medida": "44T"
+   },
+   "WCP-0180": {
+    "medida": "46T"
+   },
+   "WCP-0181": {
+    "medida": "48T"
+   },
+   "WCP-0182": {
+    "medida": "50T"
+   },
+   "WCP-0183": {
+    "medida": "52T"
+   },
+   "WCP-0184": {
+    "medida": "54T"
+   },
+   "WCP-0185": {
+    "medida": "56T"
+   },
+   "WCP-0186": {
+    "medida": "58T"
+   },
+   "WCP-1147": {
+    "medida": "60T"
+   }
+  }
+ },
+ "wcp-gc": {
+  "titulo": "WCP Pinhão de aço 20 DP (8 a 15 dentes)",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-1006|WCP-1007|WCP-1008|WCP-1009|WCP-1010|WCP-1011|WCP-1012|WCP-1013|WCP-1014|WCP-1015|WCP-1016)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Distância entre centros"
+  },
+  "comum": {
+   "material": "aço"
+  },
+  "linhas": {
+   "WCP-1006": {
+    "medida": "8T",
+    "eixo": "SplineXS 8 mm",
+    "outros": "10 dentes"
+   },
+   "WCP-1007": {
+    "medida": "9T",
+    "eixo": "SplineXS 8 mm",
+    "outros": "10 dentes"
+   },
+   "WCP-1008": {
+    "medida": "10T",
+    "eixo": "SplineXS 8 mm",
+    "outros": "12 dentes"
+   },
+   "WCP-1009": {
+    "medida": "11T",
+    "eixo": "SplineXS 8 mm",
+    "outros": "12 dentes"
+   },
+   "WCP-1010": {
+    "medida": "12T",
+    "eixo": "SplineXS 8 mm"
+   },
+   "WCP-1011": {
+    "medida": "12T",
+    "eixo": "SplineXS 8 mm",
+    "outros": "14 dentes"
+   },
+   "WCP-1012": {
+    "medida": "13T",
+    "eixo": "SplineXS 8 mm",
+    "outros": "14 dentes"
+   },
+   "WCP-1013": {
+    "medida": "14T",
+    "eixo": "SplineXS 8 mm"
+   },
+   "WCP-1014": {
+    "medida": "14T",
+    "eixo": "SplineXS 8 mm",
+    "outros": "16 dentes"
+   },
+   "WCP-1015": {
+    "medida": "15T",
+    "eixo": "SplineXS 8 mm",
+    "outros": "16 dentes"
+   },
+   "WCP-1016": {
+    "medida": "9T",
+    "eixo": "redondo 8 mm",
+    "outros": "10 dentes"
+   }
+  }
+ },
+ "wcp-gd": {
+  "titulo": "WCP Coroa de aço, corrente #35, hex 0,5 in",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0976|WCP-0977|WCP-0978)$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "aço",
+   "eixo": "hex 0,5 in",
+   "outros": "corrente #35"
+  },
+  "linhas": {
+   "WCP-0976": {
+    "medida": "9T"
+   },
+   "WCP-0977": {
+    "medida": "12T"
+   },
+   "WCP-0978": {
+    "medida": "18T"
+   }
+  }
+ },
+ "wcp-ge": {
+  "titulo": "WCP Coroa de alumínio, corrente #35, SplineXL",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0980|WCP-0981|WCP-0982|WCP-0983|WCP-0985|WCP-0984|WCP-0987|WCP-0988|WCP-0989)$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "alumínio",
+   "eixo": "SplineXL",
+   "outros": "corrente #35"
+  },
+  "linhas": {
+   "WCP-0980": {
+    "medida": "18T"
+   },
+   "WCP-0981": {
+    "medida": "24T"
+   },
+   "WCP-0982": {
+    "medida": "30T"
+   },
+   "WCP-0983": {
+    "medida": "36T"
+   },
+   "WCP-0985": {
+    "medida": "48T"
+   },
+   "WCP-0984": {
+    "medida": "54T"
+   },
+   "WCP-0987": {
+    "medida": "60T"
+   },
+   "WCP-0988": {
+    "medida": "66T"
+   },
+   "WCP-0989": {
+    "medida": "72T"
+   }
+  }
+ },
+ "wcp-gf": {
+  "titulo": "WCP Polia de alumínio GT2 3 mm, dupla flange, hex 0,5 in",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0662|WCP-0663|WCP-0664|WCP-0665)$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "alumínio",
+   "eixo": "hex 0,5 in",
+   "outros": "largura 9 mm"
+  },
+  "linhas": {
+   "WCP-0662": {
+    "medida": "24T"
+   },
+   "WCP-0663": {
+    "medida": "36T"
+   },
+   "WCP-0664": {
+    "medida": "48T"
+   },
+   "WCP-0665": {
+    "medida": "60T"
+   }
+  }
+ },
+ "wcp-gg": {
+  "titulo": "WCP Polia de alumínio SplineXS 8 mm",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-1017|WCP-1018|WCP-1178|WCP-1179)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Correia"
+  },
+  "comum": {
+   "material": "alumínio",
+   "eixo": "SplineXS 8 mm"
+  },
+  "linhas": {
+   "WCP-1017": {
+    "medida": "12T × 9 mm",
+    "outros": "HTD 5 mm"
+   },
+   "WCP-1018": {
+    "medida": "12T × 15 mm",
+    "outros": "HTD 5 mm"
+   },
+   "WCP-1178": {
+    "medida": "16T × 9 mm",
+    "outros": "GT2 3 mm"
+   },
+   "WCP-1179": {
+    "medida": "16T × 15 mm",
+    "outros": "GT2 3 mm"
+   }
+  }
+ },
+ "wcp-gh": {
+  "titulo": "WCP Espaçador de alumínio 0,196 × 0,375 in",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0217|WCP-0222|WCP-0226)$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "alumínio",
+   "eixo": "DI 0,196 in",
+   "outros": "DE 0,375 in",
+   "pacote": "5 un."
+  },
+  "linhas": {
+   "WCP-0217": {
+    "medida": "0,75 in"
+   },
+   "WCP-0226": {
+    "medida": "1,125 in"
+   },
+   "WCP-0222": {
+    "medida": "1,25 in"
+   }
+  }
+ },
+ "wcp-gi": {
+  "titulo": "WCP Placa de retenção de rolamento, extremidade",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0104|WCP-0475)$",
+   "tomar": true
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "WCP-0104": {
+    "medida": "rolamento 0,875 in"
+   },
+   "WCP-0475": {
+    "medida": "rolamento 1,125 in"
+   }
+  }
+ },
+ "wcp-gj": {
+  "titulo": "WCP Placa de retenção de rolamento, central",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0105|WCP-0476)$",
+   "tomar": true
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "WCP-0105": {
+    "medida": "rolamento 0,875 in"
+   },
+   "WCP-0476": {
+    "medida": "rolamento 1,125 in"
+   }
+  }
+ },
+ "wcp-gk": {
+  "titulo": "WCP Roda flexível",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-1281|WCP-1283|WCP-1284|WCP-1358|WCP-1361)$",
+   "tomar": true
+  },
+  "linhas": {
+   "WCP-1281": {
+    "medida": "1,625 in",
+    "eixo": "hex 0,5 in",
+    "material": "30A"
+   },
+   "WCP-1283": {
+    "medida": "1,625 in",
+    "eixo": "hex 0,5 in",
+    "material": "45A"
+   },
+   "WCP-1284": {
+    "medida": "2 in",
+    "eixo": "hex 0,5 in",
+    "material": "60A"
+   },
+   "WCP-1358": {
+    "medida": "3 in",
+    "eixo": "redondo 1,25 in",
+    "material": "60A"
+   },
+   "WCP-1361": {
+    "medida": "4 in",
+    "eixo": "redondo 1,25 in",
+    "material": "60A"
+   }
+  }
+ },
+ "wcp-gl": {
+  "titulo": "WCP Rolamento X-Contact",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-0302|WCP-0337|WCP-1045)$",
+   "tomar": true
+  },
+  "comum": {
+   "outros": "espessura 0,25 in"
+  },
+  "linhas": {
+   "WCP-0302": {
+    "medida": "DI 6 in · DE 6,5 in"
+   },
+   "WCP-0337": {
+    "medida": "DI 8 in · DE 8,5 in"
+   },
+   "WCP-1045": {
+    "medida": "DI 10 in · DE 10,5 in"
+   }
+  }
+ },
+ "wcp-gm": {
+  "titulo": "WCP Eixo hexagonal arredondado 0,5 in, com canal para anel",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-1504|WCP-1505|WCP-1506)$",
+   "tomar": true
+  },
+  "linhas": {
+   "WCP-1504": {
+    "medida": "4 in"
+   },
+   "WCP-1505": {
+    "medida": "6 in"
+   },
+   "WCP-1506": {
+    "medida": "8 in"
+   }
+  }
+ },
+ "wcp-gn": {
+  "titulo": "WCP Inserto hexagonal para tubo, DE 0,5 in, rosca interna 5/16-18",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-1396|WCP-1397)$",
+   "tomar": true
+  },
+  "linhas": {
+   "WCP-1396": {
+    "medida": "3 in"
+   },
+   "WCP-1397": {
+    "medida": "1,25 in"
+   }
+  }
+ },
+ "wcp-go": {
+  "titulo": "WCP Hub de alumínio para tubo redondo DE 1,125 in",
+  "agrupar": {
+   "fab": "WCP",
+   "regex_cod": "^(WCP-1238|WCP-1389)$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "alumínio"
+  },
+  "linhas": {
+   "WCP-1238": {
+    "eixo": "hex 0,5 in"
+   },
+   "WCP-1389": {
+    "eixo": "rosca 5/16-18"
    }
   }
  }
