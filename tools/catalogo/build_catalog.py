@@ -400,10 +400,12 @@ function showPdfs(r, volta){
   $('dlg').hidden = false;
 }
 let PDFV = null;
+const PKRE = /\s+[-–]\s+(\d+)\s?(?:Pack|PK)\b|\s*\((\d+) Pack\)/i;   // "- 25 Pack" no nome vira o atributo Pacote
 function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/').pop();
+    let nome = r.dn || title; const pm = r.x ? null : nome.match(PKRE); if (pm) nome = nome.replace(pm[0], '');
     return `<div class="card" data-i="${i}" tabindex="0" role="button" title="${r.x && nf(r) > 1 ? 'Clique para ver os arquivos da peça' : 'Clique para copiar o caminho do arquivo'}">
       <div class="ph ${r.i ? '' : 'none'}">${r.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.i)}" alt="">` : 'sem foto'}</div>
-      <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(r.dn || title)}</div>
+      <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(nome)}</div>${pm ? '<div class="vs"><i>Pacote</i>' + (pm[1] || pm[2]) + ' un.</div>' : ''}
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
       <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
     </div>`; }
