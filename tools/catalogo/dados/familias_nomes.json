@@ -1,0 +1,233 @@
+{
+ "am-5550_0100_001_1600x1600": {
+  "titulo": "NeveRest Hex Gearmotor",
+  "regex": [
+   [
+    "Hex ([\\d.]+) Gearmotor, (\\d)IN Shaft",
+    "{0}:1 · eixo {1}in"
+   ]
+  ]
+ },
+ "stemos.com.br/produto/sport/": {
+  "titulo": "Sport Gearbox",
+  "regex": [
+   [
+    "^(\\d) Stage (\\w+) - (\\w+) Sport$",
+    "{0} Stage {1} · {2}"
+   ]
+  ]
+ },
+ "espacadores-meia-hex": {
+  "titulo": "500 Hex Spacer",
+  "rotulos": {
+   "am-3948-063": "0.063in",
+   "am-3948-100": "0.100in",
+   "am-3948-125": "0.125in",
+   "am-3948-188": "0.188in",
+   "am-3948-250": "0.250in",
+   "am-3948-375": "0.375in",
+   "am-3948-500": "0.500in",
+   "am-3948-1000": "1.000in"
+  }
+ },
+ "produto/22000291": {
+  "titulo": "FTC Field Link",
+  "rotulos": {
+   "am-2580a FTC Field Link": "Padrão",
+   "am-2580a FTC Field Rail Link": "Rail",
+   "am-2580a FTC Field Rail Link REV3": "Rail REV3"
+  }
+ },
+ "rodas-duraomni": {
+  "titulo": "DuraOmni",
+  "rotulos": {
+   "am-3047 4inDuraOmniV2": "4in V2",
+   "am-3154 6in DuraOmni": "6in"
+  }
+ },
+ "stealth-and-sushi-wheels": {
+  "titulo": "Stealth and Sushi Wheels"
+ },
+ "produto/11037400": {
+  "titulo": "ELP Fisheye Camera Mount (10-32)",
+  "rotulos": {
+   "am-5170 ELP_10-32_Mount_Bottom": "Bottom",
+   "am-5170 ELP_10-32_Mount_Top": "Top"
+  }
+ },
+ "hitec-linear-servo-50mm-stroke": {
+  "titulo": "Hitec Linear Servo",
+  "rotulos": {
+   "HLS12 Hardware Accessory Pack": "100mm · 16.1mm/s · 5.2kg",
+   "HLS12-50380-6V": "50mm · 4.1mm/s · 22.2kg"
+  }
+ },
+ "maxplanetary-system-kit": {
+  "titulo": "MAXPlanetary System Kit",
+  "rotulos": {
+   "REV-21-2108": "8mm Keyed Input Coupler",
+   "MAXPlanetary%201-Stage": "1-Stage System",
+   "MAXPlanetary%202-Stage": "2-Stage System",
+   "MAXPlanetary%203-Stage": "3-Stage System",
+   "REV-21-2101": "Cartridge 3:1",
+   "REV-21-2102": "Cartridge 4:1",
+   "REV-21-2103": "Cartridge 5:1",
+   "REV-21-2104": "REV-21-2104",
+   "REV-21-2106": "REV-21-2106"
+  }
+ },
+ "ION-Hub-Adapters": {
+  "titulo": "Hub Adapter - MAXSpline to 1/2in Hex - 4 Pack",
+  "rotulos": {
+   "REV-21-6535": "1/2in",
+   "REV-21-6536": "1in",
+   "REV-21-6537": "1-1/2in"
+  }
+ },
+ "rev-25-2741": {
+  "titulo": "MAX 180 Degree Gearbox",
+  "rotulos": {
+   "REV-25-2741-1to1": "1:1",
+   "REV-25-2741-2to1": "2:1"
+  }
+ },
+ "rev-41-1600": {
+  "titulo": "UltraPlanetary Gearbox Kit - All Parts"
+ },
+ "15mm-Metal-Motion-Brackets": {
+  "titulo": "15mm Metal Motion Brackets - 4 Pack"
+ },
+ "neo-pinions": {
+  "titulo": "NEO Pinions",
+  "regex": [
+   [
+    "^GT2 3mm NEO Pinion Pulley - 8mm Keyed - (\\d+T)$",
+    "GT2 3mm Pulley · {0}"
+   ],
+   [
+    "^20DP NEO Pinion Gear - 8mm Keyed - (\\d+T)$",
+    "20DP Gear · {0}"
+   ],
+   [
+    "^#25 NEO Pinion Sprocket - 8mm Keyed - (\\d+T)$",
+    "#25 Sprocket · {0}"
+   ],
+   [
+    "^20DP Gear - 15T Spline - (\\d+T)$",
+    "20DP Gear 15T Spline · {0}"
+   ]
+  ]
+ },
+ "MAXSpline-shafts-47in": {
+  "titulo": "MAXSpline Shaft - 47in",
+  "rotulos": {
+   "REV-21-2520": "Padrão",
+   "REV-21-6520": "Polycarbonate"
+  }
+ },
+ "ION-Motor-Mounting-Blocks": {
+  "titulo": "ION Motor Mounting Blocks",
+  "rotulos": {
+   "REV-21-3662_4Post": "3662 · 4 Post",
+   "REV-21-3663_3Post": "3663 · 3 Post",
+   "REV-21-3663_4Post": "3663 · 4 Post"
+  }
+ },
+ "15mm-extrusions": {
+  "titulo": "15mm Extrusions",
+  "regex": [
+   [
+    "^15mm x 30mm Extrusion - (\\S+) - (\\d+°) Ends(?: - (.+))?$",
+    "15×30mm · {0} · {1} · {2}"
+   ],
+   [
+    "^15mm Extrusion - (\\S+) - (\\d+°) Ends(?: - (.+))?$",
+    "{0} · {1} · {2}"
+   ]
+  ]
+ },
+ "rev-11-1271": {
+  "titulo": "Through Bore Encoder V1",
+  "rotulos": {
+   "REV-11-1271": "Encoder",
+   "REV-21-1843": "Insert 3/8in Hex to 1/2in Hex",
+   "REV-21-1844": "Insert 5mm Hex to 1/2in Hex",
+   "REV-21-1845": "Insert 1/4in Round to 1/2in Hex"
+  }
+ },
+ "ION-Bearings": {
+  "titulo": "ION Bearings"
+ },
+ "ION-Traction-Wheels": {
+  "titulo": "ION Traction Wheels",
+  "regex_cod": [
+   [
+    "^Traction_Wheel-(\\d+in)-(\\w+)$",
+    "{0} · {1}"
+   ]
+  ]
+ },
+ "ION-Compliant-Wheels": {
+  "titulo": "ION Compliant Wheels",
+  "regex_cod": [
+   [
+    "^Compliant-Wheel-(\\d+in)-(\\w+)$",
+    "{0} · {1}"
+   ]
+  ]
+ },
+ "ION-Grip-Wheels": {
+  "titulo": "ION Grip Wheels",
+  "regex_cod": [
+   [
+    "^Grip-Wheel-(\\d+in)-(\\w+)$",
+    "{0} · {1}"
+   ]
+  ],
+  "rotulos": {
+   "REV-21-2024": "1in · 1/2in Hex · 60A",
+   "REV-21-2047": "1in · 1/2in Hex · 45A",
+   "REV-21-2048": "1in · 1/2in Hex · 30A",
+   "REV-21-2026": "2in · 1/2in Hex · 60A",
+   "REV-21-2043": "2in · 1/2in Hex · 45A",
+   "REV-21-2044": "2in · 1/2in Hex · 30A"
+  }
+ },
+ "ion-flap-wheels": {
+  "titulo": "ION Flap Wheels",
+  "regex": [
+   [
+    "^(\\d+in) - (.+?) - 2F - (\\w+)(?: - (.+))?$",
+    "{0} {1} · {2} · {3}"
+   ]
+  ]
+ },
+ "ION-cone-wheels": {
+  "titulo": "ION Cone Wheels - MAXSpline"
+ },
+ "caixa-de-reducao-wcp-rotation-ss": {
+  "titulo": "Rotation SS Gearbox (2 Stages)",
+  "rotulos": {
+   "WCP-0225-Rotation SS Gearbox (2 Stages)": "Padrão",
+   "WCP-0225-Rotation SS Gearbox (2 Stages, Brake)": "Brake"
+  }
+ },
+ "stemos.com.br/produto/11044001/": {
+  "titulo": "Elevator Corner Bearing Block (Tube Plug) - Spacers"
+ },
+ "stemos.com.br/produto/11044002/": {
+  "titulo": "Elevator Corner Bearing Block - Spacers"
+ },
+ "stemos.com.br/produto/11044003/": {
+  "titulo": "Elevator Tube Belt Block - Pulley"
+ },
+ "stemos.com.br/produto/x2c/": {
+  "titulo": "Swerve X2c",
+  "regex": [
+   [
+    "^Swerve X2c \\((\\w+) Mount, (\\w+)\\)(?: - (\\w+) Mount)?$",
+    "{0} · {1} · {2}"
+   ]
+  ]
+ }
+}

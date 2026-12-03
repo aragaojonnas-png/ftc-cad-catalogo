@@ -41,7 +41,7 @@ def _loja(e, name):
             x = _bycode.get(c.upper())
             if x: break
     if not x: return {}
-    return {"l": 1}
+    return {"l": 1, "_sn": html.unescape(x["name"])}      # _sn: nome da loja, so para nomear familias (sai antes de gravar)
 rows = []
 man_ok = []        # entradas do manifesto que viram pecas do catalogo (vai para ../../../manifesto.json)
 excl = 0
@@ -94,6 +94,15 @@ for g in _grupos.values():
     vs = [r.get("dn") for r in g]
     if len(set(vs)) < len(vs):                      # nao diferenciou: melhor nao mostrar nada
         for r in g: r.pop("dn", None)
+# ---- familias: variacoes do mesmo produto (18T/20T/22T, 440mm/408mm...) viram um cartao so (ver familias.py e dados/familias_nomes.json) ----
+import familias
+_fam = familias.agrupar(rows, {id(r): r["_sn"] for r in rows if "_sn" in r})
+_ids = {}
+for r in rows:
+    f = _fam.get(id(r))
+    if f: r["fa"] = _ids.setdefault(f[0], "f%d" % (len(_ids) + 1)); r["ft"] = f[1]; r["vl"] = f[2]; r["vo"] = f[3]
+    r.pop("_sn", None)
+print("familias:", len(_ids), "| pecas em familias:", sum(1 for r in rows if "fa" in r))
 rows.sort(key=lambda r: (r["p"].lower(), r["n"].lower()))
 cats = sorted({"/".join(r["p"].split("/")[:2]) for r in rows})
 print("removidas (kits/robos):", excl)
@@ -166,6 +175,14 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 #toast.on{opacity:.97}
 .empty{grid-column:1/-1;color:var(--mute);text-align:center;padding:48px 16px}
 [hidden]{display:none!important}
+.card.fam{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--line)}
+.card.fam:hover,.card.fam:focus-visible{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--btn),0 4px 18px rgba(124,58,237,.30)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chip{font-size:11.5px;line-height:1.3;background:var(--accbg);color:#e6dcff;border-radius:5px;padding:1px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip.more{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.fl .vl{font-weight:600;flex:0 1 auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl .cd{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dlg .box.fam{max-width:660px}
 .views{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
 .vw{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .vw:hover{color:var(--ink)}
@@ -178,7 +195,8 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 #dlg h2{font-size:15px;margin:0;padding:14px 16px 4px;color:#fff}
 #dlg .sub{padding:0 16px 10px;color:var(--mute);font-size:12.5px}
 #dlg .files{overflow:auto;padding:0 8px;border-top:1px solid var(--line)}
-.fl{display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
+.fl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
+@media (max-width:520px){.fl .cd{flex:1 1 100%;order:5}.fl .btn2{margin-left:auto}}
 .fl .fn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl .fz{color:var(--mute);font-size:12px;white-space:nowrap}
 .btn2{font:inherit;font-size:12px;color:var(--ink);background:var(--accbg);border:1px solid #4a3a80;border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -248,7 +266,7 @@ function mergeExtras(){
   const ex = window.EXTRAS || []; EXJ = JSON.stringify(ex);
   D.rows = BASE.rows.concat(ex); D.tipos = BASE.tipos.slice();
   ex.forEach(e => { if (!D.tipos.includes(e.g)) D.tipos.splice(Math.max(0, D.tipos.length - 1), 0, e.g); });
-  D.rows.forEach(r => { if (!r.k) r.k = norm(r.n + ' ' + r.p + ' ' + r.t + ' ' + r.g + ' ' + (r.dn || '') + ' ' + (r.x ? exts(r).join(' ') : '')); });
+  D.rows.forEach(r => { if (!r.k) r.k = norm(r.n + ' ' + r.p + ' ' + r.t + ' ' + r.g + ' ' + (r.dn || '') + ' ' + (r.vl || '') + ' ' + (r.ft || '') + ' ' + (r.x ? exts(r).join(' ') : '')); });
   $('eqcount').textContent = ex.length || '';
   buildFilters();
 }
@@ -281,6 +299,8 @@ window.addEventListener('focus', async () => {
 });
 const PAGE = 200; let shown = PAGE, list = [];
 let TIPO = '';
+let CARDS = [];
+let FAM = null;
 function buildTabs(){
   const cnt = {}; D.rows.forEach(r => { if (inView(r) && (frcOn() || !r.f) && mfrOk(r, $('mfr').value)) cnt[r.g] = (cnt[r.g] || 0) + 1; });
   if (TIPO && !cnt[TIPO]) { TIPO = ''; filter(); return; }
@@ -291,20 +311,30 @@ function buildTabs(){
 function frcOn(){ return $('frc').checked; }
 $('tabs').addEventListener('click', ev => { const t = ev.target.closest('.tab'); if (!t) return; TIPO = t.dataset.t; filter(); });
 function esc(s){return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function buildCards(){   // varias pecas da mesma familia (que passaram nos filtros) viram um cartao so; uma sozinha continua cartao normal
+  const fam = new Map(), out = [];
+  list.forEach(r => {
+    if (!r.fa) { out.push({r: r}); return; }
+    let c = fam.get(r.fa); if (!c) { c = {ft: r.ft, rows: []}; fam.set(r.fa, c); out.push(c); }
+    c.rows.push(r);
+  });
+  out.forEach((c, k) => { if (c.rows && c.rows.length === 1) out[k] = {r: c.rows[0]}; else if (c.rows) c.rows.sort((a, b) => a.vo - b.vo); });
+  CARDS = out;
+}
 function filter(){
   const terms = norm($('q').value).split(/\\s+/).filter(Boolean), cat = $('cat').value, mfr = $('mfr').value, tp = TIPO, frc = $('frc').checked, sz = +$('sz').value, ft = $('ft').value, eq = VIEW === 'eq';
   list = D.rows.filter(r => inView(r) && (frc || !r.f) && mfrOk(r, mfr) && (!tp || r.g === tp) && (!cat || r.p.startsWith(cat)) && (!ft || exts(r).includes(ft)) && (!sz || r.s <= sz) && (eq || !$('onlydl').checked || isDL(r)) && (!$('onlyest').checked || EST.has(keyOf(r))) && terms.every(t => r.k.includes(t)));
-  shown = PAGE; buildTabs(); draw();
+  shown = PAGE; buildCards(); buildTabs(); draw();
 }
 function split(n){ const m = n.match(/^(.+?) - (.+)$/); let code = m ? m[1] : '', t = m ? m[2] : n;
   t = t.replace(/ \[([^\]]+)\]$/, (s, x) => x === code ? '' : s); return [code, t]; }
-function estChip(r){ const k = keyOf(r), has = EST.has(k), q = EST.get(k);
-  return '<button type="button" class="es' + (has ? ' on' : '') + '" title="' + (has ? 'A equipe tem esta peça. Clique para mudar a quantidade ou tirar.' : 'Marcar como disponível na equipe') + '">'
+function estChip(r, at){ const k = keyOf(r), has = EST.has(k), q = EST.get(k);
+  return '<button type="button"' + (at ? ' ' + at : '') + ' class="es' + (has ? ' on' : '') + '" title="' + (has ? 'A equipe tem esta peça. Clique para mudar a quantidade ou tirar.' : 'Marcar como disponível na equipe') + '">'
     + (has ? '✓ disponível' + (q ? ' · ' + q : '') : '+ tenho') + '</button>'; }
 // marcar/desmarcar como disponivel (quantidade opcional); mostra na hora e o app grava no estoque.json da pasta da equipe
-function setEst(c){
-  if (!c) return;
-  const r = list[+c.dataset.i], k = keyOf(r), has = EST.has(k), q = EST.get(k) || 0;
+function setEst(c){ if (!c) return; setEstRow(CARDS[+c.dataset.i].r); }
+function setEstRow(r){
+  const k = keyOf(r), has = EST.has(k), q = EST.get(k) || 0;
   const t = window.prompt(has ? 'Quantas a equipe tem? Deixe vazio para só marcar como disponível. Digite 0 para tirar da lista de disponíveis.'
                               : 'Marcar como disponível na equipe. Quantas a equipe tem? (pode deixar vazio)', has && q ? String(q) : '');
   if (t === null) return;
@@ -316,15 +346,28 @@ function setEst(c){
   toast(tem ? 'Marcada como disponível' + (qtd ? ' (' + qtd + ')' : '') + '. Salvando para a equipe...' : 'Tirada da lista de disponíveis. Salvando...');
   location.href = 'ftccad://estoque?arquivo=' + encodeURIComponent(k) + '&tem=' + (tem ? 1 : 0) + '&qtd=' + qtd;
 }
-function draw(){
-  const part = list.slice(0, shown);
-  $('grid').innerHTML = part.length ? part.map((r, i) => { const [code, title] = split(r.n), last = r.p.split('/').pop();
+function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/').pop();
     return `<div class="card" data-i="${i}" tabindex="0" role="button" title="${r.x && nf(r) > 1 ? 'Clique para ver os arquivos da peça' : 'Clique para copiar o caminho do arquivo'}">
       <div class="ph ${r.i ? '' : 'none'}">${r.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.i)}" alt="">` : 'sem foto'}</div>
       <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(r.dn || title)}</div>
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
       <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
-    </div>`; }).join('') : '<div class="empty">' + (VIEW === 'eq' && !D.rows.some(inView) ? 'Nenhuma peça da equipe ainda.<br>Use <b>+ Adicionar peça</b> para guardar arquivos (STEP, F3D, STL, PDF...) que ficam compartilhados com a equipe.' : 'Nenhuma peça encontrada. Tente outra palavra ou limpe os filtros.') + '</div>';
+    </div>`; }
+function famHtml(c, i){   // cartao de familia: titulo sem o numero, variacoes em etiquetas, clique abre a lista
+  const r0 = c.rows[0], n = c.rows.length, last = r0.p.split('/').pop();
+  const chips = c.rows.slice(0, 6).map(r => '<span class="chip" title="' + esc(r.vl) + '">' + esc(r.vl) + '</span>').join('') + (n > 6 ? '<span class="chip more">+' + (n - 6) + '</span>' : '');
+  const sz = c.rows.map(r => r.s).filter(x => x), lo = Math.min(...sz), hi = Math.max(...sz), dl = dlMode() ? c.rows.filter(isDL).length : -1;
+  return `<div class="card fam" data-i="${i}" tabindex="0" role="button" title="Clique para ver as ${n} variações">
+    <div class="ph ${r0.i ? '' : 'none'}">${r0.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r0.i)}" alt="">` : 'sem foto'}</div>
+    <div class="b"><div class="code">${n} variações</div><div class="name">${esc(c.ft)}</div>
+      <div class="chips">${chips}</div>
+      <div class="path">${esc(r0.m)} · ${esc(r0.g === last ? r0.p.split('/').slice(-2).join(' / ') : last)}</div>
+      <div class="meta">${c.rows.some(r => r.l) ? '<span class="tag shop">stemOS</span>' : ''}${c.rows.every(r => r.f) ? '<span class="tag">FRC</span>' : ''}${dl >= 0 ? '<span class="dl ' + (dl === n ? 'ok' : 'no') + '">' + dl + '/' + n + ' no PC</span>' : ''}<span class="sz">${sz.length ? (lo === hi ? lo : lo + '-' + hi) + ' MB' : ''}</span></div></div>
+  </div>`;
+}
+function draw(){
+  const part = CARDS.slice(0, shown);
+  $('grid').innerHTML = part.length ? part.map((c, i) => c.rows ? famHtml(c, i) : cardHtml(c.r, i)).join('') : '<div class="empty">' + (VIEW === 'eq' && !D.rows.some(inView) ? 'Nenhuma peça da equipe ainda.<br>Use <b>+ Adicionar peça</b> para guardar arquivos (STEP, F3D, STL, PDF...) que ficam compartilhados com a equipe.' : 'Nenhuma peça encontrada. Tente outra palavra ou limpe os filtros.') + '</div>';
   $('count').textContent = list.length.toLocaleString('pt-BR') + ' peças';
   $('more').hidden = shown >= list.length;
   const on = document.querySelector('.tab.on'); if (on) on.scrollIntoView({inline:'nearest', block:'nearest'});
@@ -350,19 +393,37 @@ function showFiles(r){   // peca da equipe com varios arquivos: lista, copiar ca
 }
 $('dlg').addEventListener('click', ev => {
   if (ev.target === $('dlg') || ev.target.closest('[data-x]')) { $('dlg').hidden = true; return; }
+  const cv = ev.target.closest('[data-cv]'), vi = ev.target.closest('[data-vi]');
+  if (cv) { copyRow(FAM.rows[+cv.dataset.cv]); return; }
+  if (vi) { setEstRow(FAM.rows[+vi.dataset.vi]); showFamily(FAM); return; }
   const cp = ev.target.closest('[data-cp]'), dr = ev.target.closest('[data-dir]');
   const path = cp ? FILES.r.fs[+cp.dataset.cp].a : dr ? FILES.dir : null;
   if (path) copyText(path).then(() => toast('Caminho copiado: ' + path), () => { window.prompt('Copie o caminho (Ctrl+C):', path); });
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') $('dlg').hidden = true; });
 $('views').addEventListener('click', ev => { const b = ev.target.closest('.vw'); if (b && b.dataset.v !== VIEW) setView(b.dataset.v); });
-function copyCard(c){
-  if (!c) return;
-  const r = list[+c.dataset.i];
-  if (r.x && nf(r) > 1) { showFiles(r); return; }
+function copyRow(r){   // copia o caminho do arquivo (ou baixa so essa peca, se ainda nao esta no PC)
   if (!isDL(r)) { toast('Baixando ' + (r.s ? r.s + ' MB' : 'a peça') + '... uma janela vai abrir e o caminho é copiado no fim'); location.href = 'ftccad://baixar?arquivo=' + encodeURIComponent(r.p + '/' + r.n); return; }
   const path = r.a ? r.a : baseDir() + r.p.replace(/\//g, '\\\\') + '\\\\' + r.n + '.step';
   copyText(path).then(() => toast('Caminho copiado: ' + path), () => { window.prompt('Copie o caminho (Ctrl+C):', path); });
+}
+function copyCard(c){
+  if (!c) return;
+  const k = CARDS[+c.dataset.i];
+  if (k.rows) { showFamily(k); return; }
+  const r = k.r;
+  if (r.x && nf(r) > 1) { showFiles(r); return; }
+  copyRow(r);
+}
+const codeOf = r => { const m = r.n.match(/^(am-[0-9A-Za-z_-]+)\\s+/i) || r.n.match(/^(.+?) - /); return m ? m[1].replace(/%20/g, ' ') : ''; };
+function showFamily(c){   // lista das variacoes: rotulo, codigo, tamanho, estado e acao de cada uma
+  FAM = c;
+  $('dlg').innerHTML = '<div class="box fam" role="dialog" aria-label="Variações"><h2>' + esc(c.ft) + '</h2><div class="sub">' + esc(c.rows[0].m) + ' · ' + c.rows.length + ' variações</div><div class="files">'
+    + c.rows.map((r, i) => '<div class="fl"><span class="vl" title="' + esc(r.vl) + '">' + esc(r.vl) + '</span><span class="cd" title="' + esc(r.n) + '">' + esc(codeOf(r)) + '</span><span class="fz">' + (r.s ? r.s + ' MB' : '') + '</span>'
+      + (dlMode() ? (isDL(r) ? '<span class="dl ok">no PC</span>' : '<span class="dl no">baixar</span>') : '') + (estMode() ? estChip(r, 'data-vi="' + i + '"') : '')
+      + '<button type="button" class="btn2" data-cv="' + i + '">' + (isDL(r) ? 'copiar caminho' : 'baixar') + '</button></div>').join('')
+    + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
+  $('dlg').hidden = false;
 }
 $('grid').addEventListener('click', ev => { if (ev.target.closest('.rm, .ed')) return; const es = ev.target.closest('.es'); if (es) { setEst(es.closest('.card')); return; } copyCard(ev.target.closest('.card')); });
 $('grid').addEventListener('keydown', ev => { if (ev.target.closest('.es, .rm, .ed')) return; if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); copyCard(ev.target.closest('.card')); } });
