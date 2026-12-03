@@ -67,7 +67,7 @@
    "am-3948-1000": "1.000in"
   },
   "comum": {
-   "eixo": "furo hexagonal 1/2 in",
+   "eixo": "hexagonal 1/2 in",
    "material": "policarbonato preto"
   },
   "linhas": {
@@ -235,7 +235,7 @@
   }
  },
  "ION-Hub-Adapters": {
-  "titulo": "Hub Adapter - MAXSpline to 1/2in Hex - 4 Pack",
+  "titulo": "Hub Adapter - MAXSpline to 1/2in Hex",
   "rotulos": {
    "REV-21-6535": "1/2in",
    "REV-21-6536": "1in",
@@ -322,7 +322,7 @@
   }
  },
  "15mm-Metal-Motion-Brackets": {
-  "titulo": "15mm Metal Motion Brackets - 4 Pack",
+  "titulo": "15mm Metal Motion Brackets",
   "nomes": {
    "outros": "Para"
   },
@@ -622,7 +622,7 @@
     "pacote": "4 un."
    },
    "REV-21-2386 - ION Bearings [REV-21-2386]": {
-    "eixo": "furo 3/4 in (19,05 mm)",
+    "eixo": "3/4 in (19,05 mm)",
     "outros": "de agulha"
    }
   }
@@ -1097,16 +1097,16 @@
   }
  },
  "rubber-grommet-14-3-4-pack": {
-  "titulo": "Rubber Grommet (14-3) - 4 Pack",
+  "titulo": "Rubber Grommet (14-3)",
   "comum": {
    "pacote": "4 unidades"
   },
   "linhas": {
-   "2911-0014-0003": {
-    "lado": "solta"
+   "2911-0014-0003 - Rubber Grommet (14-3) - 4 Pack [2911-0014-0003 In Channel]": {
+    "lado": "montada no canal (In Channel)"
    },
-   "2911-0014-0003 In Channel": {
-    "lado": "montada no canal"
+   "2911-0014-0003 - Rubber Grommet (14-3) - 4 Pack [2911-0014-0003]": {
+    "lado": "solta"
    }
   }
  },
@@ -1265,11 +1265,11 @@
   }
  },
  "8mm-rex-12mm-diameter": {
-  "titulo": "Intake Roller Wheel Ø12 mm (REX 8 mm, 30A) - 8 Pack",
+  "titulo": "Intake Roller Wheel Ø12 mm (REX 8 mm, 30A)",
   "comum": {
    "medida": "Ø12 mm × 16 mm",
    "eixo": "REX 8 mm",
-   "material": "dureza 30A",
+   "material": "30A",
    "pacote": "8 unidades"
   },
   "linhas": {
@@ -1282,7 +1282,7 @@
   }
  },
  "8mm-rex-16mm-diameter": {
-  "titulo": "Intake Roller Wheel Ø16 mm (REX 8 mm, 30A) - 8 Pack",
+  "titulo": "Intake Roller Wheel Ø16 mm (REX 8 mm, 30A)",
   "comum": {
    "medida": "Ø16 mm × 16 mm",
    "eixo": "REX 8 mm",
@@ -1421,7 +1421,7 @@
   }
  },
  "Tube-Nuts-for-3/4in-Dead-Axle-Tube": {
-  "titulo": "Tube Nut for 3/4in Dead Axle Tube - 10 Pack",
+  "titulo": "Tube Nut for 3/4in Dead Axle Tube",
   "comum": {
    "medida": "tubo de eixo fixo 3/4 in",
    "pacote": "10 unidades"
@@ -1451,7 +1451,7 @@
   }
  },
  "ratio-plates": {
-  "titulo": "Ratio Plate - 2 Pack",
+  "titulo": "Ratio Plate",
   "nomes": {
    "outros": "Redução"
   },
@@ -1471,7 +1471,7 @@
   }
  },
  "HD-Hex-Spacers": {
-  "titulo": "HD Hex Spacer - 2 Pack",
+  "titulo": "HD Hex Spacer",
   "nomes": {
    "outros": "Usado em"
   },
@@ -1577,7 +1577,7 @@
   }
  },
  "Through-Bore-Bearings": {
-  "titulo": "Through Bore Bearing - 12 Pack",
+  "titulo": "Through Bore Bearing",
   "comum": {
    "eixo": "hex 5 mm",
    "pacote": "12 unidades",
@@ -1623,7 +1623,7 @@
   }
  },
  "5mm-Hex-Shafts": {
-  "titulo": "5mm x Hex Shaft - 4 Pack",
+  "titulo": "5mm x Hex Shaft",
   "comum": {
    "eixo": "hex 5 mm",
    "pacote": "4 unidades"
@@ -1644,7 +1644,7 @@
   }
  },
  "M3-Standoffs": {
-  "titulo": "M3 Standoff - 4 Pack",
+  "titulo": "M3 Standoff",
   "comum": {
    "eixo": "rosca M3",
    "pacote": "4 unidades"
@@ -1723,7 +1723,7 @@
   }
  },
  "15mm-Metal-Brackets": {
-  "titulo": "15mm Metal Bracket V2 - 8 Pack",
+  "titulo": "15mm Metal Bracket V2",
   "comum": {
    "medida": "15 mm",
    "material": "metal",
@@ -1832,7 +1832,7 @@
   }
  },
  "M3-Ball-Joint-Rod-Ends": {
-  "titulo": "Ball Joint Rod End M3 - 4 Pack",
+  "titulo": "Ball Joint Rod End M3",
   "comum": {
    "eixo": "M3",
    "pacote": "4 unidades"
@@ -2793,73 +2793,73 @@
   "linhas": {
    "1502-0006-0100": {
     "medida": "Ø ext. 6 × 10 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0010": {
     "medida": "Ø ext. 6 × 1 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0020": {
     "medida": "Ø ext. 6 × 2 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0030": {
     "medida": "Ø ext. 6 × 3 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0040": {
     "medida": "Ø ext. 6 × 4 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0050": {
     "medida": "Ø ext. 6 × 5 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0060": {
     "medida": "Ø ext. 6 × 6 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0070": {
     "medida": "Ø ext. 6 × 7 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0080": {
     "medida": "Ø ext. 6 × 8 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0090": {
     "medida": "Ø ext. 6 × 9 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0110": {
     "medida": "Ø ext. 6 × 11 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0120": {
     "medida": "Ø ext. 6 × 12 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    }
@@ -2877,61 +2877,61 @@
   "linhas": {
    "1502-0006-0140": {
     "medida": "Ø ext. 6 × 14 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0160": {
     "medida": "Ø ext. 6 × 16 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0165": {
     "medida": "Ø ext. 6 × 16,5 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0180": {
     "medida": "Ø ext. 6 × 18 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0190": {
     "medida": "Ø ext. 6 × 19 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0200": {
     "medida": "Ø ext. 6 × 20 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0220": {
     "medida": "Ø ext. 6 × 22 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0240": {
     "medida": "Ø ext. 6 × 24 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0270": {
     "medida": "Ø ext. 6 × 27 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0300": {
     "medida": "Ø ext. 6 × 30 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    }
@@ -2949,43 +2949,43 @@
   "linhas": {
    "1502-0006-0320": {
     "medida": "Ø ext. 6 × 32 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0360": {
     "medida": "Ø ext. 6 × 36 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0400": {
     "medida": "Ø ext. 6 × 40 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0430": {
     "medida": "Ø ext. 6 × 43 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0480": {
     "medida": "Ø ext. 6 × 48 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0500": {
     "medida": "Ø ext. 6 × 50 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    },
    "1502-0006-0560": {
     "medida": "Ø ext. 6 × 56 mm",
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "pacote": "4 un.",
     "outros": "1502"
    }
@@ -3000,55 +3000,55 @@
   "linhas": {
    "1512-0008-0040": {
     "medida": "Ø ext. 8 × 4 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0060": {
     "medida": "Ø ext. 8 × 6 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0080": {
     "medida": "Ø ext. 8 × 8 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1512-0008-0120": {
     "medida": "Ø ext. 8 × 12 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1521-0008-0020": {
     "medida": "Ø ext. 8 × 2 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1521-0008-0040": {
     "medida": "Ø ext. 8 × 4 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1521-0008-0060": {
     "medida": "Ø ext. 8 × 6 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1521-0008-0080": {
     "medida": "Ø ext. 8 × 8 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1521-0008-0120": {
     "medida": "Ø ext. 8 × 12 mm",
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    }
@@ -3063,73 +3063,73 @@
   "linhas": {
    "1514-0010-0040": {
     "medida": "Ø ext. 10 × 4 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0060": {
     "medida": "Ø ext. 10 × 6 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0080": {
     "medida": "Ø ext. 10 × 8 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1514-0010-0120": {
     "medida": "Ø ext. 10 × 12 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "alumínio anodizado (descontinuado)"
    },
    "1522-0010-0020": {
     "medida": "Ø ext. 10 × 2 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0030": {
     "medida": "Ø ext. 10 × 3 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0040": {
     "medida": "Ø ext. 10 × 4 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0060": {
     "medida": "Ø ext. 10 × 6 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0070": {
     "medida": "Ø ext. 10 × 7 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0080": {
     "medida": "Ø ext. 10 × 8 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0090": {
     "medida": "Ø ext. 10 × 9 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    },
    "1522-0010-0120": {
     "medida": "Ø ext. 10 × 12 mm",
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "pacote": "4 un.",
     "material": "aço zincado"
    }
@@ -3147,13 +3147,13 @@
   "linhas": {
    "1506-0032-0004": {
     "medida": "Ø ext. 36 × 4 mm",
-    "eixo": "furo 32 mm",
+    "eixo": "32 mm",
     "pacote": "2 un.",
     "outros": "1506"
    },
    "1506-0032-0006": {
     "medida": "Ø ext. 36 × 6 mm",
-    "eixo": "furo 32 mm",
+    "eixo": "32 mm",
     "pacote": "2 un.",
     "outros": "1506"
    }
@@ -5944,7 +5944,7 @@
   },
   "linhas": {
    "am-4117": {
-    "eixo": "furo para rolamento"
+    "eixo": "para rolamento"
    },
    "am-4118": {
     "eixo": "sem furo (blank)"
@@ -7231,19 +7231,19 @@
   },
   "linhas": {
    "1403-0024-0006": {
-    "eixo": "furo 6 mm"
+    "eixo": "6 mm"
    },
    "1403-0024-0008": {
-    "eixo": "furo 8 mm"
+    "eixo": "8 mm"
    },
    "1403-0024-0012": {
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    },
    "1403-0024-0015": {
-    "eixo": "furo 15 mm"
+    "eixo": "15 mm"
    },
    "1403-0024-0021": {
-    "eixo": "furo 21 mm"
+    "eixo": "21 mm"
    }
   }
  },
@@ -7255,37 +7255,37 @@
   },
   "linhas": {
    "1400-0032-0006": {
-    "eixo": "furo 6 mm"
+    "eixo": "6 mm"
    },
    "1400-0032-0008": {
-    "eixo": "furo 8 mm"
+    "eixo": "8 mm"
    },
    "1400-0032-0012": {
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    },
    "1400-0032-0014": {
-    "eixo": "furo 14 mm"
+    "eixo": "14 mm"
    },
    "1400-0032-0015": {
-    "eixo": "furo 15 mm"
+    "eixo": "15 mm"
    },
    "1400-0032-0021": {
-    "eixo": "furo 21 mm"
+    "eixo": "21 mm"
    },
    "1400-0032-0022": {
-    "eixo": "furo 22 mm"
+    "eixo": "22 mm"
    },
    "1400-0032-0025": {
-    "eixo": "furo 25 mm"
+    "eixo": "25 mm"
    },
    "1400-0032-0032": {
-    "eixo": "furo 32 mm"
+    "eixo": "32 mm"
    },
    "1400-0032-0036": {
-    "eixo": "furo 36 mm"
+    "eixo": "36 mm"
    },
    "1400-0032-0037": {
-    "eixo": "furo 37 mm"
+    "eixo": "37 mm"
    }
   }
  },
@@ -7300,16 +7300,16 @@
   },
   "linhas": {
    "1402-0043-0006": {
-    "eixo": "furo 6 mm"
+    "eixo": "6 mm"
    },
    "1402-0043-0008": {
-    "eixo": "furo 8 mm"
+    "eixo": "8 mm"
    },
    "1402-0043-0012": {
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    },
    "1402-0043-0014": {
-    "eixo": "furo 14 mm"
+    "eixo": "14 mm"
    }
   }
  },
@@ -7324,13 +7324,13 @@
   },
   "linhas": {
    "1401-0043-0022": {
-    "eixo": "furo 22 mm"
+    "eixo": "22 mm"
    },
    "1401-0043-0032": {
-    "eixo": "furo 32 mm"
+    "eixo": "32 mm"
    },
    "1401-0043-0036": {
-    "eixo": "furo 36 mm"
+    "eixo": "36 mm"
    }
   }
  },
@@ -8101,7 +8101,7 @@
   },
   "comum": {
    "material": "alumínio",
-   "eixo": "furo 14 mm",
+   "eixo": "14 mm",
    "outros": "MOD 0,8"
   },
   "linhas": {
@@ -8139,7 +8139,7 @@
   },
   "comum": {
    "material": "alumínio",
-   "eixo": "furo 32 mm",
+   "eixo": "32 mm",
    "outros": "MOD 0,8"
   },
   "linhas": {
@@ -8235,36 +8235,36 @@
   "linhas": {
    "3414-1006-0016": {
     "medida": "16 dentes",
-    "eixo": "furo D 6 mm",
+    "eixo": "D 6 mm",
     "lado": "série 3414 (descontinuada)",
     "material": "alumínio anodizado"
    },
    "3417-1006-0016": {
     "medida": "16 dentes",
-    "eixo": "furo D 6 mm",
+    "eixo": "D 6 mm",
     "lado": "série 3417 (atual)",
     "material": "alumínio anodizado"
    },
    "3414-4008-0016": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "medida": "16 dentes",
     "lado": "série 3414 (descontinuada, sem furos no padrão 16 mm)",
     "material": "alumínio anodizado"
    },
    "3414-4008-0024": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "medida": "24 dentes",
     "lado": "série 3414 (descontinuada, sem furos no padrão 16 mm)",
     "material": "alumínio anodizado"
    },
    "3417-4008-0016": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "medida": "16 dentes",
     "lado": "série 3417 (atual, com 4 furos no padrão 16 mm)",
     "material": "alumínio anodizado"
    },
    "3417-4008-0024": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "medida": "24 dentes",
     "lado": "série 3417 (atual, com 4 furos no padrão 16 mm)",
     "material": "alumínio anodizado"
@@ -8272,43 +8272,43 @@
   }
  },
  "gb-rolfl614": {
-  "titulo": "goBILDA rolamento com flange, Ø externo 14 mm (pacote com 2)",
+  "titulo": "goBILDA rolamento com flange, Ø externo 14 mm",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1601-0014-(0004|0005|0006|0008)|1611-0514-(0006|0008|4008))$"
   },
   "linhas": {
    "1601-0014-0004": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "espessura 5 mm"
    },
    "1601-0014-0005": {
-    "eixo": "furo 5 mm",
+    "eixo": "5 mm",
     "medida": "espessura 5 mm"
    },
    "1601-0014-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "espessura 5 mm",
     "material": "aço inoxidável",
     "lado": "série 1601 (descontinuada)"
    },
    "1601-0014-0008": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "espessura 4 mm",
     "lado": "série 1601 (descontinuada)"
    },
    "1611-0514-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "espessura 5 mm",
     "lado": "série 1611 (atual)"
    },
    "1611-0514-0008": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "espessura 5 mm",
     "lado": "série 1611 (atual)"
    },
    "1611-0514-4008": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "medida": "espessura 5 mm",
     "lado": "série 1611 (atual)"
    }
@@ -8784,7 +8784,7 @@
   }
  },
  "gbz-009": {
-  "titulo": "goBILDA Prism RGB LED Strip (pacote com 2)",
+  "titulo": "goBILDA Prism RGB LED Strip",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3118\\-5555\\-0001|3118\\-5555\\-0002)$"
@@ -8798,10 +8798,13 @@
     "medida": "200 mm",
     "outros": "12 LEDs"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-010": {
-  "titulo": "goBILDA micro chave fim de curso (pacote com 2)",
+  "titulo": "goBILDA micro chave fim de curso",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3103\\-0001\\-0001|3103\\-0001\\-0002|3103\\-0001\\-0003|3103\\-0001\\-0004)$"
@@ -8819,6 +8822,9 @@
    "3103-0001-0004": {
     "outros": "sem alavanca"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-011": {
@@ -9196,17 +9202,20 @@
   },
   "linhas": {
    "1111-0001-0001": {
-    "medida": "1-1"
+    "outros": "1-1"
    },
    "1111-0002-0001": {
-    "medida": "2-1"
+    "outros": "2-1"
    },
    "1111-0003-0001": {
-    "medida": "3-1"
+    "outros": "3-1"
    },
    "1111-0004-0001": {
-    "medida": "4-1"
+    "outros": "4-1"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-028": {
@@ -9217,26 +9226,29 @@
   },
   "linhas": {
    "1108-0001-0001": {
-    "medida": "1-1"
+    "outros": "1-1"
    },
    "1108-0001-0002": {
-    "medida": "1-2"
+    "outros": "1-2"
    },
    "1108-0002-0001": {
-    "medida": "2-1"
+    "outros": "2-1"
    },
    "1108-0002-0002": {
-    "medida": "2-2"
+    "outros": "2-2"
    },
    "1108-0002-0003": {
-    "medida": "2-3"
+    "outros": "2-3"
    },
    "1108-0003-0001": {
-    "medida": "3-1"
+    "outros": "3-1"
    },
    "1108-0004-0001": {
-    "medida": "4-1"
+    "outros": "4-1"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-029": {
@@ -9247,41 +9259,50 @@
   },
   "linhas": {
    "1202-0001-0001": {
-    "medida": "1-1"
+    "outros": "1-1"
    },
    "1202-0001-0002": {
-    "medida": "1-2"
+    "outros": "1-2"
    },
    "1202-0001-0003": {
-    "medida": "1-3"
+    "outros": "1-3"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-030": {
-  "titulo": "goBILDA Dual Block Mount (pacote com 2)",
+  "titulo": "goBILDA Dual Block Mount",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1205\\-0001\\-0001|1205\\-0001\\-0002|1205\\-0001\\-0003|1205\\-0001\\-0004|1205\\-0001\\-0005|1205\\-0002\\-0001)$"
   },
   "linhas": {
    "1205-0001-0001": {
-    "medida": "1-1"
+    "outros": "1-1"
    },
    "1205-0001-0002": {
-    "medida": "1-2"
+    "outros": "1-2"
    },
    "1205-0001-0003": {
-    "medida": "1-3"
+    "outros": "1-3"
    },
    "1205-0001-0004": {
-    "medida": "1-4"
+    "outros": "1-4"
    },
    "1205-0001-0005": {
-    "medida": "1-5"
+    "outros": "1-5"
    },
    "1205-0002-0001": {
-    "medida": "2-1"
+    "outros": "2-1"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-031": {
@@ -9292,21 +9313,24 @@
   },
   "linhas": {
    "1204-0001-0001": {
-    "medida": "1-1",
-    "pacote": "2 un."
+    "pacote": "2 un.",
+    "outros": "1-1"
    },
    "1204-0001-0002": {
-    "medida": "1-2",
-    "pacote": "2 un."
+    "pacote": "2 un.",
+    "outros": "1-2"
    },
    "1204-0001-0003": {
-    "medida": "1-3",
-    "pacote": "2 un."
+    "pacote": "2 un.",
+    "outros": "1-3"
    },
    "1204-0002-0001": {
-    "medida": "2-1",
-    "pacote": ""
+    "pacote": "",
+    "outros": "2-1"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-032": {
@@ -9317,29 +9341,38 @@
   },
   "linhas": {
    "1208-0001-0001": {
-    "medida": "1-1"
+    "outros": "1-1"
    },
    "1208-0001-0002": {
-    "medida": "1-2"
+    "outros": "1-2"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-033": {
-  "titulo": "goBILDA Steel Flat Grid Bracket (pacote com 2)",
+  "titulo": "goBILDA Steel Flat Grid Bracket",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1137\\-0001\\-0001|1137\\-0001\\-0002|1137\\-0002\\-0001)$"
   },
   "linhas": {
    "1137-0001-0001": {
-    "medida": "1-1"
+    "outros": "1-1"
    },
    "1137-0001-0002": {
-    "medida": "1-2"
+    "outros": "1-2"
    },
    "1137-0002-0001": {
-    "medida": "2-1"
+    "outros": "2-1"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-034": {
@@ -9379,18 +9412,24 @@
   }
  },
  "gbz-036": {
-  "titulo": "goBILDA Flat Bracket (pacote com 2)",
+  "titulo": "goBILDA Flat Bracket",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1114\\-0001\\-0001|1114\\-0090\\-0001)$"
   },
   "linhas": {
    "1114-0001-0001": {
-    "medida": "1-1"
+    "outros": "1-1"
    },
    "1114-0090-0001": {
-    "medida": "90-1"
+    "outros": "90-1"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-037": {
@@ -9401,23 +9440,26 @@
   },
   "linhas": {
    "1201-0024-0001": {
-    "medida": "24-1"
+    "outros": "24-1"
    },
    "1201-0027-0001": {
-    "medida": "27-1"
+    "outros": "27-1"
    },
    "1201-0043-0002": {
-    "medida": "43-2"
+    "outros": "43-2"
    },
    "1201-0043-0003": {
-    "medida": "43-3"
+    "outros": "43-3"
    },
    "1201-0043-0004": {
-    "medida": "43-4"
+    "outros": "43-4"
    },
    "1201-0043-0005": {
-    "medida": "43-5"
+    "outros": "43-5"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-038": {
@@ -9428,21 +9470,24 @@
   },
   "linhas": {
    "1200-0024-0001": {
-    "medida": "24-1",
-    "lado": "1 lado"
+    "lado": "1 lado",
+    "outros": "24-1"
    },
    "1200-0032-0001": {
-    "medida": "32-1",
-    "lado": "1 lado"
+    "lado": "1 lado",
+    "outros": "32-1"
    },
    "1221-0032-0001": {
-    "medida": "32-1",
-    "lado": "2 lados"
+    "lado": "2 lados",
+    "outros": "32-1"
    },
    "1221-0032-0002": {
-    "medida": "32-2",
-    "lado": "2 lados"
+    "lado": "2 lados",
+    "outros": "32-2"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-039": {
@@ -9453,17 +9498,20 @@
   },
   "linhas": {
    "1702-0032-0001": {
-    "medida": "32-1"
+    "outros": "32-1"
    },
    "1702-0032-0002": {
-    "medida": "32-2"
+    "outros": "32-2"
    },
    "1702-0043-0001": {
-    "medida": "43-1"
+    "outros": "43-1"
    },
    "1702-0043-0003": {
-    "medida": "43-3"
+    "outros": "43-3"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-040": {
@@ -9474,11 +9522,14 @@
   },
   "linhas": {
    "1701-0016-0003": {
-    "medida": "16-3"
+    "outros": "16-3"
    },
    "1701-0032-0001": {
-    "medida": "32-1"
+    "outros": "32-1"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-041": {
@@ -9513,33 +9564,36 @@
   },
   "linhas": {
    "1206-0016-0001": {
-    "medida": "16-1",
-    "pacote": ""
+    "pacote": "",
+    "outros": "16-1"
    },
    "1206-0016-0002": {
-    "medida": "16-2",
-    "pacote": ""
+    "pacote": "",
+    "outros": "16-2"
    },
    "1206-0016-0003": {
-    "medida": "16-3",
-    "pacote": ""
+    "pacote": "",
+    "outros": "16-3"
    },
    "1206-0016-0004": {
-    "medida": "16-4",
-    "pacote": ""
+    "pacote": "",
+    "outros": "16-4"
    },
    "1206-0016-0005": {
-    "medida": "16-5",
-    "pacote": "2 un."
+    "pacote": "2 un.",
+    "outros": "16-5"
    },
    "1206-0032-0005": {
-    "medida": "32-5",
-    "pacote": ""
+    "pacote": "",
+    "outros": "32-5"
    },
    "1206-0032-0006": {
-    "medida": "32-6",
-    "pacote": ""
+    "pacote": "",
+    "outros": "32-6"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-043": {
@@ -9594,22 +9648,28 @@
   }
  },
  "gbz-045": {
-  "titulo": "goBILDA suporte de micro chave fim de curso (pacote com 2)",
+  "titulo": "goBILDA suporte de micro chave fim de curso",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1207\\-0032\\-0001|1207\\-0032\\-0002)$"
   },
   "linhas": {
    "1207-0032-0001": {
-    "medida": "32-1"
+    "outros": "32-1"
    },
    "1207-0032-0002": {
-    "medida": "32-2"
+    "outros": "32-2"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-046": {
-  "titulo": "goBILDA Drop-Center Bearing Plate (pacote com 4)",
+  "titulo": "goBILDA Drop-Center Bearing Plate",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1616\\-0016\\-0002|1616\\-0032\\-0002)$"
@@ -9621,6 +9681,9 @@
    "1616-0032-0002": {
     "medida": "padrão 32 mm"
    }
+  },
+  "comum": {
+   "pacote": "4 un."
   }
  },
  "gbz-047": {
@@ -9657,7 +9720,7 @@
   }
  },
  "gbz-048": {
-  "titulo": "goBILDA suporte de calha (goRAIL Slide Plate/Block, pacote com 2)",
+  "titulo": "goBILDA suporte de calha (goRAIL Slide Plate/Block)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3704\\-0043\\-0001|3704\\-0043\\-0002)$"
@@ -9669,6 +9732,9 @@
    "3704-0043-0002": {
     "outros": "bloco deslizante"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-049": {
@@ -10012,7 +10078,7 @@
   }
  },
  "gbz-062": {
-  "titulo": "goBILDA mancal plano (padrão 16 × 32 mm, pacote com 2)",
+  "titulo": "goBILDA mancal plano (padrão 16 × 32 mm)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1621\\-1632\\-0004|1621\\-1632\\-0006|1621\\-1632\\-0008|1621\\-1632\\-4008)$"
@@ -10030,6 +10096,9 @@
    "1621-1632-4008": {
     "eixo": "REX 8 mm"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-063": {
@@ -10060,44 +10129,47 @@
   }
  },
  "gbz-064": {
-  "titulo": "goBILDA espaçador plástico fino (1 mm, pacote com 12)",
+  "titulo": "goBILDA espaçador plástico fino (1 mm)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1500\\-0010\\-0003|1500\\-0010\\-0004|1500\\-0010\\-0005|1500\\-0010\\-0006|1500\\-0010\\-0008|1500\\-0010\\-0012|1500\\-0010\\-0025|1500\\-0010\\-0032)$"
   },
   "linhas": {
    "1500-0010-0003": {
-    "eixo": "furo 3 mm",
+    "eixo": "3 mm",
     "medida": "Ø ext. 5 mm"
    },
    "1500-0010-0004": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø ext. 6 mm"
    },
    "1500-0010-0005": {
-    "eixo": "furo 5 mm",
+    "eixo": "5 mm",
     "medida": "Ø ext. 7 mm"
    },
    "1500-0010-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 8 mm"
    },
    "1500-0010-0008": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 10 mm"
    },
    "1500-0010-0012": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 14 mm"
    },
    "1500-0010-0025": {
-    "eixo": "furo 25 mm",
+    "eixo": "25 mm",
     "medida": "Ø ext. 27 mm"
    },
    "1500-0010-0032": {
-    "eixo": "furo 32 mm",
+    "eixo": "32 mm",
     "medida": "Ø ext. 34 mm"
    }
+  },
+  "comum": {
+   "pacote": "12 un."
   }
  },
  "gbz-065": {
@@ -10109,19 +10181,19 @@
   "linhas": {
    "1529-0012-0100": {
     "medida": "Ø ext. 12 × 10 mm",
-    "eixo": "furo 8 mm"
+    "eixo": "8 mm"
    },
    "1529-0012-0300": {
     "medida": "Ø ext. 12 × 30 mm",
-    "eixo": "furo 8 mm"
+    "eixo": "8 mm"
    },
    "1529-0012-0430": {
     "medida": "Ø ext. 12 × 43 mm",
-    "eixo": "furo 8 mm"
+    "eixo": "8 mm"
    },
    "1529-0012-0480": {
     "medida": "Ø ext. 12 × 48 mm",
-    "eixo": "furo 8 mm"
+    "eixo": "8 mm"
    }
   }
  },
@@ -10134,27 +10206,27 @@
   "linhas": {
    "1515-0015-0020": {
     "medida": "Ø ext. 15 × 2 mm",
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    },
    "1515-0015-0040": {
     "medida": "Ø ext. 15 × 4 mm",
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    },
    "1515-0015-0060": {
     "medida": "Ø ext. 15 × 6 mm",
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    },
    "1515-0015-0080": {
     "medida": "Ø ext. 15 × 8 mm",
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    },
    "1515-0015-0120": {
     "medida": "Ø ext. 15 × 12 mm",
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    },
    "1515-0015-0430": {
     "medida": "Ø ext. 15 × 43 mm",
-    "eixo": "furo 12 mm"
+    "eixo": "12 mm"
    }
   }
  },
@@ -10167,16 +10239,16 @@
   "linhas": {
    "1530-0008-0300": {
     "medida": "Ø ext. 8 × 30 mm",
-    "eixo": "furo 4 mm"
+    "eixo": "4 mm"
    },
    "1530-0008-0430": {
     "medida": "Ø ext. 8 × 43 mm",
-    "eixo": "furo 4 mm"
+    "eixo": "4 mm"
    }
   }
  },
  "gbz-068": {
-  "titulo": "goBILDA espaçador plástico REX 8 mm (Ø ext. REX 12 mm, pacote com 12)",
+  "titulo": "goBILDA espaçador plástico REX 8 mm (Ø ext. REX 12 mm)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1520\\-4012\\-0080|1520\\-4012\\-0120|1520\\-4012\\-0160)$"
@@ -10191,51 +10263,57 @@
    "1520-4012-0160": {
     "medida": "comp. 16 mm"
    }
+  },
+  "comum": {
+   "pacote": "12 un."
   }
  },
  "gbz-069": {
-  "titulo": "goBILDA calço de aço inox (Shim), furos 4, 6 e 8 mm (pacote com 12)",
+  "titulo": "goBILDA calço de aço inox (Shim), furos 4, 6 e 8 mm",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2807\\-0407\\-0250|2807\\-0407\\-0500|2807\\-0407\\-1000|2807\\-0609\\-0250|2807\\-0609\\-0500|2807\\-0609\\-1000|2807\\-0811\\-0250|2807\\-0811\\-0500|2807\\-0811\\-1000)$"
   },
   "linhas": {
    "2807-0407-0250": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø ext. 7 mm · esp. 0,25 mm"
    },
    "2807-0407-0500": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø ext. 7 mm · esp. 0,50 mm"
    },
    "2807-0407-1000": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø ext. 7 mm · esp. 1 mm"
    },
    "2807-0609-0250": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 9 mm · esp. 0,25 mm"
    },
    "2807-0609-0500": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 9 mm · esp. 0,50 mm"
    },
    "2807-0609-1000": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 9 mm · esp. 1 mm"
    },
    "2807-0811-0250": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 11 mm · esp. 0,25 mm"
    },
    "2807-0811-0500": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 11 mm · esp. 0,50 mm"
    },
    "2807-0811-1000": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 11 mm · esp. 1 mm"
    }
+  },
+  "comum": {
+   "pacote": "12 un."
   }
  },
  "gbz-070": {
@@ -10246,23 +10324,23 @@
   },
   "linhas": {
    "2807-1215-0250": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 15 mm · esp. 0,25 mm"
    },
    "2807-1215-0500": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 15 mm · esp. 0,50 mm"
    },
    "2807-1215-1000": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 15 mm · esp. 1 mm"
    },
    "2807-1416-0500": {
-    "eixo": "furo 14 mm",
+    "eixo": "14 mm",
     "medida": "Ø ext. 15,6 mm · esp. 0,50 mm"
    },
    "2807-3236-0500": {
-    "eixo": "furo 32 mm",
+    "eixo": "32 mm",
     "medida": "Ø ext. 36 mm · esp. 0,50 mm"
    }
   }
@@ -10275,23 +10353,23 @@
   },
   "linhas": {
    "1600-0410-0004": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø ext. 10 × 4 mm"
    },
    "1600-0416-0004": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø ext. 16 × 4 mm"
    },
    "1600-0416-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 16 × 4 mm"
    },
    "1600-0722-0008": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 22 × 7 mm"
    },
    "1626-1032-0012": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 32 × 10 mm",
     "outros": "selado"
    }
@@ -10305,15 +10383,15 @@
   },
   "linhas": {
    "1601-0412-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 12 × 4 mm"
    },
    "1601-0039-0032": {
-    "eixo": "furo 32 mm",
+    "eixo": "32 mm",
     "medida": "Ø ext. 39 × 5 mm"
    },
    "1601-1032-0012": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 32 × 10 mm"
    }
   }
@@ -10326,63 +10404,69 @@
   },
   "linhas": {
    "1613-0514-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 14 × 5 mm"
    },
    "1613-0516-0008": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 15,5 × 5 mm"
    },
    "1613-0521-0012": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 21 × 5 mm"
    }
   }
  },
  "gbz-074": {
-  "titulo": "goBILDA rolamento de canal em V (V-Groove, pacote com 2)",
+  "titulo": "goBILDA rolamento de canal em V (V-Groove)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1609\\-0610\\-0004|1609\\-0613\\-0004)$"
   },
   "linhas": {
    "1609-0610-0004": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø ext. 10,5 × 6 mm"
    },
    "1609-0613-0004": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø ext. 13 × 6 mm"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-075": {
-  "titulo": "goBILDA rolamento linear (Linear Ball Bearing, pacote com 2)",
+  "titulo": "goBILDA rolamento linear (Linear Ball Bearing)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1612\\-0612\\-0035|1612\\-0815\\-0024|1612\\-0815\\-0045|1612\\-1221\\-0030|1612\\-1221\\-0057)$"
   },
   "linhas": {
    "1612-0612-0035": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 12 × comp. 35 mm"
    },
    "1612-0815-0024": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 15 × comp. 24 mm"
    },
    "1612-0815-0045": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 15 × comp. 45 mm"
    },
    "1612-1221-0030": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 21 × comp. 30 mm"
    },
    "1612-1221-0057": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 21 × comp. 57 mm"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-076": {
@@ -10393,70 +10477,73 @@
   },
   "linhas": {
    "2910-0816-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 16 × comp. 8 mm"
    },
    "2910-0818-0008": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 18 × comp. 8 mm"
    },
    "2910-0919-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø ext. 19 × comp. 9 mm"
    },
    "2910-0920-4008": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "medida": "Ø ext. 20 × comp. 9 mm"
    },
    "2910-0921-0008": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "medida": "Ø ext. 21 × comp. 9 mm"
    },
    "2910-0926-0012": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "medida": "Ø ext. 26 × comp. 9 mm"
    },
    "2910-1020-4008": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "medida": "Ø ext. 20 × comp. 10 mm"
    },
    "2910-1026-4012": {
-    "eixo": "furo REX 12 mm",
+    "eixo": "REX 12 mm",
     "medida": "Ø ext. 26 × comp. 10 mm"
    },
    "2905-0006-0008": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "comp. 8 mm"
    }
   }
  },
  "gbz-077": {
-  "titulo": "goBILDA colar com parafuso de fixação (pacote com 2)",
+  "titulo": "goBILDA colar com parafuso de fixação",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2906\\-0006\\-0008|2920\\-0001\\-0006|2920\\-0001\\-0008|2920\\-0001\\-0012|2920\\-0001\\-4008)$"
   },
   "linhas": {
    "2906-0006-0008": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "material": "alumínio"
    },
    "2920-0001-0006": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "material": "aço"
    },
    "2920-0001-0008": {
-    "eixo": "furo 8 mm",
+    "eixo": "8 mm",
     "material": "aço"
    },
    "2920-0001-0012": {
-    "eixo": "furo 12 mm",
+    "eixo": "12 mm",
     "material": "aço"
    },
    "2920-0001-4008": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "material": "aço"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-078": {
@@ -10691,7 +10778,7 @@
   }
  },
  "gbz-087": {
-  "titulo": "goBILDA roda dentada guia (idler), passo 8 mm (pacote com 2)",
+  "titulo": "goBILDA roda dentada guia (idler), passo 8 mm",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3312\\-0006\\-0008|3312\\-4008\\-0008)$"
@@ -10707,10 +10794,13 @@
     "eixo": "REX 8 mm",
     "lado": "encaixe por pressão (pinhão)"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-088": {
-  "titulo": "goBILDA roda dentada de esteira (Track Sprocket, passo 24 mm, pacote com 2)",
+  "titulo": "goBILDA roda dentada de esteira (Track Sprocket, passo 24 mm)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2411\\-0014\\-0008|2401\\-0014\\-0012|2411\\-0014\\-0012|2411\\-0014\\-0016)$"
@@ -10732,6 +10822,9 @@
     "medida": "16 dentes",
     "material": "acetal"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-089": {
@@ -10820,7 +10913,7 @@
   }
  },
  "gbz-093": {
-  "titulo": "goBILDA polia lisa de acetal (Acetal Timing Belt Idler, pacote com 2)",
+  "titulo": "goBILDA polia lisa de acetal (Acetal Timing Belt Idler)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3413\\-0001\\-0001|3413\\-0001\\-0002)$"
@@ -10832,10 +10925,13 @@
    "3413-0001-0002": {
     "medida": "largura 18 mm"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-094": {
-  "titulo": "goBILDA polia lisa para correia GT2 2 mm (pacote com 4)",
+  "titulo": "goBILDA polia lisa para correia GT2 2 mm",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3427\\-0001\\-0001|3427\\-0002\\-0001)$"
@@ -10847,6 +10943,9 @@
    "3427-0002-0001": {
     "outros": "Idler Pulley"
    }
+  },
+  "comum": {
+   "pacote": "4 un."
   }
  },
  "gbz-095": {
@@ -10857,31 +10956,31 @@
   },
   "linhas": {
    "3401-0004-0008": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø primitivo 8 mm"
    },
    "3401-0004-0016": {
-    "eixo": "furo 4 mm",
+    "eixo": "4 mm",
     "medida": "Ø primitivo 16 mm"
    },
    "3401-0005-0008": {
-    "eixo": "furo 5 mm",
+    "eixo": "5 mm",
     "medida": "Ø primitivo 8 mm"
    },
    "3401-0005-0016": {
-    "eixo": "furo 5 mm",
+    "eixo": "5 mm",
     "medida": "Ø primitivo 16 mm"
    },
    "3401-0006-0008": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø primitivo 8 mm"
    },
    "3401-0006-0016": {
-    "eixo": "furo 6 mm",
+    "eixo": "6 mm",
     "medida": "Ø primitivo 16 mm"
    },
    "3401-4008-0016": {
-    "eixo": "furo REX 8 mm",
+    "eixo": "REX 8 mm",
     "medida": "Ø primitivo 16 mm"
    }
   }
@@ -10894,23 +10993,23 @@
   },
   "linhas": {
    "3400-0014-0032": {
-    "eixo": "furo 14 mm",
+    "eixo": "14 mm",
     "medida": "Ø primitivo 32 mm"
    },
    "3400-0014-0064": {
-    "eixo": "furo 14 mm",
+    "eixo": "14 mm",
     "medida": "Ø primitivo 64 mm"
    },
    "3400-0014-0096": {
-    "eixo": "furo 14 mm",
+    "eixo": "14 mm",
     "medida": "Ø primitivo 96 mm"
    },
    "3400-0032-0064": {
-    "eixo": "furo 32 mm",
+    "eixo": "32 mm",
     "medida": "Ø primitivo 64 mm"
    },
    "3400-0032-0096": {
-    "eixo": "furo 32 mm",
+    "eixo": "32 mm",
     "medida": "Ø primitivo 96 mm"
    }
   }
@@ -11253,7 +11352,7 @@
   }
  },
  "gbz-113": {
-  "titulo": "goBILDA roda disco (Disc Wheel, preta, pacote com 2)",
+  "titulo": "goBILDA roda disco (Disc Wheel, preta)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3607\\-0014\\-0048|3607\\-0014\\-0072|3607\\-0014\\-0096|3607\\-0014\\-0120)$"
@@ -11275,6 +11374,9 @@
     "medida": "Ø 120 mm",
     "eixo": "14 mm"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-114": {
@@ -11494,7 +11596,7 @@
   }
  },
  "gbz-122": {
-  "titulo": "goBILDA roda U (U-Wheel, pacote com 2)",
+  "titulo": "goBILDA roda U (U-Wheel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3627\\-0004\\-3212|3627\\-0006\\-3212|3627\\-0008\\-3212|3627\\-4008\\-3212)$"
@@ -11512,6 +11614,9 @@
    "3627-4008-3212": {
     "eixo": "rolamentos de furo REX 8 mm"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-123": {
@@ -11534,7 +11639,7 @@
   }
  },
  "gbz-124": {
-  "titulo": "goBILDA esteira (pacote com 6)",
+  "titulo": "goBILDA esteira",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2400\\-0048\\-0001|2400\\-0048\\-0002|2400\\-0112\\-0001|2400\\-0112\\-0002)$"
@@ -11556,6 +11661,9 @@
     "medida": "largura 112 mm",
     "lado": "Grid-Track"
    }
+  },
+  "comum": {
+   "pacote": "6 un."
   }
  },
  "gbz-125": {
@@ -11652,7 +11760,7 @@
   }
  },
  "gbz-129": {
-  "titulo": "goBILDA barra roscada de aço inox M4 (pacote com 2)",
+  "titulo": "goBILDA barra roscada de aço inox M4",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2808\\-0004\\-0020|2808\\-0004\\-0030|2808\\-0004\\-0040|2808\\-0004\\-0050|2808\\-0004\\-0060|2808\\-0004\\-0070|2808\\-0004\\-0080|2808\\-0004\\-0090|2808\\-0004\\-0100|2808\\-0004\\-0150|2808\\-0004\\-0200|2808\\-0004\\-0300)$"
@@ -11694,10 +11802,13 @@
    "2808-0004-0300": {
     "medida": "comp. 300 mm"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-130": {
-  "titulo": "goBILDA parafuso M4 cabeça cilíndrica com trava (pacote com 25)",
+  "titulo": "goBILDA parafuso M4 cabeça cilíndrica com trava",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2822\\-0004\\-0006|2822\\-0004\\-0008|2822\\-0004\\-0010|2822\\-0004\\-0012|2822\\-0004\\-0014|2822\\-0004\\-0016)$"
@@ -11721,10 +11832,13 @@
    "2822-0004-0016": {
     "medida": "comp. 16 mm"
    }
+  },
+  "comum": {
+   "pacote": "25 un."
   }
  },
  "gbz-131": {
-  "titulo": "goBILDA prisioneiro M5 de ponta côncava (óxido negro, pacote com 25)",
+  "titulo": "goBILDA prisioneiro M5 de ponta côncava (óxido negro)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2806\\-0005\\-0004|2806\\-0005\\-0005|2806\\-0005\\-0006|2806\\-0005\\-0008)$"
@@ -11742,6 +11856,9 @@
    "2806-0005-0008": {
     "medida": "comp. 8 mm"
    }
+  },
+  "comum": {
+   "pacote": "25 un."
   }
  },
  "gbz-132": {
@@ -11883,7 +12000,7 @@
   }
  },
  "gbz-140": {
-  "titulo": "goBILDA articulação esférica de aço (Steel Ball Linkage, pacote com 2)",
+  "titulo": "goBILDA articulação esférica de aço (Steel Ball Linkage)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2913\\-0004\\-0241|2913\\-0104\\-0294)$"
@@ -11897,6 +12014,9 @@
     "lado": "macho M4",
     "medida": "comp. 29,4 mm"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-141": {
@@ -12018,7 +12138,7 @@
   }
  },
  "gbz-147": {
-  "titulo": "goBILDA grampo de correia dentada (pacote com 2)",
+  "titulo": "goBILDA grampo de correia dentada",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3409\\-0001\\-0001|3409\\-0003\\-0001|3409\\-0004\\-0001)$"
@@ -12035,6 +12155,9 @@
     "medida": "GT2 2 mm",
     "material": "aço"
    }
+  },
+  "comum": {
+   "pacote": "2 un."
   }
  },
  "gbz-148": {
@@ -12071,7 +12194,7 @@
   }
  },
  "oth-002": {
-  "titulo": "REV colar de eixo (pacote com 10)",
+  "titulo": "REV colar de eixo",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-41-1327|REV-41-1629)$"
@@ -12083,6 +12206,9 @@
    "REV-41-1629": {
     "outros": "fino (Slim)"
    }
+  },
+  "comum": {
+   "pacote": "10 un."
   }
  },
  "oth-003": {
