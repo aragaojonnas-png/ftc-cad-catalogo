@@ -4317,5 +4317,442 @@
     "outros": "corrente avulsa"
    }
   }
+ },
+ "gb-tubo-aluminio": {
+  "titulo": "goBILDA tubo de alumínio",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^Aluminum Tube \\("
+  },
+  "comum": {
+   "material": "alumínio"
+  },
+  "linhas": {
+   "4100-0608-0050": {
+    "medida": "Ø ext. 8 × 50 mm",
+    "eixo": "Ø int. 6 mm"
+   },
+   "4100-0608-0100": {
+    "medida": "Ø ext. 8 × 100 mm",
+    "eixo": "Ø int. 6 mm"
+   },
+   "4100-0608-0150": {
+    "medida": "Ø ext. 8 × 150 mm",
+    "eixo": "Ø int. 6 mm"
+   },
+   "4100-0608-0200": {
+    "medida": "Ø ext. 8 × 200 mm",
+    "eixo": "Ø int. 6 mm"
+   },
+   "4100-0608-0300": {
+    "medida": "Ø ext. 8 × 300 mm",
+    "eixo": "Ø int. 6 mm"
+   },
+   "4100-0810-0050": {
+    "medida": "Ø ext. 10 × 50 mm",
+    "eixo": "Ø int. 8 mm"
+   },
+   "4100-0810-0100": {
+    "medida": "Ø ext. 10 × 100 mm",
+    "eixo": "Ø int. 8 mm"
+   },
+   "4100-0810-0150": {
+    "medida": "Ø ext. 10 × 150 mm",
+    "eixo": "Ø int. 8 mm"
+   },
+   "4100-0810-0200": {
+    "medida": "Ø ext. 10 × 200 mm",
+    "eixo": "Ø int. 8 mm"
+   },
+   "4100-0810-0300": {
+    "medida": "Ø ext. 10 × 300 mm",
+    "eixo": "Ø int. 8 mm"
+   },
+   "4100-1012-0050": {
+    "medida": "Ø ext. 12 × 50 mm",
+    "eixo": "Ø int. 10 mm"
+   },
+   "4100-1012-0100": {
+    "medida": "Ø ext. 12 × 100 mm",
+    "eixo": "Ø int. 10 mm"
+   },
+   "4100-1012-0150": {
+    "medida": "Ø ext. 12 × 150 mm",
+    "eixo": "Ø int. 10 mm"
+   },
+   "4100-1012-0200": {
+    "medida": "Ø ext. 12 × 200 mm",
+    "eixo": "Ø int. 10 mm"
+   },
+   "4100-1012-0300": {
+    "medida": "Ø ext. 12 × 300 mm",
+    "eixo": "Ø int. 10 mm"
+   },
+   "4100-1214-0050": {
+    "medida": "Ø ext. 14 × 50 mm",
+    "eixo": "Ø int. 12 mm"
+   },
+   "4100-1214-0100": {
+    "medida": "Ø ext. 14 × 100 mm",
+    "eixo": "Ø int. 12 mm"
+   },
+   "4100-1214-0150": {
+    "medida": "Ø ext. 14 × 150 mm",
+    "eixo": "Ø int. 12 mm"
+   },
+   "4100-1214-0200": {
+    "medida": "Ø ext. 14 × 200 mm",
+    "eixo": "Ø int. 12 mm"
+   },
+   "4100-1214-0300": {
+    "medida": "Ø ext. 14 × 300 mm",
+    "eixo": "Ø int. 12 mm"
+   },
+   "4100-2732-0050": {
+    "medida": "Ø ext. 32 × 50 mm",
+    "eixo": "Ø int. 27 mm"
+   },
+   "4100-2732-0100": {
+    "medida": "Ø ext. 32 × 100 mm",
+    "eixo": "Ø int. 27 mm"
+   },
+   "4100-2732-0150": {
+    "medida": "Ø ext. 32 × 150 mm",
+    "eixo": "Ø int. 27 mm"
+   },
+   "4100-2732-0200": {
+    "medida": "Ø ext. 32 × 200 mm",
+    "eixo": "Ø int. 27 mm"
+   },
+   "4100-2732-0300": {
+    "medida": "Ø ext. 32 × 300 mm",
+    "eixo": "Ø int. 27 mm"
+   },
+   "4100-2732-0600": {
+    "medida": "Ø ext. 32 × 600 mm",
+    "eixo": "Ø int. 27 mm"
+   }
+  }
+ },
+ "gb-canal-normal": {
+  "titulo": "goBILDA U-Channel",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^U-Channel \\("
+  },
+  "linhas": {
+   "1120-0001-0048": {
+    "medida": "1 furo · 48 mm"
+   },
+   "1120-0002-0072": {
+    "medida": "2 furos · 72 mm"
+   },
+   "1120-0003-0096": {
+    "medida": "3 furos · 96 mm"
+   },
+   "1120-0004-0120": {
+    "medida": "4 furos · 120 mm"
+   },
+   "1120-0005-0144": {
+    "medida": "5 furos · 144 mm"
+   },
+   "1120-0006-0168": {
+    "medida": "6 furos · 168 mm"
+   },
+   "1120-0007-0192": {
+    "medida": "7 furos · 192 mm"
+   },
+   "1120-0008-0216": {
+    "medida": "8 furos · 216 mm"
+   },
+   "1120-0009-0240": {
+    "medida": "9 furos · 240 mm"
+   },
+   "1120-0010-0264": {
+    "medida": "10 furos · 264 mm"
+   },
+   "1120-0011-0288": {
+    "medida": "11 furos · 288 mm"
+   },
+   "1120-0012-0312": {
+    "medida": "12 furos · 312 mm"
+   },
+   "1120-0013-0336": {
+    "medida": "13 furos · 336 mm"
+   },
+   "1120-0014-0360": {
+    "medida": "14 furos · 360 mm"
+   },
+   "1120-0015-0384": {
+    "medida": "15 furos · 384 mm"
+   },
+   "1120-0016-0408": {
+    "medida": "16 furos · 408 mm"
+   },
+   "1120-0017-0432": {
+    "medida": "17 furos · 432 mm"
+   },
+   "1120-0018-0456": {
+    "medida": "18 furos · 456 mm"
+   },
+   "1120-0021-0528": {
+    "medida": "21 furos · 528 mm"
+   },
+   "1120-0025-0624": {
+    "medida": "25 furos · 624 mm"
+   },
+   "1120-0029-0720": {
+    "medida": "29 furos · 720 mm"
+   },
+   "1120-0033-0816": {
+    "medida": "33 furos · 816 mm"
+   },
+   "1120-0037-0912": {
+    "medida": "37 furos · 912 mm"
+   },
+   "1120-0041-1008": {
+    "medida": "41 furos · 1008 mm"
+   },
+   "1120-0045-1104": {
+    "medida": "45 furos · 1104 mm"
+   },
+   "1120-0049-1200": {
+    "medida": "49 furos · 1200 mm"
+   }
+  }
+ },
+ "gb-canal-baixo": {
+  "titulo": "goBILDA Low-Side U-Channel",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^Low-Side U-Channel \\("
+  },
+  "linhas": {
+   "1121-0001-0048": {
+    "medida": "1 furo · 48 mm"
+   },
+   "1121-0002-0072": {
+    "medida": "2 furos · 72 mm"
+   },
+   "1121-0003-0096": {
+    "medida": "3 furos · 96 mm"
+   },
+   "1121-0004-0120": {
+    "medida": "4 furos · 120 mm"
+   },
+   "1121-0005-0144": {
+    "medida": "5 furos · 144 mm"
+   },
+   "1121-0006-0168": {
+    "medida": "6 furos · 168 mm"
+   },
+   "1121-0007-0192": {
+    "medida": "7 furos · 192 mm"
+   },
+   "1121-0008-0216": {
+    "medida": "8 furos · 216 mm"
+   },
+   "1121-0009-0240": {
+    "medida": "9 furos · 240 mm"
+   },
+   "1121-0010-0264": {
+    "medida": "10 furos · 264 mm"
+   },
+   "1121-0011-0288": {
+    "medida": "11 furos · 288 mm"
+   },
+   "1121-0012-0312": {
+    "medida": "12 furos · 312 mm"
+   },
+   "1121-0013-0336": {
+    "medida": "13 furos · 336 mm"
+   },
+   "1121-0014-0360": {
+    "medida": "14 furos · 360 mm"
+   },
+   "1121-0015-0384": {
+    "medida": "15 furos · 384 mm"
+   },
+   "1121-0016-0408": {
+    "medida": "16 furos · 408 mm"
+   },
+   "1121-0017-0432": {
+    "medida": "17 furos · 432 mm"
+   },
+   "1121-0018-0456": {
+    "medida": "18 furos · 456 mm"
+   },
+   "1121-0021-0528": {
+    "medida": "21 furos · 528 mm"
+   },
+   "1121-0025-0624": {
+    "medida": "25 furos · 624 mm"
+   },
+   "1121-0029-0720": {
+    "medida": "29 furos · 720 mm"
+   },
+   "1121-0033-0816": {
+    "medida": "33 furos · 816 mm"
+   },
+   "1121-0037-0912": {
+    "medida": "37 furos · 912 mm"
+   },
+   "1121-0041-1008": {
+    "medida": "41 furos · 1008 mm"
+   },
+   "1121-0045-1104": {
+    "medida": "45 furos · 1104 mm"
+   },
+   "1121-0049-1200": {
+    "medida": "49 furos · 1200 mm"
+   }
+  }
+ },
+ "gb-canal-mini": {
+  "titulo": "goBILDA Mini Low-Side U-Channel",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^Mini Low-Side U-Channel \\("
+  },
+  "linhas": {
+   "1143-0001-0048": {
+    "medida": "1 furo · 48 mm"
+   },
+   "1143-0002-0072": {
+    "medida": "2 furos · 72 mm"
+   },
+   "1143-0003-0096": {
+    "medida": "3 furos · 96 mm"
+   },
+   "1143-0004-0120": {
+    "medida": "4 furos · 120 mm"
+   },
+   "1143-0005-0144": {
+    "medida": "5 furos · 144 mm"
+   },
+   "1143-0006-0168": {
+    "medida": "6 furos · 168 mm"
+   },
+   "1143-0007-0192": {
+    "medida": "7 furos · 192 mm"
+   },
+   "1143-0008-0216": {
+    "medida": "8 furos · 216 mm"
+   },
+   "1143-0009-0240": {
+    "medida": "9 furos · 240 mm"
+   },
+   "1143-0010-0264": {
+    "medida": "10 furos · 264 mm"
+   },
+   "1143-0011-0288": {
+    "medida": "11 furos · 288 mm"
+   },
+   "1143-0012-0312": {
+    "medida": "12 furos · 312 mm"
+   },
+   "1143-0013-0336": {
+    "medida": "13 furos · 336 mm"
+   },
+   "1143-0014-0360": {
+    "medida": "14 furos · 360 mm"
+   },
+   "1143-0015-0384": {
+    "medida": "15 furos · 384 mm"
+   },
+   "1143-0016-0408": {
+    "medida": "16 furos · 408 mm"
+   },
+   "1143-0017-0432": {
+    "medida": "17 furos · 432 mm"
+   }
+  }
+ },
+ "gb-canal-rail": {
+  "titulo": "goBILDA Rail-Channel",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex": "^Rail-Channel \\("
+  },
+  "linhas": {
+   "1122-0001-0048": {
+    "medida": "1 furo · 48 mm"
+   },
+   "1122-0002-0072": {
+    "medida": "2 furos · 72 mm"
+   },
+   "1122-0003-0096": {
+    "medida": "3 furos · 96 mm"
+   },
+   "1122-0004-0120": {
+    "medida": "4 furos · 120 mm"
+   },
+   "1122-0005-0144": {
+    "medida": "5 furos · 144 mm"
+   },
+   "1122-0006-0168": {
+    "medida": "6 furos · 168 mm"
+   },
+   "1122-0007-0192": {
+    "medida": "7 furos · 192 mm"
+   },
+   "1122-0008-0216": {
+    "medida": "8 furos · 216 mm"
+   },
+   "1122-0009-0240": {
+    "medida": "9 furos · 240 mm"
+   },
+   "1122-0010-0264": {
+    "medida": "10 furos · 264 mm"
+   },
+   "1122-0011-0288": {
+    "medida": "11 furos · 288 mm"
+   },
+   "1122-0012-0312": {
+    "medida": "12 furos · 312 mm"
+   },
+   "1122-0013-0336": {
+    "medida": "13 furos · 336 mm"
+   },
+   "1122-0014-0360": {
+    "medida": "14 furos · 360 mm"
+   },
+   "1122-0015-0384": {
+    "medida": "15 furos · 384 mm"
+   },
+   "1122-0016-0408": {
+    "medida": "16 furos · 408 mm"
+   },
+   "1122-0017-0432": {
+    "medida": "17 furos · 432 mm"
+   },
+   "1122-0018-0456": {
+    "medida": "18 furos · 456 mm"
+   },
+   "1122-0021-0528": {
+    "medida": "21 furos · 528 mm"
+   },
+   "1122-0025-0624": {
+    "medida": "25 furos · 624 mm"
+   },
+   "1122-0029-0720": {
+    "medida": "29 furos · 720 mm"
+   },
+   "1122-0033-0816": {
+    "medida": "33 furos · 816 mm"
+   },
+   "1122-0037-0912": {
+    "medida": "37 furos · 912 mm"
+   },
+   "1122-0041-1008": {
+    "medida": "41 furos · 1008 mm"
+   },
+   "1122-0045-1104": {
+    "medida": "45 furos · 1104 mm"
+   },
+   "1122-0049-1200": {
+    "medida": "49 furos · 1200 mm"
+   }
+  }
  }
 }
