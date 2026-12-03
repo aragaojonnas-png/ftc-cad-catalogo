@@ -1756,5 +1756,205 @@
     "lado": "macho"
    }
   }
+ },
+ "DUO-Round-Belt-Pulleys": {
+  "titulo": "DUO Round Belt Pulley",
+  "linhas": {
+   "REV-41-1344 - DUO Round Belt Pulleys [REV-41-1344]": {
+    "medida": "30 mm",
+    "pacote": "4 un."
+   },
+   "REV-41-1345 - DUO Round Belt Pulleys [REV-41-1345]": {
+    "medida": "60 mm",
+    "pacote": "4 un."
+   },
+   "REV-41-1346 - DUO Round Belt Pulleys [REV-41-1346]": {
+    "medida": "90 mm",
+    "pacote": "2 un."
+   }
+  }
+ },
+ "5mm-Metal-Hex-Bore-Gears": {
+  "titulo": "5mm Metal Hex Bore Gear",
+  "comum": {
+   "eixo": "hex 5 mm",
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "REV-41-1666 - 5mm Metal Hex Bore Gears [REV-41-1666]": {
+    "medida": "12T"
+   },
+   "REV-41-1665 - 5mm Metal Hex Bore Gears [REV-41-1665]": {
+    "medida": "28T"
+   }
+  }
+ },
+ "DUO-25-metal-sprockets": {
+  "titulo": "DUO Metal #25 Sprocket",
+  "comum": {
+   "material": "alumínio 6061",
+   "eixo": "0,36 in (furo central)",
+   "outros": "corrente #25 · requer hub de travamento"
+  },
+  "linhas": {
+   "REV-41-1717 - DUO Metal #25 Sprockets [REV-41-1717]": {
+    "medida": "15T"
+   },
+   "REV-41-1720 - DUO Metal #25 Sprockets [REV-41-1720]": {
+    "medida": "20T"
+   },
+   "REV-41-1721 - DUO Metal #25 Sprockets [REV-41-1721]": {
+    "medida": "26T"
+   },
+   "REV-41-1722 - DUO Metal #25 Sprockets [REV-41-1722]": {
+    "medida": "32T"
+   },
+   "REV-41-1723 - DUO Metal #25 Sprockets [REV-41-1723]": {
+    "medida": "40T"
+   }
+  }
+ },
+ "DUO-Traction-Wheels": {
+  "titulo": "DUO Traction Wheel",
+  "nomes": {
+   "outros": "Furos"
+  },
+  "comum": {
+   "eixo": "hex 5 mm",
+   "material": "nylon (PA66) + TPU",
+   "outros": "espessura 15 mm"
+  },
+  "linhas": {
+   "REV-41-1353 - DUO Traction Wheels [REV-41-1353]": {
+    "medida": "30 mm",
+    "pacote": "4 un."
+   },
+   "REV-41-1350 - DUO Traction Wheels [REV-41-1350]": {
+    "medida": "60 mm",
+    "pacote": "4 un.",
+    "outros": "M3, passo 8 mm"
+   },
+   "REV-41-1354 - DUO Traction Wheels [REV-41-1354]": {
+    "medida": "90 mm",
+    "pacote": "2 un.",
+    "outros": "M3, passo 8 mm"
+   }
+  }
+ },
+ "rev-45-1655": {
+  "titulo": "DUO Mecanum Wheel",
+  "comum": {
+   "pacote": "2 rodas"
+  },
+  "linhas": {
+   "REV-41-1656 - DUO Mecanum Wheel Set [REV-41-1656]": {
+    "lado": "esquerda (left)"
+   },
+   "REV-41-1657 - DUO Mecanum Wheel Set [REV-41-1657]": {
+    "lado": "direita (right)"
+   }
+  }
+ },
+ "DUO-Flat-Beams": {
+  "titulo": "DUO Flat Beam",
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "REV-41-1698 - DUO Flat Beams [REV-41-1698]": {
+    "medida": "40 mm"
+   },
+   "REV-41-1697 - DUO Flat Beams [REV-41-1697]": {
+    "medida": "72 mm"
+   },
+   "REV-41-1696 - DUO Flat Beams [REV-41-1696]": {
+    "medida": "104 mm"
+   },
+   "REV-41-1695 - DUO Flat Beams [REV-41-1695]": {
+    "medida": "152 mm"
+   },
+   "REV-41-1694 - DUO Flat Beams [REV-41-1694]": {
+    "medida": "216 mm"
+   },
+   "REV-41-1693 - DUO Flat Beams [REV-41-1693]": {
+    "medida": "312 mm"
+   },
+   "REV-41-1692 - DUO Flat Beams [REV-41-1692]": {
+    "medida": "408 mm"
+   },
+   "REV-41-1691 - DUO Flat Beams [REV-41-1691]": {
+    "medida": "504 mm"
+   }
+  }
+ },
+ "DUO-L-Beams": {
+  "titulo": "DUO L Beam",
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "REV-41-1709 - DUO L Beams [REV-41-1709]": {
+    "medida": "24 mm"
+   },
+   "REV-41-1708 - DUO L Beams [REV-41-1708]": {
+    "medida": "40 mm"
+   },
+   "REV-41-1707 - DUO L Beams [REV-41-1707]": {
+    "medida": "88 mm"
+   },
+   "REV-41-1706 - DUO L Beams [REV-41-1706]": {
+    "medida": "152 mm"
+   },
+   "REV-41-1705 - DUO L Beams [REV-41-1705]": {
+    "medida": "264 mm"
+   },
+   "REV-41-1704 - DUO L Beams [REV-41-1704]": {
+    "medida": "408 mm"
+   },
+   "REV-41-1703 - DUO L Beams [REV-41-1703]": {
+    "medida": "504 mm"
+   }
+  }
+ },
+ "45mm-u-channels": {
+  "titulo": "45mm U Channel",
+  "nomes": {
+   "outros": "Perfil"
+  },
+  "comum": {
+   "outros": "45 × 45 mm (seção)"
+  },
+  "linhas": {
+   "REV-41-1755 - 45mm U Channels [REV-41-1755]": {
+    "medida": "24 mm"
+   },
+   "REV-41-1753 - 45mm U Channels [REV-41-1753]": {
+    "medida": "56 mm"
+   },
+   "REV-41-1752 - 45mm U Channels [REV-41-1752]": {
+    "medida": "88 mm"
+   },
+   "REV-41-1750 - 45mm U Channels [REV-41-1750]": {
+    "medida": "152 mm"
+   },
+   "REV-41-1747 - 45mm U Channels [REV-41-1747]": {
+    "medida": "248 mm"
+   },
+   "REV-41-1745 - 45mm U Channels [REV-41-1745]": {
+    "medida": "312 mm"
+   },
+   "REV-41-1743 - 45mm U Channels [REV-41-1743]": {
+    "medida": "376 mm"
+   },
+   "REV-41-1742 - 45mm U Channels [REV-41-1742]": {
+    "medida": "408 mm"
+   },
+   "REV-41-1741 - 45mm U Channels [REV-41-1741]": {
+    "medida": "440 mm"
+   },
+   "REV-41-1740 - 45mm U Channels [REV-41-1740]": {
+    "medida": "1 m"
+   }
+  }
  }
 }
