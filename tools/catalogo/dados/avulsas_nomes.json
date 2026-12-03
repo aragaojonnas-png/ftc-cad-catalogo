@@ -888,5 +888,128 @@
  },
  "REV-21-3005": {
   "titulo": "REV peças de reposição do MAXSwerve"
+ },
+ "REV-21-3006": {
+  "titulo": "REV peças de reposição do EasySwerve"
+ },
+ "REV-21-3009": {
+  "titulo": "REV peças de entrada spline 15T para o MAXSwerve de 3 in"
+ },
+ "REV-21-3195": {
+  "titulo": "REV bloco de lastro (Ballast Block)",
+  "medida": "3 × 2 × 1 in"
+ },
+ "REV-21-3613": {
+  "titulo": "REV tampa de ponta do MAXTube"
+ },
+ "REV-21-3630": {
+  "titulo": "REV acoplador de saída MAXSpline do MAXPlanetary"
+ },
+ "REV-21-4484": {
+  "titulo": "REV adaptador de eixo",
+  "eixo": "spline 15T para hex 1/2 in"
+ },
+ "REV-21-6530": {
+  "titulo": "REV MAXHub com trava",
+  "eixo": "hex 1/2 in"
+ },
+ "REV-29-1241": {
+  "titulo": "REV esticador olhal-olhal (turnbuckle)"
+ },
+ "REV-31-1153": {
+  "titulo": "REV Expansion Hub"
+ },
+ "REV-31-1155": {
+  "titulo": "REV potenciômetro"
+ },
+ "REV-31-1230": {
+  "titulo": "REV controlador de motor SPARKmini"
+ },
+ "REV-31-1293": {
+  "titulo": "REV bloco de distribuição de energia XT30"
+ },
+ "REV-31-1302": {
+  "titulo": "REV bateria 12 V slim"
+ },
+ "REV-31-1387": {
+  "titulo": "REV cabo com chave liga-desliga e suporte"
+ },
+ "REV-31-1425": {
+  "titulo": "REV sensor de toque"
+ },
+ "REV-31-1462": {
+  "titulo": "REV chave fim de curso magnética"
+ },
+ "REV-31-1505": {
+  "titulo": "REV sensor de distância",
+  "medida": "alcance 2 m"
+ },
+ "REV-31-1592": {
+  "titulo": "REV hub USB UltraUSB com cabos"
+ },
+ "REV-31-1595": {
+  "titulo": "REV Control Hub"
+ },
+ "REV-31-1596": {
+  "titulo": "REV Driver Hub"
+ },
+ "REV-31-3332": {
+  "titulo": "REV IMU de 9 eixos"
+ },
+ "REV-40-2032": {
+  "titulo": "REV roda flexível DUO (Compliant Wheel)"
+ },
+ "REV-41-1166": {
+  "titulo": "REV acessórios da bateria 12 V slim"
+ },
+ "REV-41-1190": {
+  "titulo": "REV roda omni DUO"
+ },
+ "REV-41-1267": {
+  "titulo": "REV roda Grip",
+  "medida": "90 mm"
+ },
+ "REV-41-1291": {
+  "titulo": "REV motor HD Hex",
+  "outros": "sem redução"
+ },
+ "REV-41-1300": {
+  "titulo": "REV motor Core Hex"
+ },
+ "REV-41-1301": {
+  "titulo": "REV motor HD Hex",
+  "outros": "redução 40:1 (engrenagens retas)",
+  "lado": "descontinuado"
+ },
+ "REV-41-1305": {
+  "titulo": "REV suporte plástico",
+  "outros": "sistema de 15 mm"
+ },
+ "REV-41-1361": {
+  "titulo": "REV porca",
+  "eixo": "rosca M3"
+ },
+ "REV-41-1363": {
+  "titulo": "REV adaptador para servo"
+ },
+ "REV-41-1558": {
+  "titulo": "REV adaptador de eixo de servo",
+  "material": "alumínio"
+ },
+ "REV-41-1620": {
+  "titulo": "REV adaptador de saída do UltraPlanetary",
+  "eixo": "hex 1/2 in"
+ },
+ "REV-41-1668": {
+  "titulo": "REV polia GT2",
+  "outros": "passo 3 mm"
+ },
+ "REV-41-1683": {
+  "titulo": "REV bloco de rolamento",
+  "eixo": "hex 5 mm"
+ },
+ "REV-41-1452 - Punch Tube - 1m": {
+  "titulo": "REV tubo perfurado (Punch Tube)",
+  "medida": "comp. 1 m"
  }
 }
