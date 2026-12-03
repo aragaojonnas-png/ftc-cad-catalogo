@@ -3157,11 +3157,39 @@
    }
   }
  },
- "gb-espacadores-id-od": {
-  "titulo": "goBILDA Spacer",
+ "gb-standoffs-ombro": {
+  "titulo": "goBILDA Standoff com ombro M4 × 0,7",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^\\d+mm ID Spacer \\("
+   "regex": "^M4 x 0\\.7mm Shoulder Standoff \\("
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm",
+   "pacote": "4 un."
+  },
+  "linhas": {
+   "1503-6100-8080": {
+    "medida": "OD 6-8 mm · comp. 10-8 mm"
+   },
+   "1503-6100-8190": {
+    "medida": "OD 6-8 mm · comp. 10-19 mm"
+   },
+   "1503-5100-6080": {
+    "medida": "OD 5-6 mm · comp. 10-8 mm"
+   },
+   "1503-5100-6165": {
+    "medida": "OD 5-6 mm · comp. 10-16,5 mm"
+   },
+   "1503-5100-6190": {
+    "medida": "OD 5-6 mm · comp. 10-19 mm"
+   }
+  }
+ },
+ "gb-esp46-a": {
+  "titulo": "goBILDA Spacer 4 × 6 mm (comp. 1 a 12 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1502-0006-(00[1-9]0|01[0-2]0)$"
   },
   "nomes": {
    "outros": "Série"
@@ -3172,72 +3200,6 @@
     "eixo": "furo 4 mm",
     "pacote": "4 un.",
     "outros": "1502"
-   },
-   "1506-0032-0004": {
-    "medida": "Ø ext. 36 × 4 mm",
-    "eixo": "furo 32 mm",
-    "pacote": "2 un.",
-    "outros": "1506"
-   },
-   "1506-0032-0006": {
-    "medida": "Ø ext. 36 × 6 mm",
-    "eixo": "furo 32 mm",
-    "pacote": "2 un.",
-    "outros": "1506"
-   },
-   "1502-0005-0100": {
-    "medida": "Ø ext. 5 × 10 mm",
-    "eixo": "furo 4 mm",
-    "pacote": "4 un.",
-    "outros": "1502"
-   },
-   "1512-0008-0040": {
-    "medida": "Ø ext. 8 × 4 mm",
-    "eixo": "furo 6 mm",
-    "pacote": "4 un.",
-    "outros": "1512"
-   },
-   "1512-0008-0060": {
-    "medida": "Ø ext. 8 × 6 mm",
-    "eixo": "furo 6 mm",
-    "pacote": "4 un.",
-    "outros": "1512"
-   },
-   "1512-0008-0080": {
-    "medida": "Ø ext. 8 × 8 mm",
-    "eixo": "furo 6 mm",
-    "pacote": "4 un.",
-    "outros": "1512"
-   },
-   "1512-0008-0120": {
-    "medida": "Ø ext. 8 × 12 mm",
-    "eixo": "furo 6 mm",
-    "pacote": "4 un.",
-    "outros": "1512"
-   },
-   "1514-0010-0040": {
-    "medida": "Ø ext. 10 × 4 mm",
-    "eixo": "furo 8 mm",
-    "pacote": "4 un.",
-    "outros": "1514"
-   },
-   "1514-0010-0060": {
-    "medida": "Ø ext. 10 × 6 mm",
-    "eixo": "furo 8 mm",
-    "pacote": "4 un.",
-    "outros": "1514"
-   },
-   "1514-0010-0080": {
-    "medida": "Ø ext. 10 × 8 mm",
-    "eixo": "furo 8 mm",
-    "pacote": "4 un.",
-    "outros": "1514"
-   },
-   "1514-0010-0120": {
-    "medida": "Ø ext. 10 × 12 mm",
-    "eixo": "furo 8 mm",
-    "pacote": "4 un.",
-    "outros": "1514"
    },
    "1502-0006-0010": {
     "medida": "Ø ext. 6 × 1 mm",
@@ -3304,7 +3266,19 @@
     "eixo": "furo 4 mm",
     "pacote": "4 un.",
     "outros": "1502"
-   },
+   }
+  }
+ },
+ "gb-esp46-b": {
+  "titulo": "goBILDA Spacer 4 × 6 mm (comp. 14 a 30 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1502-0006-(0140|0160|0165|0180|0190|0200|0220|0240|0270|0300)$"
+  },
+  "nomes": {
+   "outros": "Série"
+  },
+  "linhas": {
    "1502-0006-0140": {
     "medida": "Ø ext. 6 × 14 mm",
     "eixo": "furo 4 mm",
@@ -3364,7 +3338,19 @@
     "eixo": "furo 4 mm",
     "pacote": "4 un.",
     "outros": "1502"
-   },
+   }
+  }
+ },
+ "gb-esp46-c": {
+  "titulo": "goBILDA Spacer 4 × 6 mm (comp. 32 a 56 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1502-0006-(0320|0360|0400|0430|0480|0500|0560)$"
+  },
+  "nomes": {
+   "outros": "Série"
+  },
+  "linhas": {
    "1502-0006-0320": {
     "medida": "Ø ext. 6 × 32 mm",
     "eixo": "furo 4 mm",
@@ -3406,6 +3392,42 @@
     "eixo": "furo 4 mm",
     "pacote": "4 un.",
     "outros": "1502"
+   }
+  }
+ },
+ "gb-esp68": {
+  "titulo": "goBILDA Spacer 6 × 8 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1512|1521)-0008-"
+  },
+  "nomes": {
+   "outros": "Série"
+  },
+  "linhas": {
+   "1512-0008-0040": {
+    "medida": "Ø ext. 8 × 4 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1512"
+   },
+   "1512-0008-0060": {
+    "medida": "Ø ext. 8 × 6 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1512"
+   },
+   "1512-0008-0080": {
+    "medida": "Ø ext. 8 × 8 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1512"
+   },
+   "1512-0008-0120": {
+    "medida": "Ø ext. 8 × 12 mm",
+    "eixo": "furo 6 mm",
+    "pacote": "4 un.",
+    "outros": "1512"
    },
    "1521-0008-0020": {
     "medida": "Ø ext. 8 × 2 mm",
@@ -3436,6 +3458,42 @@
     "eixo": "furo 6 mm",
     "pacote": "4 un.",
     "outros": "1521"
+   }
+  }
+ },
+ "gb-esp810": {
+  "titulo": "goBILDA Spacer 8 × 10 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1514|1522)-0010-"
+  },
+  "nomes": {
+   "outros": "Série"
+  },
+  "linhas": {
+   "1514-0010-0040": {
+    "medida": "Ø ext. 10 × 4 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1514"
+   },
+   "1514-0010-0060": {
+    "medida": "Ø ext. 10 × 6 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1514"
+   },
+   "1514-0010-0080": {
+    "medida": "Ø ext. 10 × 8 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1514"
+   },
+   "1514-0010-0120": {
+    "medida": "Ø ext. 10 × 12 mm",
+    "eixo": "furo 8 mm",
+    "pacote": "4 un.",
+    "outros": "1514"
    },
    "1522-0010-0020": {
     "medida": "Ø ext. 10 × 2 mm",
@@ -3487,11 +3545,35 @@
    }
   }
  },
- "gb-eixo-rex-eclip": {
-  "titulo": "REX Shaft with E-Clip (aço inoxidável)",
+ "gb-esp3236": {
+  "titulo": "goBILDA Spacer 32 × 36 mm",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^\\d+mm REX Shaft with E-Clip"
+   "regex_cod": "^1506-0032-"
+  },
+  "nomes": {
+   "outros": "Série"
+  },
+  "linhas": {
+   "1506-0032-0004": {
+    "medida": "Ø ext. 36 × 4 mm",
+    "eixo": "furo 32 mm",
+    "pacote": "2 un.",
+    "outros": "1506"
+   },
+   "1506-0032-0006": {
+    "medida": "Ø ext. 36 × 6 mm",
+    "eixo": "furo 32 mm",
+    "pacote": "2 un.",
+    "outros": "1506"
+   }
+  }
+ },
+ "gb-rexe8a": {
+  "titulo": "REX Shaft Ø 8 mm com E-Clip (comp. 24 a 56 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2106-4008-(0240|0320|0400|0430|0480|0520|0540|0560)$"
   },
   "comum": {
    "material": "aço inoxidável",
@@ -3521,7 +3603,20 @@
    },
    "2106-4008-0560": {
     "medida": "Ø 8 × 56 mm"
-   },
+   }
+  }
+ },
+ "gb-rexe8b": {
+  "titulo": "REX Shaft Ø 8 mm com E-Clip (comp. 64 a 120 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2106-4008-(0640|0720|0800|0880|0960|1040|1120|1200)$"
+  },
+  "comum": {
+   "material": "aço inoxidável",
+   "outros": "com E-clip"
+  },
+  "linhas": {
    "2106-4008-0640": {
     "medida": "Ø 8 × 64 mm"
    },
@@ -3545,7 +3640,20 @@
    },
    "2106-4008-1200": {
     "medida": "Ø 8 × 120 mm"
-   },
+   }
+  }
+ },
+ "gb-rexe8c": {
+  "titulo": "REX Shaft Ø 8 mm com E-Clip (comp. 144 a 288 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2106-4008-(1440|1680|1920|2160|2400|2640|2880)$"
+  },
+  "comum": {
+   "material": "aço inoxidável",
+   "outros": "com E-clip"
+  },
+  "linhas": {
    "2106-4008-1440": {
     "medida": "Ø 8 × 144 mm"
    },
@@ -3566,7 +3674,20 @@
    },
    "2106-4008-2880": {
     "medida": "Ø 8 × 288 mm"
-   },
+   }
+  }
+ },
+ "gb-rexe8d": {
+  "titulo": "REX Shaft Ø 8 mm com E-Clip (comp. 312 a 624 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2106-4008-(3120|3360|3840|4320|6240)$"
+  },
+  "comum": {
+   "material": "aço inoxidável",
+   "outros": "com E-clip"
+  },
+  "linhas": {
    "2106-4008-3120": {
     "medida": "Ø 8 × 312 mm"
    },
@@ -3581,7 +3702,20 @@
    },
    "2106-4008-6240": {
     "medida": "Ø 8 × 624 mm"
-   },
+   }
+  }
+ },
+ "gb-rexe12a": {
+  "titulo": "REX Shaft Ø 12 mm com E-Clip (comp. 32 a 112 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2109-4012-(0320|0400|0480|0560|0640|0720|0800|0960|1040|1120)$"
+  },
+  "comum": {
+   "material": "aço inoxidável",
+   "outros": "com E-clip"
+  },
+  "linhas": {
    "2109-4012-0320": {
     "medida": "Ø 12 × 32 mm"
    },
@@ -3611,7 +3745,20 @@
    },
    "2109-4012-1120": {
     "medida": "Ø 12 × 112 mm"
-   },
+   }
+  }
+ },
+ "gb-rexe12b": {
+  "titulo": "REX Shaft Ø 12 mm com E-Clip (comp. 144 a 312 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2109-4012-(1440|1680|1920|2160|2400|2640|2880|3120)$"
+  },
+  "comum": {
+   "material": "aço inoxidável",
+   "outros": "com E-clip"
+  },
+  "linhas": {
    "2109-4012-1440": {
     "medida": "Ø 12 × 144 mm"
    },
@@ -3635,7 +3782,20 @@
    },
    "2109-4012-3120": {
     "medida": "Ø 12 × 312 mm"
-   },
+   }
+  }
+ },
+ "gb-rexe12c": {
+  "titulo": "REX Shaft Ø 12 mm com E-Clip (comp. 336 a 624 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2109-4012-(3360|3840|4320|5280|6240)$"
+  },
+  "comum": {
+   "material": "aço inoxidável",
+   "outros": "com E-clip"
+  },
+  "linhas": {
    "2109-4012-3360": {
     "medida": "Ø 12 × 336 mm"
    },
@@ -3653,11 +3813,11 @@
    }
   }
  },
- "gb-yellow-jacket": {
-  "titulo": "Yellow Jacket Planetary Gear Motor",
+ "gb-yj-a": {
+  "titulo": "Yellow Jacket série 5202-0002 (eixo D 6 mm)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^Yellow Jacket (Planetary Gear )?Motor"
+   "regex_cod": "^5202-0002-"
   },
   "nomes": {
    "outros": "Redução"
@@ -3711,7 +3871,22 @@
    "5202-0002-0188": {
     "lado": "série 5202-0002",
     "outros": "188:1 · 30 rpm"
-   },
+   }
+  }
+ },
+ "gb-yj-b": {
+  "titulo": "Yellow Jacket série 5202-2402 (eixo D 6 mm, caixa Ø 36 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^5202-2402-"
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "outros": "com encoder 3,3–5 V"
+  },
+  "linhas": {
    "5202-2402-0003": {
     "medida": "24 mm",
     "eixo": "D 6 mm",
@@ -3771,7 +3946,22 @@
     "eixo": "D 6 mm",
     "lado": "caixa Ø36 mm",
     "outros": "188:1 · 30 rpm"
-   },
+   }
+  }
+ },
+ "gb-yj-c": {
+  "titulo": "Yellow Jacket série 5203-2402 (eixo REX 8 mm, 24 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^5203-2402-"
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "outros": "com encoder 3,3–5 V"
+  },
+  "linhas": {
    "5203-2402-0001": {
     "medida": "24 mm",
     "eixo": "REX 8 mm",
@@ -3826,7 +4016,22 @@
     "medida": "24 mm",
     "eixo": "REX 8 mm",
     "outros": "188:1 · 30 rpm"
-   },
+   }
+  }
+ },
+ "gb-yj-d": {
+  "titulo": "Yellow Jacket série 5204-8002 (eixo REX 8 mm, 80 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^5204-8002-"
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "outros": "com encoder 3,3–5 V"
+  },
+  "linhas": {
    "5204-8002-0003": {
     "medida": "80 mm",
     "eixo": "REX 8 mm",
@@ -3879,11 +4084,11 @@
    }
   }
  },
- "gb-standoffs-m4": {
-  "titulo": "goBILDA Standoff M4 × 0,7",
+ "gb-so4a": {
+  "titulo": "goBILDA Standoff M4 × 0,7 (comp. 3 a 12 mm)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^(Stainless Steel )?M4 x 0\\.7mm Standoff \\("
+   "regex_cod": "^1501-0006-(0030|0040|0050|0060|0070|0080|0090|0100|0110|0120)$"
   },
   "comum": {
    "eixo": "rosca M4 × 0,7 mm"
@@ -3928,7 +4133,19 @@
    "1501-0006-0120": {
     "medida": "Ø ext. 6 × 12 mm",
     "pacote": "4 un."
-   },
+   }
+  }
+ },
+ "gb-so4b": {
+  "titulo": "goBILDA Standoff M4 × 0,7 (comp. 14 a 28 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1501-0006-(0140|0160|0180|0190|0200|0220|0240|0260|0270|0280)$"
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
    "1501-0006-0140": {
     "medida": "Ø ext. 6 × 14 mm",
     "pacote": "4 un."
@@ -3968,7 +4185,19 @@
    "1501-0006-0280": {
     "medida": "Ø ext. 6 × 28 mm",
     "pacote": "4 un."
-   },
+   }
+  }
+ },
+ "gb-so4c": {
+  "titulo": "goBILDA Standoff M4 × 0,7 (comp. 30 a 46 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1501-0006-(0300|0320|0340|0360|0380|0400|0420|0430|0440|0460)$"
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
    "1501-0006-0300": {
     "medida": "Ø ext. 6 × 30 mm",
     "pacote": "4 un."
@@ -4008,7 +4237,19 @@
    "1501-0006-0460": {
     "medida": "Ø ext. 6 × 46 mm",
     "pacote": "4 un."
-   },
+   }
+  }
+ },
+ "gb-so4d": {
+  "titulo": "goBILDA Standoff M4 × 0,7 (comp. 48 a 60 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1501-0006-(0480|0500|0520|0540|0560|0580|0600)$"
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm"
+  },
+  "linhas": {
    "1501-0006-0480": {
     "medida": "Ø ext. 6 × 48 mm",
     "pacote": "4 un."
@@ -4036,18 +4277,14 @@
    "1501-0006-0600": {
     "medida": "Ø ext. 6 × 60 mm",
     "pacote": "4 un."
-   },
-   "1523-0008-0430": {
-    "medida": "Ø ext. 8 × 43 mm",
-    "material": "aço inoxidável"
    }
   }
  },
- "gb-standoffs-rex": {
-  "titulo": "goBILDA Standoff REX 8 mm",
+ "gb-sr8a": {
+  "titulo": "goBILDA Standoff REX 8 mm (comp. 6 a 22 mm)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^8mm REX Standoff \\("
+   "regex_cod": "^1516-4008-(0060|0080|0100|0120|0140|0160|0180|0190|0200|0220)$"
   },
   "comum": {
    "eixo": "rosca M4 × 0,7 mm",
@@ -4084,7 +4321,21 @@
    },
    "1516-4008-0220": {
     "medida": "22 mm"
-   },
+   }
+  }
+ },
+ "gb-sr8b": {
+  "titulo": "goBILDA Standoff REX 8 mm (comp. 24 a 48 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1516-4008-(0240|0260|0270|0280|0300|0320|0360|0400|0430|0480)$"
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm",
+   "outros": "perfil REX 8 mm",
+   "pacote": "4 un."
+  },
+  "linhas": {
    "1516-4008-0240": {
     "medida": "24 mm"
    },
@@ -4114,7 +4365,21 @@
    },
    "1516-4008-0480": {
     "medida": "48 mm"
-   },
+   }
+  }
+ },
+ "gb-sr8c": {
+  "titulo": "goBILDA Standoff REX 8 mm (comp. 50 a 96 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1516-4008-(0500|0560|0640|0720|0800|0880|0960)$"
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm",
+   "outros": "perfil REX 8 mm",
+   "pacote": "4 un."
+  },
+  "linhas": {
    "1516-4008-0500": {
     "medida": "50 mm"
    },
@@ -4135,7 +4400,21 @@
    },
    "1516-4008-0960": {
     "medida": "96 mm"
-   },
+   }
+  }
+ },
+ "gb-sr8d": {
+  "titulo": "goBILDA Standoff REX 8 mm (comp. 120 a 288 mm)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1516-4008-(1200|1440|1680|1920|2160|2400|2640|2880)$"
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm",
+   "outros": "perfil REX 8 mm",
+   "pacote": "4 un."
+  },
+  "linhas": {
    "1516-4008-1200": {
     "medida": "120 mm"
    },
@@ -4162,46 +4441,15 @@
    }
   }
  },
- "gb-standoffs-ombro": {
-  "titulo": "goBILDA Standoff com ombro M4 × 0,7",
+ "gb-ch8a": {
+  "titulo": "goBILDA corrente de aço 8 mm, anel fechado (22 a 56 elos)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^M4 x 0\\.7mm Shoulder Standoff \\("
+   "regex_cod": "^3315-0008-(0022|0026|0028|0032|0034|0038|0040|0044|0046|0050|0052|0056)$"
   },
   "comum": {
-   "eixo": "rosca M4 × 0,7 mm",
-   "pacote": "4 un."
-  },
-  "linhas": {
-   "1503-6100-8080": {
-    "medida": "OD 6-8 mm · comp. 10-8 mm"
-   },
-   "1503-6100-8190": {
-    "medida": "OD 6-8 mm · comp. 10-19 mm"
-   },
-   "1503-5100-6080": {
-    "medida": "OD 5-6 mm · comp. 10-8 mm"
-   },
-   "1503-5100-6165": {
-    "medida": "OD 5-6 mm · comp. 10-16,5 mm"
-   },
-   "1503-5100-6190": {
-    "medida": "OD 5-6 mm · comp. 10-19 mm"
-   }
-  }
- },
- "gb-corrente-8mm": {
-  "titulo": "goBILDA corrente de aço, passo 8 mm",
-  "agrupar": {
-   "fab": "goBILDA",
-   "regex": "Pitch Steel Chain"
-  },
-  "nomes": {
-   "outros": "Tipo"
-  },
-  "comum": {
-   "outros": "passo 8 mm",
-   "material": "aço"
+   "material": "aço",
+   "outros": "passo 8 mm · anel fechado"
   },
   "linhas": {
    "3315-0008-0022": {
@@ -4251,7 +4499,20 @@
    "3315-0008-0056": {
     "medida": "56 elos · 448 mm",
     "outros": "anel fechado"
-   },
+   }
+  }
+ },
+ "gb-ch8b": {
+  "titulo": "goBILDA corrente de aço 8 mm, anel fechado (58 a 110 elos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^3315-0008-(0058|0062|0064|0068|0070|0074|0080|0086|0092|0098|0104|0110)$"
+  },
+  "comum": {
+   "material": "aço",
+   "outros": "passo 8 mm · anel fechado"
+  },
+  "linhas": {
    "3315-0008-0058": {
     "medida": "58 elos · 464 mm",
     "outros": "anel fechado"
@@ -4299,7 +4560,22 @@
    "3315-0008-0110": {
     "medida": "110 elos · 880 mm",
     "outros": "anel fechado"
-   },
+   }
+  }
+ },
+ "gb-ch8c": {
+  "titulo": "goBILDA elos para corrente de aço 8 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^3308-0008-000[1-3]$"
+  },
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "comum": {
+   "material": "aço"
+  },
+  "linhas": {
    "3308-0008-0001": {
     "outros": "elo de conexão",
     "pacote": "6 un."
@@ -4311,18 +4587,14 @@
    "3308-0008-0003": {
     "outros": "Grid-Link",
     "pacote": "6 un."
-   },
-   "3308-0008-1000": {
-    "medida": "1000 mm (1 m)",
-    "outros": "corrente avulsa"
    }
   }
  },
- "gb-tubo-aluminio": {
-  "titulo": "goBILDA tubo de alumínio",
+ "gb-tb8": {
+  "titulo": "goBILDA tubo de alumínio Ø 8 mm (furo 6)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^Aluminum Tube \\("
+   "regex_cod": "^4100-0608-"
   },
   "comum": {
    "material": "alumínio"
@@ -4347,7 +4619,19 @@
    "4100-0608-0300": {
     "medida": "Ø ext. 8 × 300 mm",
     "eixo": "Ø int. 6 mm"
-   },
+   }
+  }
+ },
+ "gb-tb10": {
+  "titulo": "goBILDA tubo de alumínio Ø 10 mm (furo 8)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^4100-0810-"
+  },
+  "comum": {
+   "material": "alumínio"
+  },
+  "linhas": {
    "4100-0810-0050": {
     "medida": "Ø ext. 10 × 50 mm",
     "eixo": "Ø int. 8 mm"
@@ -4367,7 +4651,19 @@
    "4100-0810-0300": {
     "medida": "Ø ext. 10 × 300 mm",
     "eixo": "Ø int. 8 mm"
-   },
+   }
+  }
+ },
+ "gb-tb12": {
+  "titulo": "goBILDA tubo de alumínio Ø 12 mm (furo 10)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^4100-1012-"
+  },
+  "comum": {
+   "material": "alumínio"
+  },
+  "linhas": {
    "4100-1012-0050": {
     "medida": "Ø ext. 12 × 50 mm",
     "eixo": "Ø int. 10 mm"
@@ -4387,7 +4683,19 @@
    "4100-1012-0300": {
     "medida": "Ø ext. 12 × 300 mm",
     "eixo": "Ø int. 10 mm"
-   },
+   }
+  }
+ },
+ "gb-tb14": {
+  "titulo": "goBILDA tubo de alumínio Ø 14 mm (furo 12)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^4100-1214-"
+  },
+  "comum": {
+   "material": "alumínio"
+  },
+  "linhas": {
    "4100-1214-0050": {
     "medida": "Ø ext. 14 × 50 mm",
     "eixo": "Ø int. 12 mm"
@@ -4407,7 +4715,19 @@
    "4100-1214-0300": {
     "medida": "Ø ext. 14 × 300 mm",
     "eixo": "Ø int. 12 mm"
-   },
+   }
+  }
+ },
+ "gb-tb32": {
+  "titulo": "goBILDA tubo de alumínio Ø 32 mm (furo 27)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^4100-2732-"
+  },
+  "comum": {
+   "material": "alumínio"
+  },
+  "linhas": {
    "4100-2732-0050": {
     "medida": "Ø ext. 32 × 50 mm",
     "eixo": "Ø int. 27 mm"
@@ -4434,11 +4754,11 @@
    }
   }
  },
- "gb-canal-normal": {
-  "titulo": "goBILDA U-Channel",
+ "gb-cna": {
+  "titulo": "goBILDA U-Channel (1 a 9 furos)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^U-Channel \\("
+   "regex_cod": "^1120-000[1-9]-"
   },
   "linhas": {
    "1120-0001-0048": {
@@ -4467,7 +4787,16 @@
    },
    "1120-0009-0240": {
     "medida": "9 furos · 240 mm"
-   },
+   }
+  }
+ },
+ "gb-cnb": {
+  "titulo": "goBILDA U-Channel (10 a 18 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1120-001[0-8]-"
+  },
+  "linhas": {
    "1120-0010-0264": {
     "medida": "10 furos · 264 mm"
    },
@@ -4494,7 +4823,16 @@
    },
    "1120-0018-0456": {
     "medida": "18 furos · 456 mm"
-   },
+   }
+  }
+ },
+ "gb-cnc": {
+  "titulo": "goBILDA U-Channel (21 a 49 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1120-00(21|25|29|33|37|41|45|49)-"
+  },
+  "linhas": {
    "1120-0021-0528": {
     "medida": "21 furos · 528 mm"
    },
@@ -4521,11 +4859,11 @@
    }
   }
  },
- "gb-canal-baixo": {
-  "titulo": "goBILDA Low-Side U-Channel",
+ "gb-cba": {
+  "titulo": "goBILDA Low-Side U-Channel (1 a 9 furos)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^Low-Side U-Channel \\("
+   "regex_cod": "^1121-000[1-9]-"
   },
   "linhas": {
    "1121-0001-0048": {
@@ -4554,7 +4892,16 @@
    },
    "1121-0009-0240": {
     "medida": "9 furos · 240 mm"
-   },
+   }
+  }
+ },
+ "gb-cbb": {
+  "titulo": "goBILDA Low-Side U-Channel (10 a 18 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1121-001[0-8]-"
+  },
+  "linhas": {
    "1121-0010-0264": {
     "medida": "10 furos · 264 mm"
    },
@@ -4581,7 +4928,16 @@
    },
    "1121-0018-0456": {
     "medida": "18 furos · 456 mm"
-   },
+   }
+  }
+ },
+ "gb-cbc": {
+  "titulo": "goBILDA Low-Side U-Channel (21 a 49 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1121-00(21|25|29|33|37|41|45|49)-"
+  },
+  "linhas": {
    "1121-0021-0528": {
     "medida": "21 furos · 528 mm"
    },
@@ -4608,71 +4964,11 @@
    }
   }
  },
- "gb-canal-mini": {
-  "titulo": "goBILDA Mini Low-Side U-Channel",
+ "gb-cra": {
+  "titulo": "goBILDA Rail-Channel (1 a 9 furos)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex": "^Mini Low-Side U-Channel \\("
-  },
-  "linhas": {
-   "1143-0001-0048": {
-    "medida": "1 furo · 48 mm"
-   },
-   "1143-0002-0072": {
-    "medida": "2 furos · 72 mm"
-   },
-   "1143-0003-0096": {
-    "medida": "3 furos · 96 mm"
-   },
-   "1143-0004-0120": {
-    "medida": "4 furos · 120 mm"
-   },
-   "1143-0005-0144": {
-    "medida": "5 furos · 144 mm"
-   },
-   "1143-0006-0168": {
-    "medida": "6 furos · 168 mm"
-   },
-   "1143-0007-0192": {
-    "medida": "7 furos · 192 mm"
-   },
-   "1143-0008-0216": {
-    "medida": "8 furos · 216 mm"
-   },
-   "1143-0009-0240": {
-    "medida": "9 furos · 240 mm"
-   },
-   "1143-0010-0264": {
-    "medida": "10 furos · 264 mm"
-   },
-   "1143-0011-0288": {
-    "medida": "11 furos · 288 mm"
-   },
-   "1143-0012-0312": {
-    "medida": "12 furos · 312 mm"
-   },
-   "1143-0013-0336": {
-    "medida": "13 furos · 336 mm"
-   },
-   "1143-0014-0360": {
-    "medida": "14 furos · 360 mm"
-   },
-   "1143-0015-0384": {
-    "medida": "15 furos · 384 mm"
-   },
-   "1143-0016-0408": {
-    "medida": "16 furos · 408 mm"
-   },
-   "1143-0017-0432": {
-    "medida": "17 furos · 432 mm"
-   }
-  }
- },
- "gb-canal-rail": {
-  "titulo": "goBILDA Rail-Channel",
-  "agrupar": {
-   "fab": "goBILDA",
-   "regex": "^Rail-Channel \\("
+   "regex_cod": "^1122-000[1-9]-"
   },
   "linhas": {
    "1122-0001-0048": {
@@ -4701,7 +4997,16 @@
    },
    "1122-0009-0240": {
     "medida": "9 furos · 240 mm"
-   },
+   }
+  }
+ },
+ "gb-crb": {
+  "titulo": "goBILDA Rail-Channel (10 a 18 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1122-001[0-8]-"
+  },
+  "linhas": {
    "1122-0010-0264": {
     "medida": "10 furos · 264 mm"
    },
@@ -4728,7 +5033,16 @@
    },
    "1122-0018-0456": {
     "medida": "18 furos · 456 mm"
-   },
+   }
+  }
+ },
+ "gb-crc": {
+  "titulo": "goBILDA Rail-Channel (21 a 49 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1122-00(21|25|29|33|37|41|45|49)-"
+  },
+  "linhas": {
    "1122-0021-0528": {
     "medida": "21 furos · 528 mm"
    },
@@ -4752,6 +5066,75 @@
    },
    "1122-0049-1200": {
     "medida": "49 furos · 1200 mm"
+   }
+  }
+ },
+ "gb-cma": {
+  "titulo": "goBILDA Mini Low-Side U-Channel (1 a 9 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1143-000[1-9]-"
+  },
+  "linhas": {
+   "1143-0001-0048": {
+    "medida": "1 furo · 48 mm"
+   },
+   "1143-0002-0072": {
+    "medida": "2 furos · 72 mm"
+   },
+   "1143-0003-0096": {
+    "medida": "3 furos · 96 mm"
+   },
+   "1143-0004-0120": {
+    "medida": "4 furos · 120 mm"
+   },
+   "1143-0005-0144": {
+    "medida": "5 furos · 144 mm"
+   },
+   "1143-0006-0168": {
+    "medida": "6 furos · 168 mm"
+   },
+   "1143-0007-0192": {
+    "medida": "7 furos · 192 mm"
+   },
+   "1143-0008-0216": {
+    "medida": "8 furos · 216 mm"
+   },
+   "1143-0009-0240": {
+    "medida": "9 furos · 240 mm"
+   }
+  }
+ },
+ "gb-cmb": {
+  "titulo": "goBILDA Mini Low-Side U-Channel (10 a 18 furos)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1143-001[0-8]-"
+  },
+  "linhas": {
+   "1143-0010-0264": {
+    "medida": "10 furos · 264 mm"
+   },
+   "1143-0011-0288": {
+    "medida": "11 furos · 288 mm"
+   },
+   "1143-0012-0312": {
+    "medida": "12 furos · 312 mm"
+   },
+   "1143-0013-0336": {
+    "medida": "13 furos · 336 mm"
+   },
+   "1143-0014-0360": {
+    "medida": "14 furos · 360 mm"
+   },
+   "1143-0015-0384": {
+    "medida": "15 furos · 384 mm"
+   },
+   "1143-0016-0408": {
+    "medida": "16 furos · 408 mm"
+   },
+   "1143-0017-0432": {
+    "medida": "17 furos · 432 mm"
    }
   }
  }

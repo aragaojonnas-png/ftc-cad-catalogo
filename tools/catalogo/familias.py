@@ -106,8 +106,9 @@ def agrupar(linhas, alt=None):
         g = a.get("agrupar")
         if not g: continue
         usadas = {id(r) for v in fam.values() for r in v}
-        pat = re.compile(g["regex"])
-        v = [r for r in cand if id(r) not in usadas and r["m"] == g["fab"] and pat.search(codigo_e_titulo(r)[1])]
+        pat = re.compile(g.get("regex") or "")                      # regex sobre o titulo (sem o codigo)
+        pc = re.compile(g.get("regex_cod") or "")                   # regex sobre o codigo da peca (opcional); as duas valem juntas
+        v = [r for r in cand if id(r) not in usadas and r["m"] == g["fab"] and pat.search(codigo_e_titulo(r)[1]) and pc.search(codigo_e_titulo(r)[0])]
         if len(v) > 1: fam[("m", g["fab"], chave)] = v
     saida = {}
     for k, v in fam.items():

@@ -57,3 +57,4 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - Yellow Jacket 5202-0002-00xx (7,2 MB) e 5202-2402-00xx (11,9 MB) podem ser o mesmo produto em duas páginas; conferir.
 - Standoff inox 1523-0008-0430 entrou na família dos standoffs M4; o nome não diz o tamanho do pacote (os outros são 4 un.).
 - goBILDA: muitos arquivos mostram 0,0 MB (tamanho zero no manifesto).
+- Famílias grandes foram quebradas em cartões de 5 a 12 variações (espaçadores por furo×Ø ext. e faixa de comprimento; eixos REX E-clip por Ø e comprimento; Yellow Jacket por série; standoffs por faixa de comprimento; corrente em anéis e elos; tubos por diâmetro; canais por nº de furos). Ficaram avulsos: standoff inox 1523-0008-0430, corrente de 1 m 3308-0008-1000, espaçador 1502-0005-0100, tubo p/ porca quadrada 4101-1014-0300 e os dois eixos REX inox 12 mm sem E-clip (2109-4012-0880 e -1200).
