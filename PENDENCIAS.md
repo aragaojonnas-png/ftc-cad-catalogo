@@ -25,7 +25,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 ## Achados na revisão peça por peça (não são de nome)
 **Dados que não consegui confirmar (deixei de fora de propósito)**
 - [ ] Fusíveis CTR (25-656610…40): o código→amperagem não foi confirmado; o cartão diz só "10/20/30/40 A" sem ligar a cada código.
-- [ ] GripForce 3625-0001 / 0100: esquerda/direita não confirmado.
+- [x] GripForce 3625-0001 / 0100: confirmado medindo o STEP (sentido de inclinação dos roletes, comparado com a Mecanum 100 mm cuja página diz esquerda/direita): **3625-0100 = inclinação à esquerda, 3625-0001 = à direita** (ao contrário do que o código sugere).
 - [ ] REV-41-1604: nome não achado.
 - [ ] ATO Breakers: a stemOS dá 10 A e 40 A com a mesma cor (laranja); provável erro da loja, cor não usada.
 - [ ] ION Grip Wheels em MAXSpline (2–6 in): o STEP não diz a dureza (loja vende 30/45/60A); o cartão não informa dureza nelas.
@@ -35,9 +35,13 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] Famílias que são kit/pacote (M4 assortment, goRAIL assortment, U-channel bundle, UltraPlanetary kit, MAXPlanetary kit) trazem peças que também existem soltas → duplicadas; decidir se saem ou se marcam como "conteúdo de kit".
 - [ ] goBILDA Mecanum 100 mm: as linhas soltas repetem o conteúdo dos conjuntos.
 - [ ] goBILDA odometry pods: 3 poses da mesma montagem, 42,5 MB cada.
-- [ ] Vortex: a linha "NEO Vortex Solo Adapter" é o motor NEO Vortex + SPARK Flex inteiro (21,5 MB), agrupado com o eixo Vortex (produtos diferentes).
+- [x] Vortex: o motor NEO Vortex + SPARK Flex saiu da família do eixo; o eixo REV-21-6801 entrou na família dos eixos Vortex (2849, 2827).
+- [x] Famílias que misturavam peças de aparência diferente foram desfeitas (`"desfazer": true` em `familias_nomes.json`) e reagrupadas por tipo: MAXPlanetary kit (sistemas montados / cartuchos / acopladores / estágio de entrada V1-V2 / saída), Through Bore Encoder (encoder × insertos), MAXPlanetary Input (acoplador × estágio de entrada).
+- [ ] Cartuchos MAXPlanetary REV-21-2101/2102/2103 avulsos estão com tamanho 0 no manifesto; os mesmos cartuchos dentro do kit têm 9–12 MB. O cartão mostra os dois ("arquivo avulso" / "arquivo do kit").
+- [ ] Sortimentos goBILDA 3201-0003-0001 (suportes goRAIL) e 3201-0004-0001 (parafusos M4): **todas** as peças deles já existem soltas no catálogo. Decidir se os sortimentos saem.
+- [ ] ION Motor Brackets: família com 5 suportes diferentes (ainda vou separar).
 - [ ] U-channel bundle: o 18º item (456 mm) não está na descrição de 17 peças da loja.
-- [ ] Hitec 100 mm: a foto/produto só tem o STEP do pacote de acessórios.
+- [x] Hitec: o pacote de acessórios do HLS12 virou peça avulsa ("acessórios de montagem"); o servo de 50 mm voltou para a família dos HLS12 (12 servos).
 - [ ] Sport Shaft Motor Block: a foto mostra o kit, não só o bloco.
 - [ ] REV-21-6534 (escova do conveyor): tamanho do arquivo aparece em branco na lista.
 
@@ -54,7 +58,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 ### Achados nas famílias montadas à mão (peças fora de família) — Claude
 - Standoff com ombro M4 (1503-xxxx): nomes trazem dois números para OD e para comprimento ("6-8mm OD, 10-8mm Length"); o significado de cada número não foi confirmado, então o cartão mostra os números como estão no nome.
 - Espaçadores: resolvido pelas páginas da goBILDA. 1512/1514 = alumínio anodizado (descontinuados); 1521/1522 = aço zincado (atuais). Séries 1502/1506 não conferidas uma a uma.
-- Yellow Jacket 5202-0002-00xx (7,2 MB) e 5202-2402-00xx (11,9 MB) podem ser o mesmo produto em duas páginas; conferir.
+- Yellow Jacket 5202-0002-00xx x 5202-2402-00xx: conferido na goBILDA. A 5202-0002 é a caixa antiga (descontinuada); a 5202-2402 é a mesma redução com caixa nova, maior (Ø 36 mm). O cartão diz isso.
 - Standoff inox 1523-0008-0430 entrou na família dos standoffs M4; o nome não diz o tamanho do pacote (os outros são 4 un.).
 - goBILDA: muitos arquivos mostram 0,0 MB (tamanho zero no manifesto).
 - Famílias grandes foram quebradas em cartões de 5 a 12 variações (espaçadores por furo×Ø ext. e faixa de comprimento; eixos REX E-clip por Ø e comprimento; Yellow Jacket por série; standoffs por faixa de comprimento; corrente em anéis e elos; tubos por diâmetro; canais por nº de furos). Ficaram avulsos: standoff inox 1523-0008-0430, corrente de 1 m 3308-0008-1000, espaçador 1502-0005-0100 e tubo p/ porca quadrada 4101-1014-0300. (2109-4012-0880 e -1200 entraram na família do eixo REX 12 mm com E-clip: a página confirma o E-clip, só o nome da loja não diz.)
@@ -85,3 +89,13 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - Os nomes do manifesto dos reguladores BEC e de alguns itens terminam cortados ("[V1", "Connecto"). A versão (V1/V2) dos 3119-2829-0206/-0030/-4444-0206 não aparece; ficaram sem versão.
 - Pares V1/atual (Mecanum Mixer, Servo Commander, Servo Monitor, PDB XT30, Pinpoint V1/V2) agora estão no mesmo cartão com o rótulo; não conferi uma a uma a diferença física.
 - Ficaram avulsas de propósito (sem par parecido): câmeras, baterias, sensores, pneus (Leopard, Cougar, Paddle, Truggy: aparências diferentes), porcas de fuso (5 tipos diferentes), dobradiças, correntes, kits e motores 5000-x, além da maioria de REV/AndyMark/CTR/SDS (produtos únicos). REV-41-2080 x 2082 e REV-41-1452 seguem com o nome da variante.
+
+### Achados na revisão dos títulos das famílias (lotes 13–24) — Claude
+- [ ] Fotos que não carregam: REV-41-1608, Studica 70018, Axon MK2, fusíveis CTR.
+- [ ] Tamanho 0 no manifesto: REV-41-1846, REV-41-1907, REV-41-1368, REV-21-3640, REV-21-3535.
+- [ ] Colares para fuso 3504: os dois arquivos têm 23,1 MB iguais e estão na categoria "Screws".
+- [ ] Open goRAIL usa as mesmas fotos do goRAIL.
+- [ ] Roda dentada 3306-1006-0008: material não informado na página.
+- [ ] Servo gearbox Stingray/Shark: o torque estava no campo "Material" e a rotação em "Eixo"; agora tudo fica em "Medida" (torque · RPM · s/60° · curso).
+- [ ] Controlador 2×40 A (3105-0201-0040): a goBILDA diz que **não é permitido na FTC**; o cartão avisa.
+- [ ] Peças descontinuadas encontradas nesta etapa (cartão avisa): controlador 1×15 A, colar de alumínio 2906, grampos de correia 3409-0001/0003, polia tensora GT2 3427-0001, Pinpoint V1 (o V2 tem porta USB), Mecanum 100 mm.

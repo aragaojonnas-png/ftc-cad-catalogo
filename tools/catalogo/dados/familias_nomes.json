@@ -163,76 +163,8 @@
    }
   }
  },
- "hitec-linear-servo-50mm-stroke": {
-  "titulo": "Hitec Linear Servo",
-  "rotulos": {
-   "HLS12 Hardware Accessory Pack": "100mm · 16.1mm/s · 5.2kg",
-   "HLS12-50380-6V": "50mm · 4.1mm/s · 22.2kg"
-  },
-  "linhas": {
-   "HLS12-50380-6V - Hitec Linear Servo (50mm Stroke, 4.1mm sec, 22.2kg Thrust)": {
-    "medida": "curso 50 mm",
-    "outros": "servo · 4,1 mm/s · 22,2 kg"
-   },
-   "HLS12 Hardware Accessory Pack - Hitec Linear Servo (100mm Stroke, 16.1mm sec, 5.2kg Thrust)": {
-    "medida": "curso 100 mm",
-    "outros": "pacote de acessórios do servo de 16,1 mm/s · 5,2 kg"
-   }
-  }
- },
  "maxplanetary-system-kit": {
-  "titulo": "MAXPlanetary System Kit",
-  "rotulos": {
-   "REV-21-2108": "8mm Keyed Input Coupler",
-   "MAXPlanetary%201-Stage": "1-Stage System",
-   "MAXPlanetary%202-Stage": "2-Stage System",
-   "MAXPlanetary%203-Stage": "3-Stage System",
-   "REV-21-2101": "Cartridge 3:1",
-   "REV-21-2102": "Cartridge 4:1",
-   "REV-21-2103": "Cartridge 5:1",
-   "REV-21-2104": "REV-21-2104",
-   "REV-21-2106": "REV-21-2106"
-  },
-  "nomes": {
-   "outros": "Peça"
-  },
-  "comum": {
-   "outros": "MAXPlanetary (REV ION) · conjunto e peças soltas do mesmo kit"
-  },
-  "linhas": {
-   "MAXPlanetary%201-Stage - MAXPlanetary System Kit [MAXPlanetary%201-Stage]": {
-    "medida": "1 estágio",
-    "outros": "sistema completo"
-   },
-   "MAXPlanetary%202-Stage - MAXPlanetary System Kit [MAXPlanetary%202-Stage]": {
-    "medida": "2 estágios",
-    "outros": "sistema completo"
-   },
-   "MAXPlanetary%203-Stage - MAXPlanetary System Kit [MAXPlanetary%203-Stage]": {
-    "medida": "3 estágios",
-    "outros": "sistema completo"
-   },
-   "REV-21-2108 - MAXPlanetary Input Couplers [REV-21-2108]": {
-    "eixo": "chaveta 8 mm",
-    "outros": "acoplador de entrada"
-   },
-   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2101]": {
-    "outros": "cartucho 3:1"
-   },
-   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2102]": {
-    "outros": "cartucho 4:1"
-   },
-   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2103]": {
-    "outros": "cartucho 5:1"
-   },
-   "REV-21-2104 - MAXPlanetary System Kit [REV-21-2104]": {
-    "eixo": "soquete hex 1/2 in",
-    "outros": "saída"
-   },
-   "REV-21-2106 - MAXPlanetary System Kit [REV-21-2106]": {
-    "outros": "estágio de entrada universal"
-   }
-  }
+  "desfazer": true
  },
  "ION-Hub-Adapters": {
   "titulo": "Hub Adapter - MAXSpline to 1/2in Hex",
@@ -321,7 +253,7 @@
   }
  },
  "15mm-Metal-Motion-Brackets": {
-  "titulo": "15mm Metal Motion Brackets",
+  "titulo": "REV suporte Motion",
   "nomes": {
    "outros": "Para"
   },
@@ -516,7 +448,7 @@
   }
  },
  "15mm-extrusions": {
-  "titulo": "15mm Extrusions",
+  "titulo": "REV perfil extrudado",
   "regex": [
    [
     "^15mm x 30mm Extrusion - (\\S+) - (\\d+°) Ends(?: - (.+))?$",
@@ -571,33 +503,7 @@
   }
  },
  "rev-11-1271": {
-  "titulo": "Through Bore Encoder V1 (descontinuado)",
-  "rotulos": {
-   "REV-11-1271": "Encoder",
-   "REV-21-1843": "Insert 3/8in Hex to 1/2in Hex",
-   "REV-21-1844": "Insert 5mm Hex to 1/2in Hex",
-   "REV-21-1845": "Insert 1/4in Round to 1/2in Hex"
-  },
-  "nomes": {
-   "outros": "Peça"
-  },
-  "linhas": {
-   "REV-11-1271 - Through Bore Encoder Insert Pack [REV-11-1271]": {
-    "outros": "encoder óptico · 3,3–5 V"
-   },
-   "REV-21-1845 - Through Bore Encoder Insert Pack [REV-21-1845]": {
-    "eixo": "redondo 1/4 in → hex 1/2 in",
-    "outros": "inserto"
-   },
-   "REV-21-1843 - Through Bore Encoder Insert Pack [REV-21-1843]": {
-    "eixo": "hex 3/8 in → hex 1/2 in",
-    "outros": "inserto"
-   },
-   "REV-21-1844 - Through Bore Encoder Insert Pack [REV-21-1844]": {
-    "eixo": "hex 5 mm → hex 1/2 in",
-    "outros": "inserto"
-   }
-  }
+  "desfazer": true
  },
  "ION-Bearings": {
   "titulo": "ION Bearings",
@@ -654,7 +560,7 @@
   }
  },
  "ION-Compliant-Wheels": {
-  "titulo": "ION Compliant Wheel",
+  "titulo": "REV roda complacente ION (Compliant Wheel)",
   "regex_cod": [
    [
     "^Compliant-Wheel-(\\d+in)-(\\w+)$",
@@ -674,7 +580,7 @@
   }
  },
  "ION-Grip-Wheels": {
-  "titulo": "ION Grip Wheel",
+  "titulo": "REV roda ION Grip",
   "regex_cod": [
    [
     "^Grip-Wheel-(\\d+in)-(\\w+)$",
@@ -995,12 +901,11 @@
   }
  },
  "produto/11017700": {
-  "titulo": "2.25IN 500Hex Mecanum V1.0",
+  "titulo": "AndyMark roda Mecanum de intake vetorada (HD)",
   "comum": {
    "medida": "2,25 in",
    "eixo": "hexagonal 1/2 in (500 Hex)",
-   "lado": "V1.0",
-   "outros": "roda de intake mecanum vetorada (HD)"
+   "lado": "V1.0"
   },
   "linhas": {
    "am-4418L": {
@@ -1012,13 +917,13 @@
   }
  },
  "fusivel-ctr": {
-  "titulo": "Fusíveis para Hub de Distribuição de Energia CTR",
+  "titulo": "CTR fusível para hub de distribuição de energia",
   "comum": {
    "outros": "ATO · 12 VDC · rearme automático (<60 s) · 10, 20, 30 ou 40 A (qual código é qual amperagem: não confirmei)"
   }
  },
  "4-bar-odometry-pod-32mm-wheel": {
-  "titulo": "4-Bar Odometry Pod (32mm Wheel)",
+  "titulo": "goBILDA módulo de odometria 4-Bar (Odometry Pod)",
   "comum": {
    "medida": "roda 32 mm",
    "outros": "mesmo conjunto em 3 posições do mecanismo"
@@ -1036,44 +941,44 @@
   }
  },
  "swingarm-odometry-pack-2-pods": {
-  "titulo": "Swingarm Odometry Pack (2 Pods, 1 Pinpoint Computer)",
+  "titulo": "goBILDA conjunto de odometria Swingarm (módulos + computador Pinpoint)",
   "nomes": {
    "outros": "Peça"
   },
   "linhas": {
    "3110-0001-0001": {
-    "outros": "Swingarm Pod (roda 48 mm)"
+    "outros": "módulo Swingarm (roda 48 mm)"
    },
    "3110-0002-0002": {
-    "outros": "Pinpoint V2 Computer"
+    "outros": "computador Pinpoint V2"
    }
   }
  },
  "4-bar-odometry-pack-2-pods": {
-  "titulo": "4-Bar Odometry Pack (2 Pods, 1 Pinpoint Computer)",
+  "titulo": "goBILDA conjunto de odometria 4-Bar (módulos + computador Pinpoint)",
   "nomes": {
    "outros": "Peça"
   },
   "linhas": {
    "3110-0001-0002 (0°) (FOR Ø96mm DRIVE WHEELS)": {
     "lado": "0° · para rodas Ø96 mm",
-    "outros": "Pod 4-bar (roda 32 mm)"
+    "outros": "módulo 4-Bar (roda 32 mm)"
    },
    "3110-0001-0002 (25.5°) (FULL RETRACTION)": {
     "lado": "25,5° · recolhido",
-    "outros": "Pod 4-bar (roda 32 mm)"
+    "outros": "módulo 4-Bar (roda 32 mm)"
    },
    "3110-0001-0002 (-65.4mm) (FULL EXTENSION)": {
     "lado": "−65,4 mm · estendido",
-    "outros": "Pod 4-bar (roda 32 mm)"
+    "outros": "módulo 4-Bar (roda 32 mm)"
    },
    "3110-0002-0002": {
-    "outros": "Pinpoint V2 Computer"
+    "outros": "computador Pinpoint V2"
    }
   }
  },
  "rubber-grommet-14-3-4-pack": {
-  "titulo": "Rubber Grommet (14-3)",
+  "titulo": "goBILDA anel de borracha (grommet)",
   "linhas": {
    "2911-0014-0003 - Rubber Grommet (14-3) - 4 Pack [2911-0014-0003 In Channel]": {
     "lado": "montada no canal (In Channel)"
@@ -1081,10 +986,17 @@
    "2911-0014-0003 - Rubber Grommet (14-3) - 4 Pack [2911-0014-0003]": {
     "lado": "solta"
    }
+  },
+  "comum": {
+   "material": "borracha",
+   "outros": "14-3"
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "m4-socket-head-screw-assortment-pack-600-pcs": {
-  "titulo": "M4 Assortment Pack (600 Pcs) - peças do kit",
+  "titulo": "goBILDA peças do sortimento de parafusos M4 (3201-0004-0001)",
   "nomes": {
    "outros": "Peça"
   },
@@ -1140,10 +1052,7 @@
   }
  },
  "1120-series-u-channel-bundle-17-pcs": {
-  "titulo": "U-Channel Bundle (17 Pcs) - perfis do kit",
-  "comum": {
-   "outros": "perfil U da série 1120 · cada peça do kit tem um comprimento"
-  },
+  "titulo": "goBILDA perfil U série 1120 (peças do conjunto 3203-1120-0001)",
   "linhas": {
    "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0001-0048]": {
     "medida": "48 mm (1 furo)"
@@ -1202,9 +1111,9 @@
   }
  },
  "5000-series-12vdc-motor": {
-  "titulo": "12VDC Motor",
+  "titulo": "goBILDA motor 12 VDC com escova",
   "comum": {
-   "outros": "12 VDC com escova · 6000 rpm sem carga · encoder 7 ciclos/volta"
+   "outros": "6000 rpm sem carga · encoder 7 ciclos/volta"
   },
   "linhas": {
    "5000-0002-0001 - 12VDC Motor [5000-0002-0001 assembly]": {
@@ -1216,7 +1125,7 @@
   }
  },
  "3606-series-mecanum-wheel-set-bearing-supported-rollers-100mm-diameter": {
-  "titulo": "Mecanum Wheel Set 100 mm (Bearing Supported Rollers)",
+  "titulo": "goBILDA roda Mecanum",
   "comum": {
    "medida": "Ø100 mm",
    "outros": "rolete com rolamento"
@@ -1231,9 +1140,9 @@
   }
  },
  "8mm-rex-12mm-diameter": {
-  "titulo": "Intake Roller Wheel Ø12 mm (REX 8 mm, 30A)",
+  "titulo": "goBILDA rolo de intake (Intake Roller Wheel)",
   "comum": {
-   "medida": "Ø12 mm × 16 mm",
+   "medida": "Ø 12 mm · largura 16 mm",
    "eixo": "REX 8 mm",
    "material": "30A"
   },
@@ -1247,9 +1156,9 @@
   }
  },
  "8mm-rex-16mm-diameter": {
-  "titulo": "Intake Roller Wheel Ø16 mm (REX 8 mm, 30A)",
+  "titulo": "goBILDA rolo de intake (Intake Roller Wheel)",
   "comum": {
-   "medida": "Ø16 mm × 16 mm",
+   "medida": "Ø 16 mm · largura 16 mm",
    "eixo": "REX 8 mm",
    "material": "silicone 30A"
   },
@@ -1263,7 +1172,7 @@
   }
  },
  "96mm-mecanum-wheel-set-70a": {
-  "titulo": "96 mm Mecanum Wheel Set (70A, Bearing Supported Rollers)",
+  "titulo": "goBILDA roda Mecanum",
   "comum": {
    "medida": "Ø96 mm",
    "material": "rolete 70A com rolamento"
@@ -1291,7 +1200,7 @@
   }
  },
  "140mm-mecanum-wheel-set-70a": {
-  "titulo": "140 mm Mecanum Wheel Set (70A, Bearing Supported Rollers)",
+  "titulo": "goBILDA roda Mecanum",
   "comum": {
    "medida": "Ø140 mm",
    "material": "rolete 70A com rolamento"
@@ -1311,52 +1220,52 @@
   }
  },
  "gripforce-mecanum-wheel-set": {
-  "titulo": "GripForce Mecanum Wheel Set (Ø104mm, 40A)",
+  "titulo": "goBILDA roda Mecanum GripForce",
   "comum": {
-   "medida": "Ø104 mm",
-   "material": "roletes 40A com textura GripForce"
+   "medida": "Ø 104 mm",
+   "material": "roletes de silicone 40A com textura GripForce"
   },
   "linhas": {
    "3625-0202-0104 - GripForce Mecanum Wheel Set (Ø104mm, 40A Durometer Rollers) [3625-0001-0104]": {
-    "lado": "variante 3625-0001"
+    "lado": "inclinação à direita"
    },
    "3625-0202-0104 - GripForce Mecanum Wheel Set (Ø104mm, 40A Durometer Rollers) [3625-0100-0104]": {
-    "lado": "variante 3625-0100"
+    "lado": "inclinação à esquerda"
    }
   }
  },
  "gorail-bracket-assortment-pack-202-pcs": {
-  "titulo": "goRAIL Bracket Assortment Pack (202 Pcs) - peças do kit",
+  "titulo": "goBILDA peças do sortimento de suportes goRAIL (3201-0003-0001)",
   "nomes": {
    "outros": "Peça"
   },
   "linhas": {
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1126-0001-0001]": {
-    "outros": "Steel Flat Bracket (1-1)"
+    "outros": "chapa plana de aço (1-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0001-0001]": {
-    "outros": "Steel Flat Grid Bracket (1-1)"
+    "outros": "chapa plana de aço com grade (1-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0001-0002]": {
-    "outros": "Steel Flat Grid Bracket (1-2)"
+    "outros": "chapa plana de aço com grade (1-2)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0002-0001]": {
-    "outros": "Steel Flat Grid Bracket (2-1)"
+    "outros": "chapa plana de aço com grade (2-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1201-0024-0001]": {
-    "outros": "Quad Block Pattern Mount (24-1)"
+    "outros": "bloco de fixação Quad Block (24-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0001]": {
-    "outros": "Gusseted Angle Mount (1-1)"
+    "outros": "suporte em ângulo com reforço (1-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0002]": {
-    "outros": "Gusseted Angle Mount (1-2)"
+    "outros": "suporte em ângulo com reforço (1-2)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0003]": {
-    "outros": "Gusseted Angle Mount (1-3)"
+    "outros": "suporte em ângulo com reforço (1-3)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1208-0001-0001]": {
-    "outros": "Surface Mount (1-1)"
+    "outros": "suporte de superfície (Surface Mount) (1-1)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [2800-0004-0006]": {
     "medida": "6 mm",
@@ -1364,10 +1273,10 @@
     "material": "aço zincado"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [2805-0004-0038]": {
-    "outros": "goRAIL Nut (5 furos)"
+    "outros": "porca em barra para goRAIL (5 furos)"
    },
    "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [2805-0004-0108]": {
-    "outros": "Hurricane Nut para goRAIL"
+    "outros": "porca Hurricane para goRAIL"
    }
   }
  },
@@ -1386,19 +1295,7 @@
   }
  },
  "rev-21-2147": {
-  "titulo": "MAXPlanetary Input",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "linhas": {
-   "REV-21-2138 - MAXPlanetary Input Couplers [REV-21-2138]": {
-    "eixo": "spline 15T",
-    "outros": "acoplador de entrada"
-   },
-   "REV-21-2146 - MAXPlanetary Universal Input Stage V2": {
-    "outros": "estágio de entrada universal V2"
-   }
-  }
+  "desfazer": true
  },
  "ratio-plates": {
   "titulo": "Ratio Plate",
@@ -1432,7 +1329,7 @@
   }
  },
  "550-motor-pinions": {
-  "titulo": "550 Motor Pinions",
+  "titulo": "REV pinhões para motor 550",
   "nomes": {
    "outros": "Tipo"
   },
@@ -1467,7 +1364,7 @@
   }
  },
  "15mm-Plastic-Motion-Brackets": {
-  "titulo": "15mm Plastic Motion Brackets",
+  "titulo": "REV suporte Motion",
   "nomes": {
    "outros": "Tipo"
   },
@@ -1617,7 +1514,7 @@
   }
  },
  "15mm-corner-brackets": {
-  "titulo": "15mm Corner Bracket",
+  "titulo": "REV suporte de canto",
   "comum": {
    "medida": "15 mm"
   },
@@ -1641,10 +1538,11 @@
   }
  },
  "15mm-Metal-Brackets": {
-  "titulo": "15mm Metal Bracket V2",
+  "titulo": "REV suporte",
   "comum": {
    "medida": "15 mm",
-   "material": "metal"
+   "material": "metal",
+   "lado": "V2"
   },
   "linhas": {
    "REV-41-1476 - 15mm Metal Brackets [REV-41-1476]": {
@@ -1691,10 +1589,9 @@
   }
  },
  "20DP-Gears-15T-Spline": {
-  "titulo": "20DP Gear - 15T Spline",
+  "titulo": "REV engrenagem 20DP",
   "comum": {
-   "eixo": "spline 15T",
-   "outros": "engrenagem 20DP"
+   "eixo": "spline 15T"
   },
   "linhas": {
    "REV-21-4008 - 20DP Gear - 15T Spline [REV-21-4008]": {
@@ -1732,21 +1629,7 @@
   }
  },
  "rev-21-6801": {
-  "titulo": "NEO Vortex (motor e eixo)",
-  "nomes": {
-   "outros": "Peça"
-  },
-  "linhas": {
-   "NEO-Vortex-Moter-and-SPARK-Flex-Motor-Controller-with-8mm-Shaft - NEO Vortex Solo Adapter": {
-    "eixo": "8 mm",
-    "outros": "motor + SPARK Flex"
-   },
-   "REV-21-6801 - Vortex Shaft - 20DP Gear - 8T [REV-21-6801]": {
-    "eixo": "Vortex",
-    "medida": "8T",
-    "outros": "eixo com engrenagem"
-   }
-  }
+  "desfazer": true
  },
  "M3-Ball-Joint-Rod-Ends": {
   "titulo": "Ball Joint Rod End M3",
@@ -2029,10 +1912,9 @@
   }
  },
  "20DP-Gears-0.5-Hex": {
-  "titulo": "20DP Gear - 1/2in Hex",
+  "titulo": "REV engrenagem 20DP",
   "comum": {
-   "eixo": "hex 1/2 in",
-   "outros": "engrenagem 20DP"
+   "eixo": "hex 1/2 in"
   },
   "linhas": {
    "REV-21-1920 - 20DP Gears - 1 2in Hex [REV-21-1920]": {
@@ -2144,10 +2026,9 @@
   }
  },
  "10-32-Socket-Head-Screws": {
-  "titulo": "#10-32 Socket Head Screw",
+  "titulo": "REV parafuso de cabeça cilíndrica (socket head)",
   "comum": {
-   "eixo": "#10-32",
-   "outros": "cabeça cilíndrica sextavada interna (socket head)"
+   "eixo": "#10-32"
   },
   "linhas": {
    "REV-29-2910 - #10-32 Socket Head Screws [REV-29-2910]": {
@@ -2471,10 +2352,9 @@
   }
  },
  "20DP-Gears-Maxspline": {
-  "titulo": "20DP Gear - MAXSpline",
+  "titulo": "REV engrenagem 20DP",
   "comum": {
-   "eixo": "MAXSpline",
-   "outros": "engrenagem 20DP"
+   "eixo": "MAXSpline"
   },
   "linhas": {
    "REV-21-3010 - 20DP Gears - MAXSpline [REV-21-3010]": {
@@ -2616,7 +2496,7 @@
   }
  },
  "gb-standoffs-ombro": {
-  "titulo": "goBILDA Standoff com ombro M4 × 0,7",
+  "titulo": "goBILDA standoff com ombro",
   "agrupar": {
    "fab": "goBILDA",
    "regex": "^M4 x 0\\.7mm Shoulder Standoff \\("
@@ -2643,7 +2523,7 @@
   }
  },
  "gb-esp46-a": {
-  "titulo": "goBILDA Spacer 4 × 6 mm (comp. 1 a 12 mm)",
+  "titulo": "goBILDA espaçador (Spacer)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1502-0006-(00[1-9]0|01[0-2]0)$"
@@ -2715,7 +2595,7 @@
   }
  },
  "gb-esp46-b": {
-  "titulo": "goBILDA Spacer 4 × 6 mm (comp. 14 a 30 mm)",
+  "titulo": "goBILDA espaçador (Spacer)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1502-0006-(0140|0160|0165|0180|0190|0200|0220|0240|0270|0300)$"
@@ -2777,7 +2657,7 @@
   }
  },
  "gb-esp46-c": {
-  "titulo": "goBILDA Spacer 4 × 6 mm (comp. 32 a 56 mm)",
+  "titulo": "goBILDA espaçador (Spacer)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1502-0006-(0320|0360|0400|0430|0480|0500|0560)$"
@@ -2824,7 +2704,7 @@
   }
  },
  "gb-esp68": {
-  "titulo": "goBILDA Spacer 6 × 8 mm",
+  "titulo": "goBILDA espaçador (Spacer)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1512|1521)-0008-"
@@ -2878,7 +2758,7 @@
   }
  },
  "gb-esp810": {
-  "titulo": "goBILDA Spacer 8 × 10 mm",
+  "titulo": "goBILDA espaçador (Spacer)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1514|1522)-0010-"
@@ -2947,7 +2827,7 @@
   }
  },
  "gb-esp3236": {
-  "titulo": "goBILDA Spacer 32 × 36 mm",
+  "titulo": "goBILDA espaçador (Spacer)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1506-0032-"
@@ -2969,14 +2849,13 @@
   }
  },
  "gb-rexe8a": {
-  "titulo": "REX Shaft Ø 8 mm com E-Clip (comp. 24 a 56 mm)",
+  "titulo": "goBILDA eixo REX com anel E (E-clip)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2106-4008-(0240|0320|0400|0430|0480|0520|0540|0560)$"
   },
   "comum": {
-   "material": "aço inoxidável",
-   "outros": "com E-clip"
+   "material": "aço inoxidável"
   },
   "linhas": {
    "2106-4008-0240": {
@@ -3006,14 +2885,13 @@
   }
  },
  "gb-rexe8b": {
-  "titulo": "REX Shaft Ø 8 mm com E-Clip (comp. 64 a 120 mm)",
+  "titulo": "goBILDA eixo REX com anel E (E-clip)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2106-4008-(0640|0720|0800|0880|0960|1040|1120|1200)$"
   },
   "comum": {
-   "material": "aço inoxidável",
-   "outros": "com E-clip"
+   "material": "aço inoxidável"
   },
   "linhas": {
    "2106-4008-0640": {
@@ -3043,14 +2921,13 @@
   }
  },
  "gb-rexe8c": {
-  "titulo": "REX Shaft Ø 8 mm com E-Clip (comp. 144 a 288 mm)",
+  "titulo": "goBILDA eixo REX com anel E (E-clip)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2106-4008-(1440|1680|1920|2160|2400|2640|2880)$"
   },
   "comum": {
-   "material": "aço inoxidável",
-   "outros": "com E-clip"
+   "material": "aço inoxidável"
   },
   "linhas": {
    "2106-4008-1440": {
@@ -3077,14 +2954,13 @@
   }
  },
  "gb-rexe8d": {
-  "titulo": "REX Shaft Ø 8 mm com E-Clip (comp. 312 a 624 mm)",
+  "titulo": "goBILDA eixo REX com anel E (E-clip)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2106-4008-(3120|3360|3840|4320|6240)$"
   },
   "comum": {
-   "material": "aço inoxidável",
-   "outros": "com E-clip"
+   "material": "aço inoxidável"
   },
   "linhas": {
    "2106-4008-3120": {
@@ -3148,14 +3024,13 @@
   }
  },
  "gb-rexe12b": {
-  "titulo": "REX Shaft Ø 12 mm com E-Clip (comp. 144 a 312 mm)",
+  "titulo": "goBILDA eixo REX com anel E (E-clip)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2109-4012-(1440|1680|1920|2160|2400|2640|2880|3120)$"
   },
   "comum": {
-   "material": "aço inoxidável",
-   "outros": "com E-clip"
+   "material": "aço inoxidável"
   },
   "linhas": {
    "2109-4012-1440": {
@@ -3185,14 +3060,13 @@
   }
  },
  "gb-rexe12c": {
-  "titulo": "REX Shaft Ø 12 mm com E-Clip (comp. 336 a 624 mm)",
+  "titulo": "goBILDA eixo REX com anel E (E-clip)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2109-4012-(3360|3840|4320|5280|6240)$"
   },
   "comum": {
-   "material": "aço inoxidável",
-   "outros": "com E-clip"
+   "material": "aço inoxidável"
   },
   "linhas": {
    "2109-4012-3360": {
@@ -3213,7 +3087,7 @@
   }
  },
  "gb-yj-a": {
-  "titulo": "Yellow Jacket série 5202-0002 (eixo D 6 mm)",
+  "titulo": "goBILDA motor Yellow Jacket (caixa planetária antiga)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^5202-0002-"
@@ -3222,59 +3096,58 @@
    "outros": "Redução"
   },
   "comum": {
+   "eixo": "D 6 mm",
    "outros": "com encoder 3,3–5 V"
   },
   "linhas": {
    "5202-0002-0001": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
     "outros": "1:1 · 6000 rpm",
-    "lado": "série 5202-0002"
+    "medida": "eixo comp. 24 mm"
    },
    "5202-0002-0003": {
-    "lado": "série 5202-0002",
-    "outros": "3,7:1 · 1620 rpm"
+    "outros": "3,7:1 · 1620 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0005": {
-    "lado": "série 5202-0002",
-    "outros": "5,2:1 · 1150 rpm"
+    "outros": "5,2:1 · 1150 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0014": {
-    "lado": "série 5202-0002",
-    "outros": "13,7:1 · 435 rpm"
+    "outros": "13,7:1 · 435 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0019": {
-    "lado": "série 5202-0002",
-    "outros": "19,2:1 · 312 rpm"
+    "outros": "19,2:1 · 312 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0027": {
-    "lado": "série 5202-0002",
-    "outros": "26,9:1 · 223 rpm"
+    "outros": "26,9:1 · 223 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0051": {
-    "lado": "série 5202-0002",
-    "outros": "50,9:1 · 117 rpm"
+    "outros": "50,9:1 · 117 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0071": {
-    "lado": "série 5202-0002",
-    "outros": "71,2:1 · 84 rpm"
+    "outros": "71,2:1 · 84 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0100": {
-    "lado": "série 5202-0002",
-    "outros": "99,5:1 · 60 rpm"
+    "outros": "99,5:1 · 60 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0139": {
-    "lado": "série 5202-0002",
-    "outros": "139:1 · 43 rpm"
+    "outros": "139:1 · 43 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    },
    "5202-0002-0188": {
-    "lado": "série 5202-0002",
-    "outros": "188:1 · 30 rpm"
+    "outros": "188:1 · 30 rpm",
+    "lado": "descontinuado (substituído pela série 5202-2402, caixa Ø 36 mm)"
    }
   }
  },
  "gb-yj-b": {
-  "titulo": "Yellow Jacket série 5202-2402 (eixo D 6 mm, caixa Ø 36 mm)",
+  "titulo": "goBILDA motor Yellow Jacket",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^5202-2402-"
@@ -3283,73 +3156,45 @@
    "outros": "Redução"
   },
   "comum": {
+   "medida": "eixo comp. 24 mm · caixa Ø 36 mm",
+   "eixo": "D 6 mm",
    "outros": "com encoder 3,3–5 V"
   },
   "linhas": {
    "5202-2402-0003": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "3,7:1 · 1620 rpm"
    },
    "5202-2402-0005": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "5,2:1 · 1150 rpm"
    },
    "5202-2402-0014": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "13,7:1 · 435 rpm"
    },
    "5202-2402-0019": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "19,2:1 · 312 rpm"
    },
    "5202-2402-0027": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "26,9:1 · 223 rpm"
    },
    "5202-2402-0051": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "50,9:1 · 117 rpm"
    },
    "5202-2402-0071": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "71,2:1 · 84 rpm"
    },
    "5202-2402-0100": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "99,5:1 · 60 rpm"
    },
    "5202-2402-0139": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "139:1 · 43 rpm"
    },
    "5202-2402-0188": {
-    "medida": "24 mm",
-    "eixo": "D 6 mm",
-    "lado": "caixa Ø36 mm",
     "outros": "188:1 · 30 rpm"
    }
   }
  },
  "gb-yj-c": {
-  "titulo": "Yellow Jacket série 5203-2402 (eixo REX 8 mm, 24 mm)",
+  "titulo": "goBILDA motor Yellow Jacket",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^5203-2402-"
@@ -3358,68 +3203,48 @@
    "outros": "Redução"
   },
   "comum": {
+   "medida": "eixo comp. 24 mm",
+   "eixo": "REX 8 mm",
    "outros": "com encoder 3,3–5 V"
   },
   "linhas": {
    "5203-2402-0001": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "1:1 · 6000 rpm"
    },
    "5203-2402-0003": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "3,7:1 · 1620 rpm"
    },
    "5203-2402-0005": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "5,2:1 · 1150 rpm"
    },
    "5203-2402-0014": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "13,7:1 · 435 rpm"
    },
    "5203-2402-0019": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "19,2:1 · 312 rpm"
    },
    "5203-2402-0027": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "26,9:1 · 223 rpm"
    },
    "5203-2402-0051": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "50,9:1 · 117 rpm"
    },
    "5203-2402-0071": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "71,2:1 · 84 rpm"
    },
    "5203-2402-0100": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "99,5:1 · 60 rpm"
    },
    "5203-2402-0139": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "139:1 · 43 rpm"
    },
    "5203-2402-0188": {
-    "medida": "24 mm",
-    "eixo": "REX 8 mm",
     "outros": "188:1 · 30 rpm"
    }
   }
  },
  "gb-yj-d": {
-  "titulo": "Yellow Jacket série 5204-8002 (eixo REX 8 mm, 80 mm)",
+  "titulo": "goBILDA motor Yellow Jacket",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^5204-8002-"
@@ -3428,63 +3253,45 @@
    "outros": "Redução"
   },
   "comum": {
+   "medida": "eixo comp. 80 mm",
+   "eixo": "REX 8 mm",
    "outros": "com encoder 3,3–5 V"
   },
   "linhas": {
    "5204-8002-0003": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "3,7:1 · 1620 rpm"
    },
    "5204-8002-0005": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "5,2:1 · 1150 rpm"
    },
    "5204-8002-0014": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "13,7:1 · 435 rpm"
    },
    "5204-8002-0019": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "19,2:1 · 312 rpm"
    },
    "5204-8002-0027": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "26,9:1 · 223 rpm"
    },
    "5204-8002-0051": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "50,9:1 · 117 rpm"
    },
    "5204-8002-0071": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "71,2:1 · 84 rpm"
    },
    "5204-8002-0100": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "99,5:1 · 60 rpm"
    },
    "5204-8002-0139": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "139:1 · 43 rpm"
    },
    "5204-8002-0188": {
-    "medida": "80 mm",
-    "eixo": "REX 8 mm",
     "outros": "188:1 · 30 rpm"
    }
   }
  },
  "gb-so4a": {
-  "titulo": "goBILDA Standoff M4 × 0,7 (comp. 3 a 12 mm)",
+  "titulo": "goBILDA standoff",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1501-0006-(0030|0040|0050|0060|0070|0080|0090|0100|0110|0120)$"
@@ -3526,7 +3333,7 @@
   }
  },
  "gb-so4b": {
-  "titulo": "goBILDA Standoff M4 × 0,7 (comp. 14 a 28 mm)",
+  "titulo": "goBILDA standoff",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1501-0006-(0140|0160|0180|0190|0200|0220|0240|0260|0270|0280)$"
@@ -3568,7 +3375,7 @@
   }
  },
  "gb-so4c": {
-  "titulo": "goBILDA Standoff M4 × 0,7 (comp. 30 a 46 mm)",
+  "titulo": "goBILDA standoff",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1501-0006-(0300|0320|0340|0360|0380|0400|0420|0430|0440|0460)$"
@@ -3610,7 +3417,7 @@
   }
  },
  "gb-so4d": {
-  "titulo": "goBILDA Standoff M4 × 0,7 (comp. 48 a 60 mm)",
+  "titulo": "goBILDA standoff",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1501-0006-(0480|0500|0520|0540|0560|0580|0600)$"
@@ -3643,7 +3450,7 @@
   }
  },
  "gb-sr8a": {
-  "titulo": "goBILDA Standoff REX 8 mm (comp. 6 a 22 mm)",
+  "titulo": "goBILDA standoff",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1516-4008-(0060|0080|0100|0120|0140|0160|0180|0190|0200|0220)$"
@@ -3686,7 +3493,7 @@
   }
  },
  "gb-sr8b": {
-  "titulo": "goBILDA Standoff REX 8 mm (comp. 24 a 48 mm)",
+  "titulo": "goBILDA standoff",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1516-4008-(0240|0260|0270|0280|0300|0320|0360|0400|0430|0480)$"
@@ -3729,7 +3536,7 @@
   }
  },
  "gb-sr8c": {
-  "titulo": "goBILDA Standoff REX 8 mm (comp. 50 a 96 mm)",
+  "titulo": "goBILDA standoff",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1516-4008-(0500|0560|0640|0720|0800|0880|0960)$"
@@ -3763,7 +3570,7 @@
   }
  },
  "gb-sr8d": {
-  "titulo": "goBILDA Standoff REX 8 mm (comp. 120 a 288 mm)",
+  "titulo": "goBILDA standoff",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1516-4008-(1200|1440|1680|1920|2160|2400|2640|2880)$"
@@ -3800,129 +3607,105 @@
   }
  },
  "gb-ch8a": {
-  "titulo": "goBILDA corrente de aço 8 mm, anel fechado (22 a 56 elos)",
+  "titulo": "goBILDA corrente em anel fechado",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^3315-0008-(0022|0026|0028|0032|0034|0038|0040|0044|0046|0050|0052|0056)$"
   },
   "comum": {
-   "material": "aço",
-   "outros": "passo 8 mm · anel fechado"
+   "medida": "passo 8 mm",
+   "material": "aço"
   },
   "linhas": {
    "3315-0008-0022": {
-    "medida": "22 elos · 176 mm",
-    "outros": "anel fechado"
+    "medida": "22 elos · 176 mm"
    },
    "3315-0008-0026": {
-    "medida": "26 elos · 208 mm",
-    "outros": "anel fechado"
+    "medida": "26 elos · 208 mm"
    },
    "3315-0008-0028": {
-    "medida": "28 elos · 224 mm",
-    "outros": "anel fechado"
+    "medida": "28 elos · 224 mm"
    },
    "3315-0008-0032": {
-    "medida": "32 elos · 256 mm",
-    "outros": "anel fechado"
+    "medida": "32 elos · 256 mm"
    },
    "3315-0008-0034": {
-    "medida": "34 elos · 272 mm",
-    "outros": "anel fechado"
+    "medida": "34 elos · 272 mm"
    },
    "3315-0008-0038": {
-    "medida": "38 elos · 304 mm",
-    "outros": "anel fechado"
+    "medida": "38 elos · 304 mm"
    },
    "3315-0008-0040": {
-    "medida": "40 elos · 320 mm",
-    "outros": "anel fechado"
+    "medida": "40 elos · 320 mm"
    },
    "3315-0008-0044": {
-    "medida": "44 elos · 352 mm",
-    "outros": "anel fechado"
+    "medida": "44 elos · 352 mm"
    },
    "3315-0008-0046": {
-    "medida": "46 elos · 368 mm",
-    "outros": "anel fechado"
+    "medida": "46 elos · 368 mm"
    },
    "3315-0008-0050": {
-    "medida": "50 elos · 400 mm",
-    "outros": "anel fechado"
+    "medida": "50 elos · 400 mm"
    },
    "3315-0008-0052": {
-    "medida": "52 elos · 416 mm",
-    "outros": "anel fechado"
+    "medida": "52 elos · 416 mm"
    },
    "3315-0008-0056": {
-    "medida": "56 elos · 448 mm",
-    "outros": "anel fechado"
+    "medida": "56 elos · 448 mm"
    }
   }
  },
  "gb-ch8b": {
-  "titulo": "goBILDA corrente de aço 8 mm, anel fechado (58 a 110 elos)",
+  "titulo": "goBILDA corrente em anel fechado",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^3315-0008-(0058|0062|0064|0068|0070|0074|0080|0086|0092|0098|0104|0110)$"
   },
   "comum": {
-   "material": "aço",
-   "outros": "passo 8 mm · anel fechado"
+   "medida": "passo 8 mm",
+   "material": "aço"
   },
   "linhas": {
    "3315-0008-0058": {
-    "medida": "58 elos · 464 mm",
-    "outros": "anel fechado"
+    "medida": "58 elos · 464 mm"
    },
    "3315-0008-0062": {
-    "medida": "62 elos · 496 mm",
-    "outros": "anel fechado"
+    "medida": "62 elos · 496 mm"
    },
    "3315-0008-0064": {
-    "medida": "64 elos · 512 mm",
-    "outros": "anel fechado"
+    "medida": "64 elos · 512 mm"
    },
    "3315-0008-0068": {
-    "medida": "68 elos · 544 mm",
-    "outros": "anel fechado"
+    "medida": "68 elos · 544 mm"
    },
    "3315-0008-0070": {
-    "medida": "70 elos · 560 mm",
-    "outros": "anel fechado"
+    "medida": "70 elos · 560 mm"
    },
    "3315-0008-0074": {
-    "medida": "74 elos · 592 mm",
-    "outros": "anel fechado"
+    "medida": "74 elos · 592 mm"
    },
    "3315-0008-0080": {
-    "medida": "80 elos · 640 mm",
-    "outros": "anel fechado"
+    "medida": "80 elos · 640 mm"
    },
    "3315-0008-0086": {
-    "medida": "86 elos · 688 mm",
-    "outros": "anel fechado"
+    "medida": "86 elos · 688 mm"
    },
    "3315-0008-0092": {
-    "medida": "92 elos · 736 mm",
-    "outros": "anel fechado"
+    "medida": "92 elos · 736 mm"
    },
    "3315-0008-0098": {
-    "medida": "98 elos · 784 mm",
-    "outros": "anel fechado"
+    "medida": "98 elos · 784 mm"
    },
    "3315-0008-0104": {
-    "medida": "104 elos · 832 mm",
-    "outros": "anel fechado"
+    "medida": "104 elos · 832 mm"
    },
    "3315-0008-0110": {
-    "medida": "110 elos · 880 mm",
-    "outros": "anel fechado"
+    "medida": "110 elos · 880 mm"
    }
   }
  },
  "gb-ch8c": {
-  "titulo": "goBILDA elos para corrente de aço 8 mm",
+  "titulo": "goBILDA elo para corrente",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^3308-0008-000[1-3]$"
@@ -3931,6 +3714,7 @@
    "outros": "Tipo"
   },
   "comum": {
+   "medida": "passo 8 mm",
    "material": "aço"
   },
   "linhas": {
@@ -3946,171 +3730,155 @@
   }
  },
  "gb-tb8": {
-  "titulo": "goBILDA tubo de alumínio Ø 8 mm (furo 6)",
+  "titulo": "goBILDA tubo de alumínio",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^4100-0608-"
   },
   "comum": {
+   "medida": "Ø ext. 8 mm",
+   "eixo": "Ø int. 6 mm",
    "material": "alumínio"
   },
   "linhas": {
    "4100-0608-0050": {
-    "medida": "Ø ext. 8 × 50 mm",
-    "eixo": "Ø int. 6 mm"
+    "medida": "comp. 50 mm"
    },
    "4100-0608-0100": {
-    "medida": "Ø ext. 8 × 100 mm",
-    "eixo": "Ø int. 6 mm"
+    "medida": "comp. 100 mm"
    },
    "4100-0608-0150": {
-    "medida": "Ø ext. 8 × 150 mm",
-    "eixo": "Ø int. 6 mm"
+    "medida": "comp. 150 mm"
    },
    "4100-0608-0200": {
-    "medida": "Ø ext. 8 × 200 mm",
-    "eixo": "Ø int. 6 mm"
+    "medida": "comp. 200 mm"
    },
    "4100-0608-0300": {
-    "medida": "Ø ext. 8 × 300 mm",
-    "eixo": "Ø int. 6 mm"
+    "medida": "comp. 300 mm"
    }
   }
  },
  "gb-tb10": {
-  "titulo": "goBILDA tubo de alumínio Ø 10 mm (furo 8)",
+  "titulo": "goBILDA tubo de alumínio",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^4100-0810-"
   },
   "comum": {
+   "medida": "Ø ext. 10 mm",
+   "eixo": "Ø int. 8 mm",
    "material": "alumínio"
   },
   "linhas": {
    "4100-0810-0050": {
-    "medida": "Ø ext. 10 × 50 mm",
-    "eixo": "Ø int. 8 mm"
+    "medida": "comp. 50 mm"
    },
    "4100-0810-0100": {
-    "medida": "Ø ext. 10 × 100 mm",
-    "eixo": "Ø int. 8 mm"
+    "medida": "comp. 100 mm"
    },
    "4100-0810-0150": {
-    "medida": "Ø ext. 10 × 150 mm",
-    "eixo": "Ø int. 8 mm"
+    "medida": "comp. 150 mm"
    },
    "4100-0810-0200": {
-    "medida": "Ø ext. 10 × 200 mm",
-    "eixo": "Ø int. 8 mm"
+    "medida": "comp. 200 mm"
    },
    "4100-0810-0300": {
-    "medida": "Ø ext. 10 × 300 mm",
-    "eixo": "Ø int. 8 mm"
+    "medida": "comp. 300 mm"
    }
   }
  },
  "gb-tb12": {
-  "titulo": "goBILDA tubo de alumínio Ø 12 mm (furo 10)",
+  "titulo": "goBILDA tubo de alumínio",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^4100-1012-"
   },
   "comum": {
+   "medida": "Ø ext. 12 mm",
+   "eixo": "Ø int. 10 mm",
    "material": "alumínio"
   },
   "linhas": {
    "4100-1012-0050": {
-    "medida": "Ø ext. 12 × 50 mm",
-    "eixo": "Ø int. 10 mm"
+    "medida": "comp. 50 mm"
    },
    "4100-1012-0100": {
-    "medida": "Ø ext. 12 × 100 mm",
-    "eixo": "Ø int. 10 mm"
+    "medida": "comp. 100 mm"
    },
    "4100-1012-0150": {
-    "medida": "Ø ext. 12 × 150 mm",
-    "eixo": "Ø int. 10 mm"
+    "medida": "comp. 150 mm"
    },
    "4100-1012-0200": {
-    "medida": "Ø ext. 12 × 200 mm",
-    "eixo": "Ø int. 10 mm"
+    "medida": "comp. 200 mm"
    },
    "4100-1012-0300": {
-    "medida": "Ø ext. 12 × 300 mm",
-    "eixo": "Ø int. 10 mm"
+    "medida": "comp. 300 mm"
    }
   }
  },
  "gb-tb14": {
-  "titulo": "goBILDA tubo de alumínio Ø 14 mm (furo 12)",
+  "titulo": "goBILDA tubo de alumínio",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^4100-1214-"
   },
   "comum": {
+   "medida": "Ø ext. 14 mm",
+   "eixo": "Ø int. 12 mm",
    "material": "alumínio"
   },
   "linhas": {
    "4100-1214-0050": {
-    "medida": "Ø ext. 14 × 50 mm",
-    "eixo": "Ø int. 12 mm"
+    "medida": "comp. 50 mm"
    },
    "4100-1214-0100": {
-    "medida": "Ø ext. 14 × 100 mm",
-    "eixo": "Ø int. 12 mm"
+    "medida": "comp. 100 mm"
    },
    "4100-1214-0150": {
-    "medida": "Ø ext. 14 × 150 mm",
-    "eixo": "Ø int. 12 mm"
+    "medida": "comp. 150 mm"
    },
    "4100-1214-0200": {
-    "medida": "Ø ext. 14 × 200 mm",
-    "eixo": "Ø int. 12 mm"
+    "medida": "comp. 200 mm"
    },
    "4100-1214-0300": {
-    "medida": "Ø ext. 14 × 300 mm",
-    "eixo": "Ø int. 12 mm"
+    "medida": "comp. 300 mm"
    }
   }
  },
  "gb-tb32": {
-  "titulo": "goBILDA tubo de alumínio Ø 32 mm (furo 27)",
+  "titulo": "goBILDA tubo de alumínio",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^4100-2732-"
   },
   "comum": {
+   "medida": "Ø ext. 32 mm",
+   "eixo": "Ø int. 27 mm",
    "material": "alumínio"
   },
   "linhas": {
    "4100-2732-0050": {
-    "medida": "Ø ext. 32 × 50 mm",
-    "eixo": "Ø int. 27 mm"
+    "medida": "comp. 50 mm"
    },
    "4100-2732-0100": {
-    "medida": "Ø ext. 32 × 100 mm",
-    "eixo": "Ø int. 27 mm"
+    "medida": "comp. 100 mm"
    },
    "4100-2732-0150": {
-    "medida": "Ø ext. 32 × 150 mm",
-    "eixo": "Ø int. 27 mm"
+    "medida": "comp. 150 mm"
    },
    "4100-2732-0200": {
-    "medida": "Ø ext. 32 × 200 mm",
-    "eixo": "Ø int. 27 mm"
+    "medida": "comp. 200 mm"
    },
    "4100-2732-0300": {
-    "medida": "Ø ext. 32 × 300 mm",
-    "eixo": "Ø int. 27 mm"
+    "medida": "comp. 300 mm"
    },
    "4100-2732-0600": {
-    "medida": "Ø ext. 32 × 600 mm",
-    "eixo": "Ø int. 27 mm"
+    "medida": "comp. 600 mm"
    }
   }
  },
  "gb-cna": {
-  "titulo": "goBILDA U-Channel (1 a 9 furos)",
+  "titulo": "goBILDA canal U (U-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1120-000[1-9]-"
@@ -4146,7 +3914,7 @@
   }
  },
  "gb-cnb": {
-  "titulo": "goBILDA U-Channel (10 a 18 furos)",
+  "titulo": "goBILDA canal U (U-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1120-001[0-8]-"
@@ -4182,7 +3950,7 @@
   }
  },
  "gb-cnc": {
-  "titulo": "goBILDA U-Channel (21 a 49 furos)",
+  "titulo": "goBILDA canal U (U-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1120-00(21|25|29|33|37|41|45|49)-"
@@ -4215,7 +3983,7 @@
   }
  },
  "gb-cba": {
-  "titulo": "goBILDA Low-Side U-Channel (1 a 9 furos)",
+  "titulo": "goBILDA canal U lado baixo (Low-Side U-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1121-000[1-9]-"
@@ -4251,7 +4019,7 @@
   }
  },
  "gb-cbb": {
-  "titulo": "goBILDA Low-Side U-Channel (10 a 18 furos)",
+  "titulo": "goBILDA canal U lado baixo (Low-Side U-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1121-001[0-8]-"
@@ -4287,7 +4055,7 @@
   }
  },
  "gb-cbc": {
-  "titulo": "goBILDA Low-Side U-Channel (21 a 49 furos)",
+  "titulo": "goBILDA canal U lado baixo (Low-Side U-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1121-00(21|25|29|33|37|41|45|49)-"
@@ -4320,7 +4088,7 @@
   }
  },
  "gb-cra": {
-  "titulo": "goBILDA Rail-Channel (1 a 9 furos)",
+  "titulo": "goBILDA canal com trilho (Rail-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1122-000[1-9]-"
@@ -4356,7 +4124,7 @@
   }
  },
  "gb-crb": {
-  "titulo": "goBILDA Rail-Channel (10 a 18 furos)",
+  "titulo": "goBILDA canal com trilho (Rail-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1122-001[0-8]-"
@@ -4392,7 +4160,7 @@
   }
  },
  "gb-crc": {
-  "titulo": "goBILDA Rail-Channel (21 a 49 furos)",
+  "titulo": "goBILDA canal com trilho (Rail-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1122-00(21|25|29|33|37|41|45|49)-"
@@ -4425,7 +4193,7 @@
   }
  },
  "gb-cma": {
-  "titulo": "goBILDA Mini Low-Side U-Channel (1 a 9 furos)",
+  "titulo": "goBILDA canal U mini lado baixo (Mini Low-Side U-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1143-000[1-9]-"
@@ -4461,7 +4229,7 @@
   }
  },
  "gb-cmb": {
-  "titulo": "goBILDA Mini Low-Side U-Channel (10 a 18 furos)",
+  "titulo": "goBILDA canal U mini lado baixo (Mini Low-Side U-Channel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1143-001[0-8]-"
@@ -5817,10 +5585,10 @@
   }
  },
  "rev-ga": {
-  "titulo": "REV MAXPlanetary Cartridge",
+  "titulo": "REV cartucho de redução MAXPlanetary",
   "agrupar": {
    "fab": "REV",
-   "regex_cod": "^(REV-21-2140|REV-21-2101|REV-21-2102|REV-21-2103|REV-21-2129)$"
+   "regex_cod": "^(REV-21-2140|REV-21-2101|REV-21-2102|REV-21-2103|REV-21-2129|MAXPlanetary-Cartridges-STEP)$"
   },
   "nomes": {
    "outros": "Redução"
@@ -5830,16 +5598,31 @@
     "outros": "2:1"
    },
    "REV-21-2101": {
-    "outros": "3:1"
+    "outros": "3:1",
+    "lado": "arquivo avulso"
    },
    "REV-21-2102": {
-    "outros": "4:1"
+    "outros": "4:1",
+    "lado": "arquivo avulso"
    },
    "REV-21-2103": {
-    "outros": "5:1"
+    "outros": "5:1",
+    "lado": "arquivo avulso"
    },
    "REV-21-2129": {
     "outros": "9:1"
+   },
+   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2101]": {
+    "outros": "3:1",
+    "lado": "arquivo do kit MAXPlanetary"
+   },
+   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2102]": {
+    "outros": "4:1",
+    "lado": "arquivo do kit MAXPlanetary"
+   },
+   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2103]": {
+    "outros": "5:1",
+    "lado": "arquivo do kit MAXPlanetary"
    }
   }
  },
@@ -5901,22 +5684,25 @@
   }
  },
  "rev-ge": {
-  "titulo": "REV Vortex Shaft",
+  "titulo": "REV eixo para motor Vortex (Vortex Shaft)",
   "agrupar": {
    "fab": "REV",
-   "regex_cod": "^(REV-21-2849|REV-21-2827)$"
+   "regex_cod": "^(REV-21-2849|REV-21-2827|REV-21-6801)$"
   },
   "linhas": {
    "REV-21-2849": {
-    "eixo": "15T Spline"
+    "eixo": "ponta com estria 15T"
    },
    "REV-21-2827": {
-    "eixo": "spline compatível com Falcon"
+    "eixo": "ponta com estria compatível com Falcon"
+   },
+   "REV-21-6801": {
+    "eixo": "ponta com engrenagem 20DP de 8 dentes"
    }
   }
  },
  "gb-eixo6": {
-  "titulo": "goBILDA eixo redondo Ø 6 mm (aço inoxidável)",
+  "titulo": "goBILDA eixo redondo",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2100-0006-"
@@ -5949,7 +5735,7 @@
   }
  },
  "gb-eixo8": {
-  "titulo": "goBILDA eixo redondo Ø 8 mm (aço inoxidável)",
+  "titulo": "goBILDA eixo redondo",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2100-0008-"
@@ -5982,7 +5768,7 @@
   }
  },
  "gb-eixo12": {
-  "titulo": "goBILDA eixo redondo Ø 12 mm (aço inoxidável)",
+  "titulo": "goBILDA eixo redondo",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2100-0012-"
@@ -6015,14 +5801,13 @@
   }
  },
  "gb-eixod6": {
-  "titulo": "goBILDA eixo D Ø 6 mm (aço inoxidável)",
+  "titulo": "goBILDA eixo D",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2101-0006-"
   },
   "comum": {
-   "material": "aço inoxidável",
-   "outros": "eixo D"
+   "material": "aço inoxidável"
   },
   "linhas": {
    "2101-0006-0020": {
@@ -6079,7 +5864,7 @@
   }
  },
  "gb-rex8inox": {
-  "titulo": "goBILDA eixo REX Ø 8 mm (aço inoxidável)",
+  "titulo": "goBILDA eixo REX",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2102-0008-"
@@ -6142,7 +5927,7 @@
   }
  },
  "gb-rex12inox": {
-  "titulo": "goBILDA eixo REX Ø 12 mm (aço inoxidável, sem anel E)",
+  "titulo": "goBILDA eixo REX sem anel E",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2102-0012-"
@@ -6153,14 +5938,14 @@
   "linhas": {
    "2102-0012-0080": {
     "medida": "Ø 12 × 80 mm",
-    "outros": "descontinuado"
+    "lado": "descontinuado"
    },
    "2102-0012-0100": {
     "medida": "Ø 12 × 100 mm"
    },
    "2102-0012-0120": {
     "medida": "Ø 12 × 120 mm",
-    "outros": "descontinuado"
+    "lado": "descontinuado"
    },
    "2102-0012-0140": {
     "medida": "Ø 12 × 140 mm"
@@ -6183,7 +5968,7 @@
   }
  },
  "gb-rex12alu": {
-  "titulo": "goBILDA eixo REX Ø 12 mm (alumínio)",
+  "titulo": "goBILDA eixo REX",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2104-0012-"
@@ -6258,7 +6043,7 @@
   }
  },
  "gb-saturn24": {
-  "titulo": "Saturn Planetary Gear Motor, série 5303-2402 (24 mm)",
+  "titulo": "goBILDA motor Saturn (planetário)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^5303-2402-"
@@ -6267,7 +6052,7 @@
    "outros": "Redução"
   },
   "comum": {
-   "medida": "24 mm",
+   "medida": "eixo comp. 24 mm",
    "eixo": "REX 8 mm",
    "outros": "com encoder 3,3–5 V"
   },
@@ -6290,7 +6075,7 @@
   }
  },
  "gb-saturn80": {
-  "titulo": "Saturn Planetary Gear Motor, série 5304-8002 (80 mm)",
+  "titulo": "goBILDA motor Saturn (planetário)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^5304-8002-"
@@ -6299,7 +6084,7 @@
    "outros": "Redução"
   },
   "comum": {
-   "medida": "80 mm",
+   "medida": "eixo comp. 80 mm",
    "eixo": "REX 8 mm",
    "outros": "com encoder 3,3–5 V"
   },
@@ -6322,7 +6107,7 @@
   }
  },
  "gb-bmu-a": {
-  "titulo": "goBILDA U-Beam (1 a 9 furos)",
+  "titulo": "goBILDA viga U (U-Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1101-000[1-9]-"
@@ -6358,7 +6143,7 @@
   }
  },
  "gb-bmu-b": {
-  "titulo": "goBILDA U-Beam (10 a 41 furos)",
+  "titulo": "goBILDA viga U (U-Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1101-00([1-4]\\d)-"
@@ -6403,7 +6188,7 @@
   }
  },
  "gb-bml-a": {
-  "titulo": "goBILDA L-Beam (1 a 9 furos)",
+  "titulo": "goBILDA viga L (L-Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1103-000[1-9]-"
@@ -6439,7 +6224,7 @@
   }
  },
  "gb-bml-b": {
-  "titulo": "goBILDA L-Beam (10 a 41 furos)",
+  "titulo": "goBILDA viga L (L-Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1103-00([1-4]\\d)-"
@@ -6484,7 +6269,7 @@
   }
  },
  "gb-bms-a": {
-  "titulo": "goBILDA Square Beam (2 a 9 furos)",
+  "titulo": "goBILDA viga quadrada (Square Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1106-000[1-9]-"
@@ -6517,7 +6302,7 @@
   }
  },
  "gb-bms-b": {
-  "titulo": "goBILDA Square Beam (10 a 41 furos)",
+  "titulo": "goBILDA viga quadrada (Square Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1106-00([1-4]\\d)-"
@@ -6565,7 +6350,7 @@
   }
  },
  "gb-bmh-a": {
-  "titulo": "goBILDA Shaft Beam (2 a 9 furos)",
+  "titulo": "goBILDA viga de eixo (Shaft Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1119-000[1-9]-"
@@ -6598,7 +6383,7 @@
   }
  },
  "gb-bmh-b": {
-  "titulo": "goBILDA Shaft Beam (10 a 41 furos)",
+  "titulo": "goBILDA viga de eixo (Shaft Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1119-00([1-4]\\d)-"
@@ -6643,7 +6428,7 @@
   }
  },
  "gb-bmf-a": {
-  "titulo": "goBILDA Flat Beam (2 a 9 furos)",
+  "titulo": "goBILDA viga plana (Flat Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1102-000[1-9]-"
@@ -6676,7 +6461,7 @@
   }
  },
  "gb-bmf-b": {
-  "titulo": "goBILDA Flat Beam (10 a 41 furos)",
+  "titulo": "goBILDA viga plana (Flat Beam)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1102-00([1-4]\\d)-"
@@ -6721,7 +6506,7 @@
   }
  },
  "gb-gotube-a": {
-  "titulo": "goBILDA goTUBE (comp. 43 a 216 mm)",
+  "titulo": "goBILDA goTUBE",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^4103-0032-(0043|0048|0072|0096|0120|0144|0168|0192|0216)"
@@ -6757,7 +6542,7 @@
   }
  },
  "gb-gotube-b": {
-  "titulo": "goBILDA goTUBE (comp. 240 a 384 mm)",
+  "titulo": "goBILDA goTUBE",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^4103-0032-(0240|0264|0288|0312|0336|0360|0384)"
@@ -6787,7 +6572,7 @@
   }
  },
  "gb-gotube-c": {
-  "titulo": "goBILDA goTUBE (comp. 432 a 1200 mm)",
+  "titulo": "goBILDA goTUBE",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^4103-0032-(0432|0528|0624|0912|1200)"
@@ -6811,7 +6596,7 @@
   }
  },
  "gb-gorail-a": {
-  "titulo": "goBILDA goRAIL (comp. 43 a 168 mm)",
+  "titulo": "goBILDA perfil goRAIL",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1109-0024-(0043|0048|0072|0096|0120|0144|0168)"
@@ -6841,7 +6626,7 @@
   }
  },
  "gb-gorail-b": {
-  "titulo": "goBILDA goRAIL (comp. 192 a 336 mm)",
+  "titulo": "goBILDA perfil goRAIL",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1109-0024-(0192|0216|0240|0264|0288|0336)"
@@ -6868,7 +6653,7 @@
   }
  },
  "gb-gorail-c": {
-  "titulo": "goBILDA goRAIL (comp. 384 a 1200 mm)",
+  "titulo": "goBILDA perfil goRAIL",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1109-0024-(0384|0432|0528|0624|0912|1200)"
@@ -6895,7 +6680,7 @@
   }
  },
  "gb-ogorail-a": {
-  "titulo": "goBILDA Open goRAIL (comp. 43 a 144 mm)",
+  "titulo": "goBILDA perfil Open goRAIL",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1118-0024-(0043|0048|0072|0096|0120|0144)"
@@ -6922,7 +6707,7 @@
   }
  },
  "gb-ogorail-b": {
-  "titulo": "goBILDA Open goRAIL (comp. 192 a 384 mm)",
+  "titulo": "goBILDA perfil Open goRAIL",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1118-0024-(0192|0240|0288|0336|0384)"
@@ -6946,7 +6731,7 @@
   }
  },
  "gb-ogorail-c": {
-  "titulo": "goBILDA Open goRAIL (comp. 432 a 1200 mm)",
+  "titulo": "goBILDA perfil Open goRAIL",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^1118-0024-(0432|0528|0624|0912|1200)"
@@ -6970,7 +6755,7 @@
   }
  },
  "gb-cm1a": {
-  "titulo": "goBILDA Clamping Mount 1-Side, 1-Post",
+  "titulo": "goBILDA suporte de aperto (Clamping Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1403-0024-0006|1403-0024-0008|1403-0024-0012|1403-0024-0015|1403-0024-0021)$"
@@ -6991,10 +6776,13 @@
    "1403-0024-0021": {
     "eixo": "21 mm"
    }
+  },
+  "comum": {
+   "lado": "1 lado · 1 poste"
   }
  },
  "gb-cm1b": {
-  "titulo": "goBILDA Clamping Mount 1-Side, 2-Post",
+  "titulo": "goBILDA suporte de aperto (Clamping Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1400-0032-0006|1400-0032-0008|1400-0032-0012|1400-0032-0014|1400-0032-0015|1400-0032-0021|1400-0032-0022|1400-0032-0025|1400-0032-0032|1400-0032-0036|1400-0032-0037)$"
@@ -7033,16 +6821,20 @@
    "1400-0032-0037": {
     "eixo": "37 mm"
    }
+  },
+  "comum": {
+   "lado": "1 lado · 2 postes"
   }
  },
  "gb-cm2a": {
-  "titulo": "goBILDA Clamping Mount 2-Side, 1-Post",
+  "titulo": "goBILDA suporte de aperto (Clamping Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1402-0043-0006|1402-0043-0008|1402-0043-0012|1402-0043-0014)$"
   },
   "comum": {
-   "medida": "largura 43 mm"
+   "medida": "largura 43 mm",
+   "lado": "2 lados · 1 poste"
   },
   "linhas": {
    "1402-0043-0006": {
@@ -7060,13 +6852,14 @@
   }
  },
  "gb-cm2b": {
-  "titulo": "goBILDA Clamping Mount 2-Side, 2-Post",
+  "titulo": "goBILDA suporte de aperto (Clamping Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1401-0043-0022|1401-0043-0032|1401-0043-0036)$"
   },
   "comum": {
-   "medida": "largura 43 mm"
+   "medida": "largura 43 mm",
+   "lado": "2 lados · 2 postes"
   },
   "linhas": {
    "1401-0043-0022": {
@@ -7081,7 +6874,7 @@
   }
  },
  "gb-pp43": {
-  "titulo": "goBILDA Pattern Plate, largura 43 mm",
+  "titulo": "goBILDA placa de padrão (Pattern Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1123-0043-0048|1123-0043-0072|1123-0043-0096|1123-0043-0144|1123-0043-0192|1123-0043-0240)$"
@@ -7108,7 +6901,7 @@
   }
  },
  "gb-pp48": {
-  "titulo": "goBILDA Pattern Plate, largura 48 mm",
+  "titulo": "goBILDA placa de padrão (Pattern Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1123-0048-0048|1123-0048-0072|1123-0048-0096|1123-0048-0144|1123-0048-0192|1123-0048-0240|1123-0048-0384)$"
@@ -7138,7 +6931,7 @@
   }
  },
  "gb-pp96": {
-  "titulo": "goBILDA Pattern Plate, largura 96 mm",
+  "titulo": "goBILDA placa de padrão (Pattern Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1123-0096-0096|1123-0096-0192|1123-0096-0240|1123-0096-0432)$"
@@ -7159,7 +6952,7 @@
   }
  },
  "gb-ppr": {
-  "titulo": "goBILDA Round-End Pattern Plate",
+  "titulo": "goBILDA placa de padrão com pontas arredondadas (Round-End Pattern Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1105-0002-0056|1105-0003-0080|1105-0004-0104|1105-0005-0128|1105-0006-0152|1105-0007-0176)$"
@@ -7186,7 +6979,7 @@
   }
  },
  "gb-pps": {
-  "titulo": "goBILDA Servo Pattern Plate",
+  "titulo": "goBILDA placa de padrão para servo (Servo Pattern Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1800-0040-0001|1800-0040-0002)$"
@@ -7204,7 +6997,7 @@
   }
  },
  "gb-gp1": {
-  "titulo": "goBILDA Grid Plate",
+  "titulo": "goBILDA placa de grade (Grid Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1116-0024-0040|1116-0040-0040|1116-0040-0056|1116-0040-0072|1116-0040-0088|1116-0040-0136|1116-0056-0056|1116-0056-0088|1116-0088-0232|1116-0136-0232|1116-0232-0424)$"
@@ -7246,14 +7039,14 @@
   }
  },
  "gb-gp2": {
-  "titulo": "goBILDA Grid Plate de policarbonato transparente",
+  "titulo": "goBILDA placa de grade (Grid Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1117-0040-0352|1117-0088-0352|1117-0216-0352)$"
   },
   "comum": {
-   "material": "policarbonato transparente",
-   "outros": "espessura 1,5 mm"
+   "medida": "espessura 1,5 mm",
+   "material": "policarbonato transparente"
   },
   "linhas": {
    "1117-0040-0352": {
@@ -7268,14 +7061,14 @@
   }
  },
  "gb-gp3": {
-  "titulo": "goBILDA Grid Plate de policarbonato preto translúcido",
+  "titulo": "goBILDA placa de grade (Grid Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1127-0040-0352|1127-0088-0352|1127-0216-0352)$"
   },
   "comum": {
-   "material": "policarbonato preto translúcido",
-   "outros": "espessura 1,5 mm"
+   "medida": "espessura 1,5 mm",
+   "material": "policarbonato preto translúcido"
   },
   "linhas": {
    "1127-0040-0352": {
@@ -7290,7 +7083,7 @@
   }
  },
  "gb-gp4": {
-  "titulo": "goBILDA Grid Plate de aço",
+  "titulo": "goBILDA placa de grade (Grid Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1139-0024-0056|1139-0040-0056)$"
@@ -7308,7 +7101,7 @@
   }
  },
  "gb-tsca": {
-  "titulo": "goBILDA Parafuso M4 cabeça cilíndrica (socket) zincado (comp. 5 a 12 mm)",
+  "titulo": "goBILDA parafuso de cabeça cilíndrica (socket)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2800-0004-0005|2800-0004-0006|2800-0004-0007|2800-0004-0008|2800-0004-0009|2800-0004-0010|2800-0004-0011|2800-0004-0012)$"
@@ -7345,7 +7138,7 @@
   }
  },
  "gb-tscb": {
-  "titulo": "goBILDA Parafuso M4 cabeça cilíndrica (socket) zincado (comp. 14 a 25 mm)",
+  "titulo": "goBILDA parafuso de cabeça cilíndrica (socket)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2800-0004-0014|2800-0004-0016|2800-0004-0018|2800-0004-0020|2800-0004-0022|2800-0004-0025)$"
@@ -7376,7 +7169,7 @@
   }
  },
  "gb-tscc": {
-  "titulo": "goBILDA Parafuso M4 cabeça cilíndrica (socket) zincado (comp. 30 a 75 mm)",
+  "titulo": "goBILDA parafuso de cabeça cilíndrica (socket)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2800-0004-0030|2800-0004-0035|2800-0004-0040|2800-0004-0045|2800-0004-0050|2800-0004-0055|2800-0004-0060|2800-0004-0075)$"
@@ -7413,7 +7206,7 @@
   }
  },
  "gb-lpca": {
-  "titulo": "goBILDA Parafuso M4 socket baixo (low profile) zincado (comp. 5 a 16 mm)",
+  "titulo": "goBILDA parafuso de cabeça baixa (low profile)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2804-0004-0005|2804-0004-0006|2804-0004-0008|2804-0004-0010|2804-0004-0012|2804-0004-0014|2804-0004-0016)$"
@@ -7447,7 +7240,7 @@
   }
  },
  "gb-lpcb": {
-  "titulo": "goBILDA Parafuso M4 socket baixo (low profile) zincado (comp. 18 a 30 mm)",
+  "titulo": "goBILDA parafuso de cabeça baixa (low profile)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2804-0004-0018|2804-0004-0020|2804-0004-0022|2804-0004-0025|2804-0004-0030)$"
@@ -7475,7 +7268,7 @@
   }
  },
  "gb-lpcc": {
-  "titulo": "goBILDA Parafuso M4 socket baixo (low profile) zincado (comp. 35 a 60 mm)",
+  "titulo": "goBILDA parafuso de cabeça baixa (low profile)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2804-0004-0035|2804-0004-0040|2804-0004-0045|2804-0004-0050|2804-0004-0055|2804-0004-0060)$"
@@ -7506,7 +7299,7 @@
   }
  },
  "gb-bhca": {
-  "titulo": "goBILDA Parafuso M4 cabeça abaulada (button) zincado (comp. 5 a 16 mm)",
+  "titulo": "goBILDA parafuso de cabeça abaulada (button)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2802-0004-0005|2802-0004-0006|2802-0004-0008|2802-0004-0010|2802-0004-0012|2802-0004-0014|2802-0004-0016)$"
@@ -7540,7 +7333,7 @@
   }
  },
  "gb-bhcb": {
-  "titulo": "goBILDA Parafuso M4 cabeça abaulada (button) zincado (comp. 18 a 30 mm)",
+  "titulo": "goBILDA parafuso de cabeça abaulada (button)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2802-0004-0018|2802-0004-0020|2802-0004-0022|2802-0004-0025|2802-0004-0030)$"
@@ -7568,7 +7361,7 @@
   }
  },
  "gb-bhcc": {
-  "titulo": "goBILDA Parafuso M4 cabeça abaulada (button) zincado (comp. 35 a 60 mm)",
+  "titulo": "goBILDA parafuso de cabeça abaulada (button)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2802-0004-0035|2802-0004-0040|2802-0004-0045|2802-0004-0050|2802-0004-0055|2802-0004-0060)$"
@@ -7599,7 +7392,7 @@
   }
  },
  "gb-hxh": {
-  "titulo": "goBILDA Parafuso M4 cabeça sextavada zincado",
+  "titulo": "goBILDA parafuso de cabeça sextavada",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2813-0004-0008|2813-0004-0010|2813-0004-0012|2813-0004-0016)$"
@@ -7624,7 +7417,7 @@
   }
  },
  "gb-tfs": {
-  "titulo": "goBILDA Parafuso M4 autoatarraxante (thread-forming) zincado",
+  "titulo": "goBILDA parafuso autoatarraxante (thread-forming)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2815-0004-0006|2815-0004-0008|2815-0004-0010|2815-0004-0012|2815-0004-0016)$"
@@ -7652,7 +7445,7 @@
   }
  },
  "gb-m3s": {
-  "titulo": "goBILDA Parafuso M3 cabeça cilíndrica (socket) zincado",
+  "titulo": "goBILDA parafuso de cabeça cilíndrica (socket)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2800-0003-0006|2800-0003-0008|2800-0003-0010|2800-0003-0012)$"
@@ -7677,14 +7470,14 @@
   }
  },
  "gb-acga": {
-  "titulo": "goBILDA Engrenagem de acetal com hub, MOD 0,8 (45 a 58 dentes)",
+  "titulo": "goBILDA engrenagem com hub (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2312-0414-0045|2312-0414-0046|2312-0414-0048|2312-0414-0050|2312-0414-0052|2312-0414-0054|2312-0414-0056|2312-0414-0058)$"
   },
   "comum": {
-   "material": "acetal",
-   "outros": "MOD 0,8 · 4 mm de espessura"
+   "medida": "MOD 0,8 · espessura 4 mm",
+   "material": "acetal"
   },
   "linhas": {
    "2312-0414-0045": {
@@ -7714,14 +7507,14 @@
   }
  },
  "gb-acgb": {
-  "titulo": "goBILDA Engrenagem de acetal com hub, MOD 0,8 (60 a 74 dentes)",
+  "titulo": "goBILDA engrenagem com hub (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2312-0414-0060|2312-0414-0062|2312-0414-0064|2312-0414-0066|2312-0414-0068|2312-0414-0070|2312-0414-0072|2312-0414-0074)$"
   },
   "comum": {
-   "material": "acetal",
-   "outros": "MOD 0,8 · 4 mm de espessura"
+   "medida": "MOD 0,8 · espessura 4 mm",
+   "material": "acetal"
   },
   "linhas": {
    "2312-0414-0060": {
@@ -7751,14 +7544,14 @@
   }
  },
  "gb-acgc": {
-  "titulo": "goBILDA Engrenagem de acetal com hub, MOD 0,8 (80 a 100 dentes)",
+  "titulo": "goBILDA engrenagem com hub (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2312-0414-0080|2312-0414-0090|2312-0414-0096|2312-0414-0100)$"
   },
   "comum": {
-   "material": "acetal",
-   "outros": "MOD 0,8 · 4 mm de espessura"
+   "medida": "MOD 0,8 · espessura 4 mm",
+   "material": "acetal"
   },
   "linhas": {
    "2312-0414-0080": {
@@ -7776,15 +7569,15 @@
   }
  },
  "gb-alg14": {
-  "titulo": "goBILDA Engrenagem de alumínio com hub, MOD 0,8, furo 14 mm",
+  "titulo": "goBILDA engrenagem com hub (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2302-0014-0048|2302-0014-0060|2302-0014-0080|2302-0014-0090|2302-0014-0096|2302-0014-0100|2302-0014-0105|2302-0014-0108)$"
   },
   "comum": {
-   "material": "alumínio",
+   "medida": "MOD 0,8",
    "eixo": "14 mm",
-   "outros": "MOD 0,8"
+   "material": "alumínio"
   },
   "linhas": {
    "2302-0014-0048": {
@@ -7814,15 +7607,15 @@
   }
  },
  "gb-alg32": {
-  "titulo": "goBILDA Engrenagem de alumínio com hub, MOD 0,8, furo 32 mm",
+  "titulo": "goBILDA engrenagem com hub (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2302-0032-0080|2302-0032-0090|2302-0032-0096|2302-0032-0100|2302-0032-0105|2302-0032-0108)$"
   },
   "comum": {
-   "material": "alumínio",
+   "medida": "MOD 0,8",
    "eixo": "32 mm",
-   "outros": "MOD 0,8"
+   "material": "alumínio"
   },
   "linhas": {
    "2302-0032-0080": {
@@ -7846,7 +7639,7 @@
   }
  },
  "gb-hh1310": {
-  "titulo": "goBILDA Hyper Hub, série 1310 (25 g)",
+  "titulo": "goBILDA Hyper Hub",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1310-0016-0008|1310-0016-0012|1310-0016-0250|1310-0016-0375|1310-0016-0500|1310-0016-1006|1310-0016-1250|1310-0016-2005|1310-0016-2375|1310-0016-2500|1310-0016-4008|1310-0016-4012|1310-0016-5008)$"
@@ -7891,10 +7684,13 @@
    "1310-0016-5008": {
     "eixo": "fuso de 8 mm, 4 entradas"
    }
+  },
+  "comum": {
+   "lado": "série 1310 (25 g)"
   }
  },
  "gb-hh1313": {
-  "titulo": "goBILDA Hyper Hub reforçado, série 1313 (mais longo, 4 furos extras no padrão 32 mm)",
+  "titulo": "goBILDA Hyper Hub reforçado",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1313-1632-4008|1313-1632-4012)$"
@@ -7906,10 +7702,13 @@
    "1313-1632-4012": {
     "eixo": "REX 12 mm"
    }
+  },
+  "comum": {
+   "lado": "série 1313 (mais longo, 4 furos extras no padrão 32 mm)"
   }
  },
  "gb-polia5htd": {
-  "titulo": "goBILDA polia dentada 5 mm HTD, furo REX 8 mm (parafuso de fixação)",
+  "titulo": "goBILDA polia dentada HTD com parafuso de fixação",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3414|3417)-(4008-00(16|24)|1006-0016)$"
@@ -7918,43 +7717,41 @@
    "3414-1006-0016": {
     "medida": "16 dentes",
     "eixo": "D 6 mm",
-    "lado": "série 3414 (descontinuada)",
-    "material": "alumínio anodizado"
+    "lado": "série 3414 (descontinuada)"
    },
    "3417-1006-0016": {
     "medida": "16 dentes",
     "eixo": "D 6 mm",
-    "lado": "série 3417 (atual)",
-    "material": "alumínio anodizado"
+    "lado": "série 3417 (atual)"
    },
    "3414-4008-0016": {
     "eixo": "REX 8 mm",
     "medida": "16 dentes",
-    "lado": "série 3414 (descontinuada, sem furos no padrão 16 mm)",
-    "material": "alumínio anodizado"
+    "lado": "série 3414 (descontinuada, sem furos no padrão 16 mm)"
    },
    "3414-4008-0024": {
     "eixo": "REX 8 mm",
     "medida": "24 dentes",
-    "lado": "série 3414 (descontinuada, sem furos no padrão 16 mm)",
-    "material": "alumínio anodizado"
+    "lado": "série 3414 (descontinuada, sem furos no padrão 16 mm)"
    },
    "3417-4008-0016": {
     "eixo": "REX 8 mm",
     "medida": "16 dentes",
-    "lado": "série 3417 (atual, com 4 furos no padrão 16 mm)",
-    "material": "alumínio anodizado"
+    "lado": "série 3417 (atual, com 4 furos no padrão 16 mm)"
    },
    "3417-4008-0024": {
     "eixo": "REX 8 mm",
     "medida": "24 dentes",
-    "lado": "série 3417 (atual, com 4 furos no padrão 16 mm)",
-    "material": "alumínio anodizado"
+    "lado": "série 3417 (atual, com 4 furos no padrão 16 mm)"
    }
+  },
+  "comum": {
+   "medida": "passo 5 mm",
+   "material": "alumínio anodizado"
   }
  },
  "gb-rolfl614": {
-  "titulo": "goBILDA rolamento com flange, Ø externo 14 mm",
+  "titulo": "goBILDA rolamento com flange",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1601-0014-(0004|0005|0006|0008)|1611-0514-(0006|0008|4008))$"
@@ -7962,11 +7759,13 @@
   "linhas": {
    "1601-0014-0004": {
     "eixo": "4 mm",
-    "medida": "espessura 5 mm"
+    "medida": "espessura 5 mm",
+    "material": "aço de alto carbono"
    },
    "1601-0014-0005": {
     "eixo": "5 mm",
-    "medida": "espessura 5 mm"
+    "medida": "espessura 5 mm",
+    "material": "aço de alto carbono"
    },
    "1601-0014-0006": {
     "eixo": "6 mm",
@@ -7977,26 +7776,30 @@
    "1601-0014-0008": {
     "eixo": "8 mm",
     "medida": "espessura 4 mm",
-    "lado": "série 1601 (descontinuada)"
+    "lado": "série 1601 (descontinuada)",
+    "material": "aço de alto carbono"
    },
    "1611-0514-0006": {
     "eixo": "6 mm",
     "medida": "espessura 5 mm",
-    "lado": "série 1611 (atual)"
+    "lado": "série 1611 (atual)",
+    "material": "aço de alto carbono"
    },
    "1611-0514-0008": {
     "eixo": "8 mm",
     "medida": "espessura 5 mm",
-    "lado": "série 1611 (atual)"
+    "lado": "série 1611 (atual)",
+    "material": "aço de alto carbono"
    },
    "1611-0514-4008": {
     "eixo": "REX 8 mm",
     "medida": "espessura 5 mm",
-    "lado": "série 1611 (atual)"
+    "lado": "série 1611 (atual)",
+    "material": "aço de alto carbono"
    }
   },
   "comum": {
-   "material": "aço de alto carbono"
+   "medida": "Ø ext. 14 mm"
   }
  },
  "gb-hcoup": {
@@ -8057,7 +7860,7 @@
   }
  },
  "gb-rex12eclip-a": {
-  "titulo": "REX Shaft Ø 12 mm com E-Clip (comp. 32 a 120 mm)",
+  "titulo": "goBILDA eixo REX com anel E (E-clip)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^2109-4012-(0320|0400|0480|0560|0640|0720|0800|0880|0960|1040|1120|1200)$",
@@ -8100,6 +7903,9 @@
    "2109-4012-1200": {
     "medida": "Ø 12 × 120 mm"
    }
+  },
+  "comum": {
+   "material": "aço inoxidável"
   }
  },
  "am-gz": {
@@ -8155,12 +7961,13 @@
   }
  },
  "gb-esp32cb": {
-  "titulo": "goBILDA espaçador de padrão com contrafuro, Ø ext. 32 mm",
+  "titulo": "goBILDA espaçador de padrão com contrafuro",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1505-0032-(0060|0080|0120|0160)|1511-0032-0060)$"
   },
   "comum": {
+   "medida": "Ø ext. 32 mm",
    "material": "alumínio anodizado"
   },
   "linhas": {
@@ -8187,12 +7994,14 @@
   }
  },
  "gb-polia3htd": {
-  "titulo": "goBILDA polia dentada 3 mm HTD, furo D 6 mm, 18 dentes",
+  "titulo": "goBILDA polia dentada HTD",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3404|3419)-1006-0018$"
   },
   "comum": {
+   "medida": "passo 3 mm · 18 dentes",
+   "eixo": "D 6 mm",
    "material": "alumínio anodizado"
   },
   "linhas": {
@@ -8205,10 +8014,11 @@
   }
  },
  "gbz-001": {
-  "titulo": "Hitec servo linear (HLS12, 6 V)",
+  "titulo": "Hitec servo linear HLS12",
   "agrupar": {
    "fab": "goBILDA",
-   "regex_cod": "^(HLS12\\-100100\\-6V|HLS12\\-100210\\-6V|HLS12\\-100380\\-6V|HLS12\\-10050\\-6V|HLS12\\-30100\\-6V|HLS12\\-30210\\-6V|HLS12\\-30380\\-6V|HLS12\\-3050\\-6V|HLS12\\-50100\\-6V|HLS12\\-50210\\-6V|HLS12\\-50380\\-6V|HLS12\\-5050\\-6V)$"
+   "regex_cod": "^(HLS12\\-100100\\-6V|HLS12\\-100210\\-6V|HLS12\\-100380\\-6V|HLS12\\-10050\\-6V|HLS12\\-30100\\-6V|HLS12\\-30210\\-6V|HLS12\\-30380\\-6V|HLS12\\-3050\\-6V|HLS12\\-50100\\-6V|HLS12\\-50210\\-6V|HLS12\\-50380\\-6V|HLS12\\-5050\\-6V)$",
+   "tomar": true
   },
   "linhas": {
    "HLS12-100100-6V": {
@@ -8259,40 +8069,60 @@
     "medida": "curso 50 mm",
     "outros": "30,9 mm/s · 3,1 kgf"
    }
+  },
+  "comum": {
+   "outros": "6 V"
+  },
+  "nomes": {
+   "outros": "Velocidade · força"
   }
  },
  "gbz-002": {
-  "titulo": "Hitec servo padrão (HS-x88HB)",
+  "titulo": "Hitec servo padrão",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(HS\\-488HB|HS\\-788HB)$"
   },
+  "comum": {
+   "eixo": "estria 25T"
+  },
+  "nomes": {
+   "outros": "Modelo"
+  },
   "linhas": {
    "HS-488HB": {
-    "outros": "HS-488HB"
+    "outros": "HS-488HB",
+    "medida": "6,0 kg·cm (6 V) · 0,18 s/60° · 45 g",
+    "lado": "curso padrão (~190°)"
    },
    "HS-788HB": {
-    "outros": "HS-788HB"
+    "outros": "HS-788HB",
+    "medida": "13,2 kg·cm (6 V) · 1,38 s/360° · 97 g",
+    "lado": "multivoltas (até 7,85 voltas)"
    }
   }
  },
  "gbz-003": {
-  "titulo": "goBILDA roda Mecanum 100 mm (rolos com rolamento)",
+  "titulo": "goBILDA roda Mecanum",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3606\\-0000\\-0100|3606\\-0100\\-0100)$"
   },
   "linhas": {
    "3606-0000-0100": {
-    "lado": "esquerda (inclinação à esquerda)"
+    "lado": "inclinação à esquerda · descontinuada"
    },
    "3606-0100-0100": {
-    "lado": "direita (inclinação à direita)"
+    "lado": "inclinação à direita · descontinuada"
    }
+  },
+  "comum": {
+   "medida": "Ø 100 mm",
+   "outros": "rolete com rolamento"
   }
  },
  "gbz-004": {
-  "titulo": "goBILDA servo gearbox Shark",
+  "titulo": "goBILDA caixa de redução para servo Shark",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3216\\-0001\\-0002|3216\\-0001\\-0003|3216\\-0001\\-0004|3216\\-0001\\-0005|3216\\-0001\\-0007|3216\\-0001\\-0009)$"
@@ -8300,50 +8130,35 @@
   "linhas": {
    "3216-0001-0002": {
     "outros": "Shark-2",
-    "medida": "0,28 s/60°",
-    "eixo": "36 RPM",
-    "material": "944 oz-in",
-    "lado": "1260° de curso"
+    "medida": "torque 944 oz-in · 36 RPM · 0,28 s/60° · curso 1260°"
    },
    "3216-0001-0003": {
     "outros": "Shark-3",
-    "medida": "0,42 s/60°",
-    "eixo": "24 RPM",
-    "material": "1416 oz-in",
-    "lado": "840° de curso"
+    "medida": "torque 1416 oz-in · 24 RPM · 0,42 s/60° · curso 840°"
    },
    "3216-0001-0004": {
     "outros": "Shark-4",
-    "medida": "0,56 s/60°",
-    "eixo": "18 RPM",
-    "material": "1888 oz-in",
-    "lado": "630° de curso"
+    "medida": "torque 1888 oz-in · 18 RPM · 0,56 s/60° · curso 630°"
    },
    "3216-0001-0005": {
     "outros": "Shark-5",
-    "medida": "0,70 s/60°",
-    "eixo": "14 RPM",
-    "material": "2360 oz-in",
-    "lado": "504° de curso"
+    "medida": "torque 2360 oz-in · 14 RPM · 0,70 s/60° · curso 504°"
    },
    "3216-0001-0007": {
     "outros": "Shark-7",
-    "medida": "0,98 s/60°",
-    "eixo": "10 RPM",
-    "material": "3304 oz-in",
-    "lado": "360° de curso"
+    "medida": "torque 3304 oz-in · 10 RPM · 0,98 s/60° · curso 360°"
    },
    "3216-0001-0009": {
     "outros": "Shark-9",
-    "medida": "1,26 s/60°",
-    "eixo": "8 RPM",
-    "material": "4248 oz-in",
-    "lado": "280° de curso"
+    "medida": "torque 4248 oz-in · 8 RPM · 1,26 s/60° · curso 280°"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-005": {
-  "titulo": "goBILDA servo gearbox Stingray",
+  "titulo": "goBILDA caixa de redução para servo Stingray",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3215\\-0001\\-0002|3215\\-0001\\-0003|3215\\-0001\\-0004|3215\\-0001\\-0005|3215\\-0001\\-0007|3215\\-0001\\-0009)$"
@@ -8351,50 +8166,35 @@
   "linhas": {
    "3215-0001-0002": {
     "outros": "Stingray-2",
-    "medida": "0,33 s/60°",
-    "eixo": "30 RPM",
-    "material": "700 oz-in",
-    "lado": "900° de curso"
+    "medida": "torque 700 oz-in · 30 RPM · 0,33 s/60° · curso 900°"
    },
    "3215-0001-0003": {
     "outros": "Stingray-3",
-    "medida": "0,50 s/60°",
-    "eixo": "20 RPM",
-    "material": "1050 oz-in",
-    "lado": "600° de curso"
+    "medida": "torque 1050 oz-in · 20 RPM · 0,50 s/60° · curso 600°"
    },
    "3215-0001-0004": {
     "outros": "Stingray-4",
-    "medida": "0,67 s/60°",
-    "eixo": "15 RPM",
-    "material": "1400 oz-in",
-    "lado": "450° de curso"
+    "medida": "torque 1400 oz-in · 15 RPM · 0,67 s/60° · curso 450°"
    },
    "3215-0001-0005": {
     "outros": "Stingray-5",
-    "medida": "0,83 s/60°",
-    "eixo": "12 RPM",
-    "material": "1750 oz-in",
-    "lado": "360° de curso"
+    "medida": "torque 1750 oz-in · 12 RPM · 0,83 s/60° · curso 360°"
    },
    "3215-0001-0007": {
     "outros": "Stingray-7",
-    "medida": "1,17 s/60°",
-    "eixo": "8,6 RPM",
-    "material": "2450 oz-in",
-    "lado": "257° de curso"
+    "medida": "torque 2450 oz-in · 8,6 RPM · 1,17 s/60° · curso 257°"
    },
    "3215-0001-0009": {
     "outros": "Stingray-9",
-    "medida": "1,50 s/60°",
-    "eixo": "6,7 RPM",
-    "material": "3150 oz-in",
-    "lado": "200° de curso"
+    "medida": "torque 3150 oz-in · 6,7 RPM · 1,50 s/60° · curso 200°"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-006": {
-  "titulo": "goBILDA servo gearbox para Hitec HS-788HB",
+  "titulo": "goBILDA caixa de redução para servo",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3206\\-0002\\-0002|3206\\-0002\\-0003|3206\\-0002\\-0004|3206\\-0002\\-0005|3206\\-0002\\-0007|3206\\-0002\\-0009)$"
@@ -8418,6 +8218,9 @@
    "3206-0002-0009": {
     "medida": "redução 9:1"
    }
+  },
+  "comum": {
+   "outros": "para servo Hitec HS-788HB"
   }
  },
  "gbz-007": {
@@ -8429,17 +8232,20 @@
   "linhas": {
    "3105-0101-0015": {
     "medida": "1 × 15 A",
-    "outros": "entrada 9–14 V"
+    "outros": "entrada 9–14 V",
+    "lado": "descontinuado (substituído pelo 3105-0101-0020)"
    },
    "3105-0101-0020": {
     "medida": "1 × 20 A",
     "outros": "entrada 9–30 V"
    },
    "3105-0101-1030": {
-    "medida": "1 × 30 A (Motor Commander)"
+    "medida": "1 × 30 A",
+    "outros": "com botão de velocidade (Motor Commander)"
    },
    "3105-0201-0040": {
-    "medida": "2 × 40 A"
+    "medida": "2 × 40 A",
+    "outros": "não permitido na FTC"
    }
   }
  },
@@ -8465,7 +8271,7 @@
   }
  },
  "gbz-009": {
-  "titulo": "goBILDA Prism RGB LED Strip",
+  "titulo": "goBILDA fita de LED RGB Prism",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3118\\-5555\\-0001|3118\\-5555\\-0002)$"
@@ -8503,7 +8309,7 @@
   }
  },
  "gbz-011": {
-  "titulo": "goBILDA servo Dual Mode (25T)",
+  "titulo": "goBILDA servo Dual Mode",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2000\\-0025\\-0001|2000\\-0025\\-0002|2000\\-0025\\-0003|2000\\-0025\\-0004|2000\\-0025\\-0502|2000\\-0025\\-0503|2000\\-0025\\-0504)$"
@@ -8533,10 +8339,16 @@
     "medida": "5 voltas",
     "outros": "25-4 super velocidade"
    }
+  },
+  "comum": {
+   "eixo": "ranhura 25T"
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "gbz-012": {
-  "titulo": "goBILDA servo Proton (engrenagens de aço, 180°)",
+  "titulo": "goBILDA servo Proton",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2002\\-0180\\-0002|2002\\-0180\\-0003)$"
@@ -8548,6 +8360,13 @@
    "2002-0180-0003": {
     "outros": "relação de velocidade"
    }
+  },
+  "comum": {
+   "medida": "180°",
+   "material": "engrenagens de aço"
+  },
+  "nomes": {
+   "outros": "Relação"
   }
  },
  "gbz-013": {
@@ -8563,6 +8382,9 @@
    "2004-0025-0002": {
     "outros": "MAX"
    }
+  },
+  "nomes": {
+   "outros": "Tamanho"
   }
  },
  "gbz-014": {
@@ -8637,7 +8459,7 @@
   }
  },
  "gbz-017": {
-  "titulo": "goBILDA engrenagem de servo, latão MOD 0,8 (estria 24T)",
+  "titulo": "goBILDA engrenagem de servo",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2305\\-0024\\-0012|2305\\-0024\\-0015|2305\\-0024\\-0020|2305\\-0024\\-0024|2305\\-0024\\-0030|2305\\-0024\\-0040)$"
@@ -8661,10 +8483,15 @@
    "2305-0024-0040": {
     "medida": "40 dentes"
    }
+  },
+  "comum": {
+   "medida": "MOD 0,8",
+   "eixo": "estria 24T",
+   "material": "latão"
   }
  },
  "gbz-018": {
-  "titulo": "goBILDA engrenagem de servo, latão MOD 0,8 (estria 25T)",
+  "titulo": "goBILDA engrenagem de servo",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2305\\-0025\\-0012|2305\\-0025\\-0015|2305\\-0025\\-0020|2305\\-0025\\-0024|2305\\-0025\\-0030|2305\\-0025\\-0040|2305\\-0025\\-0048)$"
@@ -8691,10 +8518,15 @@
    "2305-0025-0048": {
     "medida": "48 dentes"
    }
+  },
+  "comum": {
+   "medida": "MOD 0,8",
+   "eixo": "estria 25T",
+   "material": "latão"
   }
  },
  "gbz-019": {
-  "titulo": "goBILDA cubo de servo Ø 32 mm",
+  "titulo": "goBILDA cubo de servo",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1906\\-0024\\-0032|1908\\-0024\\-0032|1906\\-0025\\-0032|1921\\-0025\\-0032|1908\\-0025\\-0032)$"
@@ -8714,12 +8546,15 @@
    },
    "1921-0025-0032": {
     "eixo": "ranhura 25T",
-    "lado": "plástico"
+    "material": "plástico"
    },
    "1908-0025-0032": {
     "eixo": "ranhura 25T",
     "lado": "padrão"
    }
+  },
+  "comum": {
+   "medida": "Ø 32 mm"
   }
  },
  "gbz-020": {
@@ -8769,7 +8604,7 @@
   }
  },
  "gbz-022": {
-  "titulo": "goBILDA eixo de servo (redondo ou REX)",
+  "titulo": "goBILDA eixo de servo",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1911\\-0024\\-1036|1911\\-0025\\-0836|1911\\-0025\\-1036|1922\\-0025\\-0036|1923\\-0025\\-0048)$"
@@ -8852,6 +8687,9 @@
    "1801-0048-0002": {
     "outros": "servo grande"
    }
+  },
+  "nomes": {
+   "outros": "Para"
   }
  },
  "gbz-026": {
@@ -8867,6 +8705,9 @@
    "1802-0043-0002": {
     "outros": "servo grande"
    }
+  },
+  "nomes": {
+   "outros": "Para"
   }
  },
  "gbz-027": {
@@ -8927,7 +8768,7 @@
   }
  },
  "gbz-029": {
-  "titulo": "goBILDA Angle Pattern Mount",
+  "titulo": "goBILDA suporte angular de padrão (Angle Pattern Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1202\\-0001\\-0001|1202\\-0001\\-0002|1202\\-0001\\-0003)$"
@@ -8948,7 +8789,7 @@
   }
  },
  "gbz-030": {
-  "titulo": "goBILDA Dual Block Mount",
+  "titulo": "goBILDA suporte de bloco duplo (Dual Block Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1205\\-0001\\-0001|1205\\-0001\\-0002|1205\\-0001\\-0003|1205\\-0001\\-0004|1205\\-0001\\-0005|1205\\-0002\\-0001)$"
@@ -8978,7 +8819,7 @@
   }
  },
  "gbz-031": {
-  "titulo": "goBILDA Gusseted Angle Mount",
+  "titulo": "goBILDA suporte angular com reforço (Gusseted Angle Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1204\\-0001\\-0001|1204\\-0001\\-0002|1204\\-0001\\-0003|1204\\-0002\\-0001)$"
@@ -9002,7 +8843,7 @@
   }
  },
  "gbz-032": {
-  "titulo": "goBILDA Surface Mount",
+  "titulo": "goBILDA suporte de superfície (Surface Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1208\\-0001\\-0001|1208\\-0001\\-0002)$"
@@ -9020,7 +8861,7 @@
   }
  },
  "gbz-033": {
-  "titulo": "goBILDA Steel Flat Grid Bracket",
+  "titulo": "goBILDA suporte plano de grade (Flat Grid Bracket)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1137\\-0001\\-0001|1137\\-0001\\-0002|1137\\-0002\\-0001)$"
@@ -9038,28 +8879,34 @@
   },
   "nomes": {
    "outros": "Modelo"
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-034": {
-  "titulo": "goBILDA Threaded Steel L-Bracket",
+  "titulo": "goBILDA suporte em L roscado (Threaded L-Bracket)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1147\\-0001\\-0001|1147\\-0001\\-0003|1147\\-0001\\-0005)$"
   },
   "linhas": {
    "1147-0001-0001": {
-    "medida": "1 furo(s)"
+    "medida": "1 furo"
    },
    "1147-0001-0003": {
-    "medida": "3 furo(s)"
+    "medida": "3 furos"
    },
    "1147-0001-0005": {
-    "medida": "5 furo(s)"
+    "medida": "5 furos"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-035": {
-  "titulo": "goBILDA suporte em U de aço com ponta arredondada",
+  "titulo": "goBILDA suporte em U com ponta arredondada",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1141\\-0002\\-0001|1141\\-0003\\-0001)$"
@@ -9071,10 +8918,13 @@
    "1141-0003-0001": {
     "outros": "furo de 32 mm"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-036": {
-  "titulo": "goBILDA Flat Bracket",
+  "titulo": "goBILDA suporte plano (Flat Bracket)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1114\\-0001\\-0001|1114\\-0090\\-0001)$"
@@ -9092,7 +8942,7 @@
   }
  },
  "gbz-037": {
-  "titulo": "goBILDA Quad Block Pattern Mount",
+  "titulo": "goBILDA suporte de padrão com 4 blocos (Quad Block Pattern Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1201\\-0024\\-0001|1201\\-0027\\-0001|1201\\-0043\\-0002|1201\\-0043\\-0003|1201\\-0043\\-0004|1201\\-0043\\-0005)$"
@@ -9150,7 +9000,7 @@
   }
  },
  "gbz-039": {
-  "titulo": "goBILDA Quad Block Motor Mount",
+  "titulo": "goBILDA suporte de motor com 4 blocos (Quad Block Motor Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1702\\-0032\\-0001|1702\\-0032\\-0002|1702\\-0043\\-0001|1702\\-0043\\-0003)$"
@@ -9174,7 +9024,7 @@
   }
  },
  "gbz-040": {
-  "titulo": "goBILDA Face Tapped Motor Mount",
+  "titulo": "goBILDA suporte de motor com face roscada (Face Tapped Motor Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1701\\-0016\\-0003|1701\\-0032\\-0001)$"
@@ -9249,7 +9099,7 @@
   }
  },
  "gbz-043": {
-  "titulo": "goBILDA adaptador de padrão para Actobotics/Tetrix/REV/AndyMark",
+  "titulo": "goBILDA adaptador de padrão para outros sistemas",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1206\\-0016\\-0006|1206\\-0016\\-0007|1206\\-0016\\-0008|1206\\-0016\\-0009|1206\\-0016\\-0010|1206\\-0016\\-0011|1206\\-0016\\-0012)$"
@@ -9276,6 +9126,9 @@
    "1206-0016-0012": {
     "outros": "AndyMark Robits (furo passante) → padrão roscado"
    }
+  },
+  "nomes": {
+   "outros": "Conversão"
   }
  },
  "gbz-044": {
@@ -9297,6 +9150,9 @@
    "1224-0016-0004": {
     "outros": "1x60A"
    }
+  },
+  "nomes": {
+   "outros": "RoboClaw"
   }
  },
  "gbz-045": {
@@ -9318,7 +9174,7 @@
   }
  },
  "gbz-046": {
-  "titulo": "goBILDA Drop-Center Bearing Plate",
+  "titulo": "goBILDA placa de rolamento rebaixada (Drop-Center Bearing Plate)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1616\\-0016\\-0002|1616\\-0032\\-0002)$"
@@ -9333,7 +9189,7 @@
   }
  },
  "gbz-047": {
-  "titulo": "goBILDA placa roscada de aço",
+  "titulo": "goBILDA placa roscada",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2803\\-0016\\-0024|2803\\-0023\\-0007|2803\\-0023\\-0023|2803\\-0039\\-0007|2803\\-0039\\-0022|2803\\-0039\\-0039)$"
@@ -9357,10 +9213,13 @@
    "2803-0039-0039": {
     "medida": "padrão quadrado de 32 mm"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-048": {
-  "titulo": "goBILDA suporte de calha (goRAIL Slide Plate/Block)",
+  "titulo": "goBILDA peça deslizante para goRAIL (Slide Plate/Block)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3704\\-0043\\-0001|3704\\-0043\\-0002)$"
@@ -9372,23 +9231,25 @@
    "3704-0043-0002": {
     "outros": "bloco deslizante"
    }
-  }
+  },
+  "comum": {}
  },
  "gbz-049": {
-  "titulo": "goBILDA tubo com flange de alumínio",
+  "titulo": "goBILDA tubo com flange",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(4102\\-2732\\-0055|4102\\-2832\\-0039)$"
   },
   "linhas": {
    "4102-2732-0055": {
-    "medida": "Ø int. 27 × Ø ext. 32 mm",
-    "outros": "comp. 55 mm"
+    "medida": "Ø int. 27 × Ø ext. 32 mm · comp. 55 mm"
    },
    "4102-2832-0039": {
-    "medida": "Ø int. 28 × Ø ext. 32 mm",
-    "outros": "comp. 39 mm"
+    "medida": "Ø int. 28 × Ø ext. 32 mm · comp. 39 mm"
    }
+  },
+  "comum": {
+   "material": "alumínio"
   }
  },
  "gbz-050": {
@@ -9422,7 +9283,7 @@
   }
  },
  "gbz-051": {
-  "titulo": "goBILDA cubo de aço com parafuso de fixação (Steel Set-Screw Hub)",
+  "titulo": "goBILDA cubo com parafuso de fixação (Set-Screw Hub)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1314\\-0016\\-0003|1314\\-0016\\-0004|1314\\-0016\\-0005|1314\\-0016\\-0006|1314\\-0016\\-0125|1314\\-0016\\-0250)$"
@@ -9446,6 +9307,9 @@
    "1314-0016-0250": {
     "eixo": "1/4 in"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-052": {
@@ -9488,7 +9352,7 @@
   }
  },
  "gbz-053": {
-  "titulo": "goBILDA Clamping Hub (padrão 16 mm)",
+  "titulo": "goBILDA cubo de aperto (Clamping Hub)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1301\\-0016\\-0006|1301\\-0016\\-0008|1301\\-0016\\-0010|1301\\-0016\\-0012|1301\\-0016\\-0014|1301\\-0016\\-1006|1301\\-0016\\-4012)$"
@@ -9515,10 +9379,13 @@
    "1301-0016-4012": {
     "eixo": "REX 12 mm"
    }
+  },
+  "comum": {
+   "medida": "padrão 16 mm"
   }
  },
  "gbz-054": {
-  "titulo": "goBILDA Thru-Hole Sonic Hub",
+  "titulo": "goBILDA Sonic Hub com furo passante (Thru-Hole)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1311\\-0016\\-1006|1311\\-0016\\-4008)$"
@@ -9533,7 +9400,7 @@
   }
  },
  "gbz-055": {
-  "titulo": "goBILDA Clamping Hub (padrão 32 mm)",
+  "titulo": "goBILDA cubo de aperto (Clamping Hub)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1302\\-0032\\-0015|1302\\-0032\\-0021|1302\\-0032\\-0022|1302\\-0032\\-0025|1302\\-0032\\-0032)$"
@@ -9554,10 +9421,13 @@
    "1302-0032-0032": {
     "eixo": "32 mm"
    }
+  },
+  "comum": {
+   "medida": "padrão 32 mm"
   }
  },
  "gbz-056": {
-  "titulo": "goBILDA Thru-Hole Clamping Hub (padrão 32 mm)",
+  "titulo": "goBILDA cubo de aperto com furo passante (Thru-Hole Clamping Hub)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1305\\-0032\\-0015|1305\\-0032\\-0021|1305\\-0032\\-0022|1305\\-0032\\-0025|1305\\-0032\\-0032)$"
@@ -9578,6 +9448,9 @@
    "1305-0032-0032": {
     "eixo": "32 mm"
    }
+  },
+  "comum": {
+   "medida": "padrão 32 mm"
   }
  },
  "gbz-057": {
@@ -9602,7 +9475,7 @@
   }
  },
  "gbz-058": {
-  "titulo": "goBILDA mancal 1 lado, 1 poste (altura 24 mm)",
+  "titulo": "goBILDA mancal (Pillow Block)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1605\\-0024\\-0004|1605\\-0024\\-0006|1605\\-0024\\-0008|1605\\-0024\\-4008)$"
@@ -9620,10 +9493,14 @@
    "1605-0024-4008": {
     "eixo": "REX 8 mm"
    }
+  },
+  "comum": {
+   "medida": "altura 24 mm",
+   "lado": "1 lado · 1 poste"
   }
  },
  "gbz-059": {
-  "titulo": "goBILDA mancal 1 lado, 2 postes (altura 24 mm)",
+  "titulo": "goBILDA mancal (Pillow Block)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1602\\-0032\\-0004|1602\\-0032\\-0006|1602\\-0032\\-0008|1602\\-0032\\-0012|1602\\-0032\\-0032|1602\\-0032\\-4008)$"
@@ -9647,6 +9524,10 @@
    "1602-0032-4008": {
     "eixo": "REX 8 mm"
    }
+  },
+  "comum": {
+   "medida": "altura 24 mm",
+   "lado": "1 lado · 2 postes"
   }
  },
  "gbz-060": {
@@ -9686,7 +9567,7 @@
   }
  },
  "gbz-061": {
-  "titulo": "goBILDA mancal 2 lados (largura 43 mm)",
+  "titulo": "goBILDA mancal (Pillow Block)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1606\\-0043\\-0004|1606\\-0043\\-0006|1606\\-0043\\-0008|1606\\-0043\\-4008|1604\\-0043\\-0032)$"
@@ -9712,10 +9593,14 @@
     "eixo": "32 mm",
     "lado": "2 postes"
    }
+  },
+  "comum": {
+   "medida": "largura 43 mm",
+   "lado": "2 lados"
   }
  },
  "gbz-062": {
-  "titulo": "goBILDA mancal plano (padrão 16 × 32 mm)",
+  "titulo": "goBILDA mancal plano",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1621\\-1632\\-0004|1621\\-1632\\-0006|1621\\-1632\\-0008|1621\\-1632\\-4008)$"
@@ -9733,10 +9618,13 @@
    "1621-1632-4008": {
     "eixo": "REX 8 mm"
    }
+  },
+  "comum": {
+   "medida": "padrão 16 × 32 mm"
   }
  },
  "gbz-063": {
-  "titulo": "goBILDA espaçador de padrão Ø ext. 32 mm",
+  "titulo": "goBILDA espaçador de padrão",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1504\\-0032\\-0020|1504\\-0032\\-0025|1504\\-0032\\-0040|1504\\-0032\\-0060|1504\\-0032\\-0080|1504\\-0032\\-0120)$"
@@ -9760,10 +9648,13 @@
    "1504-0032-0120": {
     "medida": "comp. 12 mm"
    }
+  },
+  "comum": {
+   "medida": "Ø ext. 32 mm"
   }
  },
  "gbz-064": {
-  "titulo": "goBILDA espaçador plástico fino (1 mm)",
+  "titulo": "goBILDA espaçador fino",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1500\\-0010\\-0003|1500\\-0010\\-0004|1500\\-0010\\-0005|1500\\-0010\\-0006|1500\\-0010\\-0008|1500\\-0010\\-0012|1500\\-0010\\-0025|1500\\-0010\\-0032)$"
@@ -9801,10 +9692,14 @@
     "eixo": "32 mm",
     "medida": "Ø ext. 34 mm"
    }
+  },
+  "comum": {
+   "medida": "espessura 1 mm",
+   "material": "plástico"
   }
  },
  "gbz-065": {
-  "titulo": "goBILDA espaçador de aço, furo 8 mm (Ø ext. 12 mm)",
+  "titulo": "goBILDA espaçador",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1529\\-0012\\-0100|1529\\-0012\\-0300|1529\\-0012\\-0430|1529\\-0012\\-0480)$"
@@ -9826,10 +9721,13 @@
     "medida": "Ø ext. 12 × 48 mm",
     "eixo": "8 mm"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-066": {
-  "titulo": "goBILDA espaçador de aço, furo 12 mm (Ø ext. 15 mm)",
+  "titulo": "goBILDA espaçador",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1515\\-0015\\-0020|1515\\-0015\\-0040|1515\\-0015\\-0060|1515\\-0015\\-0080|1515\\-0015\\-0120|1515\\-0015\\-0430)$"
@@ -9859,10 +9757,13 @@
     "medida": "Ø ext. 15 × 43 mm",
     "eixo": "12 mm"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-067": {
-  "titulo": "goBILDA espaçador de alumínio, furo 4 mm (Ø ext. 8 mm)",
+  "titulo": "goBILDA espaçador",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1530\\-0008\\-0300|1530\\-0008\\-0430)$"
@@ -9876,10 +9777,13 @@
     "medida": "Ø ext. 8 × 43 mm",
     "eixo": "4 mm"
    }
+  },
+  "comum": {
+   "material": "alumínio"
   }
  },
  "gbz-068": {
-  "titulo": "goBILDA espaçador plástico REX 8 mm (Ø ext. REX 12 mm)",
+  "titulo": "goBILDA espaçador",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1520\\-4012\\-0080|1520\\-4012\\-0120|1520\\-4012\\-0160)$"
@@ -9894,10 +9798,15 @@
    "1520-4012-0160": {
     "medida": "comp. 16 mm"
    }
+  },
+  "comum": {
+   "eixo": "REX 8 mm",
+   "material": "plástico",
+   "outros": "perfil externo REX 12 mm"
   }
  },
  "gbz-069": {
-  "titulo": "goBILDA calço de aço inox (Shim), furos 4, 6 e 8 mm",
+  "titulo": "goBILDA calço (Shim)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2807\\-0407\\-0250|2807\\-0407\\-0500|2807\\-0407\\-1000|2807\\-0609\\-0250|2807\\-0609\\-0500|2807\\-0609\\-1000|2807\\-0811\\-0250|2807\\-0811\\-0500|2807\\-0811\\-1000)$"
@@ -9939,10 +9848,13 @@
     "eixo": "8 mm",
     "medida": "Ø ext. 11 mm · esp. 1 mm"
    }
+  },
+  "comum": {
+   "material": "aço inox"
   }
  },
  "gbz-070": {
-  "titulo": "goBILDA calço de aço inox (Shim), furos 12, 14 e 32 mm",
+  "titulo": "goBILDA calço (Shim)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2807\\-1215\\-0250|2807\\-1215\\-0500|2807\\-1215\\-1000|2807\\-1416\\-0500|2807\\-3236\\-0500)$"
@@ -9968,6 +9880,9 @@
     "eixo": "32 mm",
     "medida": "Ø ext. 36 mm · esp. 0,50 mm"
    }
+  },
+  "comum": {
+   "material": "aço inox"
   }
  },
  "gbz-071": {
@@ -10001,7 +9916,7 @@
   }
  },
  "gbz-072": {
-  "titulo": "goBILDA rolamento com flange, outros diâmetros externos",
+  "titulo": "goBILDA rolamento com flange",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1601\\-0412\\-0006|1601\\-0039\\-0032|1601\\-1032\\-0012)$"
@@ -10089,7 +10004,7 @@
   }
  },
  "gbz-076": {
-  "titulo": "goBILDA colar de aperto de alumínio (Clamping Collar)",
+  "titulo": "goBILDA colar de aperto (Clamping Collar)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2910\\-0816\\-0006|2910\\-0818\\-0008|2910\\-0919\\-0006|2910\\-0920\\-4008|2910\\-0921\\-0008|2910\\-0926\\-0012|2910\\-1020\\-4008|2910\\-1026\\-4012|2905\\-0006\\-0008)$"
@@ -10131,6 +10046,9 @@
     "eixo": "6 mm",
     "medida": "comp. 8 mm"
    }
+  },
+  "comum": {
+   "material": "alumínio"
   }
  },
  "gbz-077": {
@@ -10142,7 +10060,8 @@
   "linhas": {
    "2906-0006-0008": {
     "eixo": "6 mm",
-    "material": "alumínio"
+    "material": "alumínio",
+    "lado": "descontinuado (substituído pelo 2920-0001-0006)"
    },
    "2920-0001-0006": {
     "eixo": "6 mm",
@@ -10223,7 +10142,7 @@
   }
  },
  "gbz-080": {
-  "titulo": "goBILDA junta homocinética REX 8 mm (CV Joint)",
+  "titulo": "goBILDA junta homocinética (CV Joint)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2108\\-4008\\-0001|2108\\-4008\\-0002)$"
@@ -10235,10 +10154,13 @@
    "2108-4008-0002": {
     "lado": "macho-fêmea"
    }
+  },
+  "comum": {
+   "eixo": "REX 8 mm"
   }
  },
  "gbz-081": {
-  "titulo": "goBILDA roda dentada acetal, passo 8 mm, furo 14 mm (Hub-Mount, 16 a 28 dentes)",
+  "titulo": "goBILDA roda dentada Hub-Mount",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3311\\-0014\\-0016|3311\\-0014\\-0018|3311\\-0014\\-0020|3311\\-0014\\-0022|3311\\-0014\\-0024|3311\\-0014\\-0026|3311\\-0014\\-0028)$"
@@ -10265,10 +10187,15 @@
    "3311-0014-0028": {
     "medida": "28 dentes"
    }
+  },
+  "comum": {
+   "medida": "passo 8 mm",
+   "eixo": "furo 14 mm",
+   "material": "acetal"
   }
  },
  "gbz-082": {
-  "titulo": "goBILDA roda dentada acetal, passo 8 mm, furo 14 mm (Hub-Mount, 30 a 42 dentes)",
+  "titulo": "goBILDA roda dentada Hub-Mount",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3311\\-0014\\-0030|3311\\-0014\\-0032|3311\\-0014\\-0034|3311\\-0014\\-0036|3311\\-0014\\-0038|3311\\-0014\\-0040|3311\\-0014\\-0042)$"
@@ -10295,10 +10222,15 @@
    "3311-0014-0042": {
     "medida": "42 dentes"
    }
+  },
+  "comum": {
+   "medida": "passo 8 mm",
+   "eixo": "furo 14 mm",
+   "material": "acetal"
   }
  },
  "gbz-083": {
-  "titulo": "goBILDA roda dentada Hub-Mount, passo 8 mm, furo 14 mm",
+  "titulo": "goBILDA roda dentada Hub-Mount",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3310\\-0014\\-0014|3310\\-0014\\-0028|3310\\-0014\\-0042|3310\\-0014\\-0056|3310\\-0014\\-0070)$"
@@ -10324,10 +10256,14 @@
     "medida": "70 dentes",
     "material": "alumínio"
    }
+  },
+  "comum": {
+   "medida": "passo 8 mm",
+   "eixo": "furo 14 mm"
   }
  },
  "gbz-084": {
-  "titulo": "goBILDA roda dentada de alumínio, passo 8 mm, furo 32 mm (Hub-Mount)",
+  "titulo": "goBILDA roda dentada Hub-Mount",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3310\\-0032\\-0028|3310\\-0032\\-0042|3310\\-0032\\-0056|3310\\-0032\\-0070)$"
@@ -10345,10 +10281,15 @@
    "3310-0032-0070": {
     "medida": "70 dentes"
    }
+  },
+  "comum": {
+   "medida": "passo 8 mm",
+   "eixo": "furo 32 mm",
+   "material": "alumínio"
   }
  },
  "gbz-085": {
-  "titulo": "goBILDA roda dentada com parafuso de fixação, passo 8 mm",
+  "titulo": "goBILDA roda dentada com parafuso de fixação",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3306\\-1006\\-0008|3307\\-1006\\-0010|3307\\-4008\\-0010|3307\\-4008\\-0014)$"
@@ -10374,46 +10315,52 @@
     "eixo": "REX 8 mm",
     "material": "aço"
    }
+  },
+  "comum": {
+   "medida": "passo 8 mm"
   }
  },
  "gbz-086": {
-  "titulo": "goBILDA roda dentada de aço com aperto, passo 8 mm",
+  "titulo": "goBILDA roda dentada com aperto (clamping)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3302\\-4008\\-0014|3302\\-4012\\-0014)$"
   },
   "linhas": {
    "3302-4008-0014": {
-    "medida": "14 dentes",
     "eixo": "REX 8 mm"
    },
    "3302-4012-0014": {
-    "medida": "14 dentes",
     "eixo": "REX 12 mm"
    }
+  },
+  "comum": {
+   "medida": "passo 8 mm · 14 dentes",
+   "material": "aço"
   }
  },
  "gbz-087": {
-  "titulo": "goBILDA roda dentada guia (idler), passo 8 mm",
+  "titulo": "goBILDA roda dentada guia (idler)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3312\\-0006\\-0008|3312\\-4008\\-0008)$"
   },
   "linhas": {
    "3312-0006-0008": {
-    "medida": "8 dentes",
     "eixo": "6 mm",
     "lado": "encaixe livre"
    },
    "3312-4008-0008": {
-    "medida": "8 dentes",
     "eixo": "REX 8 mm",
     "lado": "encaixe por pressão (pinhão)"
    }
+  },
+  "comum": {
+   "medida": "passo 8 mm · 8 dentes"
   }
  },
  "gbz-088": {
-  "titulo": "goBILDA roda dentada de esteira (Track Sprocket, passo 24 mm)",
+  "titulo": "goBILDA roda dentada de esteira (Track Sprocket)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2411\\-0014\\-0008|2401\\-0014\\-0012|2411\\-0014\\-0012|2411\\-0014\\-0016)$"
@@ -10442,10 +10389,13 @@
   },
   "nomes": {
    "outros": "Para esteira"
+  },
+  "comum": {
+   "medida": "passo 24 mm"
   }
  },
  "gbz-089": {
-  "titulo": "goBILDA polia dentada 3 mm HTD de plástico (Hub-Mount, furo 14 mm)",
+  "titulo": "goBILDA polia dentada HTD (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3402\\-0014\\-0036|3402\\-0014\\-0072|3402\\-0014\\-0108)$"
@@ -10460,10 +10410,15 @@
    "3402-0014-0108": {
     "medida": "108 dentes"
    }
+  },
+  "comum": {
+   "medida": "passo 3 mm",
+   "eixo": "furo 14 mm",
+   "material": "plástico"
   }
  },
  "gbz-090": {
-  "titulo": "goBILDA polia dentada 5 mm HTD (Hub-Mount, furo 14 mm)",
+  "titulo": "goBILDA polia dentada HTD (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3411\\-0014\\-0024|3415\\-0014\\-0048)$"
@@ -10477,10 +10432,14 @@
     "medida": "48 dentes",
     "material": "plástico preto (duas metades)"
    }
+  },
+  "comum": {
+   "medida": "passo 5 mm",
+   "eixo": "furo 14 mm"
   }
  },
  "gbz-091": {
-  "titulo": "goBILDA polia dentada GT2 2 mm (pinhão)",
+  "titulo": "goBILDA polia dentada GT2",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3422\\-0006\\-0020|3422\\-0125\\-0020|3422\\-4008\\-0020|3422\\-4008\\-0030|3422\\-4008\\-0040)$"
@@ -10506,10 +10465,13 @@
     "medida": "40 dentes",
     "eixo": "REX 8 mm"
    }
+  },
+  "comum": {
+   "medida": "passo 2 mm"
   }
  },
  "gbz-092": {
-  "titulo": "goBILDA polia lisa dupla com rolamento (Dual-Bearing Timing Belt Idler)",
+  "titulo": "goBILDA polia lisa tensora com dois rolamentos (Dual-Bearing Idler)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3428\\-0019\\-0004|3428\\-0019\\-0006|3428\\-0019\\-0008|3428\\-0019\\-4008)$"
@@ -10527,10 +10489,13 @@
    "3428-0019-4008": {
     "eixo": "REX 8 mm"
    }
+  },
+  "comum": {
+   "outros": "para correia HTD 5 mm"
   }
  },
  "gbz-093": {
-  "titulo": "goBILDA polia lisa de acetal (Acetal Timing Belt Idler)",
+  "titulo": "goBILDA polia lisa tensora (idler)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3413\\-0001\\-0001|3413\\-0001\\-0002)$"
@@ -10542,21 +10507,29 @@
    "3413-0001-0002": {
     "medida": "largura 18 mm"
    }
+  },
+  "comum": {
+   "material": "acetal",
+   "outros": "para correia HTD 5 mm"
   }
  },
  "gbz-094": {
-  "titulo": "goBILDA polia lisa para correia GT2 2 mm",
+  "titulo": "goBILDA polia lisa tensora (idler) com proteção",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3427\\-0001\\-0001|3427\\-0002\\-0001)$"
   },
   "linhas": {
    "3427-0001-0001": {
-    "outros": "Timing Belt Idler"
+    "lado": "descontinuada (substituída pela 3427-0002-0001)"
    },
    "3427-0002-0001": {
-    "outros": "Idler Pulley"
+    "lado": "versão atual"
    }
+  },
+  "comum": {
+   "material": "aço",
+   "outros": "para correia GT2 2 mm · largura 6 mm"
   }
  },
  "gbz-095": {
@@ -10626,7 +10599,7 @@
   }
  },
  "gbz-097": {
-  "titulo": "goBILDA engrenagem pinhão de latão MOD 0,8, furo redondo 6 mm",
+  "titulo": "goBILDA engrenagem pinhão",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2304\\-0006\\-0015|2304\\-0006\\-0020|2304\\-0006\\-0024|2304\\-0006\\-0030)$"
@@ -10644,10 +10617,15 @@
    "2304-0006-0030": {
     "medida": "30 dentes"
    }
+  },
+  "comum": {
+   "medida": "MOD 0,8",
+   "eixo": "redondo 6 mm",
+   "material": "latão"
   }
  },
  "gbz-098": {
-  "titulo": "goBILDA engrenagem pinhão de latão MOD 0,8, furo D 6 mm",
+  "titulo": "goBILDA engrenagem pinhão",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2301\\-0006\\-0015|2301\\-0006\\-0020|2301\\-0006\\-0024|2301\\-0006\\-0030)$"
@@ -10665,10 +10643,15 @@
    "2301-0006-0030": {
     "medida": "30 dentes"
    }
+  },
+  "comum": {
+   "medida": "MOD 0,8",
+   "eixo": "D 6 mm",
+   "material": "latão"
   }
  },
  "gbz-099": {
-  "titulo": "goBILDA engrenagem pinhão de aço MOD 0,8, furo D 6 mm",
+  "titulo": "goBILDA engrenagem pinhão",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2303\\-1006\\-0015|2303\\-1006\\-0020|2303\\-1006\\-0024|2303\\-1006\\-0030)$"
@@ -10686,10 +10669,15 @@
    "2303-1006-0030": {
     "medida": "30 dentes"
    }
+  },
+  "comum": {
+   "medida": "MOD 0,8",
+   "eixo": "D 6 mm",
+   "material": "aço"
   }
  },
  "gbz-100": {
-  "titulo": "goBILDA engrenagem pinhão de aço MOD 0,8, furo REX 8 mm",
+  "titulo": "goBILDA engrenagem pinhão",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2303\\-4008\\-0020|2303\\-4008\\-0024|2303\\-4008\\-0030|2303\\-4008\\-0036|2303\\-4008\\-0040)$"
@@ -10710,10 +10698,15 @@
    "2303-4008-0040": {
     "medida": "40 dentes"
    }
+  },
+  "comum": {
+   "medida": "MOD 0,8",
+   "eixo": "REX 8 mm",
+   "material": "aço"
   }
  },
  "gbz-101": {
-  "titulo": "goBILDA engrenagem pinhão de aço MOD 0,8, furo REX 8 mm (slip-fit)",
+  "titulo": "goBILDA engrenagem pinhão deslizante (slip-fit)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2322\\-4008\\-0020|2322\\-4008\\-0024|2322\\-4008\\-0030|2322\\-4008\\-0036|2322\\-4008\\-0040)$"
@@ -10734,10 +10727,15 @@
    "2322-4008-0040": {
     "medida": "40 dentes"
    }
+  },
+  "comum": {
+   "medida": "MOD 0,8",
+   "eixo": "REX 8 mm",
+   "material": "aço"
   }
  },
  "gbz-102": {
-  "titulo": "goBILDA engrenagem cônica de aço (Miter Gear)",
+  "titulo": "goBILDA engrenagem cônica (Miter Gear)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2317\\-0006\\-0024|2317\\-4008\\-0024|2320\\-1006\\-0024|2320\\-4008\\-0024|2315\\-1006\\-0030|2315\\-4008\\-0030|2319\\-4008\\-0030)$"
@@ -10778,27 +10776,32 @@
     "eixo": "REX 8 mm",
     "lado": "dentes longos, alto torque"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-103": {
-  "titulo": "goBILDA engrenagem cônica de aço MOD 1,5 (Clamping Pinion Bevel Gear)",
+  "titulo": "goBILDA engrenagem cônica com aperto (Clamping Pinion Bevel Gear)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2306\\-1006\\-0014|2306\\-4008\\-0014)$"
   },
   "linhas": {
    "2306-1006-0014": {
-    "medida": "14 dentes",
     "eixo": "D 6 mm"
    },
    "2306-4008-0014": {
-    "medida": "14 dentes",
     "eixo": "REX 8 mm"
    }
+  },
+  "comum": {
+   "medida": "MOD 1,5 · 14 dentes",
+   "material": "aço"
   }
  },
  "gbz-104": {
-  "titulo": "goBILDA conjunto de engrenagens cônicas 2:1",
+  "titulo": "goBILDA conjunto de engrenagens cônicas",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3204\\-0002\\-0001|3204\\-0002\\-0002)$"
@@ -10810,6 +10813,9 @@
    "3204-0002-0002": {
     "eixo": "pinhão REX 8 mm"
    }
+  },
+  "comum": {
+   "medida": "redução 2:1"
   }
  },
  "gbz-105": {
@@ -10834,7 +10840,7 @@
   }
  },
  "gbz-106": {
-  "titulo": "goBILDA sem-fim de aço inox (Worm)",
+  "titulo": "goBILDA sem-fim (Worm)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2313\\-1006\\-0034|2313\\-4008\\-0033|2308\\-0006\\-0039)$"
@@ -10852,10 +10858,13 @@
     "eixo": "6 mm (fixação por parafuso)",
     "medida": "MOD 1,5 · comp. 39 mm"
    }
+  },
+  "comum": {
+   "material": "aço inox"
   }
  },
  "gbz-107": {
-  "titulo": "goBILDA coroa sem-fim de latão (Hub-Mount, furo 14 mm)",
+  "titulo": "goBILDA coroa sem-fim (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2309\\-0014\\-0024|2314\\-0014\\-0028)$"
@@ -10867,10 +10876,14 @@
    "2314-0014-0028": {
     "medida": "28 dentes · MOD 1,25"
    }
+  },
+  "comum": {
+   "eixo": "14 mm",
+   "material": "latão"
   }
  },
  "gbz-108": {
-  "titulo": "goBILDA cremalheira de acetal MOD 0,8",
+  "titulo": "goBILDA cremalheira",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2311\\-0001\\-0118|2311\\-0001\\-0131)$"
@@ -10882,10 +10895,14 @@
    "2311-0001-0131": {
     "medida": "131 dentes · 41 furos"
    }
+  },
+  "comum": {
+   "medida": "MOD 0,8",
+   "material": "acetal"
   }
  },
  "gbz-109": {
-  "titulo": "goBILDA braço de controle de plástico (Hub-Mount)",
+  "titulo": "goBILDA braço de controle (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1916\\-0014\\-0024|1916\\-0014\\-0048|1916\\-0014\\-0072)$"
@@ -10900,10 +10917,13 @@
    "1916-0014-0072": {
     "medida": "comp. 72 mm"
    }
+  },
+  "comum": {
+   "material": "plástico"
   }
  },
  "gbz-110": {
-  "titulo": "goBILDA braço de controle duplo de plástico (Hub-Mount)",
+  "titulo": "goBILDA braço de controle duplo (Hub-Mount)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1917\\-0014\\-0024|1917\\-0014\\-0048|1917\\-0014\\-0072)$"
@@ -10918,10 +10938,13 @@
    "1917-0014-0072": {
     "medida": "comp. 72 mm"
    }
+  },
+  "comum": {
+   "material": "plástico"
   }
  },
  "gbz-111": {
-  "titulo": "goBILDA disco de plástico (Hub-Mount Disc), furo 14 mm",
+  "titulo": "goBILDA disco (Hub-Mount Disc)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1919\\-0014\\-0096|1919\\-0014\\-0144|1919\\-0014\\-0192|1919\\-0014\\-0240)$"
@@ -10939,10 +10962,14 @@
    "1919-0014-0240": {
     "medida": "Ø 240 mm"
    }
+  },
+  "comum": {
+   "eixo": "14 mm",
+   "material": "plástico"
   }
  },
  "gbz-112": {
-  "titulo": "goBILDA disco de plástico (Hub-Mount Disc), furo 32 mm",
+  "titulo": "goBILDA disco (Hub-Mount Disc)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1920\\-0032\\-0096|1920\\-0032\\-0144|1920\\-0032\\-0192|1920\\-0032\\-0240)$"
@@ -10960,56 +10987,63 @@
    "1920-0032-0240": {
     "medida": "Ø 240 mm"
    }
+  },
+  "comum": {
+   "eixo": "32 mm",
+   "material": "plástico"
   }
  },
  "gbz-113": {
-  "titulo": "goBILDA roda disco (Disc Wheel, preta)",
+  "titulo": "goBILDA roda disco (Disc Wheel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3607\\-0014\\-0048|3607\\-0014\\-0072|3607\\-0014\\-0096|3607\\-0014\\-0120)$"
   },
   "linhas": {
    "3607-0014-0048": {
-    "medida": "Ø 48 mm",
-    "eixo": "14 mm"
+    "medida": "Ø 48 mm"
    },
    "3607-0014-0072": {
-    "medida": "Ø 72 mm",
-    "eixo": "14 mm"
+    "medida": "Ø 72 mm"
    },
    "3607-0014-0096": {
-    "medida": "Ø 96 mm",
-    "eixo": "14 mm"
+    "medida": "Ø 96 mm"
    },
    "3607-0014-0120": {
-    "medida": "Ø 120 mm",
-    "eixo": "14 mm"
+    "medida": "Ø 120 mm"
    }
+  },
+  "comum": {
+   "eixo": "14 mm",
+   "outros": "preta"
+  },
+  "nomes": {
+   "outros": "Cor"
   }
  },
  "gbz-114": {
-  "titulo": "goBILDA roda Omni (furo 14 mm)",
+  "titulo": "goBILDA roda Omni",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3604\\-0014\\-0072|3604\\-0014\\-0096|3604\\-0014\\-0120)$"
   },
   "linhas": {
    "3604-0014-0072": {
-    "medida": "Ø 72 mm",
-    "eixo": "14 mm"
+    "medida": "Ø 72 mm"
    },
    "3604-0014-0096": {
-    "medida": "Ø 96 mm",
-    "eixo": "14 mm"
+    "medida": "Ø 96 mm"
    },
    "3604-0014-0120": {
-    "medida": "Ø 120 mm",
-    "eixo": "14 mm"
+    "medida": "Ø 120 mm"
    }
+  },
+  "comum": {
+   "eixo": "14 mm"
   }
  },
  "gbz-115": {
-  "titulo": "goBILDA roda Omni 50A",
+  "titulo": "goBILDA roda Omni",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3624\\-0014\\-0072|3624\\-0014\\-0096|3624\\-4008\\-0032|3624\\-4008\\-0048)$"
@@ -11017,24 +11051,23 @@
   "linhas": {
    "3624-0014-0072": {
     "medida": "Ø 72 mm",
-    "eixo": "14 mm",
-    "material": "50A"
+    "eixo": "14 mm"
    },
    "3624-0014-0096": {
     "medida": "Ø 96 mm",
-    "eixo": "14 mm",
-    "material": "50A"
+    "eixo": "14 mm"
    },
    "3624-4008-0032": {
     "medida": "Ø 32 mm",
-    "eixo": "REX 8 mm",
-    "material": "50A"
+    "eixo": "REX 8 mm"
    },
    "3624-4008-0048": {
     "medida": "Ø 48 mm",
-    "eixo": "REX 8 mm",
-    "material": "50A"
+    "eixo": "REX 8 mm"
    }
+  },
+  "comum": {
+   "material": "50A"
   }
  },
  "gbz-116": {
@@ -11087,22 +11120,22 @@
   }
  },
  "gbz-117": {
-  "titulo": "goBILDA roda Hogback Traction (50A)",
+  "titulo": "goBILDA roda Hogback Traction",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3626\\-0014\\-0072|3626\\-0014\\-0096)$"
   },
   "linhas": {
    "3626-0014-0072": {
-    "medida": "Ø 72 mm",
-    "eixo": "14 mm",
-    "material": "50A"
+    "medida": "Ø 72 mm"
    },
    "3626-0014-0096": {
-    "medida": "Ø 96 mm",
-    "eixo": "14 mm",
-    "material": "50A"
+    "medida": "Ø 96 mm"
    }
+  },
+  "comum": {
+   "eixo": "14 mm",
+   "material": "50A"
   }
  },
  "gbz-118": {
@@ -11150,22 +11183,22 @@
   }
  },
  "gbz-119": {
-  "titulo": "goBILDA roda Thin Rhino (furo 14 mm)",
+  "titulo": "goBILDA roda Thin Rhino",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3612\\-0014\\-0096|3619\\-0014\\-0096)$"
   },
   "linhas": {
    "3612-0014-0096": {
-    "medida": "Ø 96 mm",
-    "eixo": "14 mm",
     "material": "70A"
    },
    "3619-0014-0096": {
-    "medida": "Ø 96 mm",
-    "eixo": "14 mm",
     "material": "30A"
    }
+  },
+  "comum": {
+   "medida": "Ø 96 mm",
+   "eixo": "14 mm"
   }
  },
  "gbz-120": {
@@ -11184,27 +11217,25 @@
   }
  },
  "gbz-121": {
-  "titulo": "goBILDA roda Boot-Wheel (furo REX 8 mm, 30A)",
+  "titulo": "goBILDA roda Boot-Wheel",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3615\\-4008\\-0048|3615\\-4008\\-0072|3615\\-4008\\-0096)$"
   },
   "linhas": {
    "3615-4008-0048": {
-    "medida": "Ø 48 mm",
-    "eixo": "REX 8 mm",
-    "material": "30A"
+    "medida": "Ø 48 mm"
    },
    "3615-4008-0072": {
-    "medida": "Ø 72 mm",
-    "eixo": "REX 8 mm",
-    "material": "30A"
+    "medida": "Ø 72 mm"
    },
    "3615-4008-0096": {
-    "medida": "Ø 96 mm",
-    "eixo": "REX 8 mm",
-    "material": "30A"
+    "medida": "Ø 96 mm"
    }
+  },
+  "comum": {
+   "eixo": "REX 8 mm",
+   "material": "30A"
   }
  },
  "gbz-122": {
@@ -11229,7 +11260,7 @@
   }
  },
  "gbz-123": {
-  "titulo": "goBILDA volante de inércia de aço (Flywheel)",
+  "titulo": "goBILDA volante de inércia (Flywheel)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3628\\-0014\\-0060|3628\\-0032\\-0082)$"
@@ -11248,6 +11279,9 @@
   },
   "nomes": {
    "outros": "Massa · inércia"
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-124": {
@@ -11276,7 +11310,7 @@
   }
  },
  "gbz-125": {
-  "titulo": "goBILDA corrediça de aço Viper-Slide",
+  "titulo": "goBILDA corrediça Viper-Slide",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2500\\-0010\\-0240|2500\\-0014\\-0336)$"
@@ -11288,10 +11322,13 @@
    "2500-0014-0336": {
     "medida": "14 esferas · comp. 336 mm · curso 244 mm"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-126": {
-  "titulo": "goBILDA guia em V de 14,5 mm",
+  "titulo": "goBILDA guia em V (V-Guide)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3700\\-0145\\-0288|3700\\-0145\\-0624|3700\\-0145\\-1200)$"
@@ -11306,10 +11343,13 @@
    "3700-0145-1200": {
     "medida": "comp. 1200 mm"
    }
+  },
+  "comum": {
+   "medida": "largura 14,5 mm"
   }
  },
  "gbz-127": {
-  "titulo": "goBILDA fuso (Lead Screw, passo 8 mm, 4 entradas)",
+  "titulo": "goBILDA fuso (Lead Screw)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3501\\-0804\\-0100|3501\\-0804\\-0150|3501\\-0804\\-0200|3501\\-0804\\-0250|3501\\-0804\\-0300|3501\\-0804\\-0350|3501\\-0804\\-0400|3501\\-0804\\-0450|3501\\-0804\\-0550|3501\\-0804\\-0650|3501\\-0804\\-0950|3501\\-0804\\-1250)$"
@@ -11351,6 +11391,9 @@
    "3501-0804-1250": {
     "medida": "comp. 1250 mm"
    }
+  },
+  "comum": {
+   "medida": "passo 8 mm · 4 entradas"
   }
  },
  "gbz-128": {
@@ -11362,19 +11405,19 @@
   "linhas": {
    "3504-0804-1808": {
     "medida": "Ø ext. 18 mm · comp. 8 mm",
-    "eixo": "fuso de 8 mm",
-    "material": "alumínio anodizado",
     "lado": "descontinuado (substituído pelo 3504-0804-2109)"
    },
    "3504-0804-2109": {
-    "medida": "Ø ext. 21 mm · comp. 9 mm",
-    "eixo": "fuso de 8 mm",
-    "material": "alumínio anodizado"
+    "medida": "Ø ext. 21 mm · comp. 9 mm"
    }
+  },
+  "comum": {
+   "eixo": "fuso de 8 mm",
+   "material": "alumínio anodizado"
   }
  },
  "gbz-129": {
-  "titulo": "goBILDA barra roscada de aço inox M4",
+  "titulo": "goBILDA barra roscada",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2808\\-0004\\-0020|2808\\-0004\\-0030|2808\\-0004\\-0040|2808\\-0004\\-0050|2808\\-0004\\-0060|2808\\-0004\\-0070|2808\\-0004\\-0080|2808\\-0004\\-0090|2808\\-0004\\-0100|2808\\-0004\\-0150|2808\\-0004\\-0200|2808\\-0004\\-0300)$"
@@ -11416,10 +11459,14 @@
    "2808-0004-0300": {
     "medida": "comp. 300 mm"
    }
+  },
+  "comum": {
+   "eixo": "rosca M4",
+   "material": "aço inox"
   }
  },
  "gbz-130": {
-  "titulo": "goBILDA parafuso M4 cabeça cilíndrica com trava",
+  "titulo": "goBILDA parafuso de cabeça cilíndrica com trava-rosca (Premium)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2822\\-0004\\-0006|2822\\-0004\\-0008|2822\\-0004\\-0010|2822\\-0004\\-0012|2822\\-0004\\-0014|2822\\-0004\\-0016)$"
@@ -11443,10 +11490,15 @@
    "2822-0004-0016": {
     "medida": "comp. 16 mm"
    }
+  },
+  "comum": {
+   "eixo": "rosca M4 × 0,7 mm",
+   "material": "aço grau 12.9 · zincado preto",
+   "outros": "trava de nylon azul na rosca"
   }
  },
  "gbz-131": {
-  "titulo": "goBILDA prisioneiro M5 de ponta côncava (óxido negro)",
+  "titulo": "goBILDA prisioneiro (set screw) de ponta côncava",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2806\\-0005\\-0004|2806\\-0005\\-0005|2806\\-0005\\-0006|2806\\-0005\\-0008)$"
@@ -11464,6 +11516,10 @@
    "2806-0005-0008": {
     "medida": "comp. 8 mm"
    }
+  },
+  "comum": {
+   "eixo": "rosca M5",
+   "material": "aço com óxido negro"
   }
  },
  "gbz-133": {
@@ -11525,6 +11581,9 @@
    "2904-1025-0014": {
     "medida": "14 mm → 1/4 in"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-136": {
@@ -11560,7 +11619,7 @@
   }
  },
  "gbz-138": {
-  "titulo": "goBILDA canal L (1 furo, 48 mm)",
+  "titulo": "goBILDA canal L",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(1113\\-0001\\-0048|1112\\-0001\\-0048)$"
@@ -11572,10 +11631,13 @@
    "1112-0001-0048": {
     "lado": "lado baixo (Low-Side)"
    }
+  },
+  "comum": {
+   "medida": "1 furo · 48 mm"
   }
  },
  "gbz-139": {
-  "titulo": "goBILDA eixo REX 8 mm com ombro (Hub-Shaft)",
+  "titulo": "goBILDA eixo com ombro (Hub-Shaft)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2110\\-0608\\-0001|2110\\-0608\\-0002)$"
@@ -11587,10 +11649,13 @@
    "2110-0608-0002": {
     "medida": "deslocamento do cubo 20 mm"
    }
+  },
+  "comum": {
+   "eixo": "REX 8 mm"
   }
  },
  "gbz-140": {
-  "titulo": "goBILDA articulação esférica de aço (Steel Ball Linkage)",
+  "titulo": "goBILDA articulação esférica (Ball Linkage)",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2913\\-0004\\-0241|2913\\-0104\\-0294)$"
@@ -11604,6 +11669,9 @@
     "lado": "macho M4",
     "medida": "comp. 29,4 mm"
    }
+  },
+  "comum": {
+   "material": "aço"
   }
  },
  "gbz-141": {
@@ -11644,7 +11712,7 @@
   }
  },
  "gbz-142": {
-  "titulo": "goBILDA placa de distribuição de energia XT30 (8 saídas)",
+  "titulo": "goBILDA placa de distribuição de energia",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3108\\-2833\\-0801|3108\\-2833\\-0802|3108\\-4933\\-0801)$"
@@ -11662,6 +11730,9 @@
     "eixo": "entrada XT90",
     "lado": "versão atual"
    }
+  },
+  "comum": {
+   "medida": "8 saídas XT30"
   }
  },
  "gbz-143": {
@@ -11710,17 +11781,17 @@
   }
  },
  "gbz-146": {
-  "titulo": "goBILDA Pinpoint Odometry Computer",
+  "titulo": "goBILDA computador de odometria Pinpoint",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3110\\-0002\\-0001|3110\\-0002\\-0002)$"
   },
   "linhas": {
    "3110-0002-0001": {
-    "lado": "V1"
+    "lado": "V1 (descontinuado)"
    },
    "3110-0002-0002": {
-    "lado": "V2"
+    "lado": "V2 · com porta USB"
    }
   }
  },
@@ -11733,10 +11804,11 @@
   "linhas": {
    "3409-0001-0001": {
     "medida": "HTD 3 mm",
-    "material": ""
+    "lado": "descontinuado"
    },
    "3409-0003-0001": {
-    "medida": "GT2 2 mm"
+    "medida": "GT2 2 mm",
+    "lado": "descontinuado (substituído pelo 3409-0004-0001)"
    },
    "3409-0004-0001": {
     "medida": "GT2 2 mm",
@@ -11745,7 +11817,7 @@
   }
  },
  "gbz-148": {
-  "titulo": "goBILDA arruela de aço zincado M4",
+  "titulo": "goBILDA arruela lisa",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(2801\\-0004\\-0008|2801\\-0004\\-0011)$"
@@ -11757,6 +11829,10 @@
    "2801-0004-0011": {
     "medida": "Ø ext. 11 mm"
    }
+  },
+  "comum": {
+   "eixo": "M4",
+   "material": "aço zincado"
   }
  },
  "oth-001": {
@@ -11826,17 +11902,23 @@
   }
  },
  "oth-005": {
-  "titulo": "REV MAXPlanetary Input Coupler",
+  "titulo": "REV acoplador de entrada MAXPlanetary",
   "agrupar": {
    "fab": "REV",
-   "regex_cod": "^(REV-21-2110|REV-21-2124)$"
+   "regex_cod": "^(REV-21-2108|REV-21-2110|REV-21-2124|REV-21-2138)$"
   },
   "linhas": {
+   "REV-21-2108": {
+    "eixo": "chaveta 8 mm"
+   },
    "REV-21-2110": {
     "eixo": "hex 1/2 in"
    },
    "REV-21-2124": {
     "eixo": "estria 14T"
+   },
+   "REV-21-2138": {
+    "eixo": "estria 15T"
    }
   }
  },
@@ -11901,7 +11983,7 @@
   }
  },
  "oth-010": {
-  "titulo": "Servo Axon+ (descontinuado)",
+  "titulo": "Axon servo (linha +)",
   "agrupar": {
    "fab": "Axon",
    "regex_cod": "^(Axon_MAX|Axon_MICRO|Axon_MINI)$"
@@ -11915,6 +11997,60 @@
    },
    "Axon_MINI": {
     "outros": "MINI+"
+   }
+  },
+  "comum": {
+   "lado": "descontinuado"
+  }
+ },
+ "rev-mp-sistema": {
+  "titulo": "REV redutor MAXPlanetary montado",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^MAXPlanetary%20[123]-Stage$"
+  },
+  "linhas": {
+   "MAXPlanetary%201-Stage - MAXPlanetary System Kit [MAXPlanetary%201-Stage]": {
+    "medida": "1 estágio"
+   },
+   "MAXPlanetary%202-Stage - MAXPlanetary System Kit [MAXPlanetary%202-Stage]": {
+    "medida": "2 estágios"
+   },
+   "MAXPlanetary%203-Stage - MAXPlanetary System Kit [MAXPlanetary%203-Stage]": {
+    "medida": "3 estágios"
+   }
+  }
+ },
+ "rev-mp-entrada": {
+  "titulo": "REV estágio de entrada universal MAXPlanetary",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^REV-21-21(06|46)$"
+  },
+  "linhas": {
+   "REV-21-2106": {
+    "lado": "V1"
+   },
+   "REV-21-2146": {
+    "lado": "V2"
+   }
+  }
+ },
+ "rev-tbe-insertos": {
+  "titulo": "REV inserto para Through Bore Encoder",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^REV-21-184[345]$"
+  },
+  "linhas": {
+   "REV-21-1843": {
+    "eixo": "hex 3/8 in → hex 1/2 in"
+   },
+   "REV-21-1844": {
+    "eixo": "hex 5 mm → hex 1/2 in"
+   },
+   "REV-21-1845": {
+    "eixo": "redondo 1/4 in → hex 1/2 in"
    }
   }
  }

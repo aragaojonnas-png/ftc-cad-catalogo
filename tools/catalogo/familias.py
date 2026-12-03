@@ -102,6 +102,9 @@ def agrupar(linhas, alt=None):
             ts = [codigo_e_titulo(r)[1].split() for r in v]
             if all(t[:2] == ts[0][:2] for t in ts): fam[k] = v
     ajustes = _ajustes()
+    for chave, a in ajustes.items():                              # "desfazer": true -> a familia automatica junta pecas de aparencia diferente: volta tudo a ser avulsa (o que for igual e reagrupado com "agrupar")
+        if a.get("desfazer"):
+            for k in [k for k in fam if chave in "|".join(k)]: del fam[k]
     for chave, a in ajustes.items():                              # familias formadas a mao: "agrupar": {"fab": ..., "regex": ...} diz quais pecas avulsas entram
         g = a.get("agrupar")
         if not g: continue
