@@ -135,6 +135,25 @@ for r in rows:
         r["va"] = f[5] or [["Variação", f[2]]]                    # o que muda nesta peca, cada coisa no seu lugar
     r.pop("_sn", None)
 print("familias:", len(_ids), "| pecas em familias:", sum(1 for r in rows if "fa" in r))
+# ---- pecas avulsas (fora de familia): titulo e atributos escritos a mao em dados/avulsas_nomes.json ----
+# chave = nome completo da linha ("n") ou o codigo, quando so uma linha tem esse codigo; campos: titulo, medida, eixo, material, lado, outros, nomes
+_av = json.load(open("avulsas_nomes.json", encoding="utf-8")) if os.path.exists("avulsas_nomes.json") else {}
+_ncod = {}
+for r in rows: _ncod[_cod_tit(r["n"])[0]] = _ncod.get(_cod_tit(r["n"])[0], 0) + 1
+_usadas = set()
+for r in rows:
+    cod = _cod_tit(r["n"])[0]
+    k = r["n"] if r["n"] in _av else (cod if cod in _av and _ncod[cod] == 1 else None)
+    if not k: continue
+    _usadas.add(k)
+    if "fa" in r: print("AVISO avulsas_nomes.json: esta peca esta numa familia:", k); continue
+    a = _av[k]
+    r["dn"] = a["titulo"]
+    at = [[a.get("nomes", {}).get(c, nome), a[c]] for c, nome in familias.CATEGORIAS if a.get(c)]
+    if at: r["fc"] = at
+for k in _av:
+    if k not in _usadas: print("AVISO avulsas_nomes.json: chave sem peca:", k)
+print("avulsas com nome a mao:", len(_usadas))
 rows.sort(key=lambda r: (r["p"].lower(), r["n"].lower()))
 cats = sorted({"/".join(r["p"].split("/")[:2]) for r in rows})
 print("removidas (kits/robos):", excl)
@@ -216,10 +235,10 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .fl .vl{font-weight:600;flex:0 1 auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl .cd{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #dlg .box.fam{max-width:700px}
-.at{display:inline-block;font-size:11.5px;line-height:1.35;background:var(--accbg);color:#e6dcff;border-radius:5px;padding:1px 6px;margin:0 4px 4px 0}
-.at i,.vs i{font-style:normal;color:var(--mute);margin-right:3px}
+.at{display:inline-block;font-size:11.5px;line-height:1.35;background:var(--accbg);color:#e6dcff;border-radius:5px;padding:1px 6px;margin:0 4px 4px 0;max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
+.at i,.vs i{font-style:normal;color:var(--mute)}
 .at.com{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.vs{font-size:12px;color:var(--ink);margin-top:2px}
+.vs{font-size:12px;color:var(--ink);margin-top:2px;overflow-wrap:break-word}
 .fl .ats{flex:1 1 220px;min-width:0}
 .views{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
 .vw{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
@@ -394,27 +413,30 @@ function pdfChip(r, at){ const l = r.pdf; if (!l || !l.length) return '';
 function showPdfs(r, volta){
   PDFV = volta || null;
   const [code, title] = split(r.n);
-  $('dlg').innerHTML = '<div class="box" role="dialog" aria-label="PDFs"><h2>' + esc(r.dn || title) + '</h2><div class="sub">' + (code ? esc(code) + ' · ' : '') + r.pdf.length + ' PDFs (abrem no navegador)</div><div class="files">'
+  $('dlg').innerHTML = '<div class="box" role="dialog" aria-label="PDFs"><h2>' + esc(nomeDe(r, title)) + '</h2><div class="sub">' + (code ? esc(code) + ' · ' : '') + r.pdf.length + ' PDFs (abrem no navegador)</div><div class="files">'
     + r.pdf.map(p => '<div class="fl"><span class="fn" title="' + esc(p[0]) + '">' + esc(p[0]) + '</span><a class="pdf" href="' + esc(p[1]) + '" target="_blank" rel="noopener">abrir PDF</a></div>').join('')
     + '</div><div class="foot">' + (volta ? '<button type="button" class="btn2" data-back="1">Voltar</button>' : '') + '<button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
   $('dlg').hidden = false;
 }
 let PDFV = null;
+// titulo do cartao solto: peca de familia que ficou sozinha no filtro = titulo da familia (as etiquetas dizem a variacao); avulsa = nome escrito a mao (dn) ou o da loja
+const nomeDe = (r, title) => r.fa ? r.ft : (r.dn || title);
 function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/').pop();
     return `<div class="card" data-i="${i}" tabindex="0" role="button" title="${r.x && nf(r) > 1 ? 'Clique para ver os arquivos da peça' : 'Clique para copiar o caminho do arquivo'}">
       <div class="ph ${r.i ? '' : 'none'}">${r.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.i)}" alt="">` : 'sem foto'}</div>
-      <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(r.dn || title)}</div>
+      <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(nomeDe(r, title))}</div>
+      ${r.fc || r.va ? '<div class="chips" style="display:block">' + atChips(r.fc || [], 'com') + atChips(r.va || []) + '</div>' : ''}
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
       <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
     </div>`; }
 const CATORD = ['Medida', 'Eixo/furo', 'Material/dureza', 'Lado/versão/posição', 'Pacote', 'Outros', 'Variação'];
-const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i>') + esc(p[1]) + '</span>').join('');
+const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i> ') + esc(p[1]) + '</span>').join('');
 function varSummary(c){   // uma linha por categoria que muda: valores diferentes, na ordem das variacoes
   const todas = []; c.rows.forEach(r => (r.va || []).forEach(p => { if (!todas.includes(p[0])) todas.push(p[0]); }));
   const pos = k => { const j = CATORD.indexOf(k); return j < 0 ? CATORD.indexOf('Outros') + .5 : j; };      // nome proprio de categoria fica no lugar de "Outros"
   const cats = todas.sort((a, b) => pos(a) - pos(b));
   return cats.slice(0, 3).map(k => { const vals = []; c.rows.forEach(r => (r.va || []).forEach(p => { if (p[0] === k && !vals.includes(p[1])) vals.push(p[1]); }));
-    return '<div class="vs">' + (k === 'Variação' ? '' : '<i>' + esc(k) + '</i>') + vals.slice(0, 4).map(esc).join(' · ') + (vals.length > 4 ? ' · +' + (vals.length - 4) : '') + '</div>'; }).join('');
+    return '<div class="vs">' + (k === 'Variação' ? '' : '<i>' + esc(k) + '</i> ') + vals.slice(0, 4).map(esc).join(' · ') + (vals.length > 4 ? ' · +' + (vals.length - 4) : '') + '</div>'; }).join('');
 }
 function famHtml(c, i){   // cartao de familia: titulo sem o numero, variacoes em etiquetas, clique abre a lista
   const r0 = c.rows[0], n = c.rows.length, last = r0.p.split('/').pop();

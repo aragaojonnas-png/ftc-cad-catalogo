@@ -11466,24 +11466,6 @@
    }
   }
  },
- "gbz-132": {
-  "titulo": "goBILDA porca para goRAIL",
-  "agrupar": {
-   "fab": "goBILDA",
-   "regex_cod": "^(2805\\-0004\\-0008|2805\\-0004\\-0038)$"
-  },
-  "linhas": {
-   "2805-0004-0008": {
-    "medida": "1 furo",
-    "material": "aço zincado",
-    "lado": "descontinuada (substituída pela Hurricane 2805-0004-0108)"
-   },
-   "2805-0004-0038": {
-    "medida": "5 furos",
-    "material": "aço zincado"
-   }
-  }
- },
  "gbz-133": {
   "titulo": "goBILDA mola de extensão",
   "agrupar": {
