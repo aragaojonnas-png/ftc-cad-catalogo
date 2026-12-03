@@ -8472,5 +8472,55 @@
     "eixo": "hex 1/2 in"
    }
   }
+ },
+ "gb-esp32cb": {
+  "titulo": "goBILDA espaçador de padrão com contrafuro, Ø ext. 32 mm",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(1505-0032-(0060|0080|0120|0160)|1511-0032-0060)$"
+  },
+  "comum": {
+   "material": "alumínio anodizado"
+  },
+  "linhas": {
+   "1505-0032-0060": {
+    "medida": "comp. 6 mm",
+    "lado": "série 1505 (atual)"
+   },
+   "1505-0032-0080": {
+    "medida": "comp. 8 mm",
+    "lado": "série 1505 (atual)"
+   },
+   "1505-0032-0120": {
+    "medida": "comp. 12 mm",
+    "lado": "série 1505 (atual)"
+   },
+   "1505-0032-0160": {
+    "medida": "comp. 16 mm",
+    "lado": "série 1505 (atual)"
+   },
+   "1511-0032-0060": {
+    "medida": "comp. 6 mm",
+    "lado": "série 1511 (descontinuada, contrafuro no padrão do hub Tetrix)"
+   }
+  }
+ },
+ "gb-polia3htd": {
+  "titulo": "goBILDA polia dentada 3 mm HTD, furo D 6 mm, 18 dentes",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^(3404|3419)-1006-0018$"
+  },
+  "comum": {
+   "material": "alumínio anodizado"
+  },
+  "linhas": {
+   "3404-1006-0018": {
+    "lado": "série 3404 (descontinuada)"
+   },
+   "3419-1006-0018": {
+    "lado": "série 3419 (descontinuada; com ressalto para rolamento, hoje na ServoCity)"
+   }
+  }
  }
 }

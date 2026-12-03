@@ -69,11 +69,12 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 
 ### Peças que só diferiam pelo código — conferidas nas páginas da goBILDA — Claude
 - Muitas dessas são a mesma peça em versão antiga (descontinuada) e nova; a página da goBILDA diz "DISCONTINUED / replaced by". Os cartões agora mostram "série XXXX (descontinuada)" ou "(atual)" e a diferença real:
-  - Polia dentada 5 mm HTD (3414 → 3417): a nova tem 4 furos no padrão 16 mm, contrafuros e ressalto para rolamento; a antiga é lisa (24T: 31 g → 3417 mais leve/diferente). Entraram também as de furo D 6 mm.
+  - Polia dentada 5 mm HTD (3414 → 3417): a nova (3417) tem 4 furos no padrão 16 mm, contrafuros e ressalto para rolamento; a antiga (3414) não. Entraram também as de furo D 6 mm. Polia 3 mm HTD 18T: 3404 → 3419, ambas descontinuadas (a 3419 agora é vendida na ServoCity), mesmo peso (8,1 g); a 3419 tem ressalto para rolamento.
   - Rolamento com flange 14 mm: 1601-0014-0006 (inox, 3,3 g, descontinuado) → 1611-0514-0006 (aço de alto carbono, 3 g); 1601-0014-0008 (4 mm de espessura, descontinuado) → 1611-0514-0008 (5 mm).
   - Hyper Coupler D 6 mm → hex 5 mm: 4006 (26 g, descontinuado) → 4007 (16 g). Os demais 4006/4007 foram juntos num cartão só.
   - Hyper Hub: 1310 (25 g) x 1313 (31 g, mais longo, braços com ombro e 4 furos extras no padrão 32 mm). São duas famílias, com o título dizendo isso.
   - Eixo REX 12 mm inox: 2102-0012-0120 e -0080 descontinuados; a série 2109 (com E-clip) é a atual.
-  - 1505 (espaçador de padrão, alumínio) e 1511 (descontinuado; substituído pelo adaptador Tetrix 1206-0016-0011): não conferi se estão no mesmo cartão.
+  - Espaçador de padrão Ø 32 mm: 1505 (atual) e 1511 (descontinuado; substituído pelo adaptador Tetrix 1206-0016-0011) agora estão no mesmo cartão.
 - goBILDA V1 (Servo Commander 3109-0004-0001, Mecanum Mixer 3109-0001-0001, XT30 PDB 3108-2833-0801, Servo Monitor 3109-0005-0001): descontinuados, substituídos pelos -0002; o nome já traz "[V1]".
-- Ainda por conferir nos PDFs/páginas: REV-41-2080 x 2082 (Ultra 90 Degree Gearbox), REV-21-2110 x 2124 (MAXPlanetary Input Couplers, mesmo nome), REV-41-1452 (duas peças diferentes com o mesmo código), 2800-0004-0016 ("250 Pack", provável erro de digitação no nome) e Swerve X2c (8 linhas com o mesmo código).
+- REV: REV-41-2080 x 2082 e REV-21-2110 x 2124 já aparecem com o nome da variante da REV (2082 é, na página da REV, o UltraPlanetary Face Mount Spacer, apesar do nome do catálogo); REV-41-1452 são duas peças diferentes com o mesmo código (suporte de rolamento 12 mm e Punch Tube 1 m), os nomes já diferem.
+- Ainda por conferir: 2800-0004-0016 ("250 Pack", provável erro de digitação no nome) e Swerve X2c (8 linhas com o mesmo código).
