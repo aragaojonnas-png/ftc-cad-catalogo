@@ -497,7 +497,65 @@
   }
  },
  "15mm-Metal-Motion-Brackets": {
-  "titulo": "15mm Metal Motion Brackets - 4 Pack"
+  "titulo": "15mm Metal Motion Brackets - 4 Pack",
+  "nomes": {
+   "outros": "Para"
+  },
+  "comum": {
+   "medida": "15 mm",
+   "material": "metal",
+   "pacote": "4 unidades"
+  },
+  "linhas": {
+   "REV-41-1566 - 15mm Metal Motion Brackets [REV-41-1566]": {
+    "lado": "dobrado",
+    "outros": "Bare Motor"
+   },
+   "REV-41-1433 - 15mm Metal Motion Brackets [REV-41-1433]": {
+    "lado": "dobrado",
+    "outros": "Core Hex Motor V2"
+   },
+   "REV-41-1487 - 15mm Metal Motion Brackets [REV-41-1487]": {
+    "lado": "dobrado",
+    "outros": "HD Hex Motor V2"
+   },
+   "REV-41-1563 - 15mm Metal Motion Brackets [REV-41-1563]": {
+    "lado": "dobrado",
+    "outros": "Planetary Motor"
+   },
+   "REV-41-1485 - 15mm Metal Motion Brackets [REV-41-1485]": {
+    "lado": "dobrado",
+    "outros": "Servo V2"
+   },
+   "REV-41-1567 - 15mm Metal Motion Brackets [REV-41-1567]": {
+    "lado": "reto",
+    "outros": "Bare Motor"
+   },
+   "REV-41-1486 - 15mm Metal Motion Brackets [REV-41-1486]": {
+    "lado": "reto",
+    "outros": "HD Hex Motor V2"
+   },
+   "REV-41-1564 - 15mm Metal Motion Brackets [REV-41-1564]": {
+    "lado": "reto",
+    "outros": "Planetary Motor"
+   },
+   "REV-41-1484 - 15mm Metal Motion Brackets [REV-41-1484]": {
+    "lado": "reto",
+    "outros": "Servo V2"
+   },
+   "REV-41-1681 - 15mm Metal Motion Brackets [REV-41-1681]": {
+    "lado": "canal interno",
+    "outros": "Servo"
+   },
+   "REV-41-1475 - 15mm Metal Motion Brackets [REV-41-1475]": {
+    "lado": "offset",
+    "outros": "Servo V2"
+   },
+   "REV-41-1682 - 15mm Metal Motion Brackets [REV-41-1682]": {
+    "lado": "canal externo",
+    "outros": "Servo"
+   }
+  }
  },
  "neo-pinions": {
   "titulo": "NEO Pinions",
@@ -518,13 +576,95 @@
     "^20DP Gear - 15T Spline - (\\d+T)$",
     "20DP Gear 15T Spline · {0}"
    ]
-  ]
+  ],
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "linhas": {
+   "REV-21-4014 - NEO Pinions [REV-21-4014]": {
+    "medida": "10T",
+    "eixo": "spline 15T",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-4013 - NEO Pinions [REV-21-4013]": {
+    "medida": "11T",
+    "eixo": "spline 15T",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-4012 - NEO Pinions [REV-21-4012]": {
+    "medida": "12T",
+    "eixo": "spline 15T",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-4011 - NEO Pinions [REV-21-4011]": {
+    "medida": "13T",
+    "eixo": "spline 15T",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-4010 - NEO Pinions [REV-21-4010]": {
+    "medida": "14T",
+    "eixo": "spline 15T",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-1998 - NEO Pinions [REV-21-1998]": {
+    "medida": "10T",
+    "eixo": "chaveta 8 mm",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-1999 - NEO Pinions [REV-21-1999]": {
+    "medida": "11T",
+    "eixo": "chaveta 8 mm",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-2000 - NEO Pinions [REV-21-2000]": {
+    "medida": "12T",
+    "eixo": "chaveta 8 mm",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-2001 - NEO Pinions [REV-21-2001]": {
+    "medida": "13T",
+    "eixo": "chaveta 8 mm",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-2002 - NEO Pinions [REV-21-2002]": {
+    "medida": "14T",
+    "eixo": "chaveta 8 mm",
+    "outros": "engrenagem 20DP"
+   },
+   "REV-21-2020 - NEO Pinions [REV-21-2020]": {
+    "medida": "10T",
+    "eixo": "chaveta 8 mm",
+    "outros": "coroa #25"
+   },
+   "REV-21-3495 - NEO Pinions [REV-21-3495]": {
+    "medida": "12T",
+    "eixo": "chaveta 8 mm",
+    "outros": "coroa #25"
+   },
+   "REV-21-1909 - NEO Pinions [REV-21-1909]": {
+    "medida": "16T",
+    "eixo": "chaveta 8 mm",
+    "outros": "polia GT2 3 mm"
+   }
+  }
  },
  "MAXSpline-shafts-47in": {
   "titulo": "MAXSpline Shaft - 47in",
   "rotulos": {
    "REV-21-2520": "Padrão",
    "REV-21-6520": "Polycarbonate"
+  },
+  "comum": {
+   "medida": "47 in",
+   "eixo": "MAXSpline"
+  },
+  "linhas": {
+   "REV-21-2520 - MAXSpline Shafts - 47in [REV-21-2520]": {
+    "material": "padrão"
+   },
+   "REV-21-6520 - MAXSpline Shafts - 47in [REV-21-6520]": {
+    "material": "policarbonato"
+   }
   }
  },
  "ION-Motor-Mounting-Blocks": {
@@ -533,6 +673,23 @@
    "REV-21-3662_4Post": "3662 · 4 Post",
    "REV-21-3663_3Post": "3663 · 3 Post",
    "REV-21-3663_4Post": "3663 · 4 Post"
+  },
+  "nomes": {
+   "outros": "Modelo"
+  },
+  "linhas": {
+   "REV-21-3662_4Post - ION Motor Mounting Blocks [REV-21-3662_4Post]": {
+    "outros": "3662",
+    "lado": "4 postes"
+   },
+   "REV-21-3663_3Post - ION Motor Mounting Blocks [REV-21-3663_3Post]": {
+    "outros": "3663",
+    "lado": "3 postes"
+   },
+   "REV-21-3663_4Post - ION Motor Mounting Blocks [REV-21-3663_4Post]": {
+    "outros": "3663",
+    "lado": "4 postes"
+   }
   }
  },
  "15mm-extrusions": {
@@ -546,15 +703,82 @@
     "^15mm Extrusion - (\\S+) - (\\d+°) Ends(?: - (.+))?$",
     "{0} · {1} · {2}"
    ]
-  ]
+  ],
+  "nomes": {
+   "outros": "Perfil"
+  },
+  "linhas": {
+   "REV-41-1587 - 15mm Extrusions [REV-41-1587]": {
+    "medida": "420 mm",
+    "outros": "15×30 mm",
+    "lado": "pontas 90°",
+    "pacote": "4 un."
+   },
+   "REV-41-1093 - 15mm Extrusions [REV-41-1093]": {
+    "medida": "1 m",
+    "outros": "15×30 mm",
+    "lado": "pontas 90°",
+    "material": "anodizado transparente"
+   },
+   "REV-41-1568 - 15mm Extrusions [REV-41-1568]": {
+    "medida": "120 mm",
+    "outros": "15×15 mm",
+    "lado": "pontas 90°",
+    "pacote": "2 un."
+   },
+   "REV-41-1430 - 15mm Extrusions [REV-41-1430]": {
+    "medida": "150 mm",
+    "outros": "15×15 mm",
+    "lado": "pontas 45°",
+    "pacote": "2 un."
+   },
+   "REV-41-1431 - 15mm Extrusions [REV-41-1431]": {
+    "medida": "225 mm",
+    "outros": "15×15 mm",
+    "lado": "pontas 90°",
+    "pacote": "2 un."
+   },
+   "REV-41-1432 - 15mm Extrusions [REV-41-1432]": {
+    "medida": "420 mm",
+    "outros": "15×15 mm",
+    "lado": "pontas 90°",
+    "pacote": "4 un."
+   },
+   "REV-41-1017 - 15mm Extrusions [REV-41-1017]": {
+    "medida": "1 m",
+    "outros": "15×15 mm",
+    "lado": "pontas 90°",
+    "material": "anodizado transparente"
+   }
+  }
  },
  "rev-11-1271": {
-  "titulo": "Through Bore Encoder V1",
+  "titulo": "Through Bore Encoder V1 (descontinuado)",
   "rotulos": {
    "REV-11-1271": "Encoder",
    "REV-21-1843": "Insert 3/8in Hex to 1/2in Hex",
    "REV-21-1844": "Insert 5mm Hex to 1/2in Hex",
    "REV-21-1845": "Insert 1/4in Round to 1/2in Hex"
+  },
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "REV-11-1271 - Through Bore Encoder Insert Pack [REV-11-1271]": {
+    "outros": "encoder óptico · 3,3–5 V"
+   },
+   "REV-21-1845 - Through Bore Encoder Insert Pack [REV-21-1845]": {
+    "eixo": "redondo 1/4 in → hex 1/2 in",
+    "outros": "inserto"
+   },
+   "REV-21-1843 - Through Bore Encoder Insert Pack [REV-21-1843]": {
+    "eixo": "hex 3/8 in → hex 1/2 in",
+    "outros": "inserto"
+   },
+   "REV-21-1844 - Through Bore Encoder Insert Pack [REV-21-1844]": {
+    "eixo": "hex 5 mm → hex 1/2 in",
+    "outros": "inserto"
+   }
   }
  },
  "ION-Bearings": {
@@ -1306,6 +1530,230 @@
    "REV-41-1343 - DUO Plastic #25 Sprockets [REV-41-1343]": {
     "medida": "40 dentes",
     "pacote": "2 un."
+   }
+  }
+ },
+ "5mm-Hex-Shafts": {
+  "titulo": "5mm x Hex Shaft - 4 Pack",
+  "comum": {
+   "eixo": "hex 5 mm",
+   "pacote": "4 unidades"
+  },
+  "linhas": {
+   "REV-41-1347 - 5mm Hex Shafts [REV-41-1347]": {
+    "medida": "75 mm"
+   },
+   "REV-41-1348 - 5mm Hex Shafts [REV-41-1348]": {
+    "medida": "90 mm"
+   },
+   "REV-41-1349 - 5mm Hex Shafts [REV-41-1349]": {
+    "medida": "135 mm"
+   },
+   "REV-41-1362 - 5mm Hex Shafts [REV-41-1362]": {
+    "medida": "400 mm"
+   }
+  }
+ },
+ "M3-Standoffs": {
+  "titulo": "M3 Standoff - 4 Pack",
+  "comum": {
+   "eixo": "rosca M3",
+   "pacote": "4 unidades"
+  },
+  "linhas": {
+   "REV-41-1489 - M3 Standoffs [REV-41-1489]": {
+    "medida": "15 mm"
+   },
+   "REV-41-1490 - M3 Standoffs [REV-41-1490]": {
+    "medida": "25 mm"
+   },
+   "REV-41-1491 - M3 Standoffs [REV-41-1491]": {
+    "medida": "30 mm"
+   },
+   "REV-41-1492 - M3 Standoffs [REV-41-1492]": {
+    "medida": "40 mm"
+   },
+   "REV-41-1493 - M3 Standoffs [REV-41-1493]": {
+    "medida": "45 mm"
+   },
+   "REV-41-1494 - M3 Standoffs [REV-41-1494]": {
+    "medida": "60 mm"
+   },
+   "REV-41-1495 - M3 Standoffs [REV-41-1495]": {
+    "medida": "420 mm"
+   }
+  }
+ },
+ "UltraPlanetary-Brackets": {
+  "titulo": "UltraPlanetary Mounting Bracket",
+  "linhas": {
+   "REV-41-1623 - UltraPlanetary Brackets [REV-41-1623]": {
+    "lado": "dobrado",
+    "pacote": "4 un."
+   },
+   "REV-41-1624 - UltraPlanetary Brackets [REV-41-1624]": {
+    "lado": "reto",
+    "pacote": "4 un."
+   },
+   "REV-41-1625 - UltraPlanetary Brackets [REV-41-1625]": {
+    "lado": "alcance longo",
+    "pacote": "2 un."
+   },
+   "REV-41-1621 - UltraPlanetary Brackets [REV-41-1621]": {
+    "lado": "externo",
+    "pacote": "4 un."
+   }
+  }
+ },
+ "15mm-corner-brackets": {
+  "titulo": "15mm Corner Bracket",
+  "comum": {
+   "medida": "15 mm"
+  },
+  "linhas": {
+   "REV-41-1688 - 15mm Corner Brackets [REV-41-1688]": {
+    "material": "metal HD",
+    "lado": "interno",
+    "pacote": "4 un."
+   },
+   "REV-41-1479 - 15mm Corner Brackets [REV-41-1479]": {
+    "material": "metal V2",
+    "lado": "interno",
+    "pacote": "8 un."
+   },
+   "REV-41-1320 - 15mm Corner Brackets [REV-41-1320]": {
+    "material": "plástico",
+    "lado": "interno",
+    "pacote": "8 un."
+   },
+   "REV-41-1321 - 15mm Corner Brackets [REV-41-1321]": {
+    "material": "plástico",
+    "lado": "sobreposto (lap)",
+    "pacote": "8 un."
+   }
+  }
+ },
+ "15mm-Metal-Brackets": {
+  "titulo": "15mm Metal Bracket V2 - 8 Pack",
+  "comum": {
+   "medida": "15 mm",
+   "material": "metal",
+   "pacote": "8 unidades"
+  },
+  "linhas": {
+   "REV-41-1476 - 15mm Metal Brackets [REV-41-1476]": {
+    "medida": "30°"
+   },
+   "REV-41-1477 - 15mm Metal Brackets [REV-41-1477]": {
+    "medida": "45°"
+   },
+   "REV-41-1478 - 15mm Metal Brackets [REV-41-1478]": {
+    "medida": "60°"
+   },
+   "REV-41-1480 - 15mm Metal Brackets [REV-41-1480]": {
+    "medida": "90°"
+   },
+   "REV-41-1482 - 15mm Metal Brackets [REV-41-1482]": {
+    "lado": "em cruz"
+   },
+   "REV-41-1483 - 15mm Metal Brackets [REV-41-1483]": {
+    "lado": "em T"
+   },
+   "REV-41-1481 - 15mm Metal Brackets [REV-41-1481]": {
+    "lado": "ângulo variável"
+   }
+  }
+ },
+ "m3-nut-strips": {
+  "titulo": "M3 Nut Strip",
+  "comum": {
+   "eixo": "porcas M3 em tira"
+  },
+  "linhas": {
+   "REV-41-1731 - M3 Nut Strips [REV-41-1731]": {
+    "medida": "32 mm"
+   },
+   "REV-41-1732 - M3 Nut Strips [REV-41-1732]": {
+    "medida": "40 mm"
+   },
+   "REV-41-1733 - M3 Nut Strips [REV-41-1733]": {
+    "medida": "56 mm"
+   },
+   "REV-41-1738 - M3 Nut Strips [REV-41-1738]": {
+    "medida": "136 mm"
+   }
+  }
+ },
+ "20DP-Gears-15T-Spline": {
+  "titulo": "20DP Gear - 15T Spline",
+  "comum": {
+   "eixo": "spline 15T",
+   "outros": "engrenagem 20DP"
+  },
+  "linhas": {
+   "REV-21-4008 - 20DP Gear - 15T Spline [REV-21-4008]": {
+    "medida": "18T"
+   },
+   "REV-21-4007 - 20DP Gear - 15T Spline [REV-21-4007]": {
+    "medida": "20T"
+   },
+   "REV-21-4006 - 20DP Gear - 15T Spline [REV-21-4006]": {
+    "medida": "22T"
+   },
+   "REV-21-4005 - 20DP Gear - 15T Spline [REV-21-4005]": {
+    "medida": "24T"
+   }
+  }
+ },
+ "ion-conveyor-brush-system": {
+  "titulo": "ION Conveyor Brush System",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "REV-21-6534 - ION Conveyor Brush System [REV-21-6534]": {
+    "medida": "24 in",
+    "outros": "escova (conveyor brush)"
+   },
+   "REV-21-6562 - ION Conveyor Brush System [REV-21-6562]": {
+    "eixo": "hex 1/2 in",
+    "outros": "hub da escova"
+   },
+   "REV-21-6561 - ION Cone Wheels [REV-21-6561]": {
+    "eixo": "MAXSpline",
+    "outros": "hub da escova"
+   }
+  }
+ },
+ "rev-21-6801": {
+  "titulo": "NEO Vortex (motor e eixo)",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "NEO-Vortex-Moter-and-SPARK-Flex-Motor-Controller-with-8mm-Shaft - NEO Vortex Solo Adapter": {
+    "eixo": "8 mm",
+    "outros": "motor + SPARK Flex"
+   },
+   "REV-21-6801 - Vortex Shaft - 20DP Gear - 8T [REV-21-6801]": {
+    "eixo": "Vortex",
+    "medida": "8T",
+    "outros": "eixo com engrenagem"
+   }
+  }
+ },
+ "M3-Ball-Joint-Rod-Ends": {
+  "titulo": "Ball Joint Rod End M3 - 4 Pack",
+  "comum": {
+   "eixo": "M3",
+   "pacote": "4 unidades"
+  },
+  "linhas": {
+   "REV-49-1560 - M3 Ball Joint Rod Ends [REV-49-1560]": {
+    "lado": "fêmea"
+   },
+   "REV-49-1561 - M3 Ball Joint Rod Ends [REV-49-1561]": {
+    "lado": "macho"
    }
   }
  }
