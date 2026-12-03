@@ -1,99 +1,85 @@
 {
  "stemos.com.br/produto/sport/": {
-  "titulo": "Sport Gearbox",
-  "regex": [
-   [
-    "^(\\d) Stage (\\w+) - (\\w+) Sport$",
-    "{0} Stage {1} · {2}"
-   ]
-  ],
+  "titulo": "AndyMark redutor planetário Sport",
   "comum": {
-   "material": "corpo de alumínio inteiriço · engrenagens de aço",
-   "outros": "planetária AndyMark/BaneBots"
+   "material": "corpo de alumínio inteiriço · engrenagens de aço"
   },
   "linhas": {
    "am-3972 1 Stage SD - 57 Sport": {
     "medida": "1 estágio",
     "eixo": "motor 57 Sport (NEO 550 / RedLine)",
-    "material": "SD padrão"
+    "lado": "SD (padrão)"
    },
    "am-3972 1 Stage SD - CIM Sport": {
     "medida": "1 estágio",
     "eixo": "motor CIM Sport (CIM / NEO)",
-    "material": "SD padrão"
+    "lado": "SD (padrão)"
    },
    "am-3973 2 Stage HD - 57 Sport": {
     "medida": "2 estágios",
     "eixo": "motor 57 Sport (NEO 550 / RedLine)",
-    "material": "HD reforçado"
+    "lado": "HD (reforçado)"
    },
    "am-3973 2 Stage HD - CIM Sport": {
     "medida": "2 estágios",
     "eixo": "motor CIM Sport (CIM / NEO)",
-    "material": "HD reforçado"
+    "lado": "HD (reforçado)"
    },
    "am-3973 2 Stage SD - 57 Sport": {
     "medida": "2 estágios",
     "eixo": "motor 57 Sport (NEO 550 / RedLine)",
-    "material": "SD padrão"
+    "lado": "SD (padrão)"
    },
    "am-3973 2 Stage SD - CIM Sport": {
     "medida": "2 estágios",
     "eixo": "motor CIM Sport (CIM / NEO)",
-    "material": "SD padrão"
+    "lado": "SD (padrão)"
    },
    "am-3973 3 Stage HD - 57 Sport": {
     "medida": "3 estágios",
     "eixo": "motor 57 Sport (NEO 550 / RedLine)",
-    "material": "HD reforçado"
+    "lado": "HD (reforçado)"
    },
    "am-3973 3 Stage HD - CIM Sport": {
     "medida": "3 estágios",
     "eixo": "motor CIM Sport (CIM / NEO)",
-    "material": "HD reforçado"
+    "lado": "HD (reforçado)"
    }
+  },
+  "nomes": {
+   "lado": "Versão"
   }
  },
  "espacadores-meia-hex": {
-  "titulo": "500 Hex Spacer",
-  "rotulos": {
-   "am-3948-063": "0.063in",
-   "am-3948-100": "0.100in",
-   "am-3948-125": "0.125in",
-   "am-3948-188": "0.188in",
-   "am-3948-250": "0.250in",
-   "am-3948-375": "0.375in",
-   "am-3948-500": "0.500in",
-   "am-3948-1000": "1.000in"
-  },
+  "titulo": "AndyMark espaçador",
   "comum": {
-   "eixo": "hexagonal 1/2 in",
+   "eixo": "hex 1/2 in",
    "material": "policarbonato preto"
   },
   "linhas": {
    "am-3948-063": {
-    "medida": "0.063in (1,60 mm)"
+    "medida": "espessura 0,063 in (1,60 mm)"
    },
    "am-3948-100": {
-    "medida": "0.100in (2,54 mm)"
+    "medida": "espessura 0,100 in (2,54 mm)"
    },
    "am-3948-125": {
-    "medida": "0.125in (3,18 mm)"
+    "medida": "espessura 0,125 in (3,18 mm)"
    },
    "am-3948-188": {
-    "medida": "0.188in (4,78 mm)"
+    "medida": "espessura 0,188 in (4,78 mm)"
    },
    "am-3948-250": {
-    "medida": "0.250in (6,35 mm)"
+    "medida": "espessura 0,250 in (6,35 mm)"
    },
    "am-3948-375": {
-    "medida": "0.375in (9,53 mm)"
+    "medida": "espessura 0,375 in (9,53 mm)"
    },
    "am-3948-500": {
-    "medida": "0.500in (12,7 mm)"
+    "medida": "espessura 0,500 in (12,7 mm)"
    },
    "am-3948-1000": {
-    "medida": "1.000in (25,4 mm)"
+    "medida": "espessura 1,000 in (25,4 mm)"
    }
   }
  },
@@ -143,22 +129,24 @@
   }
  },
  "produto/11037400": {
-  "titulo": "ELP Fisheye Camera Mount (10-32)",
+  "titulo": "AndyMark suporte para câmera ELP fisheye",
   "rotulos": {
    "am-5170 ELP_10-32_Mount_Bottom": "Bottom",
    "am-5170 ELP_10-32_Mount_Top": "Top"
   },
   "comum": {
-   "eixo": "rosca 10-32",
-   "outros": "suporte para câmera ELP fisheye"
+   "eixo": "rosca 10-32"
   },
   "linhas": {
    "am-5170 ELP_10-32_Mount_Bottom": {
-    "lado": "parte de baixo"
+    "lado": "de baixo"
    },
    "am-5170 ELP_10-32_Mount_Top": {
-    "lado": "parte de cima"
+    "lado": "de cima"
    }
+  },
+  "nomes": {
+   "lado": "Peça"
   }
  },
  "maxplanetary-system-kit": {
@@ -755,11 +743,11 @@
   }
  },
  "produto/nectar": {
-  "titulo": "Alliance Nectar",
+  "titulo": "AndyMark Alliance Nectar (peça de jogo)",
   "comum": {
-   "medida": "Ø3,6 in (91 mm)",
-   "material": "plástico, 41 g",
-   "outros": "peça de jogo FTC BIOBUZZ 2026/27"
+   "medida": "Ø 3,6 in (91 mm)",
+   "material": "plástico",
+   "outros": "41 g · FTC BIOBUZZ 2026/27"
   },
   "linhas": {
    "am-5852_blue": {
@@ -771,12 +759,12 @@
   }
  },
  "motor-pg-meia-hex": {
-  "titulo": "500 hex Motor Encoder",
+  "titulo": "AndyMark motor com redução PG e encoder",
   "nomes": {
    "outros": "Modelo"
   },
   "comum": {
-   "eixo": "hexagonal 1/2 in (0,5 in)",
+   "eixo": "hex 1/2 in",
    "material": "corpo e engrenagens de aço",
    "outros": "12 V · encoder 7 pulsos/volta"
   },
@@ -793,9 +781,9 @@
   }
  },
  "produto/11045100": {
-  "titulo": "Sport Shaft Motor Block",
+  "titulo": "AndyMark bloco do motor da Sport Gearbox",
   "comum": {
-   "outros": "bloco de acoplamento do motor (Kraken x60) para a Sport Gearbox"
+   "outros": "para motor Kraken X60"
   },
   "linhas": {
    "am-3770a": {
@@ -822,11 +810,11 @@
   }
  },
  "produto/11017700": {
-  "titulo": "AndyMark roda Mecanum de intake vetorada (HD)",
+  "titulo": "AndyMark roda Mecanum vetorada para intake (HD)",
   "comum": {
    "medida": "2,25 in",
-   "eixo": "hexagonal 1/2 in (500 Hex)",
-   "lado": "V1.0"
+   "eixo": "hex 1/2 in",
+   "outros": "V1.0"
   },
   "linhas": {
    "am-4418L": {
@@ -4344,129 +4332,25 @@
   }
  },
  "sushi-roller": {
-  "titulo": "Sushi Roller",
+  "titulo": "AndyMark rolo Sushi",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-(4541|4590|4592))$",
    "tomar": true
   },
   "comum": {
-   "material": "uretano 50A"
+   "material": "uretano 50A",
+   "medida": "Ø 1 in × 1 in"
   },
   "linhas": {
    "am-4592 Sushi Roller 5mm Hex Bore": {
-    "medida": "Ø1 in × 1 in",
     "eixo": "hex 5 mm"
    },
    "am-4590 Sushi Roller 375 Hex Bore": {
-    "medida": "Ø1 in × 1 in",
     "eixo": "hex 3/8 in"
    },
    "am-4541 Sushi Roller 500 Hex Bore": {
-    "medida": "Ø1 in × 1 in",
     "eixo": "hex 1/2 in"
-   }
-  }
- },
- "neverest-1in": {
-  "titulo": "NeveRest Hex Gearmotor, eixo 1 in",
-  "agrupar": {
-   "fab": "AndyMark",
-   "regex_cod": "^(am-5550_0100_\\d+)$",
-   "tomar": true
-  },
-  "nomes": {
-   "outros": "Redução"
-  },
-  "comum": {
-   "eixo": "hexagonal 3/8 in (0,375 in)",
-   "outros": "encoder integrado · conector JST-VH-2 · 38 mm · máx. 14 W",
-   "medida": "eixo 1 in"
-  },
-  "linhas": {
-   "am-5550_0100_001": {
-    "outros": "1:1"
-   },
-   "am-5550_0100_004": {
-    "outros": "3.7:1"
-   },
-   "am-5550_0100_014": {
-    "outros": "13.7:1"
-   },
-   "am-5550_0100_019": {
-    "outros": "19.2:1"
-   },
-   "am-5550_0100_051": {
-    "outros": "50.9:1"
-   },
-   "am-5550_0100_264": {
-    "outros": "263.7:1"
-   }
-  }
- },
- "neverest-2in": {
-  "titulo": "NeveRest Hex Gearmotor, eixo 2 in",
-  "agrupar": {
-   "fab": "AndyMark",
-   "regex_cod": "^(am-5550_0200_\\d+)$",
-   "tomar": true
-  },
-  "nomes": {
-   "outros": "Redução"
-  },
-  "comum": {
-   "eixo": "hexagonal 3/8 in (0,375 in)",
-   "outros": "encoder integrado · conector JST-VH-2 · 38 mm · máx. 14 W",
-   "medida": "eixo 2 in"
-  },
-  "linhas": {
-   "am-5550_0200_001": {
-    "outros": "1:1"
-   },
-   "am-5550_0200_004": {
-    "outros": "3.7:1"
-   },
-   "am-5550_0200_014": {
-    "outros": "13.7:1"
-   },
-   "am-5550_0200_019": {
-    "outros": "19.2:1"
-   },
-   "am-5550_0200_051": {
-    "outros": "50.9:1"
-   },
-   "am-5550_0200_264": {
-    "outros": "263.7:1"
-   }
-  }
- },
- "neverest-3in": {
-  "titulo": "NeveRest Hex Gearmotor, eixo 3 in",
-  "agrupar": {
-   "fab": "AndyMark",
-   "regex_cod": "^(am-5550_0300_\\d+)$",
-   "tomar": true
-  },
-  "nomes": {
-   "outros": "Redução"
-  },
-  "comum": {
-   "eixo": "hexagonal 3/8 in (0,375 in)",
-   "outros": "encoder integrado · conector JST-VH-2 · 38 mm · máx. 14 W",
-   "medida": "eixo 3 in"
-  },
-  "linhas": {
-   "am-5550_0300_001": {
-    "outros": "1:1"
-   },
-   "am-5550_0300_004": {
-    "outros": "3.7:1"
-   },
-   "am-5550_0300_014": {
-    "outros": "13.7:1"
-   },
-   "am-5550_0300_051": {
-    "outros": "50.9:1"
    }
   }
  },
@@ -5057,7 +4941,7 @@
   }
  },
  "am-gb": {
-  "titulo": "AndyMark Engrenagem 20 DP, furo SplineXS (Kraken)",
+  "titulo": "AndyMark engrenagem",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-5628|am-5629|am-5631|am-5633)$"
@@ -5120,14 +5004,14 @@
   }
  },
  "am-gd": {
-  "titulo": "AndyMark Coroa #25, hex 0,5 in simétrica",
+  "titulo": "AndyMark coroa simétrica",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-4773|am-4775|am-4777|am-4779)$"
   },
   "comum": {
    "eixo": "hex 1/2 in",
-   "outros": "corrente #25 · simétrica"
+   "outros": "corrente #25"
   },
   "linhas": {
    "am-4773": {
@@ -5145,13 +5029,14 @@
   }
  },
  "am-ge": {
-  "titulo": "AndyMark Coroa #25, 1125in Plate",
+  "titulo": "AndyMark coroa de placa",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-4781|am-4782|am-4783|am-4784|am-4786|am-4787)$"
   },
   "comum": {
-   "outros": "corrente #25 · 1125in Plate"
+   "eixo": "furo 1,125 in",
+   "outros": "corrente #25"
   },
   "linhas": {
    "am-4781": {
@@ -5175,14 +5060,14 @@
   }
  },
  "am-gf": {
-  "titulo": "AndyMark Coroa #35, hex 0,5 in simétrica",
+  "titulo": "AndyMark coroa simétrica",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-4789|am-4790|am-4791)$"
   },
   "comum": {
    "eixo": "hex 1/2 in",
-   "outros": "corrente #35 · simétrica"
+   "outros": "corrente #35"
   },
   "linhas": {
    "am-4789": {
@@ -5197,13 +5082,14 @@
   }
  },
  "am-gg": {
-  "titulo": "AndyMark Coroa #35, 1125in Plate",
+  "titulo": "AndyMark coroa de placa",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-4792|am-4793|am-4794|am-4795|am-4796|am-4797|am-4798|am-4799)$"
   },
   "comum": {
-   "outros": "corrente #35 · 1125in Plate"
+   "eixo": "furo 1,125 in",
+   "outros": "corrente #35"
   },
   "linhas": {
    "am-4792": {
@@ -5233,7 +5119,7 @@
   }
  },
  "am-gh": {
-  "titulo": "AndyMark Hub",
+  "titulo": "AndyMark cubo (hub)",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-4117|am-4118|am-4119|am-4123|am-4124)$"
@@ -5278,7 +5164,7 @@
   }
  },
  "am-gj": {
-  "titulo": "AndyMark Tube Plug",
+  "titulo": "AndyMark tampão de tubo (Tube Plug)",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-4762|am-4819)$"
@@ -5293,7 +5179,7 @@
   }
  },
  "am-gk": {
-  "titulo": "AndyMark Compliant Star",
+  "titulo": "AndyMark roda flexível em estrela (Compliant Star)",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-5709|am-5740|am-5124|am-5123)$"
@@ -5333,7 +5219,7 @@
   }
  },
  "am-gm": {
-  "titulo": "AndyMark NeveRest Orbital Gearmotor",
+  "titulo": "AndyMark motor com redução NeveRest Orbital",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-5185b|am-3637|am-4608b)$"
@@ -7695,13 +7581,13 @@
   }
  },
  "am-gz": {
-  "titulo": "AndyMark Engrenagem 20 DP (375 FW), maciça",
+  "titulo": "AndyMark engrenagem maciça",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-3487|am-3535|am-3645|am-3646|am-4212|am-4213|am-4214|am-4711|am-4712|am-4714)$"
   },
   "comum": {
-   "outros": "20 DP · FW 375 · maciça (sem alívio)"
+   "outros": "20 DP · largura 0,375 in"
   },
   "linhas": {
    "am-3487": {
@@ -11968,6 +11854,87 @@
    },
    "REV-41-1615 - UltraPlanetary Female 5mm Hex Output V2": {
     "lado": "V2"
+   }
+  }
+ },
+ "neverest-hex": {
+  "titulo": "AndyMark motor NeveRest com eixo hexagonal",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^am-5550_0[123]00_\\d+$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "eixo": "hex 3/8 in",
+   "outros": "encoder integrado · conector JST-VH-2 · Ø 38 mm · máx. 14 W"
+  },
+  "linhas": {
+   "am-5550_0100_001": {
+    "medida": "eixo de 1 in",
+    "outros": "1:1"
+   },
+   "am-5550_0100_004": {
+    "medida": "eixo de 1 in",
+    "outros": "3,7:1"
+   },
+   "am-5550_0100_014": {
+    "medida": "eixo de 1 in",
+    "outros": "13,7:1"
+   },
+   "am-5550_0100_019": {
+    "medida": "eixo de 1 in",
+    "outros": "19,2:1"
+   },
+   "am-5550_0100_051": {
+    "medida": "eixo de 1 in",
+    "outros": "50,9:1"
+   },
+   "am-5550_0100_264": {
+    "medida": "eixo de 1 in",
+    "outros": "263,7:1"
+   },
+   "am-5550_0200_001": {
+    "medida": "eixo de 2 in",
+    "outros": "1:1"
+   },
+   "am-5550_0200_004": {
+    "medida": "eixo de 2 in",
+    "outros": "3,7:1"
+   },
+   "am-5550_0200_014": {
+    "medida": "eixo de 2 in",
+    "outros": "13,7:1"
+   },
+   "am-5550_0200_019": {
+    "medida": "eixo de 2 in",
+    "outros": "19,2:1"
+   },
+   "am-5550_0200_051": {
+    "medida": "eixo de 2 in",
+    "outros": "50,9:1"
+   },
+   "am-5550_0200_264": {
+    "medida": "eixo de 2 in",
+    "outros": "263,7:1"
+   },
+   "am-5550_0300_001": {
+    "medida": "eixo de 3 in",
+    "outros": "1:1"
+   },
+   "am-5550_0300_004": {
+    "medida": "eixo de 3 in",
+    "outros": "3,7:1"
+   },
+   "am-5550_0300_014": {
+    "medida": "eixo de 3 in",
+    "outros": "13,7:1"
+   },
+   "am-5550_0300_051": {
+    "medida": "eixo de 3 in",
+    "outros": "50,9:1"
    }
   }
  }
