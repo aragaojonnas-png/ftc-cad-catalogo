@@ -1,86 +1,4 @@
 {
- "am-5550_0100_001_1600x1600": {
-  "titulo": "NeveRest Hex Gearmotor",
-  "regex": [
-   [
-    "Hex ([\\d.]+) Gearmotor, (\\d)IN Shaft",
-    "{0}:1 · eixo {1}in"
-   ]
-  ],
-  "nomes": {
-   "outros": "Redução"
-  },
-  "comum": {
-   "eixo": "hexagonal 3/8 in (0,375 in)",
-   "outros": "encoder integrado · conector JST-VH-2 · 38 mm · máx. 14 W"
-  },
-  "linhas": {
-   "am-5550_0100_001": {
-    "medida": "eixo 1in",
-    "outros": "1:1"
-   },
-   "am-5550_0200_001": {
-    "medida": "eixo 2in",
-    "outros": "1:1"
-   },
-   "am-5550_0300_001": {
-    "medida": "eixo 3in",
-    "outros": "1:1"
-   },
-   "am-5550_0100_004": {
-    "medida": "eixo 1in",
-    "outros": "3.7:1"
-   },
-   "am-5550_0200_004": {
-    "medida": "eixo 2in",
-    "outros": "3.7:1"
-   },
-   "am-5550_0300_004": {
-    "medida": "eixo 3in",
-    "outros": "3.7:1"
-   },
-   "am-5550_0100_014": {
-    "medida": "eixo 1in",
-    "outros": "13.7:1"
-   },
-   "am-5550_0200_014": {
-    "medida": "eixo 2in",
-    "outros": "13.7:1"
-   },
-   "am-5550_0300_014": {
-    "medida": "eixo 3in",
-    "outros": "13.7:1"
-   },
-   "am-5550_0100_019": {
-    "medida": "eixo 1in",
-    "outros": "19.2:1"
-   },
-   "am-5550_0200_019": {
-    "medida": "eixo 2in",
-    "outros": "19.2:1"
-   },
-   "am-5550_0100_051": {
-    "medida": "eixo 1in",
-    "outros": "50.9:1"
-   },
-   "am-5550_0200_051": {
-    "medida": "eixo 2in",
-    "outros": "50.9:1"
-   },
-   "am-5550_0300_051": {
-    "medida": "eixo 3in",
-    "outros": "50.9:1"
-   },
-   "am-5550_0100_264": {
-    "medida": "eixo 1in",
-    "outros": "263.7:1"
-   },
-   "am-5550_0200_264": {
-    "medida": "eixo 2in",
-    "outros": "263.7:1"
-   }
-  }
- },
  "stemos.com.br/produto/sport/": {
   "titulo": "Sport Gearbox",
   "regex": [
@@ -223,99 +141,6 @@
    },
    "am-3154 6in DuraOmni": {
     "medida": "6 in"
-   }
-  }
- },
- "stealth-and-sushi-wheels": {
-  "titulo": "Stealth and Sushi Wheels",
-  "nomes": {
-   "outros": "Tipo"
-  },
-  "comum": {
-   "material": "Stealth: TPU + policarbonato, dureza 35A a 80A vendida em separado · Sushi: uretano 50A"
-  },
-  "linhas": {
-   "am-3664 2in 5mm Hex Bore Stealth Wheel REV3": {
-    "medida": "2 in",
-    "eixo": "hex 5 mm",
-    "outros": "Stealth",
-    "lado": "rev. 3"
-   },
-   "am-3436 2IN 375Hex Stealth Wheel REV2": {
-    "medida": "2 in",
-    "eixo": "hex 3/8 in",
-    "outros": "Stealth",
-    "lado": "rev. 2"
-   },
-   "am-3155 2in 500Hex Stealth Wheel REV2": {
-    "medida": "2 in",
-    "eixo": "hex 1/2 in",
-    "outros": "Stealth",
-    "lado": "rev. 2"
-   },
-   "am-3156 2IN Stealth Wheel 8mm Nub Bore": {
-    "medida": "2 in",
-    "eixo": "nub 8 mm",
-    "outros": "Stealth"
-   },
-   "am-4719 3in Stealth Wheel 5mm Hex Bore": {
-    "medida": "3 in",
-    "eixo": "hex 5 mm",
-    "outros": "Stealth"
-   },
-   "am-4718 3in Stealth Wheel 375 Hex Hub": {
-    "medida": "3 in",
-    "eixo": "hex 3/8 in",
-    "outros": "Stealth"
-   },
-   "am-4716 3in Stealth Wheel 500 Hex Bore": {
-    "medida": "3 in",
-    "eixo": "hex 1/2 in",
-    "outros": "Stealth"
-   },
-   "am-4717 3in Stealth Wheel Nub Bore": {
-    "medida": "3 in",
-    "eixo": "nub",
-    "outros": "Stealth"
-   },
-   "am-3665 4IN 5mm Hex Stealth Wheel REV2": {
-    "medida": "4 in",
-    "eixo": "hex 5 mm",
-    "outros": "Stealth",
-    "lado": "rev. 2"
-   },
-   "am-3435 4in Wheel Integrated Hub 375 HEX with Tread REV2": {
-    "medida": "4 in",
-    "eixo": "hex 3/8 in (cubo integrado, com banda)",
-    "outros": "Stealth",
-    "lado": "rev. 2"
-   },
-   "am-2648 4inWheel 8mm Hub REV2": {
-    "medida": "4 in",
-    "eixo": "cubo 8 mm",
-    "outros": "Stealth",
-    "lado": "rev. 2"
-   },
-   "am-2647 4inWheel 500 Hex REV2": {
-    "medida": "4 in",
-    "eixo": "hex 1/2 in",
-    "outros": "Stealth",
-    "lado": "rev. 2"
-   },
-   "am-4592 Sushi Roller 5mm Hex Bore": {
-    "medida": "Ø1 in × 1 in",
-    "eixo": "hex 5 mm",
-    "outros": "Sushi Roller"
-   },
-   "am-4590 Sushi Roller 375 Hex Bore": {
-    "medida": "Ø1 in × 1 in",
-    "eixo": "hex 3/8 in",
-    "outros": "Sushi Roller"
-   },
-   "am-4541 Sushi Roller 500 Hex Bore": {
-    "medida": "Ø1 in × 1 in",
-    "eixo": "hex 1/2 in",
-    "outros": "Sushi Roller"
    }
   }
  },
@@ -2419,130 +2244,6 @@
    }
   }
  },
- "ION-35-Sprockets": {
-  "titulo": "ION #35 Sprocket",
-  "nomes": {
-   "outros": "Tipo"
-  },
-  "linhas": {
-   "REV-21-3718 - ION #35 Sprockets [REV-21-3718]": {
-    "medida": "28T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3719 - ION #35 Sprockets [REV-21-3719]": {
-    "medida": "32T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3720 - ION #35 Sprockets [REV-21-3720]": {
-    "medida": "36T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3721 - ION #35 Sprockets [REV-21-3721]": {
-    "medida": "40T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3722 - ION #35 Sprockets [REV-21-3722]": {
-    "medida": "44T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3723 - ION #35 Sprockets [REV-21-3723]": {
-    "medida": "48T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3724 - ION #35 Sprockets [REV-21-3724]": {
-    "medida": "52T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3725 - ION #35 Sprockets [REV-21-3725]": {
-    "medida": "56T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3726 - ION #35 Sprockets [REV-21-3726]": {
-    "medida": "60T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3727 - ION #35 Sprockets [REV-21-3727]": {
-    "medida": "64T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3728 - ION #35 Sprockets [REV-21-3728]": {
-    "medida": "68T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3729 - ION #35 Sprockets [REV-21-3729]": {
-    "medida": "72T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3730 - ION #35 Sprockets [REV-21-3730]": {
-    "medida": "76T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3731 - ION #35 Sprockets [REV-21-3731]": {
-    "medida": "80T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3706 - ION #35 Sprockets [REV-21-3706]": {
-    "medida": "9T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-3707 - ION #35 Sprockets [REV-21-3707]": {
-    "medida": "10T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-3708 - ION #35 Sprockets [REV-21-3708]": {
-    "medida": "11T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-3709 - ION #35 Sprockets [REV-21-3709]": {
-    "medida": "12T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-3710 - ION #35 Sprockets [REV-21-3710]": {
-    "medida": "16T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-3711 - ION #35 Sprockets [REV-21-3711]": {
-    "medida": "18T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-3712 - ION #35 Sprockets [REV-21-3712]": {
-    "medida": "20T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-3713 - ION #35 Sprockets [REV-21-3713]": {
-    "medida": "24T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-3714 - ION #35 Sprockets [REV-21-3714]": {
-    "medida": "16T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
-   },
-   "REV-21-3715 - ION #35 Sprockets [REV-21-3715]": {
-    "medida": "18T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
-   },
-   "REV-21-3716 - ION #35 Sprockets [REV-21-3716]": {
-    "medida": "20T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
-   },
-   "REV-21-3717 - ION #35 Sprockets [REV-21-3717]": {
-    "medida": "24T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
-   }
-  }
- },
  "10-32-Socket-Head-Screws": {
   "titulo": "#10-32 Socket Head Screw",
   "comum": {
@@ -2714,79 +2415,6 @@
    "REV-21-2476 - ION Omni Wheels [REV-21-2476]": {
     "medida": "6 in",
     "eixo": "MAXSpline"
-   }
-  }
- },
- "ION-25-Sprockets": {
-  "titulo": "ION #25 Sprocket",
-  "nomes": {
-   "outros": "Tipo"
-  },
-  "linhas": {
-   "REV-21-3370 - ION #25 Sprockets [REV-21-3370]": {
-    "medida": "40T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3374 - ION #25 Sprockets [REV-21-3374]": {
-    "medida": "48T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3378 - ION #25 Sprockets [REV-21-3378]": {
-    "medida": "56T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3382 - ION #25 Sprockets [REV-21-3382]": {
-    "medida": "64T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-3386 - ION #25 Sprockets [REV-21-3386]": {
-    "medida": "72T",
-    "outros": "usinada (billet)"
-   },
-   "REV-21-2014 - ION #25 Sprockets [REV-21-2014]": {
-    "medida": "12T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-2016 - ION #25 Sprockets [REV-21-2016]": {
-    "medida": "16T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-2012 - ION #25 Sprockets [REV-21-2012]": {
-    "medida": "16T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub · dupla"
-   },
-   "REV-21-2017 - ION #25 Sprockets [REV-21-2017]": {
-    "medida": "24T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-2018 - ION #25 Sprockets [REV-21-2018]": {
-    "medida": "32T",
-    "eixo": "hex 1/2 in",
-    "outros": "com hub"
-   },
-   "REV-21-2015 - ION #25 Sprockets [REV-21-2015]": {
-    "medida": "24T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
-   },
-   "REV-21-2019 - ION #25 Sprockets [REV-21-2019]": {
-    "medida": "32T",
-    "eixo": "MAXSpline",
-    "outros": "com hub"
-   },
-   "REV-21-1964 - ION #25 Sprockets [REV-21-1964]": {
-    "medida": "48T",
-    "eixo": "MAXSpline",
-    "outros": "placa (plate)"
-   },
-   "REV-21-1972 - ION #25 Sprockets [REV-21-1972]": {
-    "medida": "64T",
-    "eixo": "MAXSpline",
-    "outros": "placa (plate)"
    }
   }
  },
@@ -5135,6 +4763,447 @@
    },
    "1143-0017-0432": {
     "medida": "17 furos · 432 mm"
+   }
+  }
+ },
+ "ion35-hub": {
+  "titulo": "ION #35 Sprocket com hub (9 a 24 dentes)",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-3706|REV-21-3707|REV-21-3708|REV-21-3709|REV-21-3710|REV-21-3711|REV-21-3712|REV-21-3713|REV-21-3714|REV-21-3715|REV-21-3716|REV-21-3717)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "linhas": {
+   "REV-21-3706 - ION #35 Sprockets [REV-21-3706]": {
+    "medida": "9T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-3707 - ION #35 Sprockets [REV-21-3707]": {
+    "medida": "10T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-3708 - ION #35 Sprockets [REV-21-3708]": {
+    "medida": "11T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-3709 - ION #35 Sprockets [REV-21-3709]": {
+    "medida": "12T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-3710 - ION #35 Sprockets [REV-21-3710]": {
+    "medida": "16T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-3711 - ION #35 Sprockets [REV-21-3711]": {
+    "medida": "18T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-3712 - ION #35 Sprockets [REV-21-3712]": {
+    "medida": "20T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-3713 - ION #35 Sprockets [REV-21-3713]": {
+    "medida": "24T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-3714 - ION #35 Sprockets [REV-21-3714]": {
+    "medida": "16T",
+    "eixo": "MAXSpline",
+    "outros": "com hub"
+   },
+   "REV-21-3715 - ION #35 Sprockets [REV-21-3715]": {
+    "medida": "18T",
+    "eixo": "MAXSpline",
+    "outros": "com hub"
+   },
+   "REV-21-3716 - ION #35 Sprockets [REV-21-3716]": {
+    "medida": "20T",
+    "eixo": "MAXSpline",
+    "outros": "com hub"
+   },
+   "REV-21-3717 - ION #35 Sprockets [REV-21-3717]": {
+    "medida": "24T",
+    "eixo": "MAXSpline",
+    "outros": "com hub"
+   }
+  }
+ },
+ "ion35-billet": {
+  "titulo": "ION #35 Sprocket usinada / billet (28 a 80 dentes)",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-3718|REV-21-3719|REV-21-3720|REV-21-3721|REV-21-3722|REV-21-3723|REV-21-3724|REV-21-3725|REV-21-3726|REV-21-3727|REV-21-3728|REV-21-3729|REV-21-3730|REV-21-3731)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "linhas": {
+   "REV-21-3718 - ION #35 Sprockets [REV-21-3718]": {
+    "medida": "28T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3719 - ION #35 Sprockets [REV-21-3719]": {
+    "medida": "32T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3720 - ION #35 Sprockets [REV-21-3720]": {
+    "medida": "36T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3721 - ION #35 Sprockets [REV-21-3721]": {
+    "medida": "40T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3722 - ION #35 Sprockets [REV-21-3722]": {
+    "medida": "44T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3723 - ION #35 Sprockets [REV-21-3723]": {
+    "medida": "48T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3724 - ION #35 Sprockets [REV-21-3724]": {
+    "medida": "52T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3725 - ION #35 Sprockets [REV-21-3725]": {
+    "medida": "56T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3726 - ION #35 Sprockets [REV-21-3726]": {
+    "medida": "60T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3727 - ION #35 Sprockets [REV-21-3727]": {
+    "medida": "64T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3728 - ION #35 Sprockets [REV-21-3728]": {
+    "medida": "68T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3729 - ION #35 Sprockets [REV-21-3729]": {
+    "medida": "72T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3730 - ION #35 Sprockets [REV-21-3730]": {
+    "medida": "76T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3731 - ION #35 Sprockets [REV-21-3731]": {
+    "medida": "80T",
+    "outros": "usinada (billet)"
+   }
+  }
+ },
+ "ion25-hub": {
+  "titulo": "ION #25 Sprocket com hub (12 a 32 dentes)",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-2012|REV-21-2014|REV-21-2015|REV-21-2016|REV-21-2017|REV-21-2018|REV-21-2019)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "linhas": {
+   "REV-21-2014 - ION #25 Sprockets [REV-21-2014]": {
+    "medida": "12T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-2016 - ION #25 Sprockets [REV-21-2016]": {
+    "medida": "16T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-2012 - ION #25 Sprockets [REV-21-2012]": {
+    "medida": "16T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub · dupla"
+   },
+   "REV-21-2017 - ION #25 Sprockets [REV-21-2017]": {
+    "medida": "24T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-2018 - ION #25 Sprockets [REV-21-2018]": {
+    "medida": "32T",
+    "eixo": "hex 1/2 in",
+    "outros": "com hub"
+   },
+   "REV-21-2015 - ION #25 Sprockets [REV-21-2015]": {
+    "medida": "24T",
+    "eixo": "MAXSpline",
+    "outros": "com hub"
+   },
+   "REV-21-2019 - ION #25 Sprockets [REV-21-2019]": {
+    "medida": "32T",
+    "eixo": "MAXSpline",
+    "outros": "com hub"
+   }
+  }
+ },
+ "ion25-billet": {
+  "titulo": "ION #25 Sprocket usinada / billet (40 a 72 dentes)",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-3370|REV-21-3374|REV-21-3378|REV-21-3382|REV-21-3386)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "linhas": {
+   "REV-21-3370 - ION #25 Sprockets [REV-21-3370]": {
+    "medida": "40T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3374 - ION #25 Sprockets [REV-21-3374]": {
+    "medida": "48T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3378 - ION #25 Sprockets [REV-21-3378]": {
+    "medida": "56T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3382 - ION #25 Sprockets [REV-21-3382]": {
+    "medida": "64T",
+    "outros": "usinada (billet)"
+   },
+   "REV-21-3386 - ION #25 Sprockets [REV-21-3386]": {
+    "medida": "72T",
+    "outros": "usinada (billet)"
+   }
+  }
+ },
+ "ion25-placa": {
+  "titulo": "ION #25 Sprocket placa MAXSpline (48 e 64 dentes)",
+  "agrupar": {
+   "fab": "REV",
+   "regex_cod": "^(REV-21-1964|REV-21-1972)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "linhas": {
+   "REV-21-1964 - ION #25 Sprockets [REV-21-1964]": {
+    "medida": "48T",
+    "eixo": "MAXSpline",
+    "outros": "placa (plate)"
+   },
+   "REV-21-1972 - ION #25 Sprockets [REV-21-1972]": {
+    "medida": "64T",
+    "eixo": "MAXSpline",
+    "outros": "placa (plate)"
+   }
+  }
+ },
+ "stealth-wheel": {
+  "titulo": "Stealth Wheel",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-(3155|3436|3664|3156|4716|4718|4719|4717|2648|2647|3435|3665))$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "TPU + policarbonato, dureza 35A a 80A vendida em separado"
+  },
+  "linhas": {
+   "am-3664 2in 5mm Hex Bore Stealth Wheel REV3": {
+    "medida": "2 in",
+    "eixo": "hex 5 mm",
+    "lado": "rev. 3"
+   },
+   "am-3436 2IN 375Hex Stealth Wheel REV2": {
+    "medida": "2 in",
+    "eixo": "hex 3/8 in",
+    "lado": "rev. 2"
+   },
+   "am-3155 2in 500Hex Stealth Wheel REV2": {
+    "medida": "2 in",
+    "eixo": "hex 1/2 in",
+    "lado": "rev. 2"
+   },
+   "am-3156 2IN Stealth Wheel 8mm Nub Bore": {
+    "medida": "2 in",
+    "eixo": "nub 8 mm"
+   },
+   "am-4719 3in Stealth Wheel 5mm Hex Bore": {
+    "medida": "3 in",
+    "eixo": "hex 5 mm"
+   },
+   "am-4718 3in Stealth Wheel 375 Hex Hub": {
+    "medida": "3 in",
+    "eixo": "hex 3/8 in"
+   },
+   "am-4716 3in Stealth Wheel 500 Hex Bore": {
+    "medida": "3 in",
+    "eixo": "hex 1/2 in"
+   },
+   "am-4717 3in Stealth Wheel Nub Bore": {
+    "medida": "3 in",
+    "eixo": "nub"
+   },
+   "am-3665 4IN 5mm Hex Stealth Wheel REV2": {
+    "medida": "4 in",
+    "eixo": "hex 5 mm",
+    "lado": "rev. 2"
+   },
+   "am-3435 4in Wheel Integrated Hub 375 HEX with Tread REV2": {
+    "medida": "4 in",
+    "eixo": "hex 3/8 in (cubo integrado, com banda)",
+    "lado": "rev. 2"
+   },
+   "am-2648 4inWheel 8mm Hub REV2": {
+    "medida": "4 in",
+    "eixo": "cubo 8 mm",
+    "lado": "rev. 2"
+   },
+   "am-2647 4inWheel 500 Hex REV2": {
+    "medida": "4 in",
+    "eixo": "hex 1/2 in",
+    "lado": "rev. 2"
+   }
+  }
+ },
+ "sushi-roller": {
+  "titulo": "Sushi Roller",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-(4541|4590|4592))$",
+   "tomar": true
+  },
+  "comum": {
+   "material": "uretano 50A"
+  },
+  "linhas": {
+   "am-4592 Sushi Roller 5mm Hex Bore": {
+    "medida": "Ø1 in × 1 in",
+    "eixo": "hex 5 mm"
+   },
+   "am-4590 Sushi Roller 375 Hex Bore": {
+    "medida": "Ø1 in × 1 in",
+    "eixo": "hex 3/8 in"
+   },
+   "am-4541 Sushi Roller 500 Hex Bore": {
+    "medida": "Ø1 in × 1 in",
+    "eixo": "hex 1/2 in"
+   }
+  }
+ },
+ "neverest-1in": {
+  "titulo": "NeveRest Hex Gearmotor, eixo 1 in",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-5550_0100_\\d+)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "eixo": "hexagonal 3/8 in (0,375 in)",
+   "outros": "encoder integrado · conector JST-VH-2 · 38 mm · máx. 14 W",
+   "medida": "eixo 1 in"
+  },
+  "linhas": {
+   "am-5550_0100_001": {
+    "outros": "1:1"
+   },
+   "am-5550_0100_004": {
+    "outros": "3.7:1"
+   },
+   "am-5550_0100_014": {
+    "outros": "13.7:1"
+   },
+   "am-5550_0100_019": {
+    "outros": "19.2:1"
+   },
+   "am-5550_0100_051": {
+    "outros": "50.9:1"
+   },
+   "am-5550_0100_264": {
+    "outros": "263.7:1"
+   }
+  }
+ },
+ "neverest-2in": {
+  "titulo": "NeveRest Hex Gearmotor, eixo 2 in",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-5550_0200_\\d+)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "eixo": "hexagonal 3/8 in (0,375 in)",
+   "outros": "encoder integrado · conector JST-VH-2 · 38 mm · máx. 14 W",
+   "medida": "eixo 2 in"
+  },
+  "linhas": {
+   "am-5550_0200_001": {
+    "outros": "1:1"
+   },
+   "am-5550_0200_004": {
+    "outros": "3.7:1"
+   },
+   "am-5550_0200_014": {
+    "outros": "13.7:1"
+   },
+   "am-5550_0200_019": {
+    "outros": "19.2:1"
+   },
+   "am-5550_0200_051": {
+    "outros": "50.9:1"
+   },
+   "am-5550_0200_264": {
+    "outros": "263.7:1"
+   }
+  }
+ },
+ "neverest-3in": {
+  "titulo": "NeveRest Hex Gearmotor, eixo 3 in",
+  "agrupar": {
+   "fab": "AndyMark",
+   "regex_cod": "^(am-5550_0300_\\d+)$",
+   "tomar": true
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "eixo": "hexagonal 3/8 in (0,375 in)",
+   "outros": "encoder integrado · conector JST-VH-2 · 38 mm · máx. 14 W",
+   "medida": "eixo 3 in"
+  },
+  "linhas": {
+   "am-5550_0300_001": {
+    "outros": "1:1"
+   },
+   "am-5550_0300_004": {
+    "outros": "3.7:1"
+   },
+   "am-5550_0300_014": {
+    "outros": "13.7:1"
+   },
+   "am-5550_0300_051": {
+    "outros": "50.9:1"
    }
   }
  }

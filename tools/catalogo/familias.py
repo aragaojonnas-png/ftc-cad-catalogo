@@ -108,8 +108,15 @@ def agrupar(linhas, alt=None):
         usadas = {id(r) for v in fam.values() for r in v}
         pat = re.compile(g.get("regex") or "")                      # regex sobre o titulo (sem o codigo)
         pc = re.compile(g.get("regex_cod") or "")                   # regex sobre o codigo da peca (opcional); as duas valem juntas
-        v = [r for r in cand if id(r) not in usadas and r["m"] == g["fab"] and pat.search(codigo_e_titulo(r)[1]) and pc.search(codigo_e_titulo(r)[0])]
-        if len(v) > 1: fam[("m", g["fab"], chave)] = v
+        tomar = g.get("tomar")                                      # "tomar": true -> tambem pega pecas que ja estao numa familia automatica (para dividir uma familia em dois tipos)
+        v = [r for r in cand if (tomar or id(r) not in usadas) and r["m"] == g["fab"] and pat.search(codigo_e_titulo(r)[1]) and pc.search(codigo_e_titulo(r)[0])]
+        if len(v) > 1:
+            if tomar:
+                ids = {id(r) for r in v}
+                for k in list(fam):
+                    fam[k] = [r for r in fam[k] if id(r) not in ids]
+                    if len(fam[k]) < 2: del fam[k]
+            fam[("m", g["fab"], chave)] = v
     saida = {}
     for k, v in fam.items():
         fid = "|".join(k)
