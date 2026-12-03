@@ -135,12 +135,13 @@ def agrupar(linhas, alt=None):
             cont = collections.Counter(rot)
             rot = [x if cont[x] == 1 else (x + " · " + _sufixo_codigo(r, c)).strip(" ·") for x, r, c in zip(rot, v, cods)]
         tit = aj.get("titulo", tit)
-        comum = [[nome, aj["comum"][k]] for k, nome in CATEGORIAS if aj.get("comum", {}).get(k)]
+        nomes = aj.get("nomes", {})                               # nome proprio para a categoria nas linhas (ex.: "outros" -> "Redução")
+        comum = [[nome, aj["comum"][k]] for k, nome in CATEGORIAS if aj.get("comum", {}).get(k)]      # nome proprio so vale para o que muda de peca para peca
         linhas_aj = aj.get("linhas", {})
         va = []
         for i, r in enumerate(v):                                 # atributos escritos a mao, um lugar para cada coisa
             lin = next((linhas_aj[c] for c in (r["n"], cods[i], _sufixo_codigo(r, cods[i])) if c in linhas_aj), None)
-            va.append([[nome, lin[k]] for k, nome in CATEGORIAS if lin and lin.get(k)] if lin else [])
+            va.append([[nomes.get(k, nome), lin[k]] for k, nome in CATEGORIAS if lin and lin.get(k)] if lin else [])
             if va[-1]: rot[i] = " · ".join(x[1] for x in va[-1])
         rot = [re.sub(r"%20", " ", x) for x in rot]
         ordem = {i: n for n, i in enumerate(sorted(range(len(rot)), key=lambda i: _natural(rot[i])))}

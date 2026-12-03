@@ -410,7 +410,9 @@ function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/')
 const CATORD = ['Medida', 'Eixo/furo', 'Material/dureza', 'Lado/versão/posição', 'Pacote', 'Outros', 'Variação'];
 const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i>') + esc(p[1]) + '</span>').join('');
 function varSummary(c){   // uma linha por categoria que muda: valores diferentes, na ordem das variacoes
-  const cats = CATORD.filter(k => c.rows.some(r => (r.va || []).some(p => p[0] === k)));
+  const todas = []; c.rows.forEach(r => (r.va || []).forEach(p => { if (!todas.includes(p[0])) todas.push(p[0]); }));
+  const pos = k => { const j = CATORD.indexOf(k); return j < 0 ? CATORD.indexOf('Outros') + .5 : j; };      // nome proprio de categoria fica no lugar de "Outros"
+  const cats = todas.sort((a, b) => pos(a) - pos(b));
   return cats.slice(0, 3).map(k => { const vals = []; c.rows.forEach(r => (r.va || []).forEach(p => { if (p[0] === k && !vals.includes(p[1])) vals.push(p[1]); }));
     return '<div class="vs">' + (k === 'Variação' ? '' : '<i>' + esc(k) + '</i>') + vals.slice(0, 4).map(esc).join(' · ') + (vals.length > 4 ? ' · +' + (vals.length - 4) : '') + '</div>'; }).join('');
 }

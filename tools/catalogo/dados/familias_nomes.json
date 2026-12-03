@@ -6,7 +6,80 @@
     "Hex ([\\d.]+) Gearmotor, (\\d)IN Shaft",
     "{0}:1 · eixo {1}in"
    ]
-  ]
+  ],
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "eixo": "hexagonal 3/8 in (0,375 in)",
+   "outros": "encoder integrado · conector JST-VH-2 · 38 mm · máx. 14 W"
+  },
+  "linhas": {
+   "am-5550_0100_001": {
+    "medida": "eixo 1in",
+    "outros": "1:1"
+   },
+   "am-5550_0200_001": {
+    "medida": "eixo 2in",
+    "outros": "1:1"
+   },
+   "am-5550_0300_001": {
+    "medida": "eixo 3in",
+    "outros": "1:1"
+   },
+   "am-5550_0100_004": {
+    "medida": "eixo 1in",
+    "outros": "3.7:1"
+   },
+   "am-5550_0200_004": {
+    "medida": "eixo 2in",
+    "outros": "3.7:1"
+   },
+   "am-5550_0300_004": {
+    "medida": "eixo 3in",
+    "outros": "3.7:1"
+   },
+   "am-5550_0100_014": {
+    "medida": "eixo 1in",
+    "outros": "13.7:1"
+   },
+   "am-5550_0200_014": {
+    "medida": "eixo 2in",
+    "outros": "13.7:1"
+   },
+   "am-5550_0300_014": {
+    "medida": "eixo 3in",
+    "outros": "13.7:1"
+   },
+   "am-5550_0100_019": {
+    "medida": "eixo 1in",
+    "outros": "19.2:1"
+   },
+   "am-5550_0200_019": {
+    "medida": "eixo 2in",
+    "outros": "19.2:1"
+   },
+   "am-5550_0100_051": {
+    "medida": "eixo 1in",
+    "outros": "50.9:1"
+   },
+   "am-5550_0200_051": {
+    "medida": "eixo 2in",
+    "outros": "50.9:1"
+   },
+   "am-5550_0300_051": {
+    "medida": "eixo 3in",
+    "outros": "50.9:1"
+   },
+   "am-5550_0100_264": {
+    "medida": "eixo 1in",
+    "outros": "263.7:1"
+   },
+   "am-5550_0200_264": {
+    "medida": "eixo 2in",
+    "outros": "263.7:1"
+   }
+  }
  },
  "stemos.com.br/produto/sport/": {
   "titulo": "Sport Gearbox",
@@ -15,7 +88,53 @@
     "^(\\d) Stage (\\w+) - (\\w+) Sport$",
     "{0} Stage {1} · {2}"
    ]
-  ]
+  ],
+  "comum": {
+   "material": "corpo de alumínio inteiriço · engrenagens de aço",
+   "outros": "planetária AndyMark/BaneBots"
+  },
+  "linhas": {
+   "am-3972 1 Stage SD - 57 Sport": {
+    "medida": "1 estágio",
+    "eixo": "motor 57 Sport (NEO 550 / RedLine)",
+    "material": "SD padrão"
+   },
+   "am-3972 1 Stage SD - CIM Sport": {
+    "medida": "1 estágio",
+    "eixo": "motor CIM Sport (CIM / NEO)",
+    "material": "SD padrão"
+   },
+   "am-3973 2 Stage HD - 57 Sport": {
+    "medida": "2 estágios",
+    "eixo": "motor 57 Sport (NEO 550 / RedLine)",
+    "material": "HD reforçado"
+   },
+   "am-3973 2 Stage HD - CIM Sport": {
+    "medida": "2 estágios",
+    "eixo": "motor CIM Sport (CIM / NEO)",
+    "material": "HD reforçado"
+   },
+   "am-3973 2 Stage SD - 57 Sport": {
+    "medida": "2 estágios",
+    "eixo": "motor 57 Sport (NEO 550 / RedLine)",
+    "material": "SD padrão"
+   },
+   "am-3973 2 Stage SD - CIM Sport": {
+    "medida": "2 estágios",
+    "eixo": "motor CIM Sport (CIM / NEO)",
+    "material": "SD padrão"
+   },
+   "am-3973 3 Stage HD - 57 Sport": {
+    "medida": "3 estágios",
+    "eixo": "motor 57 Sport (NEO 550 / RedLine)",
+    "material": "HD reforçado"
+   },
+   "am-3973 3 Stage HD - CIM Sport": {
+    "medida": "3 estágios",
+    "eixo": "motor CIM Sport (CIM / NEO)",
+    "material": "HD reforçado"
+   }
+  }
  },
  "espacadores-meia-hex": {
   "titulo": "500 Hex Spacer",
@@ -28,6 +147,36 @@
    "am-3948-375": "0.375in",
    "am-3948-500": "0.500in",
    "am-3948-1000": "1.000in"
+  },
+  "comum": {
+   "eixo": "furo hexagonal 1/2 in",
+   "material": "policarbonato preto"
+  },
+  "linhas": {
+   "am-3948-063": {
+    "medida": "0.063in (1,60 mm)"
+   },
+   "am-3948-100": {
+    "medida": "0.100in (2,54 mm)"
+   },
+   "am-3948-125": {
+    "medida": "0.125in (3,18 mm)"
+   },
+   "am-3948-188": {
+    "medida": "0.188in (4,78 mm)"
+   },
+   "am-3948-250": {
+    "medida": "0.250in (6,35 mm)"
+   },
+   "am-3948-375": {
+    "medida": "0.375in (9,53 mm)"
+   },
+   "am-3948-500": {
+    "medida": "0.500in (12,7 mm)"
+   },
+   "am-3948-1000": {
+    "medida": "1.000in (25,4 mm)"
+   }
   }
  },
  "produto/22000291": {
@@ -36,6 +185,25 @@
    "am-2580a FTC Field Link": "Padrão",
    "am-2580a FTC Field Rail Link": "Rail",
    "am-2580a FTC Field Rail Link REV3": "Rail REV3"
+  },
+  "comum": {
+   "medida": "254 × 19,05 × 12,7 mm (10 × 0,75 × 0,5 in)",
+   "material": "alumínio 6061-T6",
+   "outros": "liga os painéis do perímetro do campo"
+  },
+  "linhas": {
+   "am-2580a FTC Field Rail Link REV3": {
+    "eixo": "Ø4,83 mm (0,190 in)",
+    "lado": "rev. 3 · 2018"
+   },
+   "am-2580a FTC Field Link": {
+    "eixo": "Ø4,83 mm (0,190 in)",
+    "lado": "rev. 4 · 2021"
+   },
+   "am-2580a FTC Field Rail Link": {
+    "eixo": "Ø4,85 mm (0,191 in)",
+    "lado": "rev. 6/7 · 2023"
+   }
   }
  },
  "rodas-duraomni": {
@@ -43,16 +211,131 @@
   "rotulos": {
    "am-3047 4inDuraOmniV2": "4in V2",
    "am-3154 6in DuraOmni": "6in"
+  },
+  "comum": {
+   "material": "corpo de policarbonato · roletes de nylon com banda de TPU",
+   "outros": "roda omnidirecional"
+  },
+  "linhas": {
+   "am-3047 4inDuraOmniV2": {
+    "medida": "4 in",
+    "lado": "V2"
+   },
+   "am-3154 6in DuraOmni": {
+    "medida": "6 in"
+   }
   }
  },
  "stealth-and-sushi-wheels": {
-  "titulo": "Stealth and Sushi Wheels"
+  "titulo": "Stealth and Sushi Wheels",
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "comum": {
+   "material": "Stealth: TPU + policarbonato, dureza 35A a 80A vendida em separado · Sushi: uretano 50A"
+  },
+  "linhas": {
+   "am-3664 2in 5mm Hex Bore Stealth Wheel REV3": {
+    "medida": "2 in",
+    "eixo": "hex 5 mm",
+    "outros": "Stealth",
+    "lado": "rev. 3"
+   },
+   "am-3436 2IN 375Hex Stealth Wheel REV2": {
+    "medida": "2 in",
+    "eixo": "hex 3/8 in",
+    "outros": "Stealth",
+    "lado": "rev. 2"
+   },
+   "am-3155 2in 500Hex Stealth Wheel REV2": {
+    "medida": "2 in",
+    "eixo": "hex 1/2 in",
+    "outros": "Stealth",
+    "lado": "rev. 2"
+   },
+   "am-3156 2IN Stealth Wheel 8mm Nub Bore": {
+    "medida": "2 in",
+    "eixo": "nub 8 mm",
+    "outros": "Stealth"
+   },
+   "am-4719 3in Stealth Wheel 5mm Hex Bore": {
+    "medida": "3 in",
+    "eixo": "hex 5 mm",
+    "outros": "Stealth"
+   },
+   "am-4718 3in Stealth Wheel 375 Hex Hub": {
+    "medida": "3 in",
+    "eixo": "hex 3/8 in",
+    "outros": "Stealth"
+   },
+   "am-4716 3in Stealth Wheel 500 Hex Bore": {
+    "medida": "3 in",
+    "eixo": "hex 1/2 in",
+    "outros": "Stealth"
+   },
+   "am-4717 3in Stealth Wheel Nub Bore": {
+    "medida": "3 in",
+    "eixo": "nub",
+    "outros": "Stealth"
+   },
+   "am-3665 4IN 5mm Hex Stealth Wheel REV2": {
+    "medida": "4 in",
+    "eixo": "hex 5 mm",
+    "outros": "Stealth",
+    "lado": "rev. 2"
+   },
+   "am-3435 4in Wheel Integrated Hub 375 HEX with Tread REV2": {
+    "medida": "4 in",
+    "eixo": "hex 3/8 in (cubo integrado, com banda)",
+    "outros": "Stealth",
+    "lado": "rev. 2"
+   },
+   "am-2648 4inWheel 8mm Hub REV2": {
+    "medida": "4 in",
+    "eixo": "cubo 8 mm",
+    "outros": "Stealth",
+    "lado": "rev. 2"
+   },
+   "am-2647 4inWheel 500 Hex REV2": {
+    "medida": "4 in",
+    "eixo": "hex 1/2 in",
+    "outros": "Stealth",
+    "lado": "rev. 2"
+   },
+   "am-4592 Sushi Roller 5mm Hex Bore": {
+    "medida": "Ø1 in × 1 in",
+    "eixo": "hex 5 mm",
+    "outros": "Sushi Roller"
+   },
+   "am-4590 Sushi Roller 375 Hex Bore": {
+    "medida": "Ø1 in × 1 in",
+    "eixo": "hex 3/8 in",
+    "outros": "Sushi Roller"
+   },
+   "am-4541 Sushi Roller 500 Hex Bore": {
+    "medida": "Ø1 in × 1 in",
+    "eixo": "hex 1/2 in",
+    "outros": "Sushi Roller"
+   }
+  }
  },
  "produto/11037400": {
   "titulo": "ELP Fisheye Camera Mount (10-32)",
   "rotulos": {
    "am-5170 ELP_10-32_Mount_Bottom": "Bottom",
    "am-5170 ELP_10-32_Mount_Top": "Top"
+  },
+  "comum": {
+   "eixo": "rosca 10-32",
+   "outros": "suporte para câmera ELP fisheye"
+  },
+  "linhas": {
+   "am-5170 ELP_10-32_Mount_Bottom": {
+    "lado": "parte de baixo"
+   },
+   "am-5170 ELP_10-32_Mount_Top": {
+    "lado": "parte de cima"
+   }
   }
  },
  "hitec-linear-servo-50mm-stroke": {
@@ -60,6 +343,16 @@
   "rotulos": {
    "HLS12 Hardware Accessory Pack": "100mm · 16.1mm/s · 5.2kg",
    "HLS12-50380-6V": "50mm · 4.1mm/s · 22.2kg"
+  },
+  "linhas": {
+   "HLS12-50380-6V - Hitec Linear Servo (50mm Stroke, 4.1mm sec, 22.2kg Thrust)": {
+    "medida": "curso 50 mm",
+    "outros": "servo · 4,1 mm/s · 22,2 kg"
+   },
+   "HLS12 Hardware Accessory Pack - Hitec Linear Servo (100mm Stroke, 16.1mm sec, 5.2kg Thrust)": {
+    "medida": "curso 100 mm",
+    "outros": "pacote de acessórios do servo de 16,1 mm/s · 5,2 kg"
+   }
   }
  },
  "maxplanetary-system-kit": {
@@ -74,6 +367,46 @@
    "REV-21-2103": "Cartridge 5:1",
    "REV-21-2104": "REV-21-2104",
    "REV-21-2106": "REV-21-2106"
+  },
+  "nomes": {
+   "outros": "Peça"
+  },
+  "comum": {
+   "outros": "MAXPlanetary (REV ION) · conjunto e peças soltas do mesmo kit"
+  },
+  "linhas": {
+   "MAXPlanetary%201-Stage - MAXPlanetary System Kit [MAXPlanetary%201-Stage]": {
+    "medida": "1 estágio",
+    "outros": "sistema completo"
+   },
+   "MAXPlanetary%202-Stage - MAXPlanetary System Kit [MAXPlanetary%202-Stage]": {
+    "medida": "2 estágios",
+    "outros": "sistema completo"
+   },
+   "MAXPlanetary%203-Stage - MAXPlanetary System Kit [MAXPlanetary%203-Stage]": {
+    "medida": "3 estágios",
+    "outros": "sistema completo"
+   },
+   "REV-21-2108 - MAXPlanetary Input Couplers [REV-21-2108]": {
+    "eixo": "chaveta 8 mm",
+    "outros": "acoplador de entrada"
+   },
+   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2101]": {
+    "outros": "cartucho 3:1"
+   },
+   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2102]": {
+    "outros": "cartucho 4:1"
+   },
+   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2103]": {
+    "outros": "cartucho 5:1"
+   },
+   "REV-21-2104 - MAXPlanetary System Kit [REV-21-2104]": {
+    "eixo": "soquete hex 1/2 in",
+    "outros": "saída"
+   },
+   "REV-21-2106 - MAXPlanetary System Kit [REV-21-2106]": {
+    "outros": "estágio de entrada universal"
+   }
   }
  },
  "ION-Hub-Adapters": {
@@ -82,6 +415,21 @@
    "REV-21-6535": "1/2in",
    "REV-21-6536": "1in",
    "REV-21-6537": "1-1/2in"
+  },
+  "comum": {
+   "eixo": "MAXSpline → hex 1/2 in",
+   "pacote": "4 adaptadores"
+  },
+  "linhas": {
+   "REV-21-6535 - ION Hub Adapters [REV-21-6535]": {
+    "medida": "espessura 0,5 in"
+   },
+   "REV-21-6536 - ION Hub Adapters [REV-21-6536]": {
+    "medida": "espessura 1 in"
+   },
+   "REV-21-6537 - ION Hub Adapters [REV-21-6537]": {
+    "medida": "espessura 1,5 in"
+   }
   }
  },
  "rev-25-2741": {
@@ -89,10 +437,64 @@
   "rotulos": {
    "REV-25-2741-1to1": "1:1",
    "REV-25-2741-2to1": "2:1"
+  },
+  "nomes": {
+   "outros": "Redução"
+  },
+  "linhas": {
+   "REV-25-2741-1to1 - MAX 180 Degree Gearbox [REV-25-2741-1to1]": {
+    "outros": "1:1 · 324 g (sem motor)"
+   },
+   "REV-25-2741-2to1 - MAX 180 Degree Gearbox [REV-25-2741-2to1]": {
+    "outros": "2:1"
+   }
   }
  },
  "rev-41-1600": {
-  "titulo": "UltraPlanetary Gearbox Kit - All Parts"
+  "titulo": "UltraPlanetary Gearbox Kit - peças do kit",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "comum": {
+   "outros": "UltraPlanetary (REV) · cartuchos, placa do motor, pinhão e parafusos"
+  },
+  "linhas": {
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X10]": {
+    "medida": "10 mm",
+    "outros": "parafuso M3"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X20]": {
+    "medida": "20 mm",
+    "outros": "parafuso M3"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X30]": {
+    "medida": "30 mm",
+    "outros": "parafuso M3"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [M3X40]": {
+    "medida": "40 mm",
+    "outros": "parafuso M3"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1601]": {
+    "outros": "cartucho 3:1"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1602]": {
+    "outros": "cartucho 4:1"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1603]": {
+    "outros": "cartucho 5:1"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1604]": {
+    "outros": "REV-41-1604 (nome não encontrado)"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1607]": {
+    "outros": "placa do motor 550"
+   },
+   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1608]": {
+    "medida": "13 dentes",
+    "outros": "pinhão do motor 550"
+   }
+  }
  },
  "15mm-Metal-Motion-Brackets": {
   "titulo": "15mm Metal Motion Brackets - 4 Pack"
@@ -229,5 +631,682 @@
     "{0} · {1} · {2}"
    ]
   ]
+ },
+ "produto/nectar": {
+  "titulo": "Alliance Nectar",
+  "comum": {
+   "medida": "Ø3,6 in (91 mm)",
+   "material": "plástico, 41 g",
+   "outros": "peça de jogo FTC BIOBUZZ 2026/27"
+  },
+  "linhas": {
+   "am-5852_blue": {
+    "lado": "azul"
+   },
+   "am-5852_red": {
+    "lado": "vermelha"
+   }
+  }
+ },
+ "motor-pg-meia-hex": {
+  "titulo": "500 hex Motor Encoder",
+  "nomes": {
+   "outros": "Modelo"
+  },
+  "comum": {
+   "eixo": "hexagonal 1/2 in (0,5 in)",
+   "material": "corpo e engrenagens de aço",
+   "outros": "12 V · encoder 7 pulsos/volta"
+  },
+  "linhas": {
+   "am-3654": {
+    "outros": "PG27 · 27:1 · 198 rpm"
+   },
+   "am-3655": {
+    "outros": "PG71 · 71:1 · 75 rpm"
+   },
+   "am-3656": {
+    "outros": "PG188 · 188:1 · 28 rpm"
+   }
+  }
+ },
+ "produto/11045100": {
+  "titulo": "Sport Shaft Motor Block",
+  "comum": {
+   "outros": "bloco de acoplamento do motor (Kraken x60) para a Sport Gearbox"
+  },
+  "linhas": {
+   "am-3770a": {
+    "eixo": "eixo longo"
+   },
+   "am-5587": {
+    "eixo": "eixo curto"
+   }
+  }
+ },
+ "produto/11003300": {
+  "titulo": "6 SR Mecanum with Standoffs",
+  "comum": {
+   "medida": "6 in",
+   "outros": "com standoffs · 0,9 kg · suporta 90,7 kg por roda"
+  },
+  "linhas": {
+   "am-3479La": {
+    "lado": "esquerda"
+   },
+   "am-3479Ra": {
+    "lado": "direita"
+   }
+  }
+ },
+ "produto/11017700": {
+  "titulo": "2.25IN 500Hex Mecanum V1.0",
+  "comum": {
+   "medida": "2,25 in",
+   "eixo": "hexagonal 1/2 in (500 Hex)",
+   "lado": "V1.0",
+   "outros": "roda de intake mecanum vetorada (HD)"
+  },
+  "linhas": {
+   "am-4418L": {
+    "lado": "esquerda"
+   },
+   "am-4418R": {
+    "lado": "direita"
+   }
+  }
+ },
+ "fusivel-ctr": {
+  "titulo": "Fusíveis para Hub de Distribuição de Energia CTR",
+  "comum": {
+   "outros": "ATO · 12 VDC · rearme automático (<60 s) · 10, 20, 30 ou 40 A (qual código é qual amperagem: não confirmei)"
+  }
+ },
+ "4-bar-odometry-pod-32mm-wheel": {
+  "titulo": "4-Bar Odometry Pod (32mm Wheel)",
+  "comum": {
+   "medida": "roda 32 mm",
+   "outros": "mesmo conjunto em 3 posições do mecanismo"
+  },
+  "linhas": {
+   "3110-0001-0002 (0°) (FOR Ø96mm DRIVE WHEELS)": {
+    "lado": "0° · para rodas Ø96 mm"
+   },
+   "3110-0001-0002 (25.5°) (FULL RETRACTION)": {
+    "lado": "25,5° · recolhido"
+   },
+   "3110-0001-0002 (-65.4mm) (FULL EXTENSION)": {
+    "lado": "−65,4 mm · estendido"
+   }
+  }
+ },
+ "swingarm-odometry-pack-2-pods": {
+  "titulo": "Swingarm Odometry Pack (2 Pods, 1 Pinpoint Computer)",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "comum": {
+   "pacote": "2 pods + 1 computador Pinpoint"
+  },
+  "linhas": {
+   "3110-0001-0001": {
+    "outros": "Swingarm Pod (roda 48 mm)"
+   },
+   "3110-0002-0002": {
+    "outros": "Pinpoint V2 Computer"
+   }
+  }
+ },
+ "4-bar-odometry-pack-2-pods": {
+  "titulo": "4-Bar Odometry Pack (2 Pods, 1 Pinpoint Computer)",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "comum": {
+   "pacote": "2 pods + 1 computador Pinpoint"
+  },
+  "linhas": {
+   "3110-0001-0002 (0°) (FOR Ø96mm DRIVE WHEELS)": {
+    "lado": "0° · para rodas Ø96 mm",
+    "outros": "Pod 4-bar (roda 32 mm)"
+   },
+   "3110-0001-0002 (25.5°) (FULL RETRACTION)": {
+    "lado": "25,5° · recolhido",
+    "outros": "Pod 4-bar (roda 32 mm)"
+   },
+   "3110-0001-0002 (-65.4mm) (FULL EXTENSION)": {
+    "lado": "−65,4 mm · estendido",
+    "outros": "Pod 4-bar (roda 32 mm)"
+   },
+   "3110-0002-0002": {
+    "outros": "Pinpoint V2 Computer"
+   }
+  }
+ },
+ "rubber-grommet-14-3-4-pack": {
+  "titulo": "Rubber Grommet (14-3) - 4 Pack",
+  "comum": {
+   "pacote": "4 unidades"
+  },
+  "linhas": {
+   "2911-0014-0003": {
+    "lado": "solta"
+   },
+   "2911-0014-0003 In Channel": {
+    "lado": "montada no canal"
+   }
+  }
+ },
+ "m4-socket-head-screw-assortment-pack-600-pcs": {
+  "titulo": "M4 Assortment Pack (600 Pcs) - peças do kit",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "comum": {
+   "pacote": "kit com mais de 600 parafusos, porcas e arruelas M4"
+  },
+  "linhas": {
+   "2800-0004-0006": {
+    "medida": "6 mm",
+    "material": "aço zincado",
+    "outros": "parafuso M4×0,7 cab. cilíndrica"
+   },
+   "2800-0004-0008": {
+    "medida": "8 mm",
+    "material": "aço zincado",
+    "outros": "parafuso M4×0,7 cab. cilíndrica"
+   },
+   "2800-0004-0010": {
+    "medida": "10 mm",
+    "material": "aço zincado",
+    "outros": "parafuso M4×0,7 cab. cilíndrica"
+   },
+   "2800-0004-0012": {
+    "medida": "12 mm",
+    "material": "aço zincado",
+    "outros": "parafuso M4×0,7 cab. cilíndrica"
+   },
+   "2800-0004-0016": {
+    "medida": "16 mm",
+    "material": "aço zincado",
+    "outros": "parafuso M4×0,7 cab. cilíndrica",
+    "pacote": "250 un."
+   },
+   "2800-0004-0055": {
+    "medida": "55 mm",
+    "material": "aço zincado",
+    "outros": "parafuso M4×0,7 cab. cilíndrica",
+    "pacote": "25 un."
+   },
+   "2801-0004-0008": {
+    "medida": "furo 4 × ext. 8 mm",
+    "material": "aço zincado",
+    "outros": "arruela lisa"
+   },
+   "2809-0004-0007": {
+    "medida": "furo 4 × ext. 7 mm",
+    "material": "aço zincado",
+    "outros": "arruela de pressão",
+    "pacote": "25 un."
+   },
+   "2811-0004-0007": {
+    "medida": "sextavado 7 mm",
+    "material": "aço zincado",
+    "outros": "porca sextavada M4×0,7",
+    "pacote": "25 un."
+   },
+   "2812-0004-0007": {
+    "outros": "porca nylock M4×0,7"
+   }
+  }
+ },
+ "1120-series-u-channel-bundle-17-pcs": {
+  "titulo": "U-Channel Bundle (17 Pcs) - perfis do kit",
+  "comum": {
+   "outros": "perfil U da série 1120 · cada peça do kit tem um comprimento"
+  },
+  "linhas": {
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0001-0048]": {
+    "medida": "48 mm (1 furo)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0002-0072]": {
+    "medida": "72 mm (2 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0003-0096]": {
+    "medida": "96 mm (3 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0004-0120]": {
+    "medida": "120 mm (4 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0005-0144]": {
+    "medida": "144 mm (5 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0006-0168]": {
+    "medida": "168 mm (6 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0007-0192]": {
+    "medida": "192 mm (7 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0008-0216]": {
+    "medida": "216 mm (8 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0009-0240]": {
+    "medida": "240 mm (9 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0010-0264]": {
+    "medida": "264 mm (10 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0011-0288]": {
+    "medida": "288 mm (11 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0012-0312]": {
+    "medida": "312 mm (12 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0013-0336]": {
+    "medida": "336 mm (13 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0014-0360]": {
+    "medida": "360 mm (14 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0015-0384]": {
+    "medida": "384 mm (15 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0016-0408]": {
+    "medida": "408 mm (16 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0017-0432]": {
+    "medida": "432 mm (17 furos)"
+   },
+   "3203-1120-0001 - U-Channel Bundle (17 Pcs) [1120-0018-0456]": {
+    "medida": "456 mm (18 furos)"
+   }
+  }
+ },
+ "5000-series-12vdc-motor": {
+  "titulo": "12VDC Motor",
+  "comum": {
+   "outros": "12 VDC com escova · 6000 rpm sem carga · encoder 7 ciclos/volta"
+  },
+  "linhas": {
+   "5000-0002-0001 - 12VDC Motor [5000-0002-0001 assembly]": {
+    "lado": "montagem (assembly)"
+   },
+   "5000-0002-0001 - 12VDC Motor [5000-0002-0001 part]": {
+    "lado": "peça única (part)"
+   }
+  }
+ },
+ "3606-series-mecanum-wheel-set-bearing-supported-rollers-100mm-diameter": {
+  "titulo": "Mecanum Wheel Set 100 mm (Bearing Supported Rollers)",
+  "comum": {
+   "medida": "Ø100 mm",
+   "outros": "rolete com rolamento"
+  },
+  "linhas": {
+   "3213-3606-0001 - Mecanum Wheel Set (Bearing Supported Rollers, 100mm Diameter) [3606-0000-0100 assembly]": {
+    "lado": "inclinação esquerda"
+   },
+   "3213-3606-0001 - Mecanum Wheel Set (Bearing Supported Rollers, 100mm Diameter) [3606-0100-0100 assembly]": {
+    "lado": "inclinação direita"
+   }
+  }
+ },
+ "8mm-rex-12mm-diameter": {
+  "titulo": "Intake Roller Wheel Ø12 mm (REX 8 mm, 30A) - 8 Pack",
+  "comum": {
+   "medida": "Ø12 mm × 16 mm",
+   "eixo": "REX 8 mm",
+   "material": "dureza 30A",
+   "pacote": "8 unidades"
+  },
+  "linhas": {
+   "3618-4008-0012 - Intake Roller Wheel (8mm REX, 12mm Diameter, 16mm Width, 30A Durometer) - 8 Pack [3618-4008-0012]": {
+    "lado": "relaxado"
+   },
+   "3618-4008-0012 - Intake Roller Wheel (8mm REX, 12mm Diameter, 16mm Width, 30A Durometer) - 8 Pack [3618-4008-0012 (Stretched over": {
+    "lado": "esticado sobre o eixo"
+   }
+  }
+ },
+ "8mm-rex-16mm-diameter": {
+  "titulo": "Intake Roller Wheel Ø16 mm (REX 8 mm, 30A) - 8 Pack",
+  "comum": {
+   "medida": "Ø16 mm × 16 mm",
+   "eixo": "REX 8 mm",
+   "material": "silicone 30A",
+   "pacote": "8 unidades"
+  },
+  "linhas": {
+   "3618-4008-0016 - Intake Roller Wheel (8mm REX, 16mm Diameter, 16mm Width, 30A Durometer) - 8 Pack [3618-4008-0016]": {
+    "lado": "relaxado"
+   },
+   "3618-4008-0016 - Intake Roller Wheel (8mm REX, 16mm Diameter, 16mm Width, 30A Durometer) - 8 Pack [3618-4008-0016 (Stretched over": {
+    "lado": "esticado sobre o eixo"
+   }
+  }
+ },
+ "96mm-mecanum-wheel-set-70a": {
+  "titulo": "96 mm Mecanum Wheel Set (70A, Bearing Supported Rollers)",
+  "comum": {
+   "medida": "Ø96 mm",
+   "material": "rolete 70A com rolamento"
+  },
+  "linhas": {
+   "3213-3606-0002 - 96mm Mecanum Wheel Set (70A Durometer Bearing Supported Rollers) [3606-0000-0096 assembly]": {
+    "lado": "inclinação esquerda",
+    "outros": "montagem (assembly)"
+   },
+   "3213-3606-0002 - 96mm Mecanum Wheel Set (70A Durometer Bearing Supported Rollers) [3606-0000-0096 joined]": {
+    "lado": "inclinação esquerda",
+    "outros": "corpo único (joined)"
+   },
+   "3213-3606-0002 - 96mm Mecanum Wheel Set (70A Durometer Bearing Supported Rollers) [3606-0100-0096 assembly]": {
+    "lado": "inclinação direita",
+    "outros": "montagem (assembly)"
+   },
+   "3213-3606-0002 - 96mm Mecanum Wheel Set (70A Durometer Bearing Supported Rollers) [3606-0100-0096 joined]": {
+    "lado": "inclinação direita",
+    "outros": "corpo único (joined)"
+   }
+  },
+  "nomes": {
+   "outros": "Arquivo"
+  }
+ },
+ "140mm-mecanum-wheel-set-70a": {
+  "titulo": "140 mm Mecanum Wheel Set (70A, Bearing Supported Rollers)",
+  "comum": {
+   "medida": "Ø140 mm",
+   "material": "rolete 70A com rolamento"
+  },
+  "linhas": {
+   "3213-3606-0003 - 140mm Mecanum Wheel Set (70A Durometer Bearing Supported Rollers) [3606-0000-0140 assembly]": {
+    "lado": "inclinação esquerda",
+    "outros": "montagem (assembly)"
+   },
+   "3213-3606-0003 - 140mm Mecanum Wheel Set (70A Durometer Bearing Supported Rollers) [3606-0100-0140 assembly]": {
+    "lado": "inclinação direita",
+    "outros": "montagem (assembly)"
+   }
+  },
+  "nomes": {
+   "outros": "Arquivo"
+  }
+ },
+ "gripforce-mecanum-wheel-set": {
+  "titulo": "GripForce Mecanum Wheel Set (Ø104mm, 40A)",
+  "comum": {
+   "medida": "Ø104 mm",
+   "material": "roletes 40A com textura GripForce",
+   "pacote": "conjunto de 4 rodas + 4 Sonic Hubs hex 5 mm + 16 parafusos M4"
+  },
+  "linhas": {
+   "3625-0202-0104 - GripForce Mecanum Wheel Set (Ø104mm, 40A Durometer Rollers) [3625-0001-0104]": {
+    "lado": "variante 3625-0001"
+   },
+   "3625-0202-0104 - GripForce Mecanum Wheel Set (Ø104mm, 40A Durometer Rollers) [3625-0100-0104]": {
+    "lado": "variante 3625-0100"
+   }
+  }
+ },
+ "gorail-bracket-assortment-pack-202-pcs": {
+  "titulo": "goRAIL Bracket Assortment Pack (202 Pcs) - peças do kit",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "comum": {
+   "pacote": "kit com 202 peças de fixação goRAIL"
+  },
+  "linhas": {
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1126-0001-0001]": {
+    "outros": "Steel Flat Bracket (1-1)",
+    "pacote": "2 un."
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0001-0001]": {
+    "outros": "Steel Flat Grid Bracket (1-1)",
+    "pacote": "2 un."
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0001-0002]": {
+    "outros": "Steel Flat Grid Bracket (1-2)",
+    "pacote": "2 un."
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1137-0002-0001]": {
+    "outros": "Steel Flat Grid Bracket (2-1)",
+    "pacote": "2 un."
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1201-0024-0001]": {
+    "outros": "Quad Block Pattern Mount (24-1)"
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0001]": {
+    "outros": "Gusseted Angle Mount (1-1)",
+    "pacote": "2 un."
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0002]": {
+    "outros": "Gusseted Angle Mount (1-2)",
+    "pacote": "2 un."
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1204-0001-0003]": {
+    "outros": "Gusseted Angle Mount (1-3)",
+    "pacote": "2 un."
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1208-0001-0001]": {
+    "outros": "Surface Mount (1-1)"
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [2800-0004-0006]": {
+    "medida": "6 mm",
+    "outros": "parafuso M4×0,7 cab. cilíndrica",
+    "material": "aço zincado"
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [2805-0004-0038]": {
+    "outros": "goRAIL Nut (5 furos)",
+    "pacote": "2 un."
+   },
+   "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [2805-0004-0108]": {
+    "outros": "Hurricane Nut para goRAIL",
+    "pacote": "25 un."
+   }
+  }
+ },
+ "Tube-Nuts-for-3/4in-Dead-Axle-Tube": {
+  "titulo": "Tube Nut for 3/4in Dead Axle Tube - 10 Pack",
+  "comum": {
+   "medida": "tubo de eixo fixo 3/4 in",
+   "pacote": "10 unidades"
+  },
+  "linhas": {
+   "REV-21-2382 - Tube Nuts for 3 4in Dead Axle Tube [REV-21-2382]": {
+    "lado": "rosca à direita"
+   },
+   "REV-21-2383 - Tube Nuts for 3 4in Dead Axle Tube [REV-21-2383]": {
+    "lado": "rosca à esquerda"
+   }
+  }
+ },
+ "rev-21-2147": {
+  "titulo": "MAXPlanetary Input",
+  "nomes": {
+   "outros": "Peça"
+  },
+  "linhas": {
+   "REV-21-2138 - MAXPlanetary Input Couplers [REV-21-2138]": {
+    "eixo": "spline 15T",
+    "outros": "acoplador de entrada"
+   },
+   "REV-21-2146 - MAXPlanetary Universal Input Stage V2": {
+    "outros": "estágio de entrada universal V2"
+   }
+  }
+ },
+ "ratio-plates": {
+  "titulo": "Ratio Plate - 2 Pack",
+  "nomes": {
+   "outros": "Redução"
+  },
+  "comum": {
+   "pacote": "2 placas"
+  },
+  "linhas": {
+   "REV-21-2567 - Ratio Plates [REV-21-2567]": {
+    "outros": "2:1"
+   },
+   "REV-21-2574 - Ratio Plates [REV-21-2574]": {
+    "outros": "3:1"
+   },
+   "REV-21-2575 - Ratio Plates [REV-21-2575]": {
+    "outros": "4:1"
+   }
+  }
+ },
+ "HD-Hex-Spacers": {
+  "titulo": "HD Hex Spacer - 2 Pack",
+  "nomes": {
+   "outros": "Usado em"
+  },
+  "comum": {
+   "pacote": "2 unidades"
+  },
+  "linhas": {
+   "REV-41-1667 - HD Hex Spacers [REV-41-1667]": {
+    "outros": "Planetary Facemount"
+   },
+   "REV-41-1648 - HD Hex Spacers [REV-41-1648]": {
+    "outros": "Spur Gearbox V2"
+   }
+  }
+ },
+ "550-motor-pinions": {
+  "titulo": "550 Motor Pinions",
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "linhas": {
+   "550-Motor-Pinions-STEP - 550 Motor Pinions [REV-21-1908]": {
+    "medida": "12 dentes",
+    "outros": "polia GT2 3 mm"
+   },
+   "550-Motor-Pinions-STEP - 550 Motor Pinions [REV-41-1608]": {
+    "medida": "13 dentes",
+    "outros": "engrenagem UltraPlanetary",
+    "pacote": "2 un."
+   },
+   "550-Motor-Pinions-STEP - 550 Motor Pinions [REV-41-1660]": {
+    "medida": "12 dentes",
+    "outros": "engrenagem 32DP",
+    "pacote": "2 un."
+   }
+  }
+ },
+ "Smart-servo-v2": {
+  "titulo": "Smart Robot Servo V2",
+  "comum": {
+   "material": "engrenagens de aço",
+   "outros": "servo configurável (angular ou rotação contínua)"
+  },
+  "linhas": {
+   "REV-41-3334 - Smart Robot Servos V2 [REV-41-3334]": {
+    "lado": "Balanced"
+   },
+   "REV-41-3336 - Smart Robot Servos V2 [REV-41-3336]": {
+    "lado": "Ultraspeed"
+   }
+  }
+ },
+ "15mm-Plastic-Motion-Brackets": {
+  "titulo": "15mm Plastic Motion Brackets",
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "comum": {
+   "medida": "15 mm",
+   "material": "plástico"
+  },
+  "linhas": {
+   "REV-41-1315 - 15mm Plastic Motion Brackets [REV-41-1315]": {
+    "outros": "Gearbox Motion",
+    "pacote": "4 un."
+   },
+   "REV-41-1313 - 15mm Plastic Motion Brackets [REV-41-1313]": {
+    "outros": "Indexable Motion",
+    "pacote": "4 un."
+   },
+   "REV-41-1303 - 15mm Plastic Motion Brackets [REV-41-1303]": {
+    "outros": "Motion",
+    "pacote": "8 un."
+   },
+   "REV-41-1304 - 15mm Plastic Motion Brackets [REV-41-1304]": {
+    "outros": "Rod End",
+    "pacote": "8 un."
+   },
+   "REV-41-1319 - 15mm Plastic Motion Brackets [REV-41-1319]": {
+    "outros": "Servo",
+    "pacote": "2 un."
+   }
+  }
+ },
+ "5mm-Hex-Spacers": {
+  "titulo": "5mm Hex Shaft Spacer",
+  "comum": {
+   "eixo": "hex 5 mm"
+  },
+  "linhas": {
+   "REV-41-1325 - 5mm Hex Spacers [REV-41-1325]": {
+    "medida": "1,5 mm",
+    "pacote": "28 un."
+   },
+   "REV-41-1324 - 5mm Hex Spacers [REV-41-1324]": {
+    "medida": "3 mm",
+    "pacote": "16 un."
+   },
+   "REV-41-1323 - 5mm Hex Spacers [REV-41-1323]": {
+    "medida": "15 mm",
+    "pacote": "12 un."
+   }
+  }
+ },
+ "Through-Bore-Bearings": {
+  "titulo": "Through Bore Bearing - 12 Pack",
+  "comum": {
+   "eixo": "hex 5 mm",
+   "pacote": "12 unidades",
+   "outros": "cabe em suporte de 3 mm com furo Ø9 mm"
+  },
+  "linhas": {
+   "REV-41-1329 - Through Bore Bearings [REV-41-1329]": {
+    "lado": "longo"
+   },
+   "REV-41-1326 - Through Bore Bearings [REV-41-1326]": {
+    "lado": "curto"
+   }
+  }
+ },
+ "DUO-Plastic-25-Sprockets": {
+  "titulo": "Plastic #25 Sprocket",
+  "comum": {
+   "eixo": "hex 5 mm",
+   "material": "acetal (Delrin/POM)",
+   "outros": "corrente #25 · espessura 15 mm"
+  },
+  "linhas": {
+   "REV-41-1338 - DUO Plastic #25 Sprockets [REV-41-1338]": {
+    "medida": "10 dentes",
+    "pacote": "4 un."
+   },
+   "REV-41-1339 - DUO Plastic #25 Sprockets [REV-41-1339]": {
+    "medida": "15 dentes",
+    "pacote": "4 un."
+   },
+   "REV-41-1340 - DUO Plastic #25 Sprockets [REV-41-1340]": {
+    "medida": "20 dentes",
+    "pacote": "4 un."
+   },
+   "REV-41-1342 - DUO Plastic #25 Sprockets [REV-41-1342]": {
+    "medida": "26 dentes",
+    "pacote": "4 un."
+   },
+   "REV-41-1343 - DUO Plastic #25 Sprockets [REV-41-1343]": {
+    "medida": "40 dentes",
+    "pacote": "2 un."
+   }
+  }
  }
 }
