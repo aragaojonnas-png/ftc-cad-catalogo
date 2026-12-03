@@ -10682,7 +10682,7 @@
   }
  },
  "gbz-083": {
-  "titulo": "goBILDA roda dentada, passo 8 mm, furo 14 mm (Hub-Mount, alumínio e aço)",
+  "titulo": "goBILDA roda dentada Hub-Mount, passo 8 mm, furo 14 mm",
   "agrupar": {
    "fab": "goBILDA",
    "regex_cod": "^(3310\\-0014\\-0014|3310\\-0014\\-0028|3310\\-0014\\-0042|3310\\-0014\\-0056|3310\\-0014\\-0070)$"
@@ -10808,23 +10808,30 @@
   "linhas": {
    "2411-0014-0008": {
     "medida": "8 dentes",
-    "material": "acetal"
+    "material": "acetal",
+    "outros": "Badlands e Grid-Track"
    },
    "2401-0014-0012": {
     "medida": "12 dentes",
-    "material": ""
+    "material": "acetal reforçado com fibra",
+    "outros": "esteira série 2400"
    },
    "2411-0014-0012": {
     "medida": "12 dentes",
-    "material": "acetal"
+    "material": "acetal",
+    "outros": "Badlands e Grid-Track"
    },
    "2411-0014-0016": {
     "medida": "16 dentes",
-    "material": "acetal"
+    "material": "acetal",
+    "outros": "Badlands e Grid-Track"
    }
   },
   "comum": {
    "pacote": "2 un."
+  },
+  "nomes": {
+   "outros": "Para esteira"
   }
  },
  "gbz-089": {
@@ -10854,11 +10861,11 @@
   "linhas": {
    "3411-0014-0024": {
     "medida": "24 dentes",
-    "material": "alumínio"
+    "material": "alumínio anodizado"
    },
    "3415-0014-0048": {
     "medida": "48 dentes",
-    "material": ""
+    "material": "plástico preto (duas metades)"
    }
   }
  },
@@ -11133,39 +11140,39 @@
   },
   "linhas": {
    "2317-0006-0024": {
-    "medida": "24 dentes",
+    "medida": "24 dentes · MOD 0,8",
     "eixo": "redondo 6 mm",
-    "outros": "MOD 0,8 · parafuso de fixação"
+    "lado": "parafuso de fixação"
    },
    "2317-4008-0024": {
-    "medida": "24 dentes",
+    "medida": "24 dentes · MOD 0,8",
     "eixo": "REX 8 mm",
-    "outros": "MOD 0,8 · parafuso de fixação"
+    "lado": "parafuso de fixação"
    },
    "2320-1006-0024": {
-    "medida": "24 dentes",
+    "medida": "24 dentes · MOD 1",
     "eixo": "D 6 mm",
-    "outros": "MOD 1 · com aperto"
+    "lado": "com aperto"
    },
    "2320-4008-0024": {
-    "medida": "24 dentes",
+    "medida": "24 dentes · MOD 1",
     "eixo": "REX 8 mm",
-    "outros": "MOD 1 · com aperto"
+    "lado": "com aperto"
    },
    "2315-1006-0030": {
-    "medida": "30 dentes",
+    "medida": "30 dentes · MOD 1,25",
     "eixo": "D 6 mm",
-    "outros": "MOD 1,25 · parafuso de fixação"
+    "lado": "parafuso de fixação"
    },
    "2315-4008-0030": {
-    "medida": "30 dentes",
+    "medida": "30 dentes · MOD 1,25",
     "eixo": "REX 8 mm",
-    "outros": "MOD 1,25 · parafuso de fixação"
+    "lado": "parafuso de fixação"
    },
    "2319-4008-0030": {
-    "medida": "30 dentes",
+    "medida": "30 dentes · MOD 1,25",
     "eixo": "REX 8 mm",
-    "outros": "MOD 1,25"
+    "lado": "dentes longos, alto torque"
    }
   }
  },
