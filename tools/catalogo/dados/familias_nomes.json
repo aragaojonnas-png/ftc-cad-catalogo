@@ -2641,5 +2641,191 @@
     "outros": "placa (plate)"
    }
   }
+ },
+ "MAXSpline-Brackets": {
+  "titulo": "MAXSpline Bracket",
+  "comum": {
+   "eixo": "MAXSpline"
+  },
+  "linhas": {
+   "REV-21-2353 - MAXSpline Brackets [REV-21-2353]": {
+    "lado": "padrão MAX em T"
+   },
+   "REV-21-2351 - MAXSpline Brackets [REV-21-2351]": {
+    "lado": "montagem offset"
+   },
+   "REV-21-2352 - MAXSpline Brackets [REV-21-2352]": {
+    "lado": "montagem superior paralela"
+   },
+   "REV-21-2350 - MAXSpline Brackets [REV-21-2350]": {
+    "lado": "empilhado (stacked)"
+   }
+  }
+ },
+ "MAXSpline-Bearing-Blocks": {
+  "titulo": "MAXSpline Bearing Block",
+  "comum": {
+   "eixo": "MAXSpline"
+  },
+  "linhas": {
+   "REV-21-2551 - MAXSpline Bearing Blocks [REV-21-2551]": {
+    "medida": "1×1"
+   },
+   "REV-21-2550 - MAXSpline Bearing Blocks [REV-21-2550]": {
+    "medida": "2×1"
+   }
+  }
+ },
+ "MAXLift-Bearing-Blocks": {
+  "titulo": "MAXLift Bearing Block",
+  "linhas": {
+   "REV-21-2618 - MAXLift Bearing Blocks [REV-21-2618]": {
+    "lado": "montagem de ponta (end-mount)"
+   },
+   "REV-21-2634 - MAXLift Bearing Blocks [REV-21-2634]": {
+    "lado": "montagem de face (face-mount)"
+   }
+  }
+ },
+ "MAX-Pattern-Plates": {
+  "titulo": "MAX Pattern Plate",
+  "nomes": {
+   "outros": "Posições"
+  },
+  "linhas": {
+   "REV-21-2860 - MAX Pattern Plates [REV-21-2860]": {
+    "medida": "2,48 in",
+    "outros": "1"
+   },
+   "REV-21-2861 - MAX Pattern Plates [REV-21-2861]": {
+    "medida": "4,48 in",
+    "outros": "2"
+   },
+   "REV-21-2862 - MAX Pattern Plates [REV-21-2862]": {
+    "medida": "6,48 in",
+    "outros": "3"
+   },
+   "REV-21-2866 - MAX Pattern Plates [REV-21-2866]": {
+    "medida": "14,48 in",
+    "outros": "7"
+   },
+   "REV-21-2870 - MAX Pattern Plates [REV-21-2870]": {
+    "medida": "22,48 in",
+    "outros": "11"
+   },
+   "REV-21-2874 - MAX Pattern Plates [REV-21-2874]": {
+    "medida": "30,48 in",
+    "outros": "15"
+   }
+  }
+ },
+ "M3-Hex-Cap-Screws": {
+  "titulo": "M3 Hex Cap Screw",
+  "comum": {
+   "eixo": "M3",
+   "outros": "cabeça sextavada (hex cap)"
+  },
+  "linhas": {
+   "REV-41-1713 - M3 Hex Cap Screws [REV-41-1713]": {
+    "medida": "6 mm",
+    "pacote": "100 un."
+   },
+   "REV-41-1359 - M3 Hex Cap Screws [REV-41-1359]": {
+    "medida": "8 mm",
+    "pacote": "100 un."
+   },
+   "REV-41-1123 - M3 Hex Cap Screws [REV-41-1123]": {
+    "medida": "10 mm",
+    "pacote": "100 un."
+   },
+   "REV-41-1360 - M3 Hex Cap Screws [REV-41-1360]": {
+    "medida": "16 mm",
+    "pacote": "100 un."
+   },
+   "REV-41-1124 - M3 Hex Cap Screws [REV-41-1124]": {
+    "medida": "20 mm",
+    "pacote": "100 un."
+   },
+   "REV-41-1715 - M3 Hex Cap Screws [REV-41-1715]": {
+    "medida": "25 mm",
+    "pacote": "100 un."
+   },
+   "REV-41-1125 - M3 Hex Cap Screws [REV-41-1125]": {
+    "medida": "35 mm",
+    "pacote": "50 un."
+   }
+  }
+ },
+ "/MAXHubs/": {
+  "titulo": "MAXHub",
+  "nomes": {
+   "outros": "Tipo"
+  },
+  "comum": {
+   "pacote": "2 un."
+  },
+  "linhas": {
+   "REV-21-2037 - MAXHubs [REV-21-2037]": {
+    "eixo": "hex 1/2 in",
+    "material": "alumínio"
+   },
+   "REV-21-2036 - MAXHubs [REV-21-2036]": {
+    "eixo": "hex 1/2 in",
+    "material": "plástico"
+   },
+   "REV-41-2038 - MAXHubs [REV-41-2038]": {
+    "eixo": "hex 5 mm",
+    "material": "plástico"
+   },
+   "REV-21-2384 - MAXHubs [REV-21-2384]": {
+    "outros": "dupla face (double sided)"
+   },
+   "REV-21-2376 - MAXHubs [REV-21-2376]": {
+    "outros": "estrutural"
+   }
+  }
+ },
+ "MAXSpline-Spacers": {
+  "titulo": "MAXSpline Spacer",
+  "comum": {
+   "eixo": "MAXSpline"
+  },
+  "linhas": {
+   "REV-21-2543 - MAXSpline Spacers [REV-21-2543]": {
+    "medida": "0,5 in (1/2)",
+    "pacote": "5 un."
+   },
+   "REV-21-2542 - MAXSpline Spacers [REV-21-2542]": {
+    "medida": "0,25 in (1/4)",
+    "pacote": "10 un."
+   },
+   "REV-21-2541 - MAXSpline Spacers [REV-21-2541]": {
+    "medida": "0,125 in (1/8)",
+    "pacote": "10 un."
+   },
+   "REV-21-2540 - MAXSpline Spacers [REV-21-2540]": {
+    "medida": "0,0625 in (1/16)",
+    "pacote": "10 un."
+   }
+  }
+ },
+ "ION-MAXSpline-Shaft-Collars": {
+  "titulo": "MAXSpline Shaft Collar",
+  "nomes": {
+   "outros": "Versão"
+  },
+  "comum": {
+   "eixo": "MAXSpline",
+   "material": "alumínio",
+   "lado": "metade (half)"
+  },
+  "linhas": {
+   "REV-21-3476 - ION MAXSpline Shaft Collars [REV-21-3476]": {
+    "outros": "2 peças · estreito (narrow)"
+   },
+   "REV-21-2581 - ION MAXSpline Shaft Collars [REV-21-2581]": {
+    "outros": "padrão"
+   }
+  }
  }
 }

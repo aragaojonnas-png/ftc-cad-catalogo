@@ -20,7 +20,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] HLS12 Hardware Accessory Pack aparece como variação do servo linear; é um acessório, não um servo.
 
 ## Revisão das famílias
-- [ ] Revisar as 104 famílias olhando o cartão de cada uma e escrever `titulo`/`comum`/`linhas` à mão em `dados/familias_nomes.json` (medida, eixo/furo, material/dureza, lado/versão/posição, pacote, outros). Revisadas à mão até agora: famílias 1–82 de 104 (continua).
+- [ ] Revisar as 104 famílias olhando o cartão de cada uma e escrever `titulo`/`comum`/`linhas` à mão em `dados/familias_nomes.json` (medida, eixo/furo, material/dureza, lado/versão/posição, pacote, outros). Revisadas à mão até agora: famílias 1–90 de 104 (continua).
 
 ## Achados na revisão peça por peça (não são de nome)
 **Dados que não consegui confirmar (deixei de fora de propósito)**
