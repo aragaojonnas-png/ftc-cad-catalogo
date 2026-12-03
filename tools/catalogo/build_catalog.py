@@ -41,7 +41,7 @@ def _loja(e, name):
             x = _bycode.get(c.upper())
             if x: break
     if not x: return {}
-    return {"l": 1, "_sn": html.unescape(x["name"])}      # _sn: nome da loja, so para nomear familias (sai antes de gravar)
+    return {"l": 1, "_sn": html.unescape(x["name"]), "_x": x}      # _sn: nome da loja (so para nomear familias); _x: produto da loja (so para achar PDFs); saem antes de gravar
 rows = []
 man_ok = []        # entradas do manifesto que viram pecas do catalogo (vai para ../../../manifesto.json)
 excl = 0
@@ -64,6 +64,7 @@ for e in man:
         "u": pg["url"] if pg else "",
         "f": 1 if frc else 0,
         "m": d.split("/")[0],
+        "_k": _ukq(e["u"]),
         **_loja(e, fname),
     })
 man_ok += json.load(open("andymark_manifesto.json", encoding="utf-8"))
@@ -72,8 +73,9 @@ for e in _estemos:
     folder, fname = e["d"].rsplit("/", 1)
     man_ok.append({"u": e["u"], "c": e["c"], "d": e["d"], "s": e["s"]})
     rows.append({"n": fname[:-5], "p": folder, "s": round(e["s"] / 1048576, 1) or 0.1, "i": e["i"], "t": e["t"] + " " + " ".join(e["tags"]),
-                 "u": e["w"], "f": e["f"], "m": e["m"], "l": 1, "_e": 1})
+                 "u": e["w"], "f": e["f"], "m": e["m"], "l": 1, "_e": 1, "_k": _ukq(e["u"])})
 rows += json.load(open("andymark_rows.json", encoding="utf-8"))   # fotos da AndyMark (Stealth e Sushi), guardadas em dados/
+for r in rows: r.setdefault("_k", r["n"].upper())
 from tipos import tipo, tipo_stemos
 for r in rows: r["g"] = tipo_stemos(r["p"], r["n"]) if r.pop("_e", 0) else tipo(r["p"], r["n"])
 # ---- pecas com o mesmo titulo: "dn" e o nome diferenciado, mostrado como titulo do cartao (REV: nome da variante; goBILDA: titulo + serie) ----
@@ -94,6 +96,33 @@ for g in _grupos.values():
     vs = [r.get("dn") for r in g]
     if len(set(vs)) < len(vs):                      # nao diferenciou: melhor nao mostrar nada
         for r in g: r.pop("dn", None)
+# ---- PDFs (desenhos, datasheets): pdfs.json (REV e AndyMark, por arquivo STEP; buscar_pdfs.py) + os PDFs que a stemOS poe na pagina do produto ----
+from buscar_pdfs import nome_pdf
+_pdfs = json.load(open("pdfs.json", encoding="utf-8"))
+_prod_do_step = {}                                    # chave do STEP -> produto da stemOS (para as pecas que entraram pelos links da loja)
+for _x in _st:
+    for _l in set(re.findall(r'href=\\?"([^"\\]+)"', _x["description"])):
+        _l = html.unescape(_l); _l = _alinks.get(_l, _l)
+        if re.search(r"\.(step|stp|zip)$", _l.split("?")[0], re.I): _prod_do_step.setdefault(_ukq(_l), _x)
+def _pdfs_loja(x, r):
+    out = []
+    for l in re.findall(r'href=\\?"([^"\\]+)"', x["description"]):
+        l = html.unescape(l)
+        if re.search(r"\.pdf(\?|$)", l, re.I) and "cdn.andymark.com" not in l and [l, ] not in out: out.append(l)
+    cod = (re.match(r"[A-Za-z0-9]+-[0-9A-Za-z-]+", r["n"]) or [""])[0].lower()
+    if len(out) > 6: out = [l for l in out if cod and cod in urllib.parse.unquote(l).lower()]      # produto com PDF de muitas pecas: so o do mesmo codigo
+    return [[nome_pdf(l), l] for l in out]
+for r in rows:
+    lst = list(_pdfs.get(r["_k"], []))
+    x = r.get("_x") or _prod_do_step.get(r["_k"])
+    if x and not r.get("x"): lst += _pdfs_loja(x, r)
+    vistos, fim = set(), []
+    for n, u in lst:                                  # sem repetir o mesmo arquivo (REV aparece na pagina da REV e na da stemOS)
+        k = urllib.parse.unquote(u.split("?")[0].rsplit("/", 1)[-1]).replace("+", " ").lower()
+        if k not in vistos: vistos.add(k); fim.append([n, u])
+    if fim: r["pdf"] = fim
+    r.pop("_k", None); r.pop("_x", None)
+print("pecas com PDF:", sum(1 for r in rows if "pdf" in r))
 # ---- familias: variacoes do mesmo produto (18T/20T/22T, 440mm/408mm...) viram um cartao so (ver familias.py e dados/familias_nomes.json) ----
 import familias
 _fam = familias.agrupar(rows, {id(r): r["_sn"] for r in rows if "_sn" in r})
@@ -210,6 +239,9 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .fl .fz{color:var(--mute);font-size:12px;white-space:nowrap}
 .btn2{font:inherit;font-size:12px;color:var(--ink);background:var(--accbg);border:1px solid #4a3a80;border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn2:hover{background:#3a2a6a}
+.pdf{font:inherit;font-size:11px;font-weight:600;color:#ffd9a8;background:#3a2615;border:1px solid #6b4620;border-radius:5px;padding:1px 7px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pdf:hover{background:#4d3219}
+.fl .pdf{font-size:12px;padding:3px 9px;border-radius:6px}
 #dlg .foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -355,12 +387,25 @@ function setEstRow(r){
   toast(tem ? 'Marcada como disponível' + (qtd ? ' (' + qtd + ')' : '') + '. Salvando para a equipe...' : 'Tirada da lista de disponíveis. Salvando...');
   location.href = 'ftccad://estoque?arquivo=' + encodeURIComponent(k) + '&tem=' + (tem ? 1 : 0) + '&qtd=' + qtd;
 }
+// PDF (desenho, datasheet): um so vira link direto; varios abrem a lista
+function pdfChip(r, at){ const l = r.pdf; if (!l || !l.length) return '';
+  return l.length === 1 ? '<a class="pdf" href="' + esc(l[0][1]) + '" target="_blank" rel="noopener" title="Abrir ' + esc(l[0][0]) + ' (PDF)">PDF</a>'
+    : '<button type="button" class="pdf pdfm"' + (at ? ' ' + at : '') + ' title="' + l.length + ' PDFs desta peça">PDF · ' + l.length + '</button>'; }
+function showPdfs(r, volta){
+  PDFV = volta || null;
+  const [code, title] = split(r.n);
+  $('dlg').innerHTML = '<div class="box" role="dialog" aria-label="PDFs"><h2>' + esc(r.dn || title) + '</h2><div class="sub">' + (code ? esc(code) + ' · ' : '') + r.pdf.length + ' PDFs (abrem no navegador)</div><div class="files">'
+    + r.pdf.map(p => '<div class="fl"><span class="fn" title="' + esc(p[0]) + '">' + esc(p[0]) + '</span><a class="pdf" href="' + esc(p[1]) + '" target="_blank" rel="noopener">abrir PDF</a></div>').join('')
+    + '</div><div class="foot">' + (volta ? '<button type="button" class="btn2" data-back="1">Voltar</button>' : '') + '<button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
+  $('dlg').hidden = false;
+}
+let PDFV = null;
 function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/').pop();
     return `<div class="card" data-i="${i}" tabindex="0" role="button" title="${r.x && nf(r) > 1 ? 'Clique para ver os arquivos da peça' : 'Clique para copiar o caminho do arquivo'}">
       <div class="ph ${r.i ? '' : 'none'}">${r.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.i)}" alt="">` : 'sem foto'}</div>
       <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(r.dn || title)}</div>
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
-      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
+      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
     </div>`; }
 const CATORD = ['Medida', 'Eixo/furo', 'Material/dureza', 'Lado/versão/posição', 'Pacote', 'Outros', 'Variação'];
 const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i>') + esc(p[1]) + '</span>').join('');
@@ -409,6 +454,10 @@ function showFiles(r){   // peca da equipe com varios arquivos: lista, copiar ca
 }
 $('dlg').addEventListener('click', ev => {
   if (ev.target === $('dlg') || ev.target.closest('[data-x]')) { $('dlg').hidden = true; return; }
+  if (ev.target.closest('a.pdf')) return;
+  const pv = ev.target.closest('[data-pv]');
+  if (pv) { showPdfs(FAM.rows[+pv.dataset.pv], () => showFamily(FAM)); return; }
+  if (ev.target.closest('[data-back]')) { if (PDFV) PDFV(); return; }
   const cv = ev.target.closest('[data-cv]'), vi = ev.target.closest('[data-vi]');
   if (cv) { copyRow(FAM.rows[+cv.dataset.cv]); return; }
   if (vi) { setEstRow(FAM.rows[+vi.dataset.vi]); showFamily(FAM); return; }
@@ -436,13 +485,13 @@ function showFamily(c){   // lista das variacoes: rotulo, codigo, tamanho, estad
   FAM = c;
   $('dlg').innerHTML = '<div class="box fam" role="dialog" aria-label="Variações"><h2>' + esc(c.ft) + '</h2><div class="sub">' + esc(c.rows[0].m) + ' · ' + c.rows.length + ' variações<div style="margin-top:6px">' + atChips(c.rows[0].fc || [], 'com') + '</div></div><div class="files">'
     + c.rows.map((r, i) => '<div class="fl"><span class="ats">' + atChips(r.va || []) + '</span><span class="cd" title="' + esc(r.n) + '">' + esc(codeOf(r)) + '</span><span class="fz">' + (r.s ? r.s + ' MB' : '') + '</span>'
-      + (dlMode() ? (isDL(r) ? '<span class="dl ok">no PC</span>' : '<span class="dl no">baixar</span>') : '') + (estMode() ? estChip(r, 'data-vi="' + i + '"') : '')
+      + (dlMode() ? (isDL(r) ? '<span class="dl ok">no PC</span>' : '<span class="dl no">baixar</span>') : '') + (estMode() ? estChip(r, 'data-vi="' + i + '"') : '') + pdfChip(r, 'data-pv="' + i + '"')
       + '<button type="button" class="btn2" data-cv="' + i + '">' + (isDL(r) ? 'copiar caminho' : 'baixar') + '</button></div>').join('')
     + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
   $('dlg').hidden = false;
 }
-$('grid').addEventListener('click', ev => { if (ev.target.closest('.rm, .ed')) return; const es = ev.target.closest('.es'); if (es) { setEst(es.closest('.card')); return; } copyCard(ev.target.closest('.card')); });
-$('grid').addEventListener('keydown', ev => { if (ev.target.closest('.es, .rm, .ed')) return; if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); copyCard(ev.target.closest('.card')); } });
+$('grid').addEventListener('click', ev => { if (ev.target.closest('.rm, .ed, a.pdf')) return; const pm = ev.target.closest('.pdfm'); if (pm) { showPdfs(CARDS[+pm.closest('.card').dataset.i].r); return; } const es = ev.target.closest('.es'); if (es) { setEst(es.closest('.card')); return; } copyCard(ev.target.closest('.card')); });
+$('grid').addEventListener('keydown', ev => { if (ev.target.closest('.es, .rm, .ed, .pdf')) return; if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); copyCard(ev.target.closest('.card')); } });
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3500)}
 $('more').onclick = () => { shown += PAGE; draw(); };
 ['q','mfr','cat','ft','frc','sz','onlydl','onlyest'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', filter));
