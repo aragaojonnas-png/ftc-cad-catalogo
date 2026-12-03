@@ -98,7 +98,7 @@
   }
  },
  "produto/22000291": {
-  "titulo": "FTC Field Link",
+  "titulo": "AndyMark elo do perímetro do campo FTC (Field Link)",
   "rotulos": {
    "am-2580a FTC Field Link": "Padrão",
    "am-2580a FTC Field Rail Link": "Rail",
@@ -106,8 +106,7 @@
   },
   "comum": {
    "medida": "254 × 19,05 × 12,7 mm (10 × 0,75 × 0,5 in)",
-   "material": "alumínio 6061-T6",
-   "outros": "liga os painéis do perímetro do campo"
+   "material": "alumínio 6061-T6"
   },
   "linhas": {
    "am-2580a FTC Field Rail Link REV3": {
@@ -125,14 +124,13 @@
   }
  },
  "rodas-duraomni": {
-  "titulo": "DuraOmni",
+  "titulo": "AndyMark roda omni DuraOmni",
   "rotulos": {
    "am-3047 4inDuraOmniV2": "4in V2",
    "am-3154 6in DuraOmni": "6in"
   },
   "comum": {
-   "material": "corpo de policarbonato · roletes de nylon com banda de TPU",
-   "outros": "roda omnidirecional"
+   "material": "corpo de policarbonato · roletes de nylon com banda de TPU"
   },
   "linhas": {
    "am-3047 4inDuraOmniV2": {
@@ -656,13 +654,13 @@
   }
  },
  "caixa-de-reducao-wcp-rotation-ss": {
-  "titulo": "Rotation SS Gearbox (2 Stages)",
+  "titulo": "WCP caixa de redução Rotation SS",
   "rotulos": {
    "WCP-0225-Rotation SS Gearbox (2 Stages)": "Padrão",
    "WCP-0225-Rotation SS Gearbox (2 Stages, Brake)": "Brake"
   },
   "comum": {
-   "material": "6061-T6",
+   "material": "alumínio 6061-T6",
    "outros": "2 estágios"
   },
   "linhas": {
@@ -675,90 +673,84 @@
   }
  },
  "stemos.com.br/produto/11044001/": {
-  "titulo": "Elevator Corner Bearing Block (Tube Plug) - Spacers",
+  "titulo": "WCP bloco de rolamento de canto do elevador (Tube Plug)",
   "nomes": {
-   "outros": "Peça"
+   "lado": "Espaçadores"
   },
   "linhas": {
    "WCP-1810 - Long Spacers": {
-    "outros": "espaçadores longos (long)"
+    "lado": "longos"
    },
    "WCP-1810 - Short Spacers": {
-    "outros": "espaçadores curtos (short)"
+    "lado": "curtos"
    }
   }
  },
  "stemos.com.br/produto/11044002/": {
-  "titulo": "Elevator Corner Bearing Block - Spacers",
+  "titulo": "WCP bloco de rolamento de canto do elevador",
   "nomes": {
-   "outros": "Peça"
+   "lado": "Espaçadores"
   },
   "linhas": {
    "WCP-2072 - Long Spacers": {
-    "outros": "espaçadores longos (long)"
+    "lado": "longos"
    },
    "WCP-2072 - Short Spacers": {
-    "outros": "espaçadores curtos (short)"
+    "lado": "curtos"
    }
   }
  },
  "stemos.com.br/produto/11044003/": {
-  "titulo": "Elevator Tube Belt Block - Pulley",
+  "titulo": "WCP bloco de correia para tubo do elevador",
   "nomes": {
-   "outros": "Peça"
+   "lado": "Polia"
   },
   "linhas": {
    "WCP-2113 - Smooth Pulley": {
-    "outros": "polia lisa (smooth)"
+    "lado": "lisa"
    },
    "WCP-2113 - Toothed Pulley": {
-    "outros": "polia dentada (toothed)"
+    "lado": "dentada"
    }
   }
  },
  "stemos.com.br/produto/x2c/": {
-  "titulo": "Swerve X2c",
-  "regex": [
-   [
-    "^Swerve X2c \\((\\w+) Mount, (\\w+)\\)(?: - (\\w+) Mount)?$",
-    "{0} · {1} · {2}"
-   ]
-  ],
+  "titulo": "WCP módulo swerve X2c",
   "nomes": {
    "outros": "Montagem"
   },
   "linhas": {
    "WCP-2091 - Swerve X2c (Corner Mount, Left)": {
     "lado": "esquerdo",
-    "outros": "canto (corner)"
+    "outros": "no canto"
    },
    "WCP-2091 - Swerve X2c (Corner Mount, Left) - Bottom Mount": {
     "lado": "esquerdo",
-    "outros": "canto · inferior (bottom)"
+    "outros": "no canto, por baixo"
    },
    "WCP-2091 - Swerve X2c (Corner Mount, Left) - Top Mount": {
     "lado": "esquerdo",
-    "outros": "canto · superior (top)"
+    "outros": "no canto, por cima"
    },
    "WCP-2091 - Swerve X2c (Corner Mount, Right)": {
     "lado": "direito",
-    "outros": "canto (corner)"
+    "outros": "no canto"
    },
    "WCP-2091 - Swerve X2c (Corner Mount, Right) - Bottom Mount": {
     "lado": "direito",
-    "outros": "canto · inferior (bottom)"
+    "outros": "no canto, por baixo"
    },
    "WCP-2091 - Swerve X2c (Corner Mount, Right) - Top Mount": {
     "lado": "direito",
-    "outros": "canto · superior (top)"
+    "outros": "no canto, por cima"
    },
    "WCP-2091 - Swerve X2c (Tube Mount, Left)": {
     "lado": "esquerdo",
-    "outros": "tubo (tube)"
+    "outros": "no tubo"
    },
    "WCP-2091 - Swerve X2c (Tube Mount, Right)": {
     "lado": "direito",
-    "outros": "tubo (tube)"
+    "outros": "no tubo"
    }
   }
  },
@@ -815,10 +807,10 @@
   }
  },
  "produto/11003300": {
-  "titulo": "6 SR Mecanum with Standoffs",
+  "titulo": "AndyMark roda Mecanum SR com standoffs",
   "comum": {
    "medida": "6 in",
-   "outros": "com standoffs · 0,9 kg · suporta 90,7 kg por roda"
+   "outros": "0,9 kg · suporta 90,7 kg por roda"
   },
   "linhas": {
    "am-3479La": {
@@ -1294,18 +1286,23 @@
   }
  },
  "Smart-servo-v2": {
-  "titulo": "Smart Robot Servo V2",
+  "titulo": "REV servo Smart Robot V2",
   "comum": {
    "material": "engrenagens de aço",
-   "outros": "servo configurável (angular ou rotação contínua)"
+   "outros": "angular (270° padrão) ou rotação contínua"
   },
   "linhas": {
    "REV-41-3334 - Smart Robot Servos V2 [REV-41-3334]": {
-    "lado": "Balanced"
+    "lado": "Balanced",
+    "medida": "13,5 kg·cm · 0,14 s/60° (6 V)"
    },
    "REV-41-3336 - Smart Robot Servos V2 [REV-41-3336]": {
-    "lado": "Ultraspeed"
+    "lado": "UltraSpeed",
+    "medida": "5,6 kg·cm · 0,043 s/60° (6 V)"
    }
+  },
+  "nomes": {
+   "lado": "Versão"
   }
  },
  "15mm-Plastic-Motion-Brackets": {
@@ -1558,9 +1555,9 @@
   "desfazer": true
  },
  "M3-Ball-Joint-Rod-Ends": {
-  "titulo": "Ball Joint Rod End M3",
+  "titulo": "REV terminal rotular (ball joint)",
   "comum": {
-   "eixo": "M3"
+   "eixo": "rosca M3"
   },
   "linhas": {
    "REV-49-1560 - M3 Ball Joint Rod Ends [REV-49-1560]": {
@@ -1717,101 +1714,98 @@
  },
  "45mm-u-channels": {
   "titulo": "REV perfil U",
-  "nomes": {
-   "outros": "Perfil"
-  },
   "comum": {
-   "outros": "45 × 45 mm (seção)"
+   "outros": "seção 45 × 45 mm"
   },
   "linhas": {
    "REV-41-1755 - 45mm U Channels [REV-41-1755]": {
-    "medida": "24 mm"
+    "medida": "comp. 24 mm"
    },
    "REV-41-1753 - 45mm U Channels [REV-41-1753]": {
-    "medida": "56 mm"
+    "medida": "comp. 56 mm"
    },
    "REV-41-1752 - 45mm U Channels [REV-41-1752]": {
-    "medida": "88 mm"
+    "medida": "comp. 88 mm"
    },
    "REV-41-1750 - 45mm U Channels [REV-41-1750]": {
-    "medida": "152 mm"
+    "medida": "comp. 152 mm"
    },
    "REV-41-1747 - 45mm U Channels [REV-41-1747]": {
-    "medida": "248 mm"
+    "medida": "comp. 248 mm"
    },
    "REV-41-1745 - 45mm U Channels [REV-41-1745]": {
-    "medida": "312 mm"
+    "medida": "comp. 312 mm"
    },
    "REV-41-1743 - 45mm U Channels [REV-41-1743]": {
-    "medida": "376 mm"
+    "medida": "comp. 376 mm"
    },
    "REV-41-1742 - 45mm U Channels [REV-41-1742]": {
-    "medida": "408 mm"
+    "medida": "comp. 408 mm"
    },
    "REV-41-1741 - 45mm U Channels [REV-41-1741]": {
-    "medida": "440 mm"
+    "medida": "comp. 440 mm"
    },
    "REV-41-1740 - 45mm U Channels [REV-41-1740]": {
-    "medida": "1 m"
+    "medida": "comp. 1 m"
    }
   }
  },
  "45mm-x-15mm-C-Channels": {
-  "titulo": "45mm x 15mm C Channel",
+  "titulo": "REV perfil C",
   "comum": {
    "material": "alumínio 6063",
-   "outros": "45 × 15 mm (seção)"
+   "outros": "seção 45 × 15 mm"
   },
   "linhas": {
    "REV-41-1772 - 45mm x 15mm C Channels [REV-41-1772]": {
-    "medida": "88 mm"
+    "medida": "comp. 88 mm"
    },
    "REV-41-1770 - 45mm x 15mm C Channels [REV-41-1770]": {
-    "medida": "152 mm"
+    "medida": "comp. 152 mm"
    },
    "REV-41-1767 - 45mm x 15mm C Channels [REV-41-1767]": {
-    "medida": "248 mm"
+    "medida": "comp. 248 mm"
    },
    "REV-41-1765 - 45mm x 15mm C Channels [REV-41-1765]": {
-    "medida": "312 mm"
+    "medida": "comp. 312 mm"
    },
    "REV-41-1763 - 45mm x 15mm C Channels [REV-41-1763]": {
-    "medida": "376 mm"
+    "medida": "comp. 376 mm"
    },
    "REV-41-1762 - 45mm x 15mm C Channels [REV-41-1762]": {
-    "medida": "408 mm"
+    "medida": "comp. 408 mm"
    },
    "REV-41-1761 - 45mm x 15mm C Channels [REV-41-1761]": {
-    "medida": "440 mm"
+    "medida": "comp. 440 mm"
    },
    "REV-41-1760 - 45mm x 15mm C Channels [REV-41-1760]": {
-    "medida": "1 m"
+    "medida": "comp. 1 m"
    }
   }
  },
  "45mm-flat-plates": {
-  "titulo": "45mm Flat Plate",
+  "titulo": "REV placa plana",
   "comum": {
    "outros": "largura 45 mm"
   },
   "linhas": {
    "REV-41-1793 - 45mm Flat Plates [REV-41-1793]": {
-    "medida": "24 mm"
+    "medida": "comp. 24 mm"
    },
    "REV-41-1791 - 45mm Flat Plates [REV-41-1791]": {
-    "medida": "88 mm"
+    "medida": "comp. 88 mm"
    },
    "REV-41-1787 - 45mm Flat Plates [REV-41-1787]": {
-    "medida": "216 mm"
+    "medida": "comp. 216 mm"
    },
    "REV-41-1785 - 45mm Flat Plates [REV-41-1785]": {
-    "medida": "280 mm"
+    "medida": "comp. 280 mm"
    },
    "REV-41-1782 - 45mm Flat Plates [REV-41-1782]": {
-    "medida": "376 mm"
+    "medida": "comp. 376 mm"
    },
    "REV-41-1780 - 45mm Flat Plates [REV-41-1780]": {
-    "medida": "440 mm"
+    "medida": "comp. 440 mm"
    }
   }
  },
@@ -2305,10 +2299,10 @@
   }
  },
  "engrenagens-conicas-aco": {
-  "titulo": "Engrenagens Cônicas de aço",
+  "titulo": "WCP engrenagem cônica (par)",
   "comum": {
    "material": "aço",
-   "outros": "par de engrenagens cônicas (transmissão a 90°)"
+   "outros": "transmissão a 90°"
   },
   "linhas": {
    "WCP-0751 - Engrenagens Cônicas de aço": {
@@ -4282,14 +4276,14 @@
   }
  },
  "stealth-wheel": {
-  "titulo": "Stealth Wheel",
+  "titulo": "AndyMark roda Stealth",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-(3155|3436|3664|3156|4716|4718|4719|4717|2648|2647|3435|3665))$",
    "tomar": true
   },
   "comum": {
-   "material": "TPU + policarbonato, dureza 35A a 80A vendida em separado"
+   "material": "banda de TPU (35A a 80A) + policarbonato"
   },
   "linhas": {
    "am-3664 2in 5mm Hex Bore Stealth Wheel REV3": {
@@ -4477,7 +4471,7 @@
   }
  },
  "wcp-ga": {
-  "titulo": "WCP Engrenagem cilíndrica de alumínio 20 DP, hex 0,5 in",
+  "titulo": "WCP engrenagem",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0700|WCP-0701|WCP-0702|WCP-0703|WCP-0704|WCP-0705|WCP-0706|WCP-0707|WCP-0708|WCP-0709|WCP-0710|WCP-0711|WCP-0712|WCP-0713|WCP-0714|WCP-0188|WCP-0715|WCP-0716|WCP-0717|WCP-0718|WCP-0719|WCP-0720|WCP-0721|WCP-0722|WCP-0171|WCP-0723|WCP-0172|WCP-0725|WCP-0727|WCP-0728|WCP-0729|WCP-0730)$",
@@ -4588,7 +4582,7 @@
   }
  },
  "wcp-gb": {
-  "titulo": "WCP Engrenagem de aço com alívio de peso 20 DP, hex 0,5 in",
+  "titulo": "WCP engrenagem com alívio de peso",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0553|WCP-0554|WCP-0548|WCP-0555|WCP-0556|WCP-0177|WCP-0178|WCP-0179|WCP-0180|WCP-0181|WCP-0182|WCP-0183|WCP-0184|WCP-0185|WCP-0186|WCP-1147)$",
@@ -4651,76 +4645,79 @@
   }
  },
  "wcp-gc": {
-  "titulo": "WCP Pinhão de aço 20 DP (8 a 15 dentes)",
+  "titulo": "WCP pinhão",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-1006|WCP-1007|WCP-1008|WCP-1009|WCP-1010|WCP-1011|WCP-1012|WCP-1013|WCP-1014|WCP-1015|WCP-1016)$",
    "tomar": true
   },
   "nomes": {
-   "outros": "Distância entre centros"
+   "lado": "Distância entre centros"
   },
   "comum": {
-   "material": "aço"
+   "material": "aço",
+   "outros": "20 DP"
   },
   "linhas": {
    "WCP-1006": {
     "medida": "8T",
     "eixo": "SplineXS 8 mm",
-    "outros": "10 dentes"
+    "lado": "igual à de 10 dentes"
    },
    "WCP-1007": {
     "medida": "9T",
     "eixo": "SplineXS 8 mm",
-    "outros": "10 dentes"
+    "lado": "igual à de 10 dentes"
    },
    "WCP-1008": {
     "medida": "10T",
     "eixo": "SplineXS 8 mm",
-    "outros": "12 dentes"
+    "lado": "igual à de 12 dentes"
    },
    "WCP-1009": {
     "medida": "11T",
     "eixo": "SplineXS 8 mm",
-    "outros": "12 dentes"
+    "lado": "igual à de 12 dentes"
    },
    "WCP-1010": {
     "medida": "12T",
-    "eixo": "SplineXS 8 mm"
+    "eixo": "SplineXS 8 mm",
+    "lado": "padrão"
    },
    "WCP-1011": {
     "medida": "12T",
     "eixo": "SplineXS 8 mm",
-    "outros": "14 dentes"
+    "lado": "igual à de 14 dentes"
    },
    "WCP-1012": {
     "medida": "13T",
     "eixo": "SplineXS 8 mm",
-    "outros": "14 dentes"
+    "lado": "igual à de 14 dentes"
    },
    "WCP-1013": {
     "medida": "14T",
-    "eixo": "SplineXS 8 mm"
+    "eixo": "SplineXS 8 mm",
+    "lado": "padrão"
    },
    "WCP-1014": {
     "medida": "14T",
     "eixo": "SplineXS 8 mm",
-    "outros": "16 dentes"
+    "lado": "igual à de 16 dentes"
    },
    "WCP-1015": {
     "medida": "15T",
     "eixo": "SplineXS 8 mm",
-    "outros": "16 dentes"
+    "lado": "igual à de 16 dentes"
    },
    "WCP-1016": {
     "medida": "9T",
     "eixo": "redondo 8 mm",
-    "outros": "10 dentes"
+    "lado": "igual à de 10 dentes"
    }
   }
  },
  "wcp-gd": {
-  "titulo": "WCP Coroa de aço, corrente #35, hex 0,5 in",
+  "titulo": "WCP coroa",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0976|WCP-0977|WCP-0978)$",
@@ -4744,7 +4741,7 @@
   }
  },
  "wcp-ge": {
-  "titulo": "WCP Coroa de alumínio, corrente #35, SplineXL",
+  "titulo": "WCP coroa",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0980|WCP-0981|WCP-0982|WCP-0983|WCP-0985|WCP-0984|WCP-0987|WCP-0988|WCP-0989)$",
@@ -4786,7 +4783,7 @@
   }
  },
  "wcp-gf": {
-  "titulo": "WCP Polia de alumínio GT2 3 mm, dupla flange, hex 0,5 in",
+  "titulo": "WCP polia com flange dupla",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0662|WCP-0663|WCP-0664|WCP-0665)$",
@@ -4795,7 +4792,7 @@
   "comum": {
    "material": "alumínio",
    "eixo": "hex 0,5 in",
-   "outros": "largura 9 mm"
+   "outros": "correia GT2 3 mm · largura 9 mm"
   },
   "linhas": {
    "WCP-0662": {
@@ -4813,7 +4810,7 @@
   }
  },
  "wcp-gg": {
-  "titulo": "WCP Polia de alumínio SplineXS 8 mm",
+  "titulo": "WCP polia",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-1017|WCP-1018|WCP-1178|WCP-1179)$",
@@ -4846,7 +4843,7 @@
   }
  },
  "wcp-gh": {
-  "titulo": "WCP Espaçador de alumínio 0,196 × 0,375 in",
+  "titulo": "WCP espaçador",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0217|WCP-0222|WCP-0226)$",
@@ -4859,18 +4856,18 @@
   },
   "linhas": {
    "WCP-0217": {
-    "medida": "0,75 in"
+    "medida": "comp. 0,75 in"
    },
    "WCP-0226": {
-    "medida": "1,125 in"
+    "medida": "comp. 1,125 in"
    },
    "WCP-0222": {
-    "medida": "1,25 in"
+    "medida": "comp. 1,25 in"
    }
   }
  },
  "wcp-gi": {
-  "titulo": "WCP Placa de retenção de rolamento, extremidade",
+  "titulo": "WCP placa de retenção de rolamento (extremidade)",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0104|WCP-0475)$",
@@ -4886,7 +4883,7 @@
   }
  },
  "wcp-gj": {
-  "titulo": "WCP Placa de retenção de rolamento, central",
+  "titulo": "WCP placa de retenção de rolamento (central)",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0105|WCP-0476)$",
@@ -4902,7 +4899,7 @@
   }
  },
  "wcp-gk": {
-  "titulo": "WCP Roda flexível",
+  "titulo": "WCP roda flexível",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-1281|WCP-1283|WCP-1284|WCP-1358|WCP-1361)$",
@@ -4937,7 +4934,7 @@
   }
  },
  "wcp-gl": {
-  "titulo": "WCP Rolamento X-Contact",
+  "titulo": "WCP rolamento X-Contact",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0302|WCP-0337|WCP-1045)$",
@@ -4959,7 +4956,7 @@
   }
  },
  "wcp-gm": {
-  "titulo": "WCP Eixo hexagonal arredondado 0,5 in, com canal para anel",
+  "titulo": "WCP eixo hexagonal arredondado com canal para anel",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-1504|WCP-1505|WCP-1506)$",
@@ -4967,18 +4964,21 @@
   },
   "linhas": {
    "WCP-1504": {
-    "medida": "4 in"
+    "medida": "comp. 4 in"
    },
    "WCP-1505": {
-    "medida": "6 in"
+    "medida": "comp. 6 in"
    },
    "WCP-1506": {
-    "medida": "8 in"
+    "medida": "comp. 8 in"
    }
+  },
+  "comum": {
+   "eixo": "hex 0,5 in"
   }
  },
  "wcp-gn": {
-  "titulo": "WCP Inserto hexagonal para tubo, DE 0,5 in, rosca interna 5/16-18",
+  "titulo": "WCP inserto hexagonal para tubo",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-1396|WCP-1397)$",
@@ -4986,15 +4986,19 @@
   },
   "linhas": {
    "WCP-1396": {
-    "medida": "3 in"
+    "medida": "comp. 3 in"
    },
    "WCP-1397": {
-    "medida": "1,25 in"
+    "medida": "comp. 1,25 in"
    }
+  },
+  "comum": {
+   "eixo": "rosca interna 5/16-18",
+   "outros": "hex externo 0,5 in"
   }
  },
  "wcp-go": {
-  "titulo": "WCP Hub de alumínio para tubo redondo DE 1,125 in",
+  "titulo": "WCP cubo para tubo redondo DE 1,125 in",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-1238|WCP-1389)$",
@@ -5013,50 +5017,42 @@
   }
  },
  "am-ga": {
-  "titulo": "AndyMark Engrenagem 20 DP (375 FW), com alívio de peso",
+  "titulo": "AndyMark engrenagem com alívio de peso",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-3486|am-3488|am-3815|am-3816|am-3819|am-3821|am-3822|am-4215|am-4393)$"
   },
   "comum": {
-   "outros": "20 DP · FW 375 · com alívio de peso"
+   "eixo": "hex 1/2 in",
+   "outros": "20 DP · largura 0,375 in"
   },
   "linhas": {
    "am-3486": {
-    "medida": "35T",
-    "eixo": "hex 1/2 in"
+    "medida": "35T"
    },
    "am-3488": {
-    "medida": "50T",
-    "eixo": "hex 1/2 in"
+    "medida": "50T"
    },
    "am-3815": {
-    "medida": "32T",
-    "eixo": "hex 1/2 in"
+    "medida": "32T"
    },
    "am-3816": {
-    "medida": "36T",
-    "eixo": "hex 1/2 in"
+    "medida": "36T"
    },
    "am-3819": {
-    "medida": "46T",
-    "eixo": "hex 1/2 in"
+    "medida": "46T"
    },
    "am-3821": {
-    "medida": "52T",
-    "eixo": "hex 1/2 in"
+    "medida": "52T"
    },
    "am-3822": {
-    "medida": "56T",
-    "eixo": "hex 1/2 in"
+    "medida": "56T"
    },
    "am-4215": {
-    "medida": "30T",
-    "eixo": "hex 1/2 in"
+    "medida": "30T"
    },
    "am-4393": {
-    "medida": "43T",
-    "eixo": "hex 1/2 in"
+    "medida": "43T"
    }
   }
  },
@@ -5086,13 +5082,13 @@
   }
  },
  "am-gc": {
-  "titulo": "AndyMark Engrenagem 20 DP, furo com chaveta de 8 mm",
+  "titulo": "AndyMark engrenagem",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-0741|am-0034|am-4075|am-4880|am-0259|am-2357)$"
   },
   "nomes": {
-   "outros": "Nome da loja"
+   "outros": "Detalhe"
   },
   "comum": {
    "eixo": "chaveta 8 mm",
@@ -5101,22 +5097,22 @@
   "linhas": {
    "am-0741": {
     "medida": "12T",
-    "outros": "500FW · REV 3"
+    "outros": "largura 0,5 in · rev. 3"
    },
    "am-0034": {
     "medida": "14T",
-    "outros": "14.5PA"
+    "outros": "ângulo de pressão 14,5°"
    },
    "am-4075": {
     "medida": "16T",
-    "outros": "CIM Gear"
+    "outros": "para motor CIM"
    },
    "am-4880": {
     "medida": "18T"
    },
    "am-0259": {
     "medida": "15T",
-    "outros": "GEM · CIM Gear"
+    "outros": "para motor CIM"
    },
    "am-2357": {
     "medida": "17T"
@@ -5322,7 +5318,7 @@
   }
  },
  "am-gl": {
-  "titulo": "AndyMark HiGrip Wheel",
+  "titulo": "AndyMark roda HiGrip",
   "agrupar": {
    "fab": "AndyMark",
    "regex_cod": "^(am-2256|am-0940b)$"
@@ -11713,7 +11709,7 @@
   }
  },
  "oth-007": {
-  "titulo": "WCP conjunto Kraken",
+  "titulo": "WCP motor Kraken",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-0940|WCP-0941)$"
@@ -11725,10 +11721,13 @@
    "WCP-0941": {
     "outros": "X44"
    }
+  },
+  "nomes": {
+   "outros": "Modelo"
   }
  },
  "oth-008": {
-  "titulo": "WCP tubo redondo, Ø ext. 1,25 in × Ø int. 1,125 in (47 in)",
+  "titulo": "WCP tubo redondo",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-1263|WCP-1271)$"
@@ -11740,21 +11739,31 @@
    "WCP-1271": {
     "material": "alumínio"
    }
+  },
+  "comum": {
+   "medida": "Ø ext. 1,25 in × Ø int. 1,125 in · comp. 47 in"
   }
  },
  "oth-009": {
-  "titulo": "WCP rolo de alumínio Ø ext. 1,125 in (hub e polia)",
+  "titulo": "WCP cubo para rolo de alumínio",
   "agrupar": {
    "fab": "WCP",
    "regex_cod": "^(WCP-1746|WCP-1748)$"
   },
   "linhas": {
    "WCP-1746": {
-    "outros": "hub"
+    "lado": "cubo"
    },
    "WCP-1748": {
-    "outros": "polia de 20 dentes com hub"
+    "lado": "cubo com polia de 20 dentes"
    }
+  },
+  "comum": {
+   "material": "alumínio",
+   "outros": "rolo Ø ext. 1,125 in"
+  },
+  "nomes": {
+   "lado": "Tipo"
   }
  },
  "oth-010": {

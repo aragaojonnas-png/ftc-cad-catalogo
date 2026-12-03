@@ -13,7 +13,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 ## Peças e links
 - [ ] 5 peças da AndyMark sem link atual (o `cdn.andymark.com` saiu do ar e não achei o arquivo na página nova).
 - [ ] Links que dão 403/404 na stemOS (ver saída de `adicionar_stemos.py`).
-- [ ] FTC Field Link (am-2580a): são 3 **revisões** da mesma peça (REV3 2018, Link 2021, Rail Link 2023), geometria igual exceto o furo (Ø 4,826 mm nas duas primeiras, 4,851 mm na última). Talvez devesse ser uma peça só com vários arquivos. Os rótulos atuais "Padrão / Rail / Rail REV3" são palpite meu e precisam ser trocados.
+- [x] FTC Field Link (am-2580a): são 3 **revisões** da mesma peça, geometria igual exceto o furo (conferido renderizando os 3 STEP). O cartão agora mostra "rev. 3 · 2018 / rev. 4 · 2021 / rev. 6/7 · 2023" e o furo de cada uma.
 - [ ] Engrenagens da AndyMark que ainda não entram em nenhuma família.
 - [ ] Fusíveis CTR só com código no nome; ION Traction REV-21-3280 sem nome.
 - [ ] Pacotes da goBILDA são conteúdo de kit; conferir se devem aparecer como peça.
