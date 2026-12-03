@@ -11937,5 +11937,20 @@
     "outros": "50,9:1"
    }
   }
+ },
+ "gb-adapt-rosca": {
+  "titulo": "goBILDA adaptador roscado para o padrão de furos (Threaded Pattern Mount)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^2814-0016-(0008|0250)$"
+  },
+  "linhas": {
+   "2814-0016-0008": {
+    "eixo": "rosca M8 × 1,25"
+   },
+   "2814-0016-0250": {
+    "eixo": "rosca 1/4-20"
+   }
+  }
  }
 }

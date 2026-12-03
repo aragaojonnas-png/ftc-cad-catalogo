@@ -457,5 +457,222 @@
  },
  "REV-41-1600 - UltraPlanetary Gearbox Kit & HD Hex Motor": {
   "titulo": "REV motor HD Hex com redutor UltraPlanetary"
+ },
+ "1140-0006-0144": {
+  "titulo": "goBILDA placa base circular",
+  "medida": "Ø 144 mm · espessura 6 mm",
+  "material": "alumínio"
+ },
+ "1142-0001-0001": {
+  "titulo": "goBILDA cantoneira (Angle Pattern Bracket)",
+  "material": "aço",
+  "outros": "padrão 1-1"
+ },
+ "1207-0001-0001": {
+  "titulo": "goBILDA gatilho de chave fim de curso",
+  "outros": "padrão 1-1"
+ },
+ "1209-0001-0001": {
+  "titulo": "goBILDA suporte da bateria NiMH 12 V (Nested)"
+ },
+ "1209-0032-0001": {
+  "titulo": "goBILDA cinta de velcro com placas de fixação"
+ },
+ "1211-0001-0001": {
+  "titulo": "goBILDA suporte em L (Angle Mount)",
+  "outros": "padrão 1-1"
+ },
+ "1222-0001-0001": {
+  "titulo": "goBILDA suporte plano (Flat Pattern Mount)",
+  "outros": "padrão 1-1"
+ },
+ "1300-0016-1006": {
+  "titulo": "goBILDA cubo com parafuso de fixação (Set Screw Hub)",
+  "eixo": "D 6 mm"
+ },
+ "1306-0016-1006": {
+  "titulo": "goBILDA cubo de aperto HD (Clamping Hub)",
+  "eixo": "D 6 mm"
+ },
+ "1312-0016-1006": {
+  "titulo": "goBILDA cubo duplo Sonic (Double Sonic Hub)",
+  "eixo": "D 6 mm"
+ },
+ "14-0014": {
+  "titulo": "goBILDA bateria NiMH 12 V Matrix",
+  "medida": "3000 mAh"
+ },
+ "1517-0032-0080": {
+  "titulo": "goBILDA espaçador com rebaixo (Counterbored Pattern Spacer)",
+  "eixo": "furo 32 mm",
+  "medida": "comp. 8 mm"
+ },
+ "1523-0008-0430": {
+  "titulo": "goBILDA espaçador roscado (standoff)",
+  "eixo": "rosca M4 × 0,7",
+  "material": "aço inox",
+  "medida": "Ø 8 mm · comp. 43 mm"
+ },
+ "1524-0001-0001": {
+  "titulo": "goBILDA suporte tensor com rasgo em arco"
+ },
+ "1524-0001-0002": {
+  "titulo": "goBILDA braço tensor com rolamento",
+  "outros": "correia GT2 de 6 mm"
+ },
+ "1607-0041-0615": {
+  "titulo": "goBILDA rolo tensor com 2 rolamentos",
+  "eixo": "furo 6 mm",
+  "medida": "Ø ext. 15 mm · comp. 41 mm"
+ },
+ "1608-0001-0001": {
+  "titulo": "goBILDA cubo tensor com rolamento (Idler Bearing-Hub)",
+  "medida": "Ø ext. 32 mm · altura 16 mm"
+ },
+ "1610-3240-0010": {
+  "titulo": "goBILDA mancal de face com furo passante (Pillow Block)",
+  "eixo": "furo 10 mm",
+  "outros": "padrão de fixação 32 × 40 mm"
+ },
+ "1614-1616-0006": {
+  "titulo": "goBILDA mancal duplo (Dual Pillow Block)",
+  "eixo": "furo 6 mm",
+  "medida": "comp. 16 mm"
+ },
+ "1622-0032-0012": {
+  "titulo": "goBILDA mancal flangeado reforçado (Pillow Block)",
+  "eixo": "furo 12 mm"
+ },
+ "1704-1632-0001": {
+  "titulo": "goBILDA suporte para motor da série 5000"
+ },
+ "1804-0032-0001": {
+  "titulo": "goBILDA suporte elevado para servo (Servo Stand)",
+  "outros": "padrão 32-1"
+ },
+ "1806-0001-0001": {
+  "titulo": "goBILDA suporte de 90° para servo padrão",
+  "material": "aço"
+ },
+ "1914-0014-0072": {
+  "titulo": "goBILDA braço de controle para cubo (Hub-Mount Control Arm)",
+  "material": "alumínio",
+  "eixo": "furo 14 mm",
+  "medida": "comp. 72 mm"
+ },
+ "1918-0014-0072": {
+  "titulo": "goBILDA braço de controle em 90° para cubo",
+  "material": "plástico",
+  "medida": "comp. 72 mm"
+ },
+ "1925-4008-0048": {
+  "titulo": "goBILDA braço de controle com aperto (Clamping Control-Arm)",
+  "eixo": "REX 8 mm",
+  "medida": "comp. 48 mm"
+ },
+ "2105-4008-0029": {
+  "titulo": "goBILDA eixo com flange para o padrão REV Motion",
+  "material": "aço inox",
+  "eixo": "REX 8 mm",
+  "medida": "comp. 29 mm"
+ },
+ "2307-0014-0028": {
+  "titulo": "goBILDA engrenagem cônica para cubo",
+  "material": "aço",
+  "eixo": "furo 14 mm",
+  "medida": "28T",
+  "outros": "MOD 1,5"
+ },
+ "2409-0001-0001": {
+  "titulo": "goBILDA esteira Tumbleweed (Tank Track)",
+  "medida": "comp. 800 mm",
+  "material": "banda 50A"
+ },
+ "2812-0004-0007": {
+  "titulo": "goBILDA porca autotravante (Nylock)",
+  "eixo": "rosca M4 × 0,7"
+ },
+ "2902-0005-0038": {
+  "titulo": "goBILDA dobradiça",
+  "medida": "5 furos · comp. 38 mm"
+ },
+ "2924-1015-1000": {
+  "titulo": "goBILDA esteira porta-cabos",
+  "medida": "10 × 15 mm · comp. 1 m"
+ },
+ "3100-0012-0020": {
+  "titulo": "goBILDA bateria NiMH 12 V (Nested)",
+  "medida": "3000 mAh",
+  "outros": "conector XT30 (MH-FC)"
+ },
+ "3103-0004-0001": {
+  "titulo": "goBILDA interruptor auxiliar para o Smart Dock (com placa de fixação)"
+ },
+ "3103-0005-0001": {
+  "titulo": "goBILDA chave liga-desliga Floodgate (com sensor de corrente)",
+  "outros": "conector XT30"
+ },
+ "3104-0020-0001": {
+  "titulo": "goBILDA base Smart Dock para bateria de 20 V",
+  "outros": "compatível com DEWALT 20V MAX"
+ },
+ "3108-2827-0801": {
+  "titulo": "goBILDA placa de distribuição de energia para servos",
+  "medida": "8 canais"
+ },
+ "3109-0002-0001": {
+  "titulo": "goBILDA ajustador de curso do servo (Servo Travel Tuner)"
+ },
+ "3109-0003-0001": {
+  "titulo": "goBILDA controlador de 2 servos (Dual Servo Commander)"
+ },
+ "3109-0006-0001": {
+  "titulo": "goBILDA gravador de movimentos de servo (Servo Recorder)",
+  "medida": "4 canais"
+ },
+ "3109-0008-0001": {
+  "titulo": "goBILDA joystick para servo",
+  "medida": "2 canais"
+ },
+ "3109-0009-0001": {
+  "titulo": "goBILDA ajustador de velocidade do servo (Servo Speed Tuner)"
+ },
+ "3109-0010-0001": {
+  "titulo": "goBILDA analisador de bateria 12 V",
+  "outros": "NiMH 3000 mAh"
+ },
+ "3110-0001-0001": {
+  "titulo": "goBILDA módulo de odometria Swingarm",
+  "medida": "roda de 48 mm"
+ },
+ "3112-0006-0001": {
+  "titulo": "goBILDA rádio controle Element-6",
+  "outros": "Mode 2"
+ },
+ "3117-0032-0003": {
+  "titulo": "goBILDA caixa de proteção (Enclosure)",
+  "outros": "padrão 32-3"
+ },
+ "3118-0102-0001": {
+  "titulo": "goBILDA painel de luz LED",
+  "outros": "entrada XT30"
+ },
+ "3118-0808-0002": {
+  "titulo": "goBILDA luz indicadora RGB",
+  "outros": "controle por PWM"
+ },
+ "3118-2855-0001": {
+  "titulo": "goBILDA driver de LED RGB Prism",
+  "outros": "entrada 6–30 V · controle I²C ou PWM"
+ },
+ "3122-0001-0001": {
+  "titulo": "goBILDA câmera com IA HuskyLens (com caixa)"
+ },
+ "3122-0002-0001": {
+  "titulo": "Limelight câmera inteligente 3A"
+ },
+ "3122-0003-0001": {
+  "titulo": "goBILDA câmera USB com obturador rolante (com caixa)",
+  "outros": "30 FPS"
  }
 }
