@@ -102,6 +102,25 @@ def agrupar(linhas, alt=None):
             ts = [codigo_e_titulo(r)[1].split() for r in v]
             if all(t[:2] == ts[0][:2] for t in ts): fam[k] = v
     ajustes = _ajustes()
+    for chave, a in ajustes.items():                              # "desfazer": true -> a familia automatica junta pecas de aparencia diferente: volta tudo a ser avulsa (o que for igual e reagrupado com "agrupar")
+        if a.get("desfazer"):
+            for k in [k for k in fam if chave in "|".join(k)]: del fam[k]
+    for chave, a in ajustes.items():                              # familias formadas a mao: "agrupar": {"fab": ..., "regex": ...} diz quais pecas avulsas entram
+        g = a.get("agrupar")
+        if not g: continue
+        usadas = {id(r) for v in fam.values() for r in v}
+        pat = re.compile(g.get("regex") or "")                      # regex sobre o titulo (sem o codigo)
+        pc = re.compile(g.get("regex_cod") or "")                   # regex sobre o codigo da peca (opcional); as duas valem juntas
+        pn = re.compile(g.get("regex_n") or "")                     # regex sobre o nome completo (n), para pecas do mesmo arquivo que so diferem pelo [codigo] do fim
+        tomar = g.get("tomar")                                      # "tomar": true -> tambem pega pecas que ja estao numa familia automatica (para dividir uma familia em dois tipos)
+        v = [r for r in cand if (tomar or id(r) not in usadas) and r["m"] == g["fab"] and pat.search(codigo_e_titulo(r)[1]) and pc.search(codigo_e_titulo(r)[0]) and pn.search(r["n"])]
+        if len(v) > 1:
+            if tomar:
+                ids = {id(r) for r in v}
+                for k in list(fam):
+                    fam[k] = [r for r in fam[k] if id(r) not in ids]
+                    if len(fam[k]) < 2: del fam[k]
+            fam[("m", g["fab"], chave)] = v
     saida = {}
     for k, v in fam.items():
         fid = "|".join(k)
@@ -135,12 +154,13 @@ def agrupar(linhas, alt=None):
             cont = collections.Counter(rot)
             rot = [x if cont[x] == 1 else (x + " · " + _sufixo_codigo(r, c)).strip(" ·") for x, r, c in zip(rot, v, cods)]
         tit = aj.get("titulo", tit)
-        comum = [[nome, aj["comum"][k]] for k, nome in CATEGORIAS if aj.get("comum", {}).get(k)]
+        nomes = aj.get("nomes", {})                               # nome proprio para a categoria nas linhas (ex.: "outros" -> "Redução")
+        comum = [[nome, aj["comum"][k]] for k, nome in CATEGORIAS if aj.get("comum", {}).get(k)]      # nome proprio so vale para o que muda de peca para peca
         linhas_aj = aj.get("linhas", {})
         va = []
         for i, r in enumerate(v):                                 # atributos escritos a mao, um lugar para cada coisa
             lin = next((linhas_aj[c] for c in (r["n"], cods[i], _sufixo_codigo(r, cods[i])) if c in linhas_aj), None)
-            va.append([[nome, lin[k]] for k, nome in CATEGORIAS if lin and lin.get(k)] if lin else [])
+            va.append([[nomes.get(k, nome), lin[k]] for k, nome in CATEGORIAS if lin and lin.get(k)] if lin else [])
             if va[-1]: rot[i] = " · ".join(x[1] for x in va[-1])
         rot = [re.sub(r"%20", " ", x) for x in rot]
         ordem = {i: n for n, i in enumerate(sorted(range(len(rot)), key=lambda i: _natural(rot[i])))}

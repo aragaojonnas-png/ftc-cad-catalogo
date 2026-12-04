@@ -1,0 +1,1212 @@
+{
+ "1127-0001-0001": {
+  "titulo": "goBILDA placas de reposição do kit de cascata 3210-0001-0001",
+  "material": "acetal"
+ },
+ "1519-0014-0400": {
+  "titulo": "goBILDA tampa de goTUBE",
+  "medida": "Ø ext. 36 mm · espessura 4 mm",
+  "eixo": "14 mm",
+  "material": "acetal"
+ },
+ "2917-0001-0001": {
+  "titulo": "goBILDA presilha de conector de servo (TJC8)",
+  "material": "plástico",
+  "outros": "amarela",
+  "nomes": {
+   "outros": "Cor"
+  }
+ },
+ "2927-0014-0001": {
+  "titulo": "goBILDA protetor contra detritos (padrão 32 mm)",
+  "medida": "para chapa de 6 mm",
+  "eixo": "encaixe Ø 14 mm"
+ },
+ "2902-0003-0001": {
+  "titulo": "goBILDA dobradiça de plástico"
+ },
+ "2902-0025-0001": {
+  "titulo": "goBILDA bloco de dobradiça",
+  "material": "plástico reforçado com fibra"
+ },
+ "2912-0005-0001": {
+  "titulo": "goBILDA ímã de neodímio",
+  "medida": "Ø 5 mm · espessura 1,5 mm"
+ },
+ "2811-0004-0007": {
+  "titulo": "goBILDA porca sextavada",
+  "medida": "M4 × 0,7 mm · sextavado 7 mm",
+  "material": "aço zincado"
+ },
+ "2816-0004-0001": {
+  "titulo": "goBILDA porca-gancho (Hook-Nut)",
+  "medida": "M4 × 0,7 mm"
+ },
+ "2919-0001-0001": {
+  "titulo": "goBILDA pé de borracha",
+  "medida": "altura 12 mm",
+  "material": "borracha",
+  "outros": "1-1",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "2803-0007-0007": {
+  "titulo": "goBILDA porca quadrada",
+  "medida": "M4 × 0,7 mm"
+ },
+ "2809-0004-0007": {
+  "titulo": "goBILDA arruela de pressão",
+  "medida": "Ø int. 4 mm · Ø ext. 7 mm",
+  "material": "aço zincado"
+ },
+ "2810-0004-0008": {
+  "titulo": "goBILDA arruela dentada externa (trava)",
+  "medida": "Ø int. 4 mm · Ø ext. 8 mm",
+  "material": "aço zincado"
+ },
+ "2914-0002-0001": {
+  "titulo": "goBILDA blindagem para rolamento em V (com calços)",
+  "material": "aço inox",
+  "outros": "2-1",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "3408-0001-0001": {
+  "titulo": "goBILDA polia em V (rolamento em V com blindagem)"
+ },
+ "2923-1024-4008": {
+  "titulo": "goBILDA colar de aperto",
+  "eixo": "REX 8 mm",
+  "material": "policarbonato"
+ },
+ "1315-0016-4008": {
+  "titulo": "goBILDA Hyper Hub",
+  "eixo": "REX 8 mm",
+  "material": "policarbonato"
+ },
+ "3600-0006-2910": {
+  "titulo": "goBILDA roda W (W-Wheel)",
+  "medida": "Ø ext. 29 mm · largura 10 mm",
+  "eixo": "6 mm"
+ },
+ "2501-0001-0001": {
+  "titulo": "goBILDA batente de aço para Viper-Slide",
+  "outros": "1-1",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "2501-0001-0002": {
+  "titulo": "goBILDA suporte de polia de aço para Viper-Slide",
+  "outros": "1-2",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "1141-0001-0001": {
+  "titulo": "goBILDA suporte em L de aço com ponta arredondada"
+ },
+ "2901-0001-0001": {
+  "titulo": "goBILDA suporte de amortecedor (Shock Mount)",
+  "outros": "1-1",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "3313-0108-0050": {
+  "titulo": "goBILDA corrente Grid-Chain",
+  "medida": "passo 8 mm · 50 elos",
+  "material": "plástico"
+ },
+ "3418-0006-0008": {
+  "titulo": "goBILDA polia tensora para correia HTD 5 mm",
+  "medida": "8 dentes",
+  "eixo": "6 mm"
+ },
+ "2402-0016-0001": {
+  "titulo": "goBILDA garra terraGROUSER (esteira)",
+  "medida": "altura 16 mm"
+ },
+ "2405-0014-0054": {
+  "titulo": "goBILDA roda tensora de esteira",
+  "medida": "Ø 54 mm",
+  "eixo": "14 mm"
+ },
+ "2408-0001-0001": {
+  "titulo": "goBILDA sapata de borracha para Grid-Chain",
+  "material": "50A"
+ },
+ "2410-0004-0048": {
+  "titulo": "goBILDA pino de ligação de esteira",
+  "medida": "Ø 4 mm · comp. 48 mm",
+  "material": "plástico"
+ },
+ "3609-0001-0001": {
+  "titulo": "goBILDA pneu Leopard"
+ },
+ "3609-0001-0002": {
+  "titulo": "goBILDA pneu Cougar"
+ },
+ "3611-0001-0002": {
+  "titulo": "goBILDA rolete de roda Mecanum",
+  "outros": "branco · 1-2",
+  "nomes": {
+   "outros": "Cor · modelo"
+  }
+ },
+ "3605-0014-0056": {
+  "titulo": "goBILDA aro Hurricane",
+  "medida": "aro 2.2 in",
+  "eixo": "padrão de 16 mm (para cubos)"
+ },
+ "3609-0001-0003": {
+  "titulo": "goBILDA pneu Paddle"
+ },
+ "3609-0001-0006": {
+  "titulo": "goBILDA pneu Truggy 5.4",
+  "medida": "para aro 2.2 in",
+  "outros": "com espuma interna"
+ },
+ "1502-0005-0100": {
+  "titulo": "goBILDA espaçador",
+  "medida": "Ø ext. 5 mm · comp. 10 mm",
+  "eixo": "4 mm",
+  "material": "alumínio anodizado"
+ },
+ "3600-0005-1010": {
+  "titulo": "goBILDA roda em V (V-Wheel)",
+  "medida": "Ø ext. 10 mm · largura 10 mm",
+  "eixo": "5 mm"
+ },
+ "1216-0001-0001": {
+  "titulo": "goBILDA cantoneira de aço 90°",
+  "outros": "1-1",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "1126-0090-0001": {
+  "titulo": "goBILDA chapa de reforço (gusset) de aço",
+  "medida": "3 × 3 furos"
+ },
+ "1126-0001-0001": {
+  "titulo": "goBILDA chapa plana de aço",
+  "outros": "1-1",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "2805-0004-0108": {
+  "titulo": "goBILDA porca Hurricane para goRAIL"
+ },
+ "2805-0004-0008": {
+  "titulo": "goBILDA porca para goRAIL",
+  "medida": "1 furo",
+  "material": "aço zincado",
+  "lado": "descontinuada (substituída pela porca Hurricane 2805-0004-0108)"
+ },
+ "2805-0004-0038": {
+  "titulo": "goBILDA porca em barra para goRAIL",
+  "medida": "5 furos",
+  "material": "aço zincado"
+ },
+ "1203-0001-0001": {
+  "titulo": "goBILDA bloco de fixação (Block Mount)",
+  "outros": "1-1",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "1225-0001-0001": {
+  "titulo": "goBILDA suporte plano para rolamentos em V",
+  "outros": "1-1",
+  "nomes": {
+   "outros": "Modelo"
+  }
+ },
+ "3900-0005-0006": {
+  "titulo": "goBILDA adaptador de rolamento para eixo LEGO",
+  "medida": "Ø ext. 6 mm · comp. 5 mm"
+ },
+ "1526-0032-0100": {
+  "titulo": "goBILDA espaçador de padrão com porcas embutidas",
+  "medida": "Ø ext. 32 mm · comp. 10 mm",
+  "material": "plástico"
+ },
+ "1531-0032-0020": {
+  "titulo": "goBILDA espaçador de padrão (chapa)",
+  "medida": "Ø ext. 32 mm · espessura 2 mm",
+  "eixo": "14 mm",
+  "material": "aço zincado"
+ },
+ "1513-0001-0004": {
+  "titulo": "goBILDA standoff deslocado (Offset Standoff)",
+  "medida": "comp. 4 mm"
+ },
+ "REV-21-3535": {
+  "titulo": "REV placa de fixação de corrente #25 do MAXLift"
+ },
+ "REV-21-2385": {
+  "titulo": "REV suporte de rolamento de agulhas",
+  "medida": "3/4 in"
+ },
+ "REV-21-2394": {
+  "titulo": "REV anel de retenção externo",
+  "medida": "3/4 in"
+ },
+ "REV-21-2395": {
+  "titulo": "REV articulação pivô",
+  "medida": "1 in"
+ },
+ "REV-41-1609": {
+  "titulo": "REV jogo de parafusos do UltraPlanetary"
+ },
+ "REV-41-1147": {
+  "titulo": "REV cubo hexagonal de alta resistência"
+ },
+ "REV-41-1328": {
+  "titulo": "REV adaptador de eixo de servo"
+ },
+ "REV-41-1687": {
+  "titulo": "REV tampa de canal U"
+ },
+ "REV-41-1452 - 15mm Metal 12mm Ball Bearing Mount V2 - 4 Pack": {
+  "titulo": "REV suporte para rolamento de 12 mm (sistema 15 mm)",
+  "material": "metal",
+  "lado": "V2"
+ },
+ "REV-41-1503": {
+  "titulo": "REV cremalheira em ângulo reto",
+  "medida": "22 dentes",
+  "material": "plástico"
+ },
+ "REV-41-1562": {
+  "titulo": "REV cubo de canto (sistema 15 mm)"
+ },
+ "REV-21-3640": {
+  "titulo": "REV anel de borracha (grommet) MAXSpline"
+ },
+ "REV-31-2010": {
+  "titulo": "REV indicador LED digital",
+  "outros": "vermelho e verde",
+  "nomes": {
+   "outros": "Cor"
+  }
+ },
+ "REV-41-1846": {
+  "titulo": "REV espaçador de padrão Motion"
+ },
+ "REV-41-1907": {
+  "titulo": "REV parafuso T-Slot",
+  "medida": "M3 × 8 mm"
+ },
+ "REV-41-1322": {
+  "titulo": "REV rolamento de tampa (End Cap Bearing)"
+ },
+ "REV-41-1368": {
+  "titulo": "REV rolamento pequeno de polia"
+ },
+ "REV-41-1528": {
+  "titulo": "REV inserto de rolamento",
+  "eixo": "hex 5 mm → redondo 8 mm"
+ },
+ "REV-49-1559": {
+  "titulo": "REV rolamento com flange",
+  "medida": "8 × 12 × 3,5 mm"
+ },
+ "REV-41-1366": {
+  "titulo": "REV elo de ligação de corrente #25"
+ },
+ "REV-41-1716": {
+  "titulo": "REV roda dentada #25",
+  "medida": "10 dentes",
+  "material": "metal"
+ },
+ "REV-41-1364": {
+  "titulo": "REV adaptador de engrenagem para servo"
+ },
+ "REV-41-1719": {
+  "titulo": "REV cubo Motion com trava"
+ },
+ "REV-41-1833": {
+  "titulo": "REV adaptador hexagonal universal",
+  "lado": "V2"
+ },
+ "REV-21-2151": {
+  "titulo": "REV suporte de fixação do SPARK MAX"
+ },
+ "REV-21-1202": {
+  "titulo": "REV tampa deslizante para extrusão",
+  "medida": "1 in"
+ },
+ "REV-21-2078": {
+  "titulo": "REV espaçador de eixo",
+  "medida": "espessura 1/8 in",
+  "eixo": "8 mm"
+ },
+ "REV-21-2286": {
+  "titulo": "REV placa de retenção de rolamento"
+ },
+ "REV-21-2547": {
+  "titulo": "REV espaçador MAXSpline com padrão MAX",
+  "medida": "1/4 in"
+ },
+ "REV-21-1203": {
+  "titulo": "REV cantoneira interna",
+  "medida": "1 in"
+ },
+ "REV-21-2859": {
+  "titulo": "REV adaptador de montagem dupla com padrão MAX"
+ },
+ "REV-21-3291": {
+  "titulo": "REV cantoneira angulada",
+  "medida": "1 in"
+ },
+ "REV-21-4016": {
+  "titulo": "REV suporte ajustável para tubo"
+ },
+ "REV-21-6532": {
+  "titulo": "REV colar de eixo com trava",
+  "eixo": "MAXSpline"
+ },
+ "70018": {
+  "titulo": "Studica bateria NiMH 12 V"
+ },
+ "HLS12 Hardware Accessory Pack - Hitec Linear Servo (100mm Stroke, 16.1mm sec, 5.2kg Thrust)": {
+  "titulo": "Hitec acessórios de montagem do servo linear HLS12"
+ },
+ "NEO-Vortex-Moter-and-SPARK-Flex-Motor-Controller-with-8mm-Shaft - NEO Vortex Solo Adapter": {
+  "titulo": "REV motor NEO Vortex com controlador SPARK Flex (Solo Adapter)",
+  "eixo": "8 mm"
+ },
+ "REV-11-1271 - Through Bore Encoder Insert Pack [REV-11-1271]": {
+  "titulo": "REV Through Bore Encoder",
+  "lado": "V1 · descontinuado (há o V2, REV-11-3174)",
+  "outros": "encoder óptico · 3,3–5 V"
+ },
+ "REV-21-2104 - MAXPlanetary System Kit [REV-21-2104]": {
+  "titulo": "REV saída MAXPlanetary",
+  "eixo": "soquete hex 1/2 in"
+ },
+ "REV-21-2046 - ION Motor Brackets [REV-21-2046]": {
+  "titulo": "REV suporte frontal ION para UltraPlanetary"
+ },
+ "REV-21-4444 - ION Motor Brackets [REV-21-4444]": {
+  "titulo": "REV placa adaptadora MAXPlanetary para Kraken X44 e Minion"
+ },
+ "REV-21-2804 - ION Motor Brackets [REV-21-2804]": {
+  "titulo": "REV suporte universal de motor"
+ },
+ "REV-21-3197 - ION Bearings [REV-21-3197]": {
+  "titulo": "REV rolamento flangeado ION",
+  "medida": "Ø ext. 25,4 mm (1 in)",
+  "eixo": "hex arredondado 1/2 in (furo 13,75 mm)",
+  "material": "aço"
+ },
+ "REV-21-2386 - ION Bearings [REV-21-2386]": {
+  "titulo": "REV rolamento de agulhas ION",
+  "medida": "Ø ext. 25,4 mm (1 in)",
+  "eixo": "3/4 in (19,05 mm)",
+  "material": "aço"
+ },
+ "REV-21-2599 - 8mm Keyed Shaft Retaining Hardware Pack [REV-21-2599]": {
+  "titulo": "REV chaveta para eixo de 8 mm",
+  "medida": "2 × 2 × 20 mm"
+ },
+ "REV-29-2598 - 8mm Keyed Shaft Retaining Hardware Pack [REV-29-2598]": {
+  "titulo": "REV anel de retenção de encaixe (push-on)",
+  "eixo": "8 mm"
+ },
+ "REV-21-2895 - ION Servo Accessories [REV-21-2895]": {
+  "titulo": "REV braço de ligação para servo ION (Linkage Arm)",
+  "eixo": "hex 1/2 in"
+ },
+ "REV-21-2892 - ION Servo Accessories [REV-21-2892]": {
+  "titulo": "REV eixo de saída para servo ION",
+  "eixo": "hex arredondado 1/2 in"
+ },
+ "REV-21-2896 - ION Servo Accessories [REV-21-2896]": {
+  "titulo": "REV suporte de fixação frontal para servo ION"
+ },
+ "REV-21-3067 - Differential Drivetrain Bumper Bracket Kit [REV-21-3067]": {
+  "titulo": "REV adaptador de para-choque AM14U5"
+ },
+ "REV-21-4418": {
+  "titulo": "REV cubo da roda Spiky",
+  "medida": "roda de 4 in",
+  "material": "alumínio"
+ },
+ "REV-21-4419": {
+  "titulo": "REV banda de rodagem da roda Spiky",
+  "medida": "roda de 4 in"
+ },
+ "REV-21-6534 - ION Conveyor Brush System [REV-21-6534]": {
+  "titulo": "REV escova do transportador ION (Conveyor Brush)",
+  "medida": "24 in"
+ },
+ "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1607]": {
+  "titulo": "REV placa do motor 550 UltraPlanetary",
+  "outros": "arquivo do kit UltraPlanetary"
+ },
+ "REV-41-1600 - UltraPlanetary Gearbox Kit & HD Hex Motor": {
+  "titulo": "REV motor HD Hex com redutor UltraPlanetary"
+ },
+ "1140-0006-0144": {
+  "titulo": "goBILDA placa base circular",
+  "medida": "Ø 144 mm · espessura 6 mm",
+  "material": "alumínio"
+ },
+ "1142-0001-0001": {
+  "titulo": "goBILDA cantoneira (Angle Pattern Bracket)",
+  "material": "aço",
+  "outros": "padrão 1-1"
+ },
+ "1207-0001-0001": {
+  "titulo": "goBILDA gatilho de chave fim de curso",
+  "outros": "padrão 1-1"
+ },
+ "1209-0001-0001": {
+  "titulo": "goBILDA suporte da bateria NiMH 12 V (Nested)"
+ },
+ "1209-0032-0001": {
+  "titulo": "goBILDA cinta de velcro com placas de fixação"
+ },
+ "1211-0001-0001": {
+  "titulo": "goBILDA suporte em L (Angle Mount)",
+  "outros": "padrão 1-1"
+ },
+ "1222-0001-0001": {
+  "titulo": "goBILDA suporte plano (Flat Pattern Mount)",
+  "outros": "padrão 1-1"
+ },
+ "1300-0016-1006": {
+  "titulo": "goBILDA cubo com parafuso de fixação (Set Screw Hub)",
+  "eixo": "D 6 mm"
+ },
+ "1306-0016-1006": {
+  "titulo": "goBILDA cubo de aperto HD (Clamping Hub)",
+  "eixo": "D 6 mm"
+ },
+ "1312-0016-1006": {
+  "titulo": "goBILDA cubo duplo Sonic (Double Sonic Hub)",
+  "eixo": "D 6 mm"
+ },
+ "14-0014": {
+  "titulo": "goBILDA bateria NiMH 12 V Matrix",
+  "medida": "3000 mAh"
+ },
+ "1517-0032-0080": {
+  "titulo": "goBILDA espaçador com rebaixo (Counterbored Pattern Spacer)",
+  "eixo": "furo 32 mm",
+  "medida": "comp. 8 mm"
+ },
+ "1523-0008-0430": {
+  "titulo": "goBILDA espaçador roscado (standoff)",
+  "eixo": "rosca M4 × 0,7",
+  "material": "aço inox",
+  "medida": "Ø 8 mm · comp. 43 mm"
+ },
+ "1524-0001-0001": {
+  "titulo": "goBILDA suporte tensor com rasgo em arco"
+ },
+ "1524-0001-0002": {
+  "titulo": "goBILDA braço tensor com rolamento",
+  "outros": "correia GT2 de 6 mm"
+ },
+ "1607-0041-0615": {
+  "titulo": "goBILDA rolo tensor com 2 rolamentos",
+  "eixo": "furo 6 mm",
+  "medida": "Ø ext. 15 mm · comp. 41 mm"
+ },
+ "1608-0001-0001": {
+  "titulo": "goBILDA cubo tensor com rolamento (Idler Bearing-Hub)",
+  "medida": "Ø ext. 32 mm · altura 16 mm"
+ },
+ "1610-3240-0010": {
+  "titulo": "goBILDA mancal de face com furo passante (Pillow Block)",
+  "eixo": "furo 10 mm",
+  "outros": "padrão de fixação 32 × 40 mm"
+ },
+ "1614-1616-0006": {
+  "titulo": "goBILDA mancal duplo (Dual Pillow Block)",
+  "eixo": "furo 6 mm",
+  "medida": "comp. 16 mm"
+ },
+ "1622-0032-0012": {
+  "titulo": "goBILDA mancal flangeado reforçado (Pillow Block)",
+  "eixo": "furo 12 mm"
+ },
+ "1704-1632-0001": {
+  "titulo": "goBILDA suporte para motor da série 5000"
+ },
+ "1804-0032-0001": {
+  "titulo": "goBILDA suporte elevado para servo (Servo Stand)",
+  "outros": "padrão 32-1"
+ },
+ "1806-0001-0001": {
+  "titulo": "goBILDA suporte de 90° para servo padrão",
+  "material": "aço"
+ },
+ "1914-0014-0072": {
+  "titulo": "goBILDA braço de controle para cubo (Hub-Mount Control Arm)",
+  "material": "alumínio",
+  "eixo": "furo 14 mm",
+  "medida": "comp. 72 mm"
+ },
+ "1918-0014-0072": {
+  "titulo": "goBILDA braço de controle em 90° para cubo",
+  "material": "plástico",
+  "medida": "comp. 72 mm"
+ },
+ "1925-4008-0048": {
+  "titulo": "goBILDA braço de controle com aperto (Clamping Control-Arm)",
+  "eixo": "REX 8 mm",
+  "medida": "comp. 48 mm"
+ },
+ "2105-4008-0029": {
+  "titulo": "goBILDA eixo com flange para o padrão REV Motion",
+  "material": "aço inox",
+  "eixo": "REX 8 mm",
+  "medida": "comp. 29 mm"
+ },
+ "2307-0014-0028": {
+  "titulo": "goBILDA engrenagem cônica para cubo",
+  "material": "aço",
+  "eixo": "furo 14 mm",
+  "medida": "28T",
+  "outros": "MOD 1,5"
+ },
+ "2409-0001-0001": {
+  "titulo": "goBILDA esteira Tumbleweed (Tank Track)",
+  "medida": "comp. 800 mm",
+  "material": "banda 50A"
+ },
+ "2812-0004-0007": {
+  "titulo": "goBILDA porca autotravante (Nylock)",
+  "eixo": "rosca M4 × 0,7"
+ },
+ "2902-0005-0038": {
+  "titulo": "goBILDA dobradiça",
+  "medida": "5 furos · comp. 38 mm"
+ },
+ "2924-1015-1000": {
+  "titulo": "goBILDA esteira porta-cabos",
+  "medida": "10 × 15 mm · comp. 1 m"
+ },
+ "3100-0012-0020": {
+  "titulo": "goBILDA bateria NiMH 12 V (Nested)",
+  "medida": "3000 mAh",
+  "outros": "conector XT30 (MH-FC)"
+ },
+ "3103-0004-0001": {
+  "titulo": "goBILDA interruptor auxiliar para o Smart Dock (com placa de fixação)"
+ },
+ "3103-0005-0001": {
+  "titulo": "goBILDA chave liga-desliga Floodgate (com sensor de corrente)",
+  "outros": "conector XT30"
+ },
+ "3104-0020-0001": {
+  "titulo": "goBILDA base Smart Dock para bateria de 20 V",
+  "outros": "compatível com DEWALT 20V MAX"
+ },
+ "3108-2827-0801": {
+  "titulo": "goBILDA placa de distribuição de energia para servos",
+  "medida": "8 canais"
+ },
+ "3109-0002-0001": {
+  "titulo": "goBILDA ajustador de curso do servo (Servo Travel Tuner)"
+ },
+ "3109-0003-0001": {
+  "titulo": "goBILDA controlador de 2 servos (Dual Servo Commander)"
+ },
+ "3109-0006-0001": {
+  "titulo": "goBILDA gravador de movimentos de servo (Servo Recorder)",
+  "medida": "4 canais"
+ },
+ "3109-0008-0001": {
+  "titulo": "goBILDA joystick para servo",
+  "medida": "2 canais"
+ },
+ "3109-0009-0001": {
+  "titulo": "goBILDA ajustador de velocidade do servo (Servo Speed Tuner)"
+ },
+ "3109-0010-0001": {
+  "titulo": "goBILDA analisador de bateria 12 V",
+  "outros": "NiMH 3000 mAh"
+ },
+ "3110-0001-0001": {
+  "titulo": "goBILDA módulo de odometria Swingarm",
+  "medida": "roda de 48 mm"
+ },
+ "3112-0006-0001": {
+  "titulo": "goBILDA rádio controle Element-6",
+  "outros": "Mode 2"
+ },
+ "3117-0032-0003": {
+  "titulo": "goBILDA caixa de proteção (Enclosure)",
+  "outros": "padrão 32-3"
+ },
+ "3118-0102-0001": {
+  "titulo": "goBILDA painel de luz LED",
+  "outros": "entrada XT30"
+ },
+ "3118-0808-0002": {
+  "titulo": "goBILDA luz indicadora RGB",
+  "outros": "controle por PWM"
+ },
+ "3118-2855-0001": {
+  "titulo": "goBILDA driver de LED RGB Prism",
+  "outros": "entrada 6–30 V · controle I²C ou PWM"
+ },
+ "3122-0001-0001": {
+  "titulo": "goBILDA câmera com IA HuskyLens (com caixa)"
+ },
+ "3122-0002-0001": {
+  "titulo": "Limelight câmera inteligente 3A"
+ },
+ "3122-0003-0001": {
+  "titulo": "goBILDA câmera USB com obturador rolante (com caixa)",
+  "outros": "30 FPS"
+ },
+ "3122-0004-0001": {
+  "titulo": "goBILDA câmera USB com obturador global (com caixa)",
+  "outros": "100 FPS"
+ },
+ "3124-0001-0001": {
+  "titulo": "goBILDA sensor de distância a laser",
+  "medida": "alcance 1 m",
+  "outros": "3,3–5 V · saída digital ou analógica"
+ },
+ "3125-0001-0001": {
+  "titulo": "goBILDA injetor de energia de 6 V para servos",
+  "medida": "6 canais",
+  "outros": "entrada 8–15 V"
+ },
+ "3308-0008-1000": {
+  "titulo": "goBILDA corrente de aço",
+  "medida": "passo 8 mm · comp. 1 m"
+ },
+ "3309-0108-0050": {
+  "titulo": "goBILDA corrente de plástico",
+  "medida": "passo 8 mm · 50 elos (400 mm)",
+  "outros": "preta"
+ },
+ "3421-0014-0060": {
+  "titulo": "goBILDA polia para cubo",
+  "eixo": "furo 14 mm",
+  "medida": "60T",
+  "outros": "correia GT2 (passo 2 mm)"
+ },
+ "3424-4008-0016": {
+  "titulo": "goBILDA pinhão de correia dupla com parafuso de fixação",
+  "eixo": "REX 8 mm",
+  "medida": "16T",
+  "outros": "correia HTD 5 mm (duas correias)"
+ },
+ "3500-0804-1216": {
+  "titulo": "goBILDA porca cilíndrica para fuso (Barrel Nut)",
+  "medida": "Ø ext. 12 mm · comp. 16 mm",
+  "outros": "avanço 8 mm, 4 entradas"
+ },
+ "3503-0804-0038": {
+  "titulo": "goBILDA porca de fuso para Open goRAIL",
+  "medida": "comp. 38 mm",
+  "outros": "avanço 8 mm, 4 entradas"
+ },
+ "3505-0804-3216": {
+  "titulo": "goBILDA porca de fuso com padrão de furos (Pattern Nut)",
+  "medida": "Ø ext. 32 mm · comp. 16 mm",
+  "outros": "avanço 8 mm, 4 entradas"
+ },
+ "3506-0804-0016": {
+  "titulo": "goBILDA porca quadrada de fuso",
+  "medida": "comp. 16 mm",
+  "outros": "avanço 8 mm, 4 entradas"
+ },
+ "3508-0804-1432": {
+  "titulo": "goBILDA porca de fuso para V-Guide",
+  "medida": "largura 14 mm · altura 32 mm",
+  "outros": "avanço 8 mm, 4 entradas"
+ },
+ "3621-0001-0001": {
+  "titulo": "goBILDA rodízio giratório",
+  "eixo": "pino roscado M8 × 1,25"
+ },
+ "4003-1006-1006": {
+  "titulo": "goBILDA junta universal com parafuso de fixação",
+  "eixo": "D 6 mm para D 6 mm"
+ },
+ "4004-1006-1006": {
+  "titulo": "goBILDA acoplamento de eixo com aperto reforçado",
+  "eixo": "D 6 mm para D 6 mm"
+ },
+ "4005-0016-0001": {
+  "titulo": "goBILDA junta universal com padrão de furos",
+  "outros": "padrão 16-1"
+ },
+ "4101-1014-0300": {
+  "titulo": "goBILDA tubo para porca quadrada de fuso",
+  "material": "alumínio",
+  "medida": "Ø int. 10 mm × Ø ext. 14 mm · comp. 300 mm"
+ },
+ "4204-0001-0004": {
+  "titulo": "goBILDA macho de rosca (Thread Starting Tap)",
+  "eixo": "rosca M4 × 0,7"
+ },
+ "4204-0002-0001": {
+  "titulo": "goBILDA desandador em T deslizante (para macho de rosca)"
+ },
+ "5000-0002-0117": {
+  "titulo": "goBILDA motor 12 V MATRIX (Modern Robotics)",
+  "medida": "engrenagem 17T"
+ },
+ "5000-0002-4008": {
+  "titulo": "goBILDA motor 12 V",
+  "eixo": "pinhão REX 8 mm"
+ },
+ "Billet Wheel, 4D X 1.5W, Bearing Bore": {
+  "titulo": "Swerve Drive Specialties roda Billet",
+  "medida": "Ø 4 in × largura 1,5 in",
+  "eixo": "furo para rolamento"
+ },
+ "CANdi CAD": {
+  "titulo": "CTR CANdi",
+  "outros": "entradas digitais via CAN"
+ },
+ "CANdle - Controlador de LED CANdle": {
+  "titulo": "CTR controlador de LED CANdle"
+ },
+ "CANivore - CANivore": {
+  "titulo": "CTR CANivore (adaptador USB para CAN FD)"
+ },
+ "LIMELIGHT3ACAD_STEP - Limelight 3A": {
+  "titulo": "Limelight câmera inteligente 3A"
+ },
+ "Minion - Motor Minion CTR": {
+  "titulo": "CTR motor Minion"
+ },
+ "PDH_Breaker_Extractor - ATO Auto-resetting Breakers [PDH_Breaker_Extractor]": {
+  "titulo": "REV extrator de disjuntor do PDH (ferramenta)"
+ },
+ "PDP_rev_1.0 - Painel de distribuição de energia": {
+  "titulo": "CTR painel de distribuição de energia (PDP)",
+  "lado": "rev. 1.0"
+ },
+ "REV-11-1105": {
+  "titulo": "REV driver de LED Blinkin"
+ },
+ "REV-11-1144": {
+  "titulo": "REV módulo de energia para servos (Servo Power Module)",
+  "lado": "descontinuado"
+ },
+ "REV-11-1198": {
+  "titulo": "REV fita de LED endereçável",
+  "medida": "comp. 1 m",
+  "outros": "5 V"
+ },
+ "REV-11-1278": {
+  "titulo": "REV placa de acesso à porta de dados do SPARK MAX (Data Port Breakout)"
+ },
+ "REV-11-1850": {
+  "titulo": "REV hub de distribuição de energia (PDH)"
+ },
+ "REV-11-1852": {
+  "titulo": "REV hub pneumático (Pneumatic Hub)"
+ },
+ "REV-11-1855": {
+  "titulo": "REV Servo Hub"
+ },
+ "REV-11-1856": {
+  "titulo": "REV módulo de energia para rádio (Radio Power Module)"
+ },
+ "REV-11-1881": {
+  "titulo": "REV placas adaptadoras de encoder (absoluto e alternativo)"
+ },
+ "REV-11-1956": {
+  "titulo": "REV mini módulo de energia (Mini Power Module)"
+ },
+ "REV-11-3174": {
+  "titulo": "REV Through Bore Encoder",
+  "lado": "V2"
+ },
+ "REV-11-9008": {
+  "titulo": "REV encoder MAXSpline"
+ },
+ "REV-21-1135": {
+  "titulo": "REV eixo hexagonal arredondado",
+  "eixo": "hex 1/2 in"
+ },
+ "REV-21-1879": {
+  "titulo": "REV adaptador de eixo",
+  "eixo": "8 mm para hex 1/2 in"
+ },
+ "REV-21-2099%201-to-1 - 2 Motor Gearbox - Through Bore": {
+  "titulo": "REV caixa de redução para 2 motores (Through Bore)",
+  "outros": "redução 1:1"
+ },
+ "REV-21-2120": {
+  "titulo": "REV peças de reposição da caixa de 90° MAX"
+ },
+ "REV-21-2131": {
+  "titulo": "REV cartucho de freio MAXPlanetary",
+  "outros": "1:1"
+ },
+ "REV-21-2190%20EXAMPLE - 2 Motor Drivetrain Gearbox - Through Bore": {
+  "titulo": "REV caixa de redução de tração para 2 motores (Through Bore)",
+  "outros": "arquivo de exemplo montado"
+ },
+ "REV-21-2393": {
+  "titulo": "REV tampa de ponta do eixo MAXSpline"
+ },
+ "REV-21-2396": {
+  "titulo": "REV bucha escalonada",
+  "eixo": "Ø int. 3/4 in"
+ },
+ "REV-21-2510": {
+  "titulo": "REV tubo de eixo fixo (Dead Axle Tube)",
+  "medida": "Ø 3/4 in · comp. 36 in"
+ },
+ "REV-21-2636": {
+  "titulo": "REV bloco de rolamento do elevador com aperto"
+ },
+ "REV-21-2735": {
+  "titulo": "REV atuador linear",
+  "medida": "curso 12 in"
+ },
+ "REV-21-3002": {
+  "titulo": "REV roda MAXSwerve",
+  "medida": "3 in",
+  "material": "alumínio",
+  "lado": "descontinuada"
+ },
+ "REV-21-3005": {
+  "titulo": "REV peças de reposição do MAXSwerve"
+ },
+ "REV-21-3006": {
+  "titulo": "REV peças de reposição do EasySwerve"
+ },
+ "REV-21-3009": {
+  "titulo": "REV peças de entrada spline 15T para o MAXSwerve de 3 in"
+ },
+ "REV-21-3195": {
+  "titulo": "REV bloco de lastro (Ballast Block)",
+  "medida": "3 × 2 × 1 in"
+ },
+ "REV-21-3613": {
+  "titulo": "REV tampa de ponta do MAXTube"
+ },
+ "REV-21-3630": {
+  "titulo": "REV acoplador de saída MAXSpline do MAXPlanetary"
+ },
+ "REV-21-4484": {
+  "titulo": "REV adaptador de eixo",
+  "eixo": "spline 15T para hex 1/2 in"
+ },
+ "REV-21-6530": {
+  "titulo": "REV MAXHub com trava",
+  "eixo": "hex 1/2 in"
+ },
+ "REV-29-1241": {
+  "titulo": "REV esticador olhal-olhal (turnbuckle)"
+ },
+ "REV-31-1153": {
+  "titulo": "REV Expansion Hub"
+ },
+ "REV-31-1155": {
+  "titulo": "REV potenciômetro"
+ },
+ "REV-31-1230": {
+  "titulo": "REV controlador de motor SPARKmini"
+ },
+ "REV-31-1293": {
+  "titulo": "REV bloco de distribuição de energia XT30"
+ },
+ "REV-31-1302": {
+  "titulo": "REV bateria 12 V slim"
+ },
+ "REV-31-1387": {
+  "titulo": "REV cabo com chave liga-desliga e suporte"
+ },
+ "REV-31-1425": {
+  "titulo": "REV sensor de toque"
+ },
+ "REV-31-1462": {
+  "titulo": "REV chave fim de curso magnética"
+ },
+ "REV-31-1505": {
+  "titulo": "REV sensor de distância",
+  "medida": "alcance 2 m"
+ },
+ "REV-31-1592": {
+  "titulo": "REV hub USB UltraUSB com cabos"
+ },
+ "REV-31-1595": {
+  "titulo": "REV Control Hub"
+ },
+ "REV-31-1596": {
+  "titulo": "REV Driver Hub"
+ },
+ "REV-31-3332": {
+  "titulo": "REV IMU de 9 eixos"
+ },
+ "REV-40-2032": {
+  "titulo": "REV roda flexível DUO (Compliant Wheel)"
+ },
+ "REV-41-1166": {
+  "titulo": "REV acessórios da bateria 12 V slim"
+ },
+ "REV-41-1190": {
+  "titulo": "REV roda omni DUO"
+ },
+ "REV-41-1267": {
+  "titulo": "REV roda Grip",
+  "medida": "90 mm"
+ },
+ "REV-41-1291": {
+  "titulo": "REV motor HD Hex",
+  "outros": "sem redução"
+ },
+ "REV-41-1300": {
+  "titulo": "REV motor Core Hex"
+ },
+ "REV-41-1301": {
+  "titulo": "REV motor HD Hex",
+  "outros": "redução 40:1 (engrenagens retas)",
+  "lado": "descontinuado"
+ },
+ "REV-41-1305": {
+  "titulo": "REV suporte plástico",
+  "outros": "sistema de 15 mm"
+ },
+ "REV-41-1361": {
+  "titulo": "REV porca",
+  "eixo": "rosca M3"
+ },
+ "REV-41-1363": {
+  "titulo": "REV adaptador para servo"
+ },
+ "REV-41-1558": {
+  "titulo": "REV adaptador de eixo de servo",
+  "material": "alumínio"
+ },
+ "REV-41-1620": {
+  "titulo": "REV adaptador de saída do UltraPlanetary",
+  "eixo": "hex 1/2 in"
+ },
+ "REV-41-1668": {
+  "titulo": "REV polia GT2",
+  "outros": "passo 3 mm"
+ },
+ "REV-41-1683": {
+  "titulo": "REV bloco de rolamento",
+  "eixo": "hex 5 mm"
+ },
+ "REV-41-1452 - Punch Tube - 1m": {
+  "titulo": "REV tubo perfurado (Punch Tube)",
+  "medida": "comp. 1 m"
+ },
+ "REV-41-2025": {
+  "titulo": "REV roda Grip DUO"
+ },
+ "REV-41-2080": {
+  "titulo": "REV caixa de redução de 90° Ultra"
+ },
+ "REV-41-2082": {
+  "titulo": "REV espaçador de montagem frontal do UltraPlanetary"
+ },
+ "REV-41-2701": {
+  "titulo": "REV roda de abas DUO (Flap Wheel)"
+ },
+ "REV-41-3205": {
+  "titulo": "REV eixo UltraHex arredondado",
+  "medida": "comp. 36 in"
+ },
+ "REV-41-6457": {
+  "titulo": "REV eixo spline 15T",
+  "medida": "comp. 480 mm"
+ },
+ "REV-41-7537.STEP - Polycarbonate Sheets [REV-41-7537.STEP]": {
+  "titulo": "REV chapa de policarbonato"
+ },
+ "RT25-Belts-0.5in-Width - RT25 Belts - 1 2in Width": {
+  "titulo": "REV correia RT25",
+  "medida": "largura 1/2 in"
+ },
+ "SDS 45T 15T 1.5 Module Bevel Gears": {
+  "titulo": "Swerve Drive Specialties par de engrenagens cônicas",
+  "medida": "45T e 15T",
+  "outros": "módulo 1,5"
+ },
+ "SDS MK4i Swerve Module, NEOs": {
+  "titulo": "Swerve Drive Specialties módulo swerve MK4i",
+  "outros": "com motores NEO"
+ },
+ "Talon FXS": {
+  "titulo": "CTR controlador de motor Talon FXS"
+ },
+ "Taura BL35": {
+  "titulo": "stemOS servo Taura BL35"
+ },
+ "Traction_Wheel-4in-MAXSpline - Roda de tração ION, diâmetro 4″, eixo MAXSpline": {
+  "titulo": "REV roda de tração ION",
+  "medida": "4 in",
+  "eixo": "MAXSpline"
+ },
+ "VRM_part - Módulo Regulador de Tensão": {
+  "titulo": "CTR módulo regulador de tensão (VRM)"
+ },
+ "WCP-0106": {
+  "titulo": "WCP parafuso com ombro",
+  "medida": "Ø do ombro 0,375 in · comp. 0,3125 in"
+ },
+ "WCP-0200-Brake (500 Hex)": {
+  "titulo": "WCP freio (Brake)",
+  "eixo": "hex 1/2 in"
+ },
+ "WCP-0201": {
+  "titulo": "WCP pastilha de freio de fricção",
+  "material": "borracha de silicone 45A",
+  "outros": "padrão de parafusos de 2 in"
+ },
+ "WCP-0273": {
+  "titulo": "WCP parafuso",
+  "eixo": "rosca #10-32",
+  "medida": "comp. 2,5 in"
+ },
+ "WCP-0557": {
+  "titulo": "WCP caixa de redução de 1 estágio (Single Stage)"
+ },
+ "WCP-0585": {
+  "titulo": "WCP catraca",
+  "eixo": "hex 0,5 in"
+ },
+ "WCP-0590": {
+  "titulo": "WCP bloco de rolamento centralizado",
+  "medida": "2 in",
+  "eixo": "SplineXL"
+ },
+ "WCP-0733": {
+  "titulo": "WCP engrenagem",
+  "material": "aço",
+  "eixo": "hex 0,5 in",
+  "medida": "18T",
+  "outros": "20 DP"
+ },
+ "WCP-0779": {
+  "titulo": "WCP rolamento flangeado",
+  "medida": "Ø int. 0,375 in × Ø ext. 0,875 in × 0,280 in"
+ },
+ "WCP-0918": {
+  "titulo": "WCP tubo SplineXL",
+  "medida": "Ø int. 1 in · comp. 47 in"
+ },
+ "WCP-1118": {
+  "titulo": "WCP adaptador de eixo",
+  "eixo": "SplineXS para hex 0,5 in"
+ },
+ "WCP-1124": {
+  "titulo": "WCP cubo MotionX",
+  "material": "alumínio",
+  "eixo": "furo hex 0,5 in · externo SplineXL",
+  "outros": "rosca #10-32"
+ },
+ "WCP-1380": {
+  "titulo": "WCP adaptador PowerPole para Kraken X60"
+ },
+ "WCP-1458": {
+  "titulo": "WCP guia de chapa com rolamentos"
+ },
+ "WCP-1538": {
+  "titulo": "WCP rádio VH-109 (FRC)"
+ },
+ "WCP-1655": {
+  "titulo": "WCP encoder Through Bore"
+ },
+ "am-0144a SmoothGrip Wheel": {
+  "titulo": "AndyMark roda SmoothGrip"
+ },
+ "am-0282 120a Circuit Breaker": {
+  "titulo": "AndyMark disjuntor 120 A"
+ },
+ "am-0420 8in Rubber Treaded Wheel": {
+  "titulo": "AndyMark roda com banda de borracha",
+  "medida": "8 in"
+ },
+ "am-0481b FTC Perimeter RevB": {
+  "titulo": "AndyMark perímetro do campo FTC",
+  "lado": "rev. B"
+ },
+ "am-0588_long 8mm 500 Hex Adapter Shaft 1000 long": {
+  "titulo": "AndyMark eixo adaptador",
+  "eixo": "8 mm para hex 1/2 in",
+  "medida": "comp. 1 in"
+ },
+ "am-1526 500Hex HD Collar Clamp": {
+  "titulo": "AndyMark colar de aperto HD",
+  "eixo": "hex 1/2 in"
+ },
+ "am-2005 Pneumatic_Compressor_VIAIR_00090": {
+  "titulo": "AndyMark compressor pneumático VIAIR 090"
+ },
+ "am-2649 574 ml Air Reservoir": {
+  "titulo": "AndyMark reservatório de ar",
+  "medida": "574 ml"
+ },
+ "am-2964a Neverest Classic 40": {
+  "titulo": "AndyMark motor NeveRest Classic",
+  "outros": "redução 40:1"
+ },
+ "am-3376 Fuel REV2": {
+  "titulo": "AndyMark peça de jogo Fuel",
+  "lado": "rev. 2"
+ },
+ "am-3461a NeveRest 4 with Motor REV3": {
+  "titulo": "AndyMark motor NeveRest 4",
+  "lado": "rev. 3"
+ },
+ "am-3563 4IN Compliant Wheel 8mm Nub Bore": {
+  "titulo": "AndyMark roda flexível (Compliant Wheel)",
+  "medida": "4 in",
+  "eixo": "nub 8 mm"
+ },
+ "am-3583 Generic RSL": {
+  "titulo": "AndyMark luz de sinalização do robô (RSL)"
+ },
+ "am-3745 DeCIMate": {
+  "titulo": "AndyMark caixa de redução DeCIMate"
+ },
+ "am-4180 Lamprey Absolute Encoder Magnet Ring": {
+  "titulo": "AndyMark anel magnético do encoder absoluto Lamprey"
+ },
+ "am-4255 - Sensor retrorreflexivo": {
+  "titulo": "AndyMark sensor retrorreflexivo"
+ },
+ "am-4426 Ratchet Sport and Pneumatic Upgrade": {
+  "titulo": "AndyMark catraca e acionamento pneumático para a Sport Gearbox"
+ },
+ "am-4954 AndyMark Programmable Servo": {
+  "titulo": "AndyMark servo programável"
+ },
+ "am-5176 0.5IN Hex Polybelt Roller": {
+  "titulo": "AndyMark rolo para correia redonda (Polybelt Roller)",
+  "eixo": "hex 0,5 in"
+ },
+ "am-5200 Hex Bore Encoder": {
+  "titulo": "AndyMark encoder com furo hexagonal (Hex Bore Encoder)"
+ },
+ "am-5409 Ratchet Sport Servo": {
+  "titulo": "AndyMark catraca acionada por servo para a Sport Gearbox"
+ },
+ "am-5539_4 am-5540_4 FRC Battery Charger 4 Bank": {
+  "titulo": "AndyMark carregador de baterias FRC",
+  "medida": "4 baterias"
+ },
+ "am-5551 2 Stage Powered Elevator": {
+  "titulo": "AndyMark elevador motorizado de 2 estágios"
+ },
+ "am-5754 AMPD Assembly": {
+  "titulo": "AndyMark painel de distribuição de energia AMPD"
+ }
+}
