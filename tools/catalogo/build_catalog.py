@@ -382,6 +382,8 @@ body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
 .ap-cor:hover{border-color:var(--ink)}
 .ap-cor.on{box-shadow:0 0 0 2px var(--bg2),0 0 0 4px var(--acc);border-color:transparent}
 .ap-cor input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.ap-perso:not(.on) input,.ap-par:not(.on) input{pointer-events:none}
+.ap-par{cursor:pointer}
 .ap-perso::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px);pointer-events:none}
 .ap-par{display:flex;gap:4px;padding:3px;border:1px dashed var(--line);border-radius:20px}
 .ap-par.on{border:1px solid var(--acc);box-shadow:0 0 0 1px var(--acc)}
@@ -708,9 +710,10 @@ $('more').onclick = () => { shown += PAGE; draw(); };
 const FOCOS = {nw: '0% 0%', n: '50% 0%', ne: '100% 0%', w: '0% 50%', c: '50% 50%', e: '100% 50%', sw: '0% 100%', s: '50% 100%', se: '100% 100%'};
 const FOCO_NOME = {nw: 'em cima, à esquerda', n: 'em cima', ne: 'em cima, à direita', w: 'à esquerda', c: 'no centro', e: 'à direita', sw: 'embaixo, à esquerda', s: 'embaixo', se: 'embaixo, à direita'};
 // o catalogo ja abre com o fundo Ondas, sem pelicula e com paineis em 30% (quem escolher outro ou "Nenhum" fica com a escolha)
-const FZ0 = {midia: 'ondas', foco: 'c', pelicula: 0, paineis: 30, fora: 'continuar', bateria: true, movimento: false, ondaCor: 'azul', onda1: '#0b1d3a', onda2: '#e0569b'};
+const FZ0 = {midia: 'ondas', foco: 'c', pelicula: 0, paineis: 30, fora: 'continuar', bateria: true, movimento: false, ondaCor: 'roxo', onda1: '#0b1d3a', onda2: '#e0569b'};
 const FZ = Object.assign({}, FZ0);
 try { Object.assign(FZ, JSON.parse(localStorage.getItem('ftccad-fundo') || '{}')); } catch (e) {}
+if (!FZ.ondaEscolha) FZ.ondaCor = FZ0.ondaCor;   // as ondas abrem roxas ate a pessoa escolher uma cor (a versao anterior gravava "azul" sem ela escolher)
 const salvaFz = () => { try { localStorage.setItem('ftccad-fundo', JSON.stringify(FZ)); } catch (e) {} };
 // fundos que ja vem com o catalogo (embutidos no proprio catalogo.html: chegam com a atualizacao e funcionam sem internet)
 const FIXAS = [{id: 'ondas', nome: 'Ondas', tipo: 'video', fixa: true, emb: 'fundo-ondas', capa: 'data:image/jpeg;base64,__ONDAS_JPG__'}];   // video do Fluxo (Design System Jonnas)
@@ -891,7 +894,7 @@ function apCorpo(){
   return fzLinha('Tema', 'Automático: usa o tema em que o texto fica legível sobre o fundo; se os dois ficam bons (ou não há fundo), segue o Windows.', '<div class="fz-gal">' + tema('escuro', 'Escuro', temaTh(0)) + tema('claro', 'Claro', temaTh(1))
       + tema('sistema', 'Automático', '<span class="tm-meio">' + temaTh(0) + temaTh(1) + '</span>') + '</div>', true)
     + fzLinha('Cor de destaque', 'Botões, abas selecionadas e realces.', '<div class="ap-cores">' + DESTAQUES.map(d => cor(d[0], d[1], d[3])).join('')
-      + '<label class="ap-cor ap-perso' + perso + '" title="Personalizada" style="background:' + (corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso) + '"><input type="color" data-apc="1" value="' + (corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso) + '" aria-label="Cor personalizada"></label></div>', true)
+      + '<span class="ap-cor ap-perso' + perso + '" role="button" tabindex="0" data-apd="perso" title="Personalizada' + (perso ? ': clique para trocar a cor' : '') + '" aria-label="Personalizada" style="background:' + (corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso) + '"><input type="color" tabindex="-1" data-apc="1" value="' + (corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso) + '" aria-label="Escolher a cor personalizada"></span></div>', true)
     + fzLinha('Fonte', 'Dá pra adicionar uma fonte do computador (TTF, OTF, WOFF ou WOFF2).', '<div class="fz-gal">' + FONTES.map(f => fonte(f[0], f[1], f[2])).join('')
       + FONTES_U.map(f => fonte(f.id, f.nome, '"ftcf-' + f.id + '",' + FONTES[0][2], true)).join('')
       + '<div class="fz-tile ap-fn add" role="button" tabindex="0" data-apfadd="1"><span class="fz-th">＋</span><span class="fz-tn">Adicionar fonte…</span></div></div>', true);
@@ -910,7 +913,8 @@ function fundoCorpo(){
     const oc = (id, nome, a, b) => '<button type="button" class="ap-cor' + (FZ.ondaCor === id ? ' on' : '') + '" data-fzoc="' + id + '" title="' + nome + '" aria-label="' + nome + '" style="background:linear-gradient(135deg,' + a + ' 30%,' + b + ')"></button>';
     const pp = [1, 2].map(i => corOk(FZ['onda' + i]) ? FZ['onda' + i] : FZ0['onda' + i]);
     h += fzLinha('Cor das ondas', 'Personalizada: escolha a cor do fundo e a cor da onda.', '<div class="ap-cores">' + ONDA_CORES.map(o => oc(o[0], o[1], o[2], o[3])).join('')
-      + '<span class="ap-par' + (FZ.ondaCor === 'perso' ? ' on' : '') + '" title="Personalizada">' + [1, 2].map(i => '<label class="ap-cor" style="background:' + pp[i - 1] + '"><input type="color" data-fzo="' + i + '" value="' + pp[i - 1] + '" aria-label="' + (i === 1 ? 'Cor do fundo' : 'Cor da onda') + '"></label>').join('') + '</span></div>', true);
+      + '<span class="ap-par' + (FZ.ondaCor === 'perso' ? ' on' : '') + '" role="button" tabindex="0" data-fzoc="perso" title="Personalizada' + (FZ.ondaCor === 'perso' ? ': clique numa das cores para trocar' : '') + '" aria-label="Personalizada">'
+      + [1, 2].map(i => '<span class="ap-cor" style="background:' + pp[i - 1] + '"><input type="color" tabindex="-1" data-fzo="' + i + '" value="' + pp[i - 1] + '" aria-label="' + (i === 1 ? 'Cor do fundo' : 'Cor da onda') + '"></span>').join('') + '</span></div>', true);
   }
   if (m) {
     h += fzLinha('Ponto de foco', 'A parte da imagem que fica sempre à vista quando a janela muda de formato.', '<span class="fz-foco">' + Object.keys(FOCOS).map(f => '<button type="button" data-fzf="' + f + '" class="' + (FZ.foco === f ? 'on' : '') + '" title="' + FOCO_NOME[f] + '" aria-label="Foco ' + FOCO_NOME[f] + '"></button>').join('') + '</span>')
@@ -936,29 +940,30 @@ $('fonteArq').addEventListener('change', ev => { addFonte(ev.target.files[0]); e
 $('dlg').addEventListener('click', ev => {
   if (!fzAberto()) return;
   const t = ev.target, q = s => t.closest(s), tira = q('[data-fztira]'), atira = q('[data-aptira]'), tm = q('[data-fzm]'), fo = q('[data-fzf]'), fr = q('[data-fzfora]'), sw = q('[data-fzsw]');
+  if (q('[data-apc]') || q('[data-fzo]')) return;   // personalizada ja selecionada: o clique abre o seletor de cor
   const ab = q('[data-fzaba]'), at = q('[data-apt]'), ad = q('[data-apd]'), af = q('[data-apf]'), oc = q('[data-fzoc]');
   if (ab) { PZ_ABA = ab.dataset.fzaba; fzAbre(); $('dlg').querySelector('.fz-corpo').scrollTop = 0; return; }
   if (tira) { tiraMidia(tira.dataset.fztira); return; }
   if (atira) { tiraFonte(atira.dataset.aptira); return; }
   if (at) { AP.tema = at.dataset.apt; salvaAp(); temaPeloFundo(); aplicaAparencia(); fzAbre(); return; }
   if (ad) { AP.destaque = ad.dataset.apd; salvaAp(); aplicaAparencia(); fzAbre(); return; }
-  if (q('[data-apc]')) { if (AP.destaque !== 'perso') { AP.destaque = 'perso'; salvaAp(); aplicaAparencia(); q('.ap-cores').querySelectorAll('.ap-cor').forEach(x => x.classList.toggle('on', x.classList.contains('ap-perso'))); } return; }
   if (q('[data-apfadd]')) { $('fonteArq').click(); return; }
   if (af) { AP.fonte = af.dataset.apf; salvaAp(); aplicaAparencia(); fzAbre(); return; }
-  if (oc) { FZ.ondaCor = oc.dataset.fzoc; salvaFz(); aplicaFundo(); fzAbre(); return; }
-  if (q('[data-fzo]')) { if (FZ.ondaCor !== 'perso') { FZ.ondaCor = 'perso'; salvaFz(); aplicaFundo(); } return; }
+  if (oc) { FZ.ondaCor = oc.dataset.fzoc; FZ.ondaEscolha = true; salvaFz(); aplicaFundo(); fzAbre(); return; }
   if (tm) { FZ.midia = tm.dataset.fzm || null; salvaFz(); aplicaFundo(); fzAbre(); return; }
   if (q('[data-fzadd]')) { $('fundoArq').click(); return; }
   if (fo) { FZ.foco = fo.dataset.fzf; salvaFz(); aplicaFundo(); fzAbre(); return; }
   if (fr) { FZ.fora = fr.dataset.fzfora; salvaFz(); fzAbre(); return; }
   if (sw) { FZ[sw.dataset.fzsw] = !FZ[sw.dataset.fzsw]; salvaFz(); aplicaFundo(); fzAbre(); }
 });
-$('dlg').addEventListener('keydown', ev => { const t = ev.target.closest('.fz-tile'); if (t && ev.target === t && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); t.click(); } });
+$('dlg').addEventListener('keydown', ev => { const t = ev.target.closest('.fz-tile, .ap-perso, .ap-par'); if (!t || ev.target !== t || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+  ev.preventDefault(); const cor = t.classList.contains('on') && t.querySelector('input[type=color]');
+  if (cor) { try { cor.showPicker(); } catch (e) { cor.click(); } } else t.click(); });
 $('dlg').addEventListener('input', ev => {   // enquanto arrasta: aplica sem redesenhar a janela (o seletor de cor continua aberto)
   const t = ev.target, r = t.closest('[data-fzr]');
   if (r) { FZ[r.dataset.fzr] = +r.value; $('fzv-' + r.dataset.fzr).textContent = r.value + '%'; salvaFz(); aplicaFundo(); return; }
   if (t.dataset.apc) { AP.destaque = 'perso'; AP.destPerso = t.value; t.parentNode.style.background = t.value; salvaAp(); aplicaAparencia(); return; }
-  if (t.dataset.fzo) { FZ.ondaCor = 'perso'; FZ['onda' + t.dataset.fzo] = t.value; t.parentNode.style.background = t.value; salvaFz(); corOndas(); temaPeloFundo(); }
+  if (t.dataset.fzo) { FZ.ondaCor = 'perso'; FZ.ondaEscolha = true; FZ['onda' + t.dataset.fzo] = t.value; t.parentNode.style.background = t.value; salvaFz(); corOndas(); temaPeloFundo(); }
 });
 $('dlg').addEventListener('change', ev => { if (fzAberto() && (ev.target.dataset.apc || ev.target.dataset.fzo)) fzAbre(); });
 // arrastar uma imagem, um video ou uma fonte do Windows para a janela (sem isso o navegador abriria o arquivo no lugar do catalogo)
