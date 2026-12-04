@@ -5338,7 +5338,7 @@
   }
  },
  "rev-gd": {
-  "titulo": "REV kit de entrada MAXPlanetary",
+  "titulo": "REV estágio de entrada MAXPlanetary para motor",
   "agrupar": {
    "fab": "REV",
    "regex_cod": "^(REV-21-2117|REV-21-2118)$"
@@ -5348,10 +5348,10 @@
   },
   "linhas": {
    "REV-21-2117": {
-    "outros": "motor 550"
+    "outros": "550"
    },
    "REV-21-2118": {
-    "outros": "motor 775"
+    "outros": "775"
    }
   }
  },
@@ -11330,20 +11330,24 @@
   "titulo": "goBILDA articulação esférica (Ball Linkage)",
   "agrupar": {
    "fab": "goBILDA",
-   "regex_cod": "^(2913\\-0004\\-0241|2913\\-0104\\-0294)$"
+   "regex_cod": "^(2913\\-0004\\-0241|2913\\-0104\\-0294|2903\\-0004\\-0245)$"
   },
   "linhas": {
    "2913-0004-0241": {
     "lado": "fêmea M4",
-    "medida": "comp. 24,1 mm"
+    "medida": "comp. 24,1 mm",
+    "material": "aço"
    },
    "2913-0104-0294": {
     "lado": "macho M4",
-    "medida": "comp. 29,4 mm"
+    "medida": "comp. 29,4 mm",
+    "material": "aço"
+   },
+   "2903-0004-0245": {
+    "lado": "fêmea M4",
+    "medida": "comp. 24,5 mm",
+    "material": "nylon"
    }
-  },
-  "comum": {
-   "material": "aço"
   }
  },
  "gbz-141": {
