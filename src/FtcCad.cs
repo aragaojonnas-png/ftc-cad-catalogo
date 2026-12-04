@@ -118,12 +118,20 @@ namespace FtcCad
         // pergunta a pasta compartilhada da equipe (Google Drive) e guarda; devolve null se cancelar
         public static string PedirPastaEquipe(string titulo)
         {
+            string p = EscolherPasta(titulo, "");
+            if (p != null) Set("pastaEquipe", p);
+            return p;
+        }
+        // so pergunta (nao grava); inicial = onde a janela abre ("" = padrao do Windows)
+        public static string EscolherPasta(string titulo, string inicial)
+        {
             Tema.Msg("Escolha a pasta compartilhada da equipe.\r\n\r\nEla precisa ser uma pasta do seu computador que o Google Drive para computador sincroniza (por exemplo dentro de 'Meu Drive' ou 'Drives compartilhados'). Todos da equipe escolhem a mesma pasta do Drive.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
             using (FolderBrowserDialog fb = new FolderBrowserDialog())
             {
                 fb.Description = "Pasta compartilhada da equipe (sincronizada pelo Google Drive)";
+                if (inicial != "" && Directory.Exists(inicial)) fb.SelectedPath = inicial;
                 if (fb.ShowDialog() != DialogResult.OK) return null;
-                Set("pastaEquipe", fb.SelectedPath); return fb.SelectedPath;
+                return fb.SelectedPath;
             }
         }
     }
@@ -322,7 +330,7 @@ namespace FtcCad
                     }
                 }
             }
-            File.WriteAllText(saida, "window.EXTRAS = " + Json.S().Serialize(l) + ";\r\nwindow.EXTRAS_ERROS = " + Json.S().Serialize(erros) + ";", new UTF8Encoding(false));
+            File.WriteAllText(saida, "window.EXTRAS = " + Json.S().Serialize(l) + ";\r\nwindow.EXTRAS_ERROS = " + Json.S().Serialize(erros) + ";\r\nwindow.EXTRAS_PASTA = " + Json.S().Serialize(cfg) + ";", new UTF8Encoding(false));
             return l.Count;
         }
 
@@ -1720,6 +1728,197 @@ namespace FtcCad
 
     // ------------------------------------------------------------------ estoque da equipe (pecas disponiveis, com quantidade opcional)
     // estoque.json na pasta compartilhada: { "<pasta/nome da peca em minusculas>": { "q": quantidade (opcional) } }
+    // ------------------------------------------------------------------ trocar a pasta da equipe (ftccad://pasta)
+    // A pessoa escolhe a pasta nova (nada pre-configurado). Se a antiga tem pecas, oferece mover: a pasta Pecas (pecas, arquivos, fotos)
+    // e o estoque.json. Cada item e copiado e conferido (tamanho de cada arquivo) e so entao o original vai para a Lixeira (nunca apaga
+    // de vez). O que ja existe com o mesmo nome na pasta nova fica como esta e o original continua na antiga. Outros arquivos da pasta
+    // antiga (que nao sao do app) nao sao mexidos.
+    static class TrocarPasta
+    {
+        public class Resultado { public int Pecas; public List<string> Ficaram = new List<string>(); public List<string> Duplicadas = new List<string>(); }
+
+        public static void Rodar()
+        {
+            string titulo = "Pasta da equipe - FTC_CAD";
+            string atual = Cfg.Get("pastaEquipe");
+            string nova = Cfg.EscolherPasta(titulo, atual);
+            if (nova == null) return;
+            if (atual != "" && Igual(atual, nova)) { Tema.Msg("Essa já é a pasta da equipe.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+            Resultado r = null;
+            if (atual != "" && TemPecas(atual))
+            {
+                string pa = Path.GetFullPath(Path.Combine(atual, "Pecas")).TrimEnd('\\', '/');
+                if (Igual(pa, nova) || Path.GetFullPath(nova).StartsWith(pa + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                { Tema.Msg("A pasta nova não pode ficar dentro da pasta Pecas da pasta atual.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+                DialogResult q = Tema.Msg("Mover as peças da equipe para a pasta nova?\r\n\r\nDe: " + atual + "\r\nPara: " + nova +
+                    "\r\n\r\nVão a pasta Pecas (peças, arquivos e fotos) e o estoque.json. Cada arquivo é copiado e conferido antes de o original ir para a Lixeira. Os outros arquivos da pasta atual não são mexidos." +
+                    "\r\n\r\nSim: mover as peças e passar a usar a pasta nova\r\nNão: só passar a usar a pasta nova (as peças continuam na atual)", titulo, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (q == DialogResult.Cancel) return;
+                if (q == DialogResult.Yes) { r = MoverComJanela(atual, nova, titulo); if (r == null) return; }
+            }
+            Cfg.Set("pastaEquipe", nova);
+            try { Listas.Extras(); } catch { }
+            try { Listas.Estoque(); } catch { }
+            string m = "Pronto! A pasta da equipe agora é:\r\n" + nova;
+            if (r != null)
+            {
+                m += "\r\n\r\n" + (r.Pecas == 1 ? "1 peça movida." : r.Pecas + " peças movidas.");
+                if (r.Ficaram.Count > 0) m += "\r\n\r\nFicaram na pasta antiga (" + atual + "):\r\n" + Lista(r.Ficaram);
+                if (r.Duplicadas.Count > 0) m += "\r\n\r\nForam copiadas, mas o original não foi para a Lixeira (aberto em outro programa?) e continua também na pasta antiga:\r\n" + Lista(r.Duplicadas);
+            }
+            m += "\r\n\r\nVolte para o catálogo para ver as peças da pasta nova.";
+            Tema.Msg(m, titulo, MessageBoxButtons.OK, (r != null && (r.Ficaram.Count > 0 || r.Duplicadas.Count > 0)) ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
+        }
+        static string Lista(List<string> l)
+        {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < l.Count && i < 15; i++) sb.Append("• ").Append(l[i]).Append("\r\n");
+            if (l.Count > 15) sb.Append("... e mais ").Append(l.Count - 15).Append("\r\n");
+            return sb.ToString().TrimEnd();
+        }
+        static bool Igual(string a, string b) { try { return string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase); } catch { return false; } }
+        public static bool TemPecas(string pasta)
+        {
+            string pa = Path.Combine(pasta, "Pecas");
+            return (Directory.Exists(pa) && Directory.GetFileSystemEntries(pa).Length > 0) || File.Exists(Path.Combine(pasta, "estoque.json"));
+        }
+
+        static Resultado MoverComJanela(string de, string para, string titulo)
+        {
+            JanelaProgresso f = new JanelaProgresso(titulo, "Movendo as peças da equipe", 560);
+            f.Btn.Visible = false; bool rodando = true;
+            f.FormClosing += delegate(object o, FormClosingEventArgs e) { if (rodando) e.Cancel = true; };   // no meio da copia nao fecha
+            Resultado r = null; string erro = null;
+            f.Shown += delegate
+            {
+                Thread th = new Thread(delegate()
+                {
+                    try
+                    {
+                        r = Mover(de, para, delegate(long feito, long total, string item)
+                        {
+                            f.Ui(delegate
+                            {
+                                f.Barra.Value = total > 0 ? (int)Math.Min(1000, 1000 * feito / total) : 0;
+                                f.LStatus.Text = string.Format("Copiando e conferindo... {0:0.0} de {1:0.0} MB", feito / 1048576.0, total / 1048576.0);
+                                f.LDetalhe.Text = item;
+                            });
+                        });
+                    }
+                    catch (Exception ex) { erro = ex.Message; }
+                    f.Ui(delegate { rodando = false; f.Close(); });
+                });
+                th.IsBackground = true; th.Start();
+            };
+            f.ShowDialog();
+            if (erro != null) { Tema.Msg("Não consegui mover as peças: " + erro + "\r\n\r\nA pasta da equipe não foi trocada.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Error); return null; }
+            return r;
+        }
+
+        // move Pecas\ e estoque.json de "de" para "para". prog(bytes feitos, bytes no total, item atual)
+        public static Resultado Mover(string de, string para, Action<long, long, string> prog)
+        {
+            Resultado r = new Resultado();
+            string pa = Path.GetFullPath(Path.Combine(de, "Pecas")).TrimEnd('\\', '/'), pn = Path.Combine(para, "Pecas");
+            // itens: cada peca (pasta Pecas\<Tipo>\<Nome>, ou arquivo do formato antigo), cada foto de _fotos, e arquivos soltos
+            List<string> itens = new List<string>();
+            if (Directory.Exists(pa))
+            {
+                foreach (string x in Directory.GetFiles(pa)) itens.Add(x);
+                foreach (string d in Directory.GetDirectories(pa)) itens.AddRange(Directory.GetFileSystemEntries(d));
+            }
+            long total = 0, feito = 0; foreach (string x in itens) total += Tamanho(x);
+            Directory.CreateDirectory(pn);
+            foreach (string x in itens)
+            {
+                string rel = x.Substring(pa.Length + 1), dest = Path.Combine(pn, rel);
+                long tam = Tamanho(x);
+                if (prog != null) prog(feito, total, rel);
+                string pai = Path.GetFileName(Path.GetDirectoryName(x)) ?? "";
+                bool foto = string.Equals(pai, "_fotos", StringComparison.OrdinalIgnoreCase);
+                bool peca = !foto && (Directory.Exists(x) || x.EndsWith(".json", StringComparison.OrdinalIgnoreCase));
+                bool criou = false;
+                try
+                {
+                    if (File.Exists(dest) || Directory.Exists(dest))
+                    {
+                        if (File.Exists(x) && File.Exists(dest) && MesmoArquivo(x, dest)) { if (peca) r.Pecas++; ParaLixeira(x, rel, r); }      // ja esta la igual
+                        else r.Ficaram.Add(rel + " (já existe uma com esse nome na pasta nova)");
+                    }
+                    else
+                    {
+                        criou = true; Copiar(x, dest);
+                        if (!Confere(x, dest)) { Desfazer(dest); r.Ficaram.Add(rel + " (a cópia não conferiu)"); }
+                        else { if (peca) r.Pecas++; ParaLixeira(x, rel, r); }
+                    }
+                }
+                catch (Exception ex) { if (criou) Desfazer(dest); r.Ficaram.Add(rel + " (" + ex.Message + ")"); }
+                feito += tam;
+            }
+            // pastas que ficaram vazias (so as vazias: nao tem nada nelas)
+            if (Directory.Exists(pa))
+            {
+                foreach (string d in Directory.GetDirectories(pa)) try { if (Directory.GetFileSystemEntries(d).Length == 0) Directory.Delete(d); } catch { }
+                try { if (Directory.GetFileSystemEntries(pa).Length == 0) Directory.Delete(pa); } catch { }
+            }
+            // estoque: se a pasta nova ja tem um, junta (o da pasta nova vale quando a mesma peca esta nos dois)
+            string ea = Path.Combine(de, "estoque.json"), en = Path.Combine(para, "estoque.json");
+            if (File.Exists(ea))
+            {
+                try
+                {
+                    Dictionary<string, object> a = EstoqueEquipe.Ler(de);
+                    Dictionary<string, object> n = EstoqueEquipe.Ler(para);
+                    foreach (KeyValuePair<string, object> kv in a) if (!n.ContainsKey(kv.Key)) n[kv.Key] = kv.Value;
+                    EstoqueEquipe.Gravar(para, n);
+                    ParaLixeira(ea, "estoque.json", r);
+                    string ba = ea + ".bak"; if (File.Exists(ba)) ParaLixeira(ba, "estoque.json.bak", r);
+                }
+                catch (Exception ex) { r.Ficaram.Add("estoque.json (" + ex.Message + ")"); }
+            }
+            return r;
+        }
+        static void ParaLixeira(string x, string rel, Resultado r) { try { PecaEquipe.Lixeira(x); } catch { r.Duplicadas.Add(rel); } }
+        static long Tamanho(string x)
+        {
+            if (File.Exists(x)) return new FileInfo(x).Length;
+            long t = 0; if (Directory.Exists(x)) foreach (string f in Directory.GetFiles(x, "*", SearchOption.AllDirectories)) t += new FileInfo(f).Length;
+            return t;
+        }
+        static void Copiar(string x, string dest)
+        {
+            if (File.Exists(x)) { Directory.CreateDirectory(Path.GetDirectoryName(dest)); File.Copy(x, dest, false); return; }
+            Directory.CreateDirectory(dest);
+            foreach (string f in Directory.GetFiles(x)) File.Copy(f, Path.Combine(dest, Path.GetFileName(f)), false);
+            foreach (string d in Directory.GetDirectories(x)) Copiar(d, Path.Combine(dest, Path.GetFileName(d)));
+        }
+        // a copia tem os mesmos arquivos com o mesmo tamanho
+        static bool Confere(string x, string dest)
+        {
+            if (File.Exists(x)) return File.Exists(dest) && new FileInfo(x).Length == new FileInfo(dest).Length;
+            if (!Directory.Exists(dest)) return false;
+            foreach (string f in Directory.GetFiles(x)) if (!Confere(f, Path.Combine(dest, Path.GetFileName(f)))) return false;
+            foreach (string d in Directory.GetDirectories(x)) if (!Confere(d, Path.Combine(dest, Path.GetFileName(d)))) return false;
+            return true;
+        }
+        // tira so a copia que este app acabou de criar (o original continua na pasta antiga)
+        static void Desfazer(string dest) { try { if (Directory.Exists(dest)) Directory.Delete(dest, true); else if (File.Exists(dest)) File.Delete(dest); } catch { } }
+        static bool MesmoArquivo(string a, string b)
+        {
+            if (new FileInfo(a).Length != new FileInfo(b).Length) return false;
+            using (FileStream fa = File.OpenRead(a)) using (FileStream fb = File.OpenRead(b))
+            {
+                byte[] ba = new byte[1 << 16], bb = new byte[1 << 16]; int n;
+                while ((n = fa.Read(ba, 0, ba.Length)) > 0)
+                {
+                    int m = 0; while (m < n) { int k = fb.Read(bb, m, n - m); if (k <= 0) return false; m += k; }
+                    for (int i = 0; i < n; i++) if (ba[i] != bb[i]) return false;
+                }
+            }
+            return true;
+        }
+    }
+
     static class EstoqueEquipe
     {
         static string Arq(string pasta) { return Path.Combine(pasta, "estoque.json"); }
@@ -1759,7 +1958,7 @@ namespace FtcCad
             Listas.Estoque();
         }
 
-        static void Gravar(string pasta, Dictionary<string, object> d)
+        public static void Gravar(string pasta, Dictionary<string, object> d)
         {
             string alvo = Arq(pasta), tmp = alvo + ".tmp";
             File.WriteAllText(tmp, Json.S().Serialize(d), new UTF8Encoding(false));
@@ -2030,6 +2229,7 @@ namespace FtcCad
                     else if (acao == "remover") { if (arq != null) Remover.Rodar(arq); }
                     else if (acao == "editar") { if (arq != null) Editar.Rodar(arq); }
                     else if (acao == "abrir") { if (arq != null) PastaPeca.Abrir(arq); }
+                    else if (acao == "pasta") TrocarPasta.Rodar();
                     else if (acao == "teste")
                     {
                         Match mr = Regex.Match(a, @"[?&]ramo=([^&]+)");
