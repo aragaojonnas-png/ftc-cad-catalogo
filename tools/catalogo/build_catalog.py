@@ -391,6 +391,7 @@ body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
 <div id="toast"></div>
 <div id="dlg" hidden></div>
 <input id="fundoArq" type="file" accept="image/*,video/*" hidden>
+<script id="fundo-ondas" type="text/plain">__ONDAS_MP4__</script>
 <script src="extras.js"></script>
 <script src="baixadas.js"></script>
 <script src="estoque.js"></script>
@@ -630,9 +631,12 @@ const FZ0 = {midia: null, foco: 'c', pelicula: 50, paineis: 65, fora: 'continuar
 const FZ = Object.assign({}, FZ0);
 try { Object.assign(FZ, JSON.parse(localStorage.getItem('ftccad-fundo') || '{}')); } catch (e) {}
 const salvaFz = () => { try { localStorage.setItem('ftccad-fundo', JSON.stringify(FZ)); } catch (e) {} };
-let MIDIAS = [];                                  // [{id, nome, tipo: 'imagem' | 'video', blob, data}]
+// fundos que ja vem com o catalogo (embutidos no proprio catalogo.html: chegam com a atualizacao e funcionam sem internet)
+const FIXAS = [{id: 'ondas', nome: 'Ondas', tipo: 'video', fixa: true, emb: 'fundo-ondas', capa: 'data:image/jpeg;base64,__ONDAS_JPG__'}];   // video do Fluxo (Design System Jonnas)
+let MIDIAS = FIXAS.slice();                       // + as do usuario: [{id, nome, tipo: 'imagem' | 'video', blob, data}]
 const URLS = new Map();
-const urlDe = m => { if (!URLS.has(m.id)) URLS.set(m.id, URL.createObjectURL(m.blob)); return URLS.get(m.id); };
+function blobEmb(id){ const b = atob(document.getElementById(id).textContent.trim()), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Blob([u], {type: 'video/mp4'}); }
+const urlDe = m => { if (!URLS.has(m.id)) URLS.set(m.id, URL.createObjectURL(m.blob || blobEmb(m.emb))); return URLS.get(m.id); };
 const midiaDe = id => MIDIAS.find(m => m.id === id) || null;
 let _db = null;
 function db(){ if (!_db) { _db = new Promise((ok, no) => { const q = indexedDB.open('ftccad', 1);
@@ -668,7 +672,7 @@ function addMidia(f){
     e => toast('Não consegui guardar esse arquivo no navegador' + (e && e.name === 'QuotaExceededError' ? ' (sem espaço).' : '.')));
 }
 function tiraMidia(id){
-  const m = midiaDe(id); if (!m || !confirm('Tirar "' + m.nome + '" deste computador?')) return;
+  const m = midiaDe(id); if (!m || m.fixa || !confirm('Tirar "' + m.nome + '" deste computador?')) return;
   idb('readwrite', s => s.delete(id)).then(() => {
     MIDIAS = MIDIAS.filter(x => x.id !== id);
     if (FZ.midia === id) { FZ.midia = null; salvaFz(); }
@@ -682,9 +686,9 @@ const fzSw = (k, nome) => '<button type="button" class="fz-sw' + (FZ[k] ? ' on' 
 const fzRng = (k, a, b, nome) => '<input type="range" class="fz-rng" min="' + a + '" max="' + b + '" value="' + FZ[k] + '" data-fzr="' + k + '" aria-label="' + nome + '"><span class="fz-val" id="fzv-' + k + '">' + FZ[k] + '%</span>';
 function fzAbre(){
   const m = midiaDe(FZ.midia), pos = FOCOS[FZ.foco] || FOCOS.c;
-  const th = x => x.tipo === 'video' ? '<video src="' + esc(urlDe(x)) + '#t=0.5" muted preload="metadata"></video><span class="fz-vid">vídeo</span>' : '<img src="' + esc(urlDe(x)) + '" alt="">';
+  const th = x => x.tipo === 'video' ? (x.capa ? '<img src="' + x.capa + '" alt="">' : '<video src="' + esc(urlDe(x)) + '#t=0.5" muted preload="metadata"></video>') + '<span class="fz-vid">vídeo</span>' : '<img src="' + esc(urlDe(x)) + '" alt="">';
   const tile = x => '<div class="fz-tile' + (FZ.midia === x.id ? ' on' : '') + '" role="button" tabindex="0" data-fzm="' + x.id + '" title="' + esc(x.nome) + '"><span class="fz-th">' + th(x)
-    + '<button type="button" class="fz-tira" data-fztira="' + x.id + '" title="Tirar deste computador" aria-label="Tirar ' + esc(x.nome) + '">×</button></span><span class="fz-tn">' + esc(x.nome) + '</span></div>';
+    + (x.fixa ? '' : '<button type="button" class="fz-tira" data-fztira="' + x.id + '" title="Tirar deste computador" aria-label="Tirar ' + esc(x.nome) + '">×</button>') + '</span><span class="fz-tn">' + esc(x.nome) + '</span></div>';
   const prev = '<div class="fz-prev" aria-hidden="true">' + (m ? '<div class="pv-m">' + (m.tipo === 'video' ? '<video src="' + esc(urlDe(m)) + '" muted loop playsinline style="object-position:' + pos + '"></video>' : '<img src="' + esc(urlDe(m)) + '" alt="" style="object-position:' + pos + '">') + '</div><div class="pv-p"></div>' : '')
     + '<div class="pv-h"></div>' + [5, 29, 53, 77].map(x => '<div class="pv-c" style="left:' + x + '%"></div>').join('') + '</div>';
   let h = '<div class="box fundo" role="dialog" aria-label="Fundo"><h2>Fundo</h2><div class="sub">Imagem ou vídeo atrás do catálogo. Fica só neste computador (não vai para a pasta da equipe).</div><div class="fz-corpo">' + prev
@@ -730,7 +734,7 @@ document.addEventListener('visibilitychange', ctlVideo);
 if (navigator.getBattery) navigator.getBattery().then(b => { const v = () => { bateriaBaixa = !b.charging && b.level <= 0.2; ctlVideo(); };
   b.addEventListener('chargingchange', v); b.addEventListener('levelchange', v); v(); }).catch(() => {});
 aplicaFundo();
-idb('readonly', s => s.getAll()).then(l => { MIDIAS = (l || []).sort((a, b) => a.data - b.data); aplicaFundo(); }).catch(() => {});
+idb('readonly', s => s.getAll()).then(l => { MIDIAS = FIXAS.concat((l || []).sort((a, b) => a.data - b.data)); aplicaFundo(); }).catch(() => {});
 loadDL();
 loadEst();
 mergeExtras();
@@ -742,5 +746,8 @@ filter();
 """
 open(os.path.abspath("../../../manifesto.json"), "w", encoding="utf-8").write(json.dumps(man_ok, ensure_ascii=False, separators=(",", ":")))
 OUT = os.path.abspath("../../../catalogo.html")
+import base64
+_fundo = lambda f: base64.b64encode(open(os.path.join("fundos", f), "rb").read()).decode()      # dados/fundos: fundos que vem com o catalogo
+page = page.replace("__ONDAS_MP4__", _fundo("ondas.mp4")).replace("__ONDAS_JPG__", _fundo("ondas.jpg"))
 open(OUT, "w", encoding="utf-8").write(page.replace("__DATA__", data))
 print("catalogo.html: %.2f MB" % (os.path.getsize(OUT) / 1e6))
