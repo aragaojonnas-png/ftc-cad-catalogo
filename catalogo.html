@@ -99,15 +99,75 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .pdf:hover{background:#4d3219}
 .fl .pdf{font-size:12px;padding:3px 9px;border-radius:6px}
 #dlg .foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
+/* ---- fundo personalizado: imagem ou video atras do catalogo, como o Fundo do Design System Jonnas (sem som)
+   midia cobrindo tudo -> pelicula da cor do tema -> paineis que deixam ver o fundo, com desfoque de 12 px ---- */
+html{background:var(--bg)}
+:root{--op-cam:.5;--op-pai:.65}
+#fundoApp{position:fixed;inset:0;z-index:-1;display:none;overflow:hidden;pointer-events:none}
+body.com-fundo{background:transparent}
+body.com-fundo #fundoApp{display:block}
+.fa-midia>img,.fa-midia>video,.fz-prev .pv-m>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fa-pel,.fz-prev .pv-p{position:absolute;inset:0;background:var(--bg);opacity:var(--op-cam)}
+body.com-fundo header,body.com-fundo #dlg .box{background:color-mix(in srgb,var(--bg2) calc(var(--op-pai)*100%),transparent);backdrop-filter:blur(12px)}
+body.com-fundo .card,body.com-fundo .tab:not(.on),body.com-fundo #more{background:color-mix(in srgb,var(--card) calc(var(--op-pai)*100%),transparent)}
+body.com-fundo .card.fam{box-shadow:5px 5px 0 -1px color-mix(in srgb,var(--card) calc(var(--op-pai)*100%),transparent),5px 5px 0 0 var(--line)}
+body.com-fundo .card.fam:hover,body.com-fundo .card.fam:focus-visible{box-shadow:5px 5px 0 -1px color-mix(in srgb,var(--card) calc(var(--op-pai)*100%),transparent),5px 5px 0 0 var(--btn),0 4px 18px rgba(124,58,237,.30)}
+body.sem-mov *,body.sem-mov *::before,body.sem-mov *::after{animation:none!important;transition:none!important}
+body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
+#fundoBtn{font:inherit;font-size:13px;color:var(--ink);background:var(--accbg);border:1px solid #4a3a80;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+#fundoBtn:hover{background:#3a2a6a}
+#dlg .box.fundo{max-width:620px}
+.fz-corpo{overflow:auto;padding:4px 16px 14px;border-top:1px solid var(--line)}
+.fz-sec{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 2px}
+.fz-l{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line)}
+.fz-sec+.fz-l{border-top:none}
+.fz-l.alto{flex-direction:column;align-items:stretch}
+.fz-l b{font-weight:600;font-size:13.5px}
+.fz-l small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.fz-ct{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.fz-prev{position:relative;width:100%;max-width:440px;aspect-ratio:440/230;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg);margin:12px 0 6px;
+ --pa:color-mix(in srgb,var(--bg2) calc(var(--op-pai)*100%),transparent);--ca:color-mix(in srgb,var(--card) calc(var(--op-pai)*100%),transparent)}
+.fz-prev .pv-h{position:absolute;left:0;right:0;top:0;height:17%;background:var(--pa);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.fz-prev .pv-c{position:absolute;top:27%;width:19%;height:60%;border-radius:6px;background:var(--ca);border:1px solid var(--line)}
+.fz-prev .pv-c::before{content:'';position:absolute;left:0;right:0;top:0;height:46%;background:var(--img);border-radius:5px 5px 0 0}
+.fz-gal{display:flex;flex-wrap:wrap;gap:12px}
+.fz-tile{position:relative;width:126px;display:flex;flex-direction:column;gap:6px;cursor:pointer;font-size:12.5px;color:var(--mute)}
+.fz-tile:hover,.fz-tile.on{color:var(--ink)}
+.fz-th{position:relative;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;color:var(--mute);font-size:22px}
+.fz-th>img,.fz-th>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fz-th.nada{background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:9px 9px}
+.fz-tile.on .fz-th{box-shadow:0 0 0 2px var(--acc);border-color:transparent}
+.fz-tile.add .fz-th{border-style:dashed;background:transparent}
+.fz-tile.add:hover .fz-th{color:var(--ink);border-color:var(--acc)}
+.fz-tn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-vid{position:absolute;left:6px;bottom:5px;font-size:10.5px;font-weight:600;color:#fff;background:#0009;border-radius:4px;padding:1px 5px;line-height:1.4}
+.fz-tira{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;border:0;background:#000b;color:#fff;cursor:pointer;font-size:15px;line-height:20px;padding:0;opacity:0}
+.fz-tile:hover .fz-tira,.fz-tira:focus-visible{opacity:1}
+.fz-foco{display:grid;grid-template-columns:repeat(3,20px);grid-template-rows:repeat(3,13px);gap:3px;padding:4px;border:1px solid var(--line);border-radius:6px}
+.fz-foco button{border:0;padding:0;border-radius:2px;background:var(--accbg);cursor:pointer}
+.fz-foco button:hover{background:#4a3a80}
+.fz-foco button.on{background:var(--acc)}
+.fz-rng{width:200px;accent-color:var(--btn);cursor:pointer}
+.fz-val{width:40px;text-align:right;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.fz-seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.fz-seg button{font:inherit;font-size:12.5px;padding:5px 12px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.fz-seg button.on{background:var(--accbg);color:var(--ink)}
+.fz-sw{position:relative;width:38px;height:22px;border-radius:11px;border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0;flex:0 0 auto}
+.fz-sw::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--mute);transition:left .12s}
+.fz-sw.on{background:var(--btn);border-color:var(--btn)}
+.fz-sw.on::after{left:19px;background:#fff}
+@media (max-width:520px){.fz-l{flex-direction:column;align-items:stretch}.fz-rng{flex:1;width:auto}}
 </style>
 </head>
 <body>
+<div id="fundoApp" aria-hidden="true"><div class="fa-midia" id="faMidia"></div><div class="fa-pel"></div></div>
 <header>
   <div class="top">
     <h1>Catálogo FTC_CAD</h1>
     <nav class="views" id="views" aria-label="Visão"><button type="button" class="vw on" data-v="cat">Catálogo</button><button type="button" class="vw" data-v="eq">Peças da equipe<small id="eqcount"></small></button></nav>
     <input id="q" type="search" placeholder="Buscar por nome ou código (ex.: servo, 2101-0006, hub 8mm)" aria-label="Buscar" autofocus>
     <span id="count" aria-live="polite"></span>
+    <button id="fundoBtn" type="button" title="Imagem ou vídeo atrás do catálogo (fica só neste computador)">Fundo</button>
     <a id="add" href="ftccad://adicionar" hidden title="Adicionar uma peça nova à pasta compartilhada da equipe">+ Adicionar peça</a>
   </div>
   <div class="filters">
@@ -125,6 +185,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 <button id="more" hidden>Mostrar mais</button>
 <div id="toast"></div>
 <div id="dlg" hidden></div>
+<input id="fundoArq" type="file" accept="image/*,video/*" hidden>
 <script src="extras.js"></script>
 <script src="baixadas.js"></script>
 <script src="estoque.js"></script>
@@ -356,6 +417,115 @@ $('grid').addEventListener('keydown', ev => { if (ev.target.closest('.es, .rm, .
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3500)}
 $('more').onclick = () => { shown += PAGE; draw(); };
 ['q','mfr','cat','ft','frc','sz','onlydl','onlyest'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', filter));
+// ---- fundo personalizado: imagem ou video atras do catalogo (Fundo do Design System Jonnas, sem som).
+// Fica so neste computador: as midias no IndexedDB do navegador, os ajustes no localStorage (nada vai para a pasta da equipe).
+const FOCOS = {nw: '0% 0%', n: '50% 0%', ne: '100% 0%', w: '0% 50%', c: '50% 50%', e: '100% 50%', sw: '0% 100%', s: '50% 100%', se: '100% 100%'};
+const FOCO_NOME = {nw: 'em cima, à esquerda', n: 'em cima', ne: 'em cima, à direita', w: 'à esquerda', c: 'no centro', e: 'à direita', sw: 'embaixo, à esquerda', s: 'embaixo', se: 'embaixo, à direita'};
+const FZ0 = {midia: null, foco: 'c', pelicula: 50, paineis: 65, fora: 'continuar', bateria: true, movimento: false};   // valores de fabrica do Design System
+const FZ = Object.assign({}, FZ0);
+try { Object.assign(FZ, JSON.parse(localStorage.getItem('ftccad-fundo') || '{}')); } catch (e) {}
+const salvaFz = () => { try { localStorage.setItem('ftccad-fundo', JSON.stringify(FZ)); } catch (e) {} };
+let MIDIAS = [];                                  // [{id, nome, tipo: 'imagem' | 'video', blob, data}]
+const URLS = new Map();
+const urlDe = m => { if (!URLS.has(m.id)) URLS.set(m.id, URL.createObjectURL(m.blob)); return URLS.get(m.id); };
+const midiaDe = id => MIDIAS.find(m => m.id === id) || null;
+let _db = null;
+function db(){ if (!_db) { _db = new Promise((ok, no) => { const q = indexedDB.open('ftccad', 1);
+  q.onupgradeneeded = () => q.result.createObjectStore('fundos', {keyPath: 'id'}); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+  _db.catch(() => { _db = null; }); } return _db; }
+function idb(modo, fn){ return db().then(d => new Promise((ok, no) => { const tx = d.transaction('fundos', modo), r = fn(tx.objectStore('fundos'));
+  tx.oncomplete = () => ok(r && r.result); tx.onerror = tx.onabort = () => no(tx.error); })); }
+let foraApp = !document.hasFocus(), bateriaBaixa = false;
+function ctlVideo(){   // o video para com "reduzir movimento", janela escondida, outro programa (se pedido) ou economia de bateria
+  const parar = FZ.movimento || document.hidden || (foraApp && FZ.fora === 'pausar') || (FZ.bateria && bateriaBaixa);
+  document.querySelectorAll('#faMidia video, .fz-prev video').forEach(v => { if (parar) { if (!v.paused) v.pause(); } else if (v.paused) v.play().catch(() => {}); });
+}
+function aplicaFundo(){
+  const m = midiaDe(FZ.midia), caixa = $('faMidia'), raiz = document.documentElement.style;
+  raiz.setProperty('--op-cam', FZ.pelicula / 100); raiz.setProperty('--op-pai', FZ.paineis / 100);
+  document.body.classList.toggle('com-fundo', !!m);
+  document.body.classList.toggle('sem-mov', !!FZ.movimento);
+  if (!m) { caixa.innerHTML = ''; caixa.dataset.id = ''; return; }
+  if (caixa.dataset.id !== m.id) {
+    const el = document.createElement(m.tipo === 'video' ? 'video' : 'img');
+    if (m.tipo === 'video') { el.muted = true; el.loop = true; el.playsInline = true; el.onerror = () => toast('Esse vídeo não abre no navegador. Use MP4 ou WebM.'); }
+    el.src = urlDe(m); caixa.replaceChildren(el); caixa.dataset.id = m.id;
+  }
+  caixa.firstChild.style.objectPosition = FOCOS[FZ.foco] || FOCOS.c;
+  ctlVideo();
+}
+function addMidia(f){
+  if (!f) return;
+  const tipo = f.type.startsWith('image/') ? 'imagem' : f.type.startsWith('video/') ? 'video' : '';
+  if (!tipo) { toast('Para o fundo, use uma imagem ou um vídeo.'); return; }
+  const m = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome: f.name.replace(/[.][^.]+$/, ''), tipo: tipo, blob: f, data: Date.now()};
+  idb('readwrite', s => s.put(m)).then(() => { MIDIAS.push(m); FZ.midia = m.id; salvaFz(); aplicaFundo(); if (fzAberto()) fzAbre(); toast('Fundo: ' + m.nome); },
+    e => toast('Não consegui guardar esse arquivo no navegador' + (e && e.name === 'QuotaExceededError' ? ' (sem espaço).' : '.')));
+}
+function tiraMidia(id){
+  const m = midiaDe(id); if (!m || !confirm('Tirar "' + m.nome + '" deste computador?')) return;
+  idb('readwrite', s => s.delete(id)).then(() => {
+    MIDIAS = MIDIAS.filter(x => x.id !== id);
+    if (FZ.midia === id) { FZ.midia = null; salvaFz(); }
+    aplicaFundo(); if (URLS.has(id)) { URL.revokeObjectURL(URLS.get(id)); URLS.delete(id); }
+    if (fzAberto()) fzAbre();
+  }, () => toast('Não consegui tirar esse arquivo.'));
+}
+const fzAberto = () => !$('dlg').hidden && !!$('dlg').querySelector('.box.fundo');
+const fzLinha = (tit, desc, ctl, alto) => '<div class="fz-l' + (alto ? ' alto' : '') + '"><div><b>' + tit + '</b>' + (desc ? '<small>' + desc + '</small>' : '') + '</div><div class="fz-ct">' + ctl + '</div></div>';
+const fzSw = (k, nome) => '<button type="button" class="fz-sw' + (FZ[k] ? ' on' : '') + '" role="switch" aria-checked="' + !!FZ[k] + '" aria-label="' + nome + '" data-fzsw="' + k + '"></button>';
+const fzRng = (k, a, b, nome) => '<input type="range" class="fz-rng" min="' + a + '" max="' + b + '" value="' + FZ[k] + '" data-fzr="' + k + '" aria-label="' + nome + '"><span class="fz-val" id="fzv-' + k + '">' + FZ[k] + '%</span>';
+function fzAbre(){
+  const m = midiaDe(FZ.midia), pos = FOCOS[FZ.foco] || FOCOS.c;
+  const th = x => x.tipo === 'video' ? '<video src="' + esc(urlDe(x)) + '#t=0.5" muted preload="metadata"></video><span class="fz-vid">vídeo</span>' : '<img src="' + esc(urlDe(x)) + '" alt="">';
+  const tile = x => '<div class="fz-tile' + (FZ.midia === x.id ? ' on' : '') + '" role="button" tabindex="0" data-fzm="' + x.id + '" title="' + esc(x.nome) + '"><span class="fz-th">' + th(x)
+    + '<button type="button" class="fz-tira" data-fztira="' + x.id + '" title="Tirar deste computador" aria-label="Tirar ' + esc(x.nome) + '">×</button></span><span class="fz-tn">' + esc(x.nome) + '</span></div>';
+  const prev = '<div class="fz-prev" aria-hidden="true">' + (m ? '<div class="pv-m">' + (m.tipo === 'video' ? '<video src="' + esc(urlDe(m)) + '" muted loop playsinline style="object-position:' + pos + '"></video>' : '<img src="' + esc(urlDe(m)) + '" alt="" style="object-position:' + pos + '">') + '</div><div class="pv-p"></div>' : '')
+    + '<div class="pv-h"></div>' + [5, 29, 53, 77].map(x => '<div class="pv-c" style="left:' + x + '%"></div>').join('') + '</div>';
+  let h = '<div class="box fundo" role="dialog" aria-label="Fundo"><h2>Fundo</h2><div class="sub">Imagem ou vídeo atrás do catálogo. Fica só neste computador (não vai para a pasta da equipe).</div><div class="fz-corpo">' + prev
+    + fzLinha('Imagem ou vídeo', 'Dá pra arrastar uma imagem ou um vídeo do Windows para esta janela.', '<div class="fz-gal"><div class="fz-tile' + (m ? '' : ' on') + '" role="button" tabindex="0" data-fzm=""><span class="fz-th nada"></span><span class="fz-tn">Nenhum</span></div>'
+      + MIDIAS.map(tile).join('') + '<div class="fz-tile add" role="button" tabindex="0" data-fzadd="1"><span class="fz-th">＋</span><span class="fz-tn">Adicionar…</span></div></div>', true);
+  if (m) {
+    h += fzLinha('Ponto de foco', 'A parte da imagem que fica sempre à vista quando a janela muda de formato.', '<span class="fz-foco">' + Object.keys(FOCOS).map(f => '<button type="button" data-fzf="' + f + '" class="' + (FZ.foco === f ? 'on' : '') + '" title="' + FOCO_NOME[f] + '" aria-label="Foco ' + FOCO_NOME[f] + '"></button>').join('') + '</span>')
+      + fzLinha('Película', 'Cobre a imagem com a cor do tema. Mais forte, mais fácil de ler.', fzRng('pelicula', 0, 100, 'Película'))
+      + fzLinha('Painéis', 'Quanto os painéis cobrem o fundo. Em 100% ficam sólidos.', fzRng('paineis', 30, 100, 'Painéis'));
+    if (m.tipo === 'video') h += '<div class="fz-sec">Vídeo</div>'
+      + fzLinha('Quando você estiver em outro programa', '', '<span class="fz-seg">' + [['continuar', 'Continuar'], ['pausar', 'Pausar']].map(([v, n]) => '<button type="button" data-fzfora="' + v + '" class="' + (FZ.fora === v ? 'on' : '') + '">' + n + '</button>').join('') + '</span>')
+      + fzLinha('Pausar na economia de bateria', 'Fora da tomada e com 20% de bateria ou menos.', fzSw('bateria', 'Pausar na economia de bateria'));
+  }
+  h += '<div class="fz-sec">Acessibilidade</div>' + fzLinha('Reduzir movimento', 'O vídeo de fundo fica parado e os efeitos que deslizam param.', fzSw('movimento', 'Reduzir movimento'))
+    + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
+  $('dlg').innerHTML = h; $('dlg').hidden = false; ctlVideo();
+}
+$('fundoBtn').addEventListener('click', fzAbre);
+$('fundoArq').addEventListener('change', ev => { addMidia(ev.target.files[0]); ev.target.value = ''; });
+$('dlg').addEventListener('click', ev => {
+  if (!fzAberto()) return;
+  const t = ev.target, tira = t.closest('[data-fztira]'), tm = t.closest('[data-fzm]'), fo = t.closest('[data-fzf]'), fr = t.closest('[data-fzfora]'), sw = t.closest('[data-fzsw]');
+  if (tira) { tiraMidia(tira.dataset.fztira); return; }
+  if (tm) { FZ.midia = tm.dataset.fzm || null; salvaFz(); aplicaFundo(); fzAbre(); return; }
+  if (t.closest('[data-fzadd]')) { $('fundoArq').click(); return; }
+  if (fo) { FZ.foco = fo.dataset.fzf; salvaFz(); aplicaFundo(); fzAbre(); return; }
+  if (fr) { FZ.fora = fr.dataset.fzfora; salvaFz(); fzAbre(); return; }
+  if (sw) { FZ[sw.dataset.fzsw] = !FZ[sw.dataset.fzsw]; salvaFz(); aplicaFundo(); fzAbre(); }
+});
+$('dlg').addEventListener('keydown', ev => { const t = ev.target.closest('.fz-tile'); if (t && ev.target === t && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); t.click(); } });
+$('dlg').addEventListener('input', ev => { const r = ev.target.closest('[data-fzr]'); if (!r) return;
+  FZ[r.dataset.fzr] = +r.value; $('fzv-' + r.dataset.fzr).textContent = r.value + '%'; salvaFz(); aplicaFundo(); });
+// arrastar uma imagem ou um video do Windows para a janela (sem isso o navegador abriria o arquivo no lugar do catalogo)
+const temArquivo = ev => ev.dataTransfer && Array.from(ev.dataTransfer.types || []).includes('Files');
+document.addEventListener('dragover', ev => { if (temArquivo(ev)) { ev.preventDefault(); ev.dataTransfer.dropEffect = 'copy'; } });
+document.addEventListener('drop', ev => { if (!temArquivo(ev)) return; ev.preventDefault();
+  const f = Array.from(ev.dataTransfer.files).find(x => x.type.startsWith('image/') || x.type.startsWith('video/'));
+  if (f) addMidia(f); else toast('Para o fundo, arraste uma imagem ou um vídeo.'); });
+window.addEventListener('blur', () => { foraApp = true; ctlVideo(); });
+window.addEventListener('focus', () => { foraApp = false; ctlVideo(); });
+document.addEventListener('visibilitychange', ctlVideo);
+// economia de bateria: o navegador nao diz quando ela liga; o Windows liga sozinho com 20% (padrao), entao vale fora da tomada e com 20% ou menos
+if (navigator.getBattery) navigator.getBattery().then(b => { const v = () => { bateriaBaixa = !b.charging && b.level <= 0.2; ctlVideo(); };
+  b.addEventListener('chargingchange', v); b.addEventListener('levelchange', v); v(); }).catch(() => {});
+aplicaFundo();
+idb('readonly', s => s.getAll()).then(l => { MIDIAS = (l || []).sort((a, b) => a.data - b.data); aplicaFundo(); }).catch(() => {});
 loadDL();
 loadEst();
 mergeExtras();
