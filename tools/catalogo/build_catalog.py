@@ -138,6 +138,21 @@ def _pdfs_loja(x, r):
     cod = (re.match(r"[A-Za-z0-9]+-[0-9A-Za-z-]+", r["n"]) or [""])[0].lower()
     if len(out) > 6: out = [l for l in out if cod and cod in urllib.parse.unquote(l).lower()]      # produto com PDF de muitas pecas: so o do mesmo codigo
     return [[nome_pdf(l), l] for l in out]
+def _faixa_am(nome_arquivo):
+    """am-3654 motor curve -> (3654, 3654); am-3654-to-56 / am-3651 to am-3656 -> (3654, 3656); sem codigo -> None"""
+    m = re.match(r"am-(\d+)[a-z]?(?:(?:-to-|\s+to\s+(?:am-)?)(\d+))?", nome_arquivo, re.I)
+    if not m: return None
+    a, b = m.group(1), m.group(2) or m.group(1)
+    if len(b) < len(a): b = a[:len(a) - len(b)] + b
+    return int(a), int(b)
+def _so_do_codigo(r, lst):
+    """AndyMark: a pagina da loja traz as curvas dos outros motores da serie; se ha PDF do proprio codigo, os de outro codigo saem"""
+    m = re.match(r"am-(\d+)", r["n"], re.I)
+    if not m: return lst
+    n = int(m.group(1))
+    fx = [_faixa_am(urllib.parse.unquote(u.split("?")[0].rsplit("/", 1)[-1])) for _, u in lst]
+    if not any(f and f[0] == f[1] == n for f in fx): return lst
+    return [x for x, f in zip(lst, fx) if not f or f[0] <= n <= f[1]]
 for r in rows:
     lst = list(_pdfs.get(r["_k"], []))
     x = r.get("_x") or _prod_do_step.get(r["_k"])
@@ -146,6 +161,7 @@ for r in rows:
     for n, u in lst:                                  # sem repetir o mesmo arquivo (REV aparece na pagina da REV e na da stemOS)
         k = urllib.parse.unquote(u.split("?")[0].rsplit("/", 1)[-1]).replace("+", " ").lower()
         if k not in vistos: vistos.add(k); fim.append([n, u])
+    fim = _so_do_codigo(r, fim)
     if fim: r["pdf"] = fim
     r.pop("_k", None); r.pop("_x", None)
 print("pecas com PDF:", sum(1 for r in rows if "pdf" in r))

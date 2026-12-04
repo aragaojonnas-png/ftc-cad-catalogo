@@ -6,7 +6,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [x] PDFs de desenho disponíveis no catálogo: 783 peças com botão PDF (REV 399/525, WCP 141/141, AndyMark 157/161). Os 533 links foram testados e abrem PDF de verdade.
 - [ ] **goBILDA: 73 de 1650 peças com PDF.** As páginas da goBILDA não publicam desenho em PDF; só existem os `spec_sheet` que a stemOS linka. Ver se há outra fonte.
 - [ ] REV: 2 páginas do manifesto dão 404 (`rev-41-1327-pk10`, `rev-41-1629`); as peças delas ficam sem PDF.
-- [ ] AndyMark: PDFs de uma página de produto com várias peças parecidas aparecem em todas (ex.: curva do motor am-3654 mostra também as curvas do am-3655 e am-3656). Dá para filtrar pelo código.
+- [x] AndyMark: PDFs de uma página de produto com várias peças parecidas aparecem em todas (ex.: curva do motor am-3654 mostra também as curvas do am-3655 e am-3656). Dá para filtrar pelo código. → Filtrado: quando há PDF do próprio código, os de outro código saem; desenho de série ("am-3654-to-56") fica para os códigos da faixa. Mudou em 7 peças (motores PG 3654/55/56, DuraOmni 4 e 6 in, anel do Lamprey, engrenagem Kraken 12T) e nas caixas sem motor am-3654g/3655g.
 - [ ] Os PDFs abrem no navegador (`target=_blank`). **Não testado no app do Windows** (Edge `--app`): pode abrir janela do app ou o navegador padrão.
 - [ ] Os links dos PDFs podem mudar no site do fabricante; rodar `buscar_pdfs.py` de tempos em tempos.
 
@@ -47,7 +47,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 
 **Fotos / PDFs**
 - [x] Fotos que não carregaram no meu teste (conferir os links reais): ELP mount, NeveRest, fusíveis CTR, Ball Joint Rod End M3, 5mm Metal Hex Bore Gear. → Conferido: todos os links respondem 200.
-- [ ] am-3654: os PDFs mostram também curvas de outros motores.
+- [x] am-3654: os PDFs mostram também curvas de outros motores. → Corrigido (ver PDFs, no início).
 - [ ] Sem PDF: 20DP spline 4012/4013/4014…, REV-21-4012/4013, vigas/canais 45 mm (U e C), 45mm Flat Plates, ION Compliant Wheels.
 - [ ] REV-21-2896 (ION Servo Face Mount Bracket): 21,8 MB para um suporte simples; conferir se o STEP está certo.
 - [ ] Sem PDF também: MAXTube 2x2, 45mm C Channel, várias peças WCP-1810/2072/2113 (PDFs existem, conferir se aparecem em cada variação).
