@@ -214,7 +214,9 @@ function deHsl(H, S, l){ const c = (1 - Math.abs(2 * l - 1)) * S, x = c * (1 - M
   return hxs([r + m, g + m, b + m].map(v => v * 255)); }
 const corOk = c => /^#[0-9a-f]{6}$/i.test(c || '');
 const temaClaro = matchMedia('(prefers-color-scheme: light)');
-const claroDe = t => t === 'claro' || (t === 'sistema' && temaClaro.matches);
+// "sistema" = Automatico: o tema em que o texto fica legivel sobre o fundo; se os dois ficam, o do Windows.
+// AP.autoTema guarda a ultima medida ('claro' | 'escuro' | 'windows') para abrir sem piscar.
+const claroDe = t => t === 'claro' || (t === 'sistema' && (AP.autoTema === 'claro' || (AP.autoTema !== 'escuro' && temaClaro.matches)));
 function aplicaAparencia(){
   const claro = claroDe(AP.tema), s = document.documentElement.style, i = claro ? 1 : 0, d = DESTAQUES.find(x => x[0] === AP.destaque);
   let btn, acc;
@@ -574,6 +576,32 @@ function capaDe(x){   // miniatura das Ondas na cor escolhida (a mesma conta do 
   for (let i = 0; i < d.length; i += 4) { const t = tomOnda((0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255, a, b); d[i] = t[0]; d[i + 1] = t[1]; d[i + 2] = t[2]; }
   g.putImageData(im, 0, 0); const u = c.toDataURL('image/jpeg', 0.85); CAPAS.set(k, u); return u;
 }
+// tema Automatico: mede a cor media do fundo e o contraste do texto sobre os paineis em cada tema
+function corDoFundo(){   // '' = sem fundo; null = a imagem ou o video ainda nao carregou
+  const m = midiaDe(FZ.midia); if (!m) return '';
+  if (m.id === 'ondas') { const par = ondaPar(); return par ? mixC(par[0], par[1], 0.5) : '#11425d'; }   // azul: cor mediana do video
+  const el = $('faMidia').firstChild; if (!el) return null;
+  if (el.tagName === 'IMG' ? !(el.complete && el.naturalWidth) : el.readyState < 2) return null;
+  try {   // media de uma miniatura
+    const c = document.createElement('canvas'); c.width = 32; c.height = 18; const g = c.getContext('2d'); g.drawImage(el, 0, 0, c.width, c.height);
+    const d = g.getImageData(0, 0, c.width, c.height).data, t = [0, 0, 0];
+    for (let i = 0; i < d.length; i += 4) { t[0] += d[i]; t[1] += d[i + 1]; t[2] += d[i + 2]; }
+    return hxs(t.map(v => v / (d.length / 4)));
+  } catch (e) { return null; }
+}
+const contraste = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+function legivel(cor, i){   // i: 0 escuro, 1 claro. Cartao = fundo + pelicula + painel; texto normal 4,5:1 e texto apagado 3:1
+  const cartao = mixC(mixC(cor, TOK_COR.bg[i], FZ.pelicula / 100), TOK_COR.card[i], FZ.paineis / 100), c = contraste(TOK_COR.ink[i], cartao);
+  return {ok: c >= 4.5 && contraste(TOK_COR.mute[i], cartao) >= 3, c: c};
+}
+function temaPeloFundo(){
+  if (AP.tema !== 'sistema') return;
+  const cor = corDoFundo(); if (cor === null) return;
+  let r = 'windows';
+  if (cor) { const e = legivel(cor, 0), c = legivel(cor, 1);
+    r = e.ok && c.ok ? 'windows' : e.ok ? 'escuro' : c.ok ? 'claro' : (e.c >= c.c ? 'escuro' : 'claro'); }   // nenhum fica bom: o menos ruim
+  if (r !== AP.autoTema) { AP.autoTema = r; salvaAp(); aplicaAparencia(); }
+}
 let foraApp = !document.hasFocus(), bateriaBaixa = false;
 function ctlVideo(){   // o video para com "reduzir movimento", janela escondida, outro programa (se pedido) ou economia de bateria
   const parar = FZ.movimento || document.hidden || (foraApp && FZ.fora === 'pausar') || (FZ.bateria && bateriaBaixa);
@@ -588,10 +616,11 @@ function aplicaFundo(){
     if (ONDA && ONDA.cb) { if (ONDA.v.cancelVideoFrameCallback) ONDA.v.cancelVideoFrameCallback(ONDA.cb); else cancelAnimationFrame(ONDA.cb); }
     ONDA = null;
   }
-  if (!m) { caixa.innerHTML = ''; caixa.dataset.id = ''; return; }
+  if (!m) { caixa.innerHTML = ''; caixa.dataset.id = ''; temaPeloFundo(); return; }
   if (caixa.dataset.id !== m.id) {
     const el = document.createElement(m.tipo === 'video' ? 'video' : 'img');
     if (m.tipo === 'video') { el.muted = true; el.loop = true; el.playsInline = true; el.onerror = () => toast('Esse vídeo não abre no navegador. Use MP4 ou WebM.'); }
+    el.addEventListener(m.tipo === 'video' ? 'loadeddata' : 'load', temaPeloFundo);
     el.src = urlDe(m); caixa.replaceChildren(el); caixa.dataset.id = m.id;
     if (m.id === 'ondas') {   // canvas por cima do video, com a cor escolhida
       const cv = document.createElement('canvas'); cv.hidden = true; caixa.appendChild(cv);
@@ -602,6 +631,7 @@ function aplicaFundo(){
   }
   Array.from(caixa.children).forEach(x => { x.style.objectPosition = FOCOS[FZ.foco] || FOCOS.c; });
   corOndas();
+  temaPeloFundo();
   ctlVideo();
 }
 function addMidia(f){
@@ -653,8 +683,8 @@ function apCorpo(){
   const perso = DESTAQUES.some(d => d[0] === AP.destaque) ? '' : ' on';
   const fonte = (id, nome, fam, tira) => '<div class="fz-tile ap-fn' + (AP.fonte === id ? ' on' : '') + '" role="button" tabindex="0" data-apf="' + id + '" title="' + esc(nome) + '"><span class="fz-th" style="font-family:' + esc(fam) + '">Aa'
     + (tira ? '<button type="button" class="fz-tira" data-aptira="' + id + '" title="Tirar deste computador" aria-label="Tirar ' + esc(nome) + '">×</button>' : '') + '</span><span class="fz-tn">' + esc(nome) + '</span></div>';
-  return fzLinha('Tema', '', '<div class="fz-gal">' + tema('escuro', 'Escuro', temaTh(0)) + tema('claro', 'Claro', temaTh(1))
-      + tema('sistema', 'Igual ao Windows', '<span class="tm-meio">' + temaTh(0) + temaTh(1) + '</span>') + '</div>', true)
+  return fzLinha('Tema', 'Automático: usa o tema em que o texto fica legível sobre o fundo; se os dois ficam bons (ou não há fundo), segue o Windows.', '<div class="fz-gal">' + tema('escuro', 'Escuro', temaTh(0)) + tema('claro', 'Claro', temaTh(1))
+      + tema('sistema', 'Automático', '<span class="tm-meio">' + temaTh(0) + temaTh(1) + '</span>') + '</div>', true)
     + fzLinha('Cor de destaque', 'Botões, abas selecionadas e realces.', '<div class="ap-cores">' + DESTAQUES.map(d => cor(d[0], d[1], d[3])).join('')
       + '<label class="ap-cor ap-perso' + perso + '" title="Personalizada" style="background:' + (corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso) + '"><input type="color" data-apc="1" value="' + (corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso) + '" aria-label="Cor personalizada"></label></div>', true)
     + fzLinha('Fonte', 'Dá pra adicionar uma fonte do computador (TTF, OTF, WOFF ou WOFF2).', '<div class="fz-gal">' + FONTES.map(f => fonte(f[0], f[1], f[2])).join('')
@@ -705,7 +735,7 @@ $('dlg').addEventListener('click', ev => {
   if (ab) { PZ_ABA = ab.dataset.fzaba; fzAbre(); $('dlg').querySelector('.fz-corpo').scrollTop = 0; return; }
   if (tira) { tiraMidia(tira.dataset.fztira); return; }
   if (atira) { tiraFonte(atira.dataset.aptira); return; }
-  if (at) { AP.tema = at.dataset.apt; salvaAp(); aplicaAparencia(); fzAbre(); return; }
+  if (at) { AP.tema = at.dataset.apt; salvaAp(); temaPeloFundo(); aplicaAparencia(); fzAbre(); return; }
   if (ad) { AP.destaque = ad.dataset.apd; salvaAp(); aplicaAparencia(); fzAbre(); return; }
   if (q('[data-apc]')) { if (AP.destaque !== 'perso') { AP.destaque = 'perso'; salvaAp(); aplicaAparencia(); q('.ap-cores').querySelectorAll('.ap-cor').forEach(x => x.classList.toggle('on', x.classList.contains('ap-perso'))); } return; }
   if (q('[data-apfadd]')) { $('fonteArq').click(); return; }
@@ -723,7 +753,7 @@ $('dlg').addEventListener('input', ev => {   // enquanto arrasta: aplica sem red
   const t = ev.target, r = t.closest('[data-fzr]');
   if (r) { FZ[r.dataset.fzr] = +r.value; $('fzv-' + r.dataset.fzr).textContent = r.value + '%'; salvaFz(); aplicaFundo(); return; }
   if (t.dataset.apc) { AP.destaque = 'perso'; AP.destPerso = t.value; t.parentNode.style.background = t.value; salvaAp(); aplicaAparencia(); return; }
-  if (t.dataset.fzo) { FZ.ondaCor = 'perso'; FZ['onda' + t.dataset.fzo] = t.value; t.parentNode.style.background = t.value; salvaFz(); corOndas(); }
+  if (t.dataset.fzo) { FZ.ondaCor = 'perso'; FZ['onda' + t.dataset.fzo] = t.value; t.parentNode.style.background = t.value; salvaFz(); corOndas(); temaPeloFundo(); }
 });
 $('dlg').addEventListener('change', ev => { if (fzAberto() && (ev.target.dataset.apc || ev.target.dataset.fzo)) fzAbre(); });
 // arrastar uma imagem, um video ou uma fonte do Windows para a janela (sem isso o navegador abriria o arquivo no lugar do catalogo)
