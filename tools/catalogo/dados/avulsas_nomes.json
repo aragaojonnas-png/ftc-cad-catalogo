@@ -1011,5 +1011,145 @@
  "REV-41-1452 - Punch Tube - 1m": {
   "titulo": "REV tubo perfurado (Punch Tube)",
   "medida": "comp. 1 m"
+ },
+ "REV-41-2025": {
+  "titulo": "REV roda Grip DUO"
+ },
+ "REV-41-2080": {
+  "titulo": "REV caixa de redução de 90° Ultra"
+ },
+ "REV-41-2082": {
+  "titulo": "REV espaçador de montagem frontal do UltraPlanetary"
+ },
+ "REV-41-2701": {
+  "titulo": "REV roda de abas DUO (Flap Wheel)"
+ },
+ "REV-41-3205": {
+  "titulo": "REV eixo UltraHex arredondado",
+  "medida": "comp. 36 in"
+ },
+ "REV-41-6457": {
+  "titulo": "REV eixo spline 15T",
+  "medida": "comp. 480 mm"
+ },
+ "REV-41-7537.STEP - Polycarbonate Sheets [REV-41-7537.STEP]": {
+  "titulo": "REV chapa de policarbonato"
+ },
+ "RT25-Belts-0.5in-Width - RT25 Belts - 1 2in Width": {
+  "titulo": "REV correia RT25",
+  "medida": "largura 1/2 in"
+ },
+ "SDS 45T 15T 1.5 Module Bevel Gears": {
+  "titulo": "Swerve Drive Specialties par de engrenagens cônicas",
+  "medida": "45T e 15T",
+  "outros": "módulo 1,5"
+ },
+ "SDS MK4i Swerve Module, NEOs": {
+  "titulo": "Swerve Drive Specialties módulo swerve MK4i",
+  "outros": "com motores NEO"
+ },
+ "Talon FXS": {
+  "titulo": "CTR controlador de motor Talon FXS"
+ },
+ "Taura BL35": {
+  "titulo": "stemOS servo Taura BL35"
+ },
+ "Traction_Wheel-4in-MAXSpline - Roda de tração ION, diâmetro 4″, eixo MAXSpline": {
+  "titulo": "REV roda de tração ION",
+  "medida": "4 in",
+  "eixo": "MAXSpline"
+ },
+ "VRM_part - Módulo Regulador de Tensão": {
+  "titulo": "CTR módulo regulador de tensão (VRM)"
+ },
+ "WCP-0106": {
+  "titulo": "WCP parafuso com ombro",
+  "medida": "Ø do ombro 0,375 in · comp. 0,3125 in"
+ },
+ "WCP-0200-Brake (500 Hex)": {
+  "titulo": "WCP freio (Brake)",
+  "eixo": "hex 1/2 in"
+ },
+ "WCP-0201": {
+  "titulo": "WCP pastilha de freio de fricção",
+  "material": "borracha de silicone 45A",
+  "outros": "padrão de parafusos de 2 in"
+ },
+ "WCP-0273": {
+  "titulo": "WCP parafuso",
+  "eixo": "rosca #10-32",
+  "medida": "comp. 2,5 in"
+ },
+ "WCP-0557": {
+  "titulo": "WCP caixa de redução de 1 estágio (Single Stage)"
+ },
+ "WCP-0585": {
+  "titulo": "WCP catraca",
+  "eixo": "hex 0,5 in"
+ },
+ "WCP-0590": {
+  "titulo": "WCP bloco de rolamento centralizado",
+  "medida": "2 in",
+  "eixo": "SplineXL"
+ },
+ "WCP-0733": {
+  "titulo": "WCP engrenagem",
+  "material": "aço",
+  "eixo": "hex 0,5 in",
+  "medida": "18T",
+  "outros": "20 DP"
+ },
+ "WCP-0779": {
+  "titulo": "WCP rolamento flangeado",
+  "medida": "Ø int. 0,375 in × Ø ext. 0,875 in × 0,280 in"
+ },
+ "WCP-0918": {
+  "titulo": "WCP tubo SplineXL",
+  "medida": "Ø int. 1 in · comp. 47 in"
+ },
+ "WCP-1118": {
+  "titulo": "WCP adaptador de eixo",
+  "eixo": "SplineXS para hex 0,5 in"
+ },
+ "WCP-1124": {
+  "titulo": "WCP cubo MotionX",
+  "material": "alumínio",
+  "eixo": "furo hex 0,5 in · externo SplineXL",
+  "outros": "rosca #10-32"
+ },
+ "WCP-1380": {
+  "titulo": "WCP adaptador PowerPole para Kraken X60"
+ },
+ "WCP-1458": {
+  "titulo": "WCP guia de chapa com rolamentos"
+ },
+ "WCP-1538": {
+  "titulo": "WCP rádio VH-109 (FRC)"
+ },
+ "WCP-1655": {
+  "titulo": "WCP encoder Through Bore"
+ },
+ "am-0144a SmoothGrip Wheel": {
+  "titulo": "AndyMark roda SmoothGrip"
+ },
+ "am-0282 120a Circuit Breaker": {
+  "titulo": "AndyMark disjuntor 120 A"
+ },
+ "am-0420 8in Rubber Treaded Wheel": {
+  "titulo": "AndyMark roda com banda de borracha",
+  "medida": "8 in"
+ },
+ "am-0481b FTC Perimeter RevB": {
+  "titulo": "AndyMark perímetro do campo FTC",
+  "lado": "rev. B"
+ },
+ "am-0588_long 8mm 500 Hex Adapter Shaft 1000 long": {
+  "titulo": "AndyMark eixo adaptador",
+  "eixo": "8 mm para hex 1/2 in",
+  "medida": "comp. 1 in"
+ },
+ "am-1526 500Hex HD Collar Clamp": {
+  "titulo": "AndyMark colar de aperto HD",
+  "eixo": "hex 1/2 in"
  }
 }
