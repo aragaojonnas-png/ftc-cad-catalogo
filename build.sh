@@ -16,5 +16,5 @@ fi
 mcs -nostdlib -noconfig -target:winexe -out:FTC_CAD.exe -win32icon:src/ftc.ico \
   -r:"$R/mscorlib.dll" -r:"$R/System.dll" -r:"$R/System.Core.dll" -r:"$R/System.Xml.dll" \
   -r:"$R/System.Windows.Forms.dll" -r:"$R/System.Drawing.dll" -r:"$R/System.Web.Extensions.dll" \
-  -r:"$R/System.IO.Compression.dll" -r:"$R/System.IO.Compression.FileSystem.dll" src/FtcCad.cs
+  -r:"$R/System.IO.Compression.dll" -r:"$R/System.IO.Compression.FileSystem.dll" -r:"$R/Microsoft.VisualBasic.dll" src/FtcCad.cs
 echo "FTC_CAD.exe compilado. Lembre de atualizar versao.txt."

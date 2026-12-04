@@ -403,17 +403,20 @@ namespace FtcCad
             catch { }
         }
 
-        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto, Pack = 2)]
-        struct SHFILEOPSTRUCT { public IntPtr hwnd; public uint wFunc; public string pFrom; public string pTo; public ushort fFlags; public int fAnyOperationsAborted; public IntPtr hNameMappings; public string lpszProgressTitle; }
-        [DllImport("shell32.dll", CharSet = CharSet.Auto)] static extern int SHFileOperation(ref SHFILEOPSTRUCT op);
-
+        // manda para a Lixeira com o FileSystem do Microsoft.VisualBasic (vem com o .NET Framework; certo em 32 e 64 bits).
+        // Se nao der (arquivo aberto em outro programa...), lanca excecao: NUNCA apaga de vez.
+        // (Antes: SHFileOperation com a estrutura no formato de 32 bits falhava sempre no Windows 64 bits e o app apagava de vez.)
         public static void ParaLixeira(string p)
         {
-            if (!File.Exists(p) && !Directory.Exists(p)) return;
-            SHFILEOPSTRUCT op = new SHFILEOPSTRUCT();
-            op.wFunc = 3; op.pFrom = p + "\0\0"; op.fFlags = 0x0040 | 0x0010 | 0x0004 | 0x0400; // lixeira, sem perguntar, sem janela, sem erro
-            int r = SHFileOperation(ref op);
-            if (r != 0) { if (File.Exists(p)) File.Delete(p); else if (Directory.Exists(p)) Directory.Delete(p, true); }
+            try
+            {
+                if (Directory.Exists(p)) Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(p, Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs, Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin, Microsoft.VisualBasic.FileIO.UICancelOption.ThrowException);
+                else if (File.Exists(p)) Microsoft.VisualBasic.FileIO.FileSystem.DeleteFile(p, Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs, Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin, Microsoft.VisualBasic.FileIO.UICancelOption.ThrowException);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Não consegui mandar '" + Path.GetFileName(p) + "' para a Lixeira (" + ex.Message + "). Se algum arquivo dela estiver aberto em outro programa (Fusion, visualizador, Explorer), feche e tente de novo. Nada foi apagado de vez.");
+            }
         }
 
         [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
@@ -787,26 +790,28 @@ namespace FtcCad
                 Dir = dirNovo; ArqJson = Path.Combine(dirNovo, NomeJson);
             }
 
-            foreach (string r in retirar) if (File.Exists(r)) Lixeira(r);
+            List<string> naoTirados = new List<string>();
+            foreach (string r in retirar) if (File.Exists(r)) { try { Lixeira(r); } catch { naoTirados.Add(Path.GetFileName(r)); } }
             foreach (string a in novos) File.Copy(a, Path.Combine(Dir, Path.GetFileName(a)), true);
 
             string foto = Json.Str(Meta, "foto"), velha = foto != "" ? Path.Combine(BaseDir, foto) : "";
             if (fotoNova != null && fotoNova != "")
             {
                 string nova = CopiarFoto(BaseDir, fotoNova, nomePasta, foto);
-                if (velha != "" && File.Exists(velha) && !Igual(velha, Path.Combine(BaseDir, nova))) Lixeira(velha);
+                if (velha != "" && File.Exists(velha) && !Igual(velha, Path.Combine(BaseDir, nova))) { try { Lixeira(velha); } catch { } }
                 foto = nova;
             }
-            else if (tirarFoto) { if (velha != "" && File.Exists(velha)) Lixeira(velha); foto = ""; }
+            else if (tirarFoto) { if (velha != "" && File.Exists(velha)) { try { Lixeira(velha); } catch { } } foto = ""; }
 
             Meta["nome"] = nome; Meta["codigo"] = codigo; Meta["fab"] = fab; Meta["grupo"] = grupo; Meta["tipo"] = tipo; Meta["link"] = link; Meta["foto"] = foto;
             if (partes != null) Meta["partes"] = PartesJson(PartesDe(Arquivos(), partes)); else Meta.Remove("partes");
             File.WriteAllText(ArqJson, Json.S().Serialize(Meta), new UTF8Encoding(true));
 
+            if (naoTirados.Count > 0) aviso = "Não consegui mandar para a Lixeira (estão abertos em outro programa?): " + string.Join(", ", naoTirados.ToArray()) + ". Eles continuam na pasta da peça; feche e tire de novo em \"editar\".";
             string chaveNova = EstoqueEquipe.Chave(tipo, nome, codigo, Ref);
             if (chaveNova != chaveAntiga)
                 try { EstoqueEquipe.Mover(Pasta, chaveAntiga, chaveNova); }
-                catch { aviso = "A marcação de estoque desta peça não pôde ser levada para o novo nome (estoque.json ilegível agora). Marque de novo se precisar."; }
+                catch { aviso += (aviso != "" ? "\r\n\r\n" : "") + "A marcação de estoque desta peça não pôde ser levada para o novo nome (estoque.json ilegível agora). Marque de novo se precisar."; }
             return ArqJson;
         }
 
@@ -815,7 +820,7 @@ namespace FtcCad
         {
             string foto = Json.Str(Meta, "foto");
             if (Legado) { Lixeira(Step); Lixeira(ArqJson); } else Lixeira(Dir);
-            if (foto != "") { string fp = Path.Combine(BaseDir, foto); if (File.Exists(fp)) Lixeira(fp); }
+            if (foto != "") { string fp = Path.Combine(BaseDir, foto); if (File.Exists(fp)) { try { Lixeira(fp); } catch { } } }      // a peca ja foi; foto presa nao e erro
         }
 
         // linha da peca para o catalogo (extras.js); null se a pasta ainda nao tem arquivos (Drive sincronizando)
@@ -885,7 +890,8 @@ namespace FtcCad
             int n = p.Arquivos().Length;
             if (Tema.Msg("Remover a peça '" + p.Nome + "'" + (n > 1 ? " e seus " + n + " arquivos" : "") + "?\r\n\r\n" + (n > 1 ? "A pasta" : "O arquivo") + " vai para a Lixeira e some do catálogo de toda a equipe quando o Google Drive sincronizar.",
                 titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
-            p.Remover();
+            try { p.Remover(); }
+            catch (Exception ex) { Tema.Msg(ex.Message, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning); try { Listas.Extras(); } catch { } return; }
             Listas.Extras(); try { Listas.Estoque(); } catch { }
             Tema.Msg("Peça removida. O catálogo se atualiza sozinho ao voltar para a janela dele (ou aperte F5).", titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
