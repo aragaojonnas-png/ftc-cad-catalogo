@@ -900,13 +900,21 @@ namespace FtcCad
     // ------------------------------------------------------------------ partes de um STEP de montagem
     // le so a estrutura do STEP (PRODUCT -> PRODUCT_DEFINITION_FORMATION -> PRODUCT_DEFINITION e NEXT_ASSEMBLY_USAGE_OCCURRENCE),
     // sem a geometria. Pecas-folha = definicoes que nunca sao "pai" de outra; a quantidade multiplica pelas submontagens.
+    // Quando o STEP tem um produto so (ou uma montagem com uma peca so) feito de varios corpos (ex.: Driver Hub da REV, exportado
+    // como um produto com 31 MANIFOLD_SOLID_BREP), cada corpo vira uma parte: Pd = rotulo do corpo, que o conversor le sozinho.
     class PecaStep { public string Pd, Prod; public int Qtd; }
     static class StepLeitor
     {
-        static readonly string[] Tipos = { "PRODUCT", "PRODUCT_DEFINITION_FORMATION", "PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE", "PRODUCT_DEFINITION", "PRODUCT_DEFINITION_WITH_ASSOCIATED_DOCUMENTS", "NEXT_ASSEMBLY_USAGE_OCCURRENCE" };
+        static readonly string[] Tipos = { "PRODUCT", "PRODUCT_DEFINITION_FORMATION", "PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE", "PRODUCT_DEFINITION", "PRODUCT_DEFINITION_WITH_ASSOCIATED_DOCUMENTS", "NEXT_ASSEMBLY_USAGE_OCCURRENCE",
+            "PRODUCT_DEFINITION_SHAPE", "SHAPE_DEFINITION_REPRESENTATION", "SHAPE_REPRESENTATION_RELATIONSHIP", "MANIFOLD_SOLID_BREP", "BREP_WITH_VOIDS" };
+        static bool Quer(string tipo)
+        {
+            if (Array.IndexOf(Tipos, tipo) >= 0) return true;
+            return tipo.EndsWith("SHAPE_REPRESENTATION") && tipo != "CONTEXT_DEPENDENT_SHAPE_REPRESENTATION";     // ADVANCED_BREP_SHAPE_REPRESENTATION, SHAPE_REPRESENTATION...
+        }
         public static bool EhStep(string arq) { string e = Path.GetExtension(arq).ToLowerInvariant(); return e == ".step" || e == ".stp"; }
 
-        // null = nao e montagem (peca unica, ou nao deu para ler); senao as pecas-folha na ordem do arquivo
+        // null = nao tem 2 partes ou mais (peca unica, ou nao deu para ler); senao as partes na ordem do arquivo
         public static List<PecaStep> Folhas(string caminho)
         {
             try { using (StreamReader sr = new StreamReader(caminho, Encoding.UTF8, true, 1 << 16)) return Folhas(sr); }
@@ -919,32 +927,94 @@ namespace FtcCad
             Dictionary<string, string> defForm = new Dictionary<string, string>();      // #DEFINITION -> #FORMATION
             List<string[]> usos = new List<string[]>();                                 // [pai, filho]
             List<string> ordem = new List<string>();
+            Dictionary<string, string> formaDef = new Dictionary<string, string>();     // #PRODUCT_DEFINITION_SHAPE -> #DEFINITION
+            List<string[]> sdr = new List<string[]>();                                  // [#PRODUCT_DEFINITION_SHAPE, #representacao]
+            Dictionary<string, List<string>> itens = new Dictionary<string, List<string>>();   // #representacao -> itens
+            List<string[]> rel = new List<string[]>();                                  // representacoes ligadas (sem transformacao)
+            Dictionary<string, string> corpo = new Dictionary<string, string>();        // #corpo (solido) -> nome
             foreach (KeyValuePair<string, string[]> en in Entidades(tr))
             {
                 string id = en.Key; string[] a = en.Value; string tipo = a[0];
                 if (tipo == "PRODUCT" && a.Length >= 3) { string n = Texto(a[2]); if (n.Trim() == "") n = Texto(a[1]); prodNome[id] = n.Trim(); }
                 else if (tipo.StartsWith("PRODUCT_DEFINITION_FORMATION") && a.Length >= 4) formProd[id] = a[3].Trim();
+                else if (tipo == "PRODUCT_DEFINITION_SHAPE") { if (a.Length >= 4) formaDef[id] = a[3].Trim(); }
                 else if (tipo.StartsWith("PRODUCT_DEFINITION") && a.Length >= 4) { defForm[id] = a[3].Trim(); ordem.Add(id); }
                 else if (tipo == "NEXT_ASSEMBLY_USAGE_OCCURRENCE" && a.Length >= 6) usos.Add(new string[] { a[4].Trim(), a[5].Trim() });
+                else if (tipo == "SHAPE_DEFINITION_REPRESENTATION" && a.Length >= 3) sdr.Add(new string[] { a[1].Trim(), a[2].Trim() });
+                else if (tipo == "SHAPE_REPRESENTATION_RELATIONSHIP" && a.Length >= 5) rel.Add(new string[] { a[3].Trim(), a[4].Trim() });
+                else if (tipo == "MANIFOLD_SOLID_BREP" || tipo == "BREP_WITH_VOIDS") { if (a.Length >= 2) corpo[id] = Texto(a[1]).Trim(); }
+                else if (tipo.EndsWith("SHAPE_REPRESENTATION") && a.Length >= 3) itens[id] = Rotulos(a[2]);
             }
-            if (usos.Count == 0) return null;
             HashSet<string> pais = new HashSet<string>(), filhos = new HashSet<string>();
             foreach (string[] u in usos) { pais.Add(u[0]); filhos.Add(u[1]); }
             Dictionary<string, long> qtd = new Dictionary<string, long>();
-            List<PecaStep> r = new List<PecaStep>();
-            Dictionary<string, int> vistos = new Dictionary<string, int>();
+            List<string> folhas = new List<string>(); List<long> qs = new List<long>();
             foreach (string pd in ordem)
             {
-                if (!filhos.Contains(pd) || pais.Contains(pd)) continue;
-                long q = Quantidade(pd, usos, filhos, qtd, new HashSet<string>());
+                if (usos.Count > 0 && (!filhos.Contains(pd) || pais.Contains(pd))) continue;
+                long q = usos.Count == 0 ? 1 : Quantidade(pd, usos, filhos, qtd, new HashSet<string>());
                 if (q <= 0) continue;
-                string form, prod, nome = "";
-                if (defForm.TryGetValue(pd, out form) && formProd.TryGetValue(form, out prod)) prodNome.TryGetValue(prod, out nome);
-                if (string.IsNullOrEmpty(nome)) nome = "Peça " + pd.TrimStart('#');
-                int k; vistos.TryGetValue(nome, out k); vistos[nome] = ++k;        // nomes repetidos ficam "nome [2]" para continuarem distintos
-                PecaStep p = new PecaStep(); p.Pd = pd; p.Prod = k > 1 ? nome + " [" + k + "]" : nome; p.Qtd = (int)Math.Min(q, 999999); r.Add(p);
+                folhas.Add(pd); qs.Add(q);
             }
-            return r.Count > 0 ? r : null;
+            List<PecaStep> r = new List<PecaStep>();
+            Dictionary<string, int> vistos = new Dictionary<string, int>();
+            if (folhas.Count == 1)
+            {
+                // uma peca so: se ela tem varios corpos, cada corpo e uma parte
+                string nomeProd = NomeDe(folhas[0], defForm, formProd, prodNome);
+                foreach (string c in Corpos(folhas[0], formaDef, sdr, itens, rel, corpo))
+                {
+                    string n = corpo[c]; if (n == "" || n.ToUpperInvariant() == "NONE") n = nomeProd;
+                    Juntar(r, vistos, c, n, qs[0]);
+                }
+                return r.Count > 1 ? r : null;
+            }
+            for (int i = 0; i < folhas.Count; i++) Juntar(r, vistos, folhas[i], NomeDe(folhas[i], defForm, formProd, prodNome), qs[i]);
+            return r.Count > 1 ? r : null;
+        }
+        static void Juntar(List<PecaStep> r, Dictionary<string, int> vistos, string pd, string nome, long q)
+        {
+            int k; vistos.TryGetValue(nome, out k); vistos[nome] = ++k;        // nomes repetidos ficam "nome [2]" para continuarem distintos
+            PecaStep p = new PecaStep(); p.Pd = pd; p.Prod = k > 1 ? nome + " [" + k + "]" : nome; p.Qtd = (int)Math.Min(q, 999999); r.Add(p);
+        }
+        static string NomeDe(string pd, Dictionary<string, string> defForm, Dictionary<string, string> formProd, Dictionary<string, string> prodNome)
+        {
+            string form, prod, nome = "";
+            if (defForm.TryGetValue(pd, out form) && formProd.TryGetValue(form, out prod)) prodNome.TryGetValue(prod, out nome);
+            return string.IsNullOrEmpty(nome) ? "Peça " + pd.Substring(1) : nome;
+        }
+        // corpos (solidos) da forma de uma definicao, na ordem dos itens: representacao dela e as ligadas a ela sem transformacao
+        // (nao entra na representacao de outra definicao)
+        static List<string> Corpos(string pd, Dictionary<string, string> formaDef, List<string[]> sdr, Dictionary<string, List<string>> itens, List<string[]> rel, Dictionary<string, string> corpo)
+        {
+            Dictionary<string, string> dono = new Dictionary<string, string>();       // #representacao -> #definicao
+            foreach (string[] x in sdr) { string d; if (formaDef.TryGetValue(x[0], out d) && !dono.ContainsKey(x[1])) dono[x[1]] = d; }
+            List<string> fila = new List<string>(); HashSet<string> visto = new HashSet<string>();
+            foreach (KeyValuePair<string, string> x in dono) if (x.Value == pd && visto.Add(x.Key)) fila.Add(x.Key);
+            List<string> r = new List<string>(); HashSet<string> ja = new HashSet<string>();
+            for (int i = 0; i < fila.Count; i++)
+            {
+                List<string> its; if (itens.TryGetValue(fila[i], out its)) foreach (string it in its) if (corpo.ContainsKey(it) && ja.Add(it)) r.Add(it);
+                foreach (string[] x in rel)
+                {
+                    string outra = x[0] == fila[i] ? x[1] : x[1] == fila[i] ? x[0] : null; string d;
+                    if (outra == null || (dono.TryGetValue(outra, out d) && d != pd)) continue;
+                    if (visto.Add(outra)) fila.Add(outra);
+                }
+            }
+            return r;
+        }
+        static List<string> Rotulos(string arg)
+        {
+            List<string> r = new List<string>();
+            for (int i = 0; i < arg.Length; i++)
+            {
+                if (arg[i] != '#') continue;
+                int j = i + 1; while (j < arg.Length && char.IsDigit(arg[j])) j++;
+                if (j > i + 1) r.Add(arg.Substring(i, j - i));
+                i = j - 1;
+            }
+            return r;
         }
         static long Quantidade(string pd, List<string[]> usos, HashSet<string> filhos, Dictionary<string, long> memo, HashSet<string> caminho)
         {
@@ -987,7 +1057,7 @@ namespace FtcCad
                     if (eq > 0 && ini.IndexOf('(') == ini.Length - 1)
                     {
                         string tipo = ini.Substring(eq + 1, ini.Length - eq - 2).Trim();
-                        if (Array.IndexOf(Tipos, tipo) < 0) pular = true;
+                        if (!Quer(tipo)) pular = true;
                     }
                 }
             }
@@ -998,7 +1068,7 @@ namespace FtcCad
             int eq = s.IndexOf('='); if (eq <= 0 || s[0] != '#') return false;
             int ab = s.IndexOf('(', eq); if (ab < 0 || !s.EndsWith(")")) return false;
             string tipo = s.Substring(eq + 1, ab - eq - 1).Trim();
-            if (Array.IndexOf(Tipos, tipo) < 0) return false;
+            if (!Quer(tipo)) return false;
             List<string> a = new List<string>(); a.Add(tipo);
             int prof = 0; bool str = false; StringBuilder cur = new StringBuilder();
             for (int i = ab + 1; i < s.Length - 1; i++)
@@ -1396,6 +1466,7 @@ namespace FtcCad
             cancel.Click += delegate { f.Close(); };
 
             foreach (string a in p.Arquivos()) lst.Items.Add(new ArqItem(a, false));
+            ed.Novos(p.Arquivos());     // peca que ainda nao e montagem, mas o STEP dela tem varias partes: ja abre com "Montagem" ligado
             ed.Atualizar();
             txtNome.Text = p.Nome; txtCod.Text = p.Codigo;
             cmbFab.Text = Json.Str(m, "fab") != "" ? Json.Str(m, "fab") : "Outro";
