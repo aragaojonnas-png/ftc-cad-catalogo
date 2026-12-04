@@ -522,17 +522,51 @@ namespace FtcCad
         }
 
         // caminhos completos dos arquivos da peca, STEP primeiro
-        public string[] Arquivos()
+        public string[] Arquivos() { return Legado ? new string[] { Step } : ArquivosDe(Dir); }
+        static string[] ArquivosDe(string dir)
         {
-            if (Legado) return new string[] { Step };
             List<string> l = new List<string>();
-            foreach (string f in Directory.GetFiles(Dir)) if (!Ignorado(Path.GetFileName(f))) l.Add(f);
+            foreach (string f in Directory.GetFiles(dir)) if (!Ignorado(Path.GetFileName(f))) l.Add(f);
             l.Sort(delegate(string a, string b)
             {
                 int x = Posto(a), y = Posto(b);
                 return x != y ? x.CompareTo(y) : string.Compare(Path.GetFileName(a), Path.GetFileName(b), StringComparison.OrdinalIgnoreCase);
             });
             return l.ToArray();
+        }
+
+        // montagem: o peca.json guarda "partes" = [{arq, nome, qtd}], uma por arquivo da pasta
+        public bool Montagem { get { return Meta.ContainsKey("partes"); } }
+        public List<Parte> Partes() { return PartesDe(Arquivos(), LerPartes(Meta)); }
+        static List<Parte> LerPartes(Dictionary<string, object> meta)
+        {
+            List<Parte> l = new List<Parte>(); object v;
+            if (meta == null || !meta.TryGetValue("partes", out v) || v == null || v is string || !(v is IEnumerable)) return l;
+            foreach (object o in (IEnumerable)v)
+            {
+                Dictionary<string, object> d = o as Dictionary<string, object>; if (d == null) continue;
+                int q; if (!int.TryParse(Json.Str(d, "qtd"), out q)) q = 1;
+                if (Json.Str(d, "arq") != "") l.Add(new Parte(Json.Str(d, "arq"), Json.Str(d, "nome"), q));
+            }
+            return l;
+        }
+        // uma parte para cada arquivo, na ordem dos arquivos; arquivo sem parte gravada vira parte com o nome do arquivo e quantidade 1
+        public static List<Parte> PartesDe(string[] arquivos, List<Parte> gravadas)
+        {
+            List<Parte> l = new List<Parte>();
+            foreach (string a in arquivos)
+            {
+                string n = Path.GetFileName(a); Parte g = null;
+                foreach (Parte x in gravadas) if (string.Equals(x.Arq, n, StringComparison.OrdinalIgnoreCase)) g = x;
+                l.Add(new Parte(n, g != null ? g.Nome : "", g != null ? g.Qtd : 1));
+            }
+            return l;
+        }
+        static List<object> PartesJson(List<Parte> l)
+        {
+            List<object> r = new List<object>();
+            foreach (Parte p in l) { Dictionary<string, object> d = new Dictionary<string, object>(); d["arq"] = p.Arq; d["nome"] = p.Nome; d["qtd"] = p.Qtd; r.Add(d); }
+            return r;
         }
 
         // nome valido para pasta do Windows
@@ -567,6 +601,11 @@ namespace FtcCad
         // Se a peca ja existe: com anexar=true so acrescenta os arquivos (os dados dela ficam como estao); senao lanca excecao.
         public static string Criar(string pasta, string nome, string codigo, string fab, string grupo, string tipo, string link, string foto, string[] arquivos, bool anexar, bool substituir, out string aviso)
         {
+            return Criar(pasta, nome, codigo, fab, grupo, tipo, link, foto, arquivos, anexar, substituir, null, out aviso);
+        }
+        // partes: null = peca comum; senao a peca e uma montagem (nome e quantidade de cada arquivo). Ao anexar a uma montagem, as partes novas entram nela.
+        public static string Criar(string pasta, string nome, string codigo, string fab, string grupo, string tipo, string link, string foto, string[] arquivos, bool anexar, bool substituir, List<Parte> partes, out string aviso)
+        {
             aviso = ""; if (tipo == "") tipo = "Outros";
             string baseDir = BaseDe(pasta), raiz = NomeSeguro(nome);
             string dir = Path.Combine(Path.Combine(baseDir, tipo), raiz), json = Path.Combine(dir, NomeJson);
@@ -591,7 +630,19 @@ namespace FtcCad
                 meta["nome"] = nome; meta["codigo"] = codigo; meta["fab"] = fab; meta["grupo"] = grupo; meta["tipo"] = tipo; meta["link"] = link;
                 meta["foto"] = CopiarFoto(baseDir, foto, raiz, "");
                 meta["por"] = Environment.UserName; meta["data"] = DateTime.Now.ToString("yyyy-MM-dd");
+                if (partes != null) meta["partes"] = PartesJson(PartesDe(ArquivosDe(dir), partes));
                 File.WriteAllText(json, Json.S().Serialize(meta), new UTF8Encoding(true));
+            }
+            else if (partes != null && copiados > 0)
+            {
+                Dictionary<string, object> meta = Json.LerObj(json);
+                if (meta.ContainsKey("partes"))
+                {
+                    List<Parte> l = LerPartes(meta);
+                    foreach (Parte np in partes) { l.RemoveAll(delegate(Parte x) { return string.Equals(x.Arq, np.Arq, StringComparison.OrdinalIgnoreCase); }); l.Add(np); }
+                    meta["partes"] = PartesJson(PartesDe(ArquivosDe(dir), l));
+                    File.WriteAllText(json, Json.S().Serialize(meta), new UTF8Encoding(true));
+                }
             }
             if (puladas.Count > 0) aviso = "Não copiados: " + string.Join(", ", puladas.ToArray());
             return json;
@@ -600,6 +651,11 @@ namespace FtcCad
         // aplica a edicao (dados, arquivos a acrescentar/retirar, foto, tipo). Peca do formato antigo vira pasta. Leva a marcacao de estoque junto.
         // devolve o caminho do peca.json; lanca excecao com mensagem clara (e sem deixar a peca pela metade) se nao der.
         public string Aplicar(string nome, string codigo, string fab, string grupo, string tipo, string link, string fotoNova, bool tirarFoto, string[] adicionar, string[] remover, out string aviso)
+        {
+            return Aplicar(nome, codigo, fab, grupo, tipo, link, fotoNova, tirarFoto, adicionar, remover, Montagem ? LerPartes(Meta) : null, out aviso);
+        }
+        // partes: null = deixa de ser (ou continua nao sendo) montagem; senao nome e quantidade de cada arquivo (pelo nome do arquivo)
+        public string Aplicar(string nome, string codigo, string fab, string grupo, string tipo, string link, string fotoNova, bool tirarFoto, string[] adicionar, string[] remover, List<Parte> partes, out string aviso)
         {
             aviso = ""; if (tipo == "") tipo = "Outros";
             string chaveAntiga = Chave;
@@ -653,6 +709,7 @@ namespace FtcCad
             else if (tirarFoto) { if (velha != "" && File.Exists(velha)) Lixeira(velha); foto = ""; }
 
             Meta["nome"] = nome; Meta["codigo"] = codigo; Meta["fab"] = fab; Meta["grupo"] = grupo; Meta["tipo"] = tipo; Meta["link"] = link; Meta["foto"] = foto;
+            if (partes != null) Meta["partes"] = PartesJson(PartesDe(Arquivos(), partes)); else Meta.Remove("partes");
             File.WriteAllText(ArqJson, Json.S().Serialize(Meta), new UTF8Encoding(true));
 
             string chaveNova = EstoqueEquipe.Chave(tipo, nome, codigo, Ref);
@@ -687,13 +744,16 @@ namespace FtcCad
                 if (File.Exists(fp)) { try { foto = new Uri(fp).AbsoluteUri; } catch { } }
             }
             List<object> fs = new List<object>(); List<object> exts = new List<object>(); double total = 0; StringBuilder nomes = new StringBuilder();
-            foreach (string a in arqs)
+            List<Parte> partes = p.Montagem ? PartesDe(arqs, LerPartes(p.Meta)) : null;
+            for (int k = 0; k < arqs.Length; k++)
             {
+                string a = arqs[k];
                 long len = new FileInfo(a).Length; total += len;
                 string ext = Path.GetExtension(a).TrimStart('.').ToUpperInvariant(); if (ext == "STP") ext = "STEP";
                 if (ext != "" && !exts.Contains(ext)) exts.Add(ext);
                 Dictionary<string, object> fi = new Dictionary<string, object>();
                 fi["n"] = Path.GetFileName(a); fi["e"] = ext; fi["s"] = len > 0 ? Math.Max(0.01, Math.Round(len / 1048576.0, 2)) : 0; fi["a"] = a;
+                if (partes != null) { fi["pn"] = partes[k].Nome; fi["pq"] = partes[k].Qtd; nomes.Append(' ').Append(partes[k].Nome); }
                 fs.Add(fi); nomes.Append(' ').Append(Path.GetFileName(a));
             }
             Dictionary<string, object> e = new Dictionary<string, object>();
@@ -703,6 +763,7 @@ namespace FtcCad
             e["u"] = Json.Str(p.Meta, "link"); e["f"] = 0; e["m"] = grupo != "" ? grupo : fab; e["gr"] = grupo;
             e["v"] = fab; e["g"] = tipo; e["x"] = 1; e["b"] = Json.Str(p.Meta, "por");
             e["a"] = arqs[0]; e["o"] = p.Legado ? p.Step : p.ArqJson; e["fs"] = fs; e["ex"] = exts;
+            if (partes != null) e["mt"] = 1;
             return e;
         }
     }
@@ -728,11 +789,83 @@ namespace FtcCad
     }
 
     // item da lista de arquivos nas janelas de adicionar/editar
+    // parte de uma montagem da equipe: o arquivo (nome dentro da pasta da peca), o nome da parte e quantas vao na montagem
+    class Parte
+    {
+        public string Arq, Nome; public int Qtd;
+        public Parte(string arq, string nome, int qtd)
+        {
+            Arq = arq; Nome = (nome ?? "").Trim(); Qtd = Math.Max(1, Math.Min(999, qtd));
+            if (Nome == "") Nome = Path.GetFileNameWithoutExtension(arq);
+        }
+    }
+
     class ArqItem
     {
         public string Nome, Caminho; public bool Novo; public long Bytes;
-        public ArqItem(string caminho, bool novo) { Caminho = caminho; Nome = Path.GetFileName(caminho); Novo = novo; try { Bytes = new FileInfo(caminho).Length; } catch { } }
-        public override string ToString() { return Nome + "   (" + (Bytes >= 1048576 ? (Bytes / 1048576.0).ToString("0.0") + " MB" : Math.Max(1, Bytes / 1024) + " KB") + ")" + (Novo ? "   [novo]" : ""); }
+        public string Parte; public int Qtd = 1; public bool Mont;      // montagem: nome da parte e quantidade
+        public ArqItem(string caminho, bool novo) { Caminho = caminho; Nome = Path.GetFileName(caminho); Novo = novo; Parte = Path.GetFileNameWithoutExtension(Nome); try { Bytes = new FileInfo(caminho).Length; } catch { } }
+        public override string ToString()
+        {
+            string arq = Nome + "   (" + (Bytes >= 1048576 ? (Bytes / 1048576.0).ToString("0.0") + " MB" : Math.Max(1, Bytes / 1024) + " KB") + ")" + (Novo ? "   [novo]" : "");
+            return Mont ? Qtd + "×  " + Parte + "   —   " + arq : arq;
+        }
+    }
+
+    // montagem: cada arquivo da lista e uma parte, com nome e quantidade; os campos embaixo da lista editam a parte selecionada
+    class EditorPartes
+    {
+        readonly ListBox lst; readonly CheckBox chk; readonly TextBox txt; readonly NumericUpDown num; readonly Label lbl, lq; bool ocupado;
+        public Action Mudou = delegate { };
+        public EditorPartes(Form f, ListBox lista, int y, bool montagem)
+        {
+            lst = lista;
+            chk = Tema.Marca(f, "Montagem: cada arquivo é uma parte, com nome e quantidade", 20, y, 520); chk.Checked = montagem;
+            lbl = Tema.Rotulo(f, "Parte selecionada", 20, y + 31, 118, 22);
+            txt = Tema.Caixa(f, 140, y + 28, 280);
+            lq = Tema.Rotulo(f, "Qtd.", 430, y + 31, 34, 22);
+            num = new NumericUpDown(); num.SetBounds(466, y + 28, 74, 26); num.Minimum = 1; num.Maximum = 999;
+            num.BackColor = Tema.Campo; num.ForeColor = Tema.Texto; num.BorderStyle = BorderStyle.FixedSingle; f.Controls.Add(num);
+            chk.CheckedChanged += delegate { Atualizar(); Mudou(); };
+            lst.SelectedIndexChanged += delegate { if (!ocupado) Carregar(); };
+            txt.TextChanged += delegate { Gravar(); };
+            num.ValueChanged += delegate { Gravar(); };
+            Atualizar();
+        }
+        public bool Ligado { get { return chk.Checked; } }
+        // chamar depois de mexer na lista (itens novos entram no modo atual)
+        public void Atualizar()
+        {
+            ocupado = true;
+            for (int i = 0; i < lst.Items.Count; i++) { ArqItem it = (ArqItem)lst.Items[i]; it.Mont = chk.Checked; lst.Items[i] = it; }
+            if (chk.Checked && lst.SelectedIndices.Count == 0 && lst.Items.Count > 0) lst.SelectedIndex = 0;
+            ocupado = false;
+            lbl.Visible = txt.Visible = lq.Visible = num.Visible = chk.Checked;
+            Carregar();
+        }
+        void Carregar()
+        {
+            ArqItem it = lst.SelectedIndices.Count == 1 ? (ArqItem)lst.SelectedItem : null;
+            ocupado = true;
+            txt.Enabled = num.Enabled = it != null;
+            txt.Text = it != null ? it.Parte : ""; num.Value = it != null ? Math.Max(1, Math.Min(999, it.Qtd)) : 1;
+            ocupado = false;
+        }
+        void Gravar()
+        {
+            if (ocupado || !chk.Checked || lst.SelectedIndices.Count != 1) return;
+            int i = lst.SelectedIndex; ArqItem it = (ArqItem)lst.Items[i];
+            it.Parte = txt.Text; it.Qtd = (int)num.Value;
+            ocupado = true; lst.Items[i] = it; if (lst.SelectedIndex != i) lst.SelectedIndex = i; ocupado = false;
+        }
+        // null se nao for montagem
+        public List<Parte> Partes()
+        {
+            if (!chk.Checked) return null;
+            List<Parte> l = new List<Parte>();
+            foreach (object o in lst.Items) { ArqItem a = (ArqItem)o; l.Add(new Parte(a.Nome, a.Parte, a.Qtd)); }
+            return l;
+        }
     }
 
     static class FiltrosArquivo
@@ -755,41 +888,43 @@ namespace FtcCad
             if (pasta == null) pasta = Cfg.PedirPastaEquipe(titulo);
             if (pasta == null) return;
             string pastaEq = pasta;
-            Form f = Tema.Janela(titulo, 560, 580);
+            Form f = Tema.Janela(titulo, 560, 612);
             Tema.Rotulo(f, "Arquivos da peça (qualquer tipo: STEP, F3D, STL, PDF...)", 20, 12, 520, 20);
             ListBox lst = Tema.Lista(f, 20, 34, 400, 88);
             Button btnArq = Tema.Botao_(f, "Adicionar...", 430, 34, 110, 28, false);
             Button btnTirar = Tema.Botao_(f, "Tirar", 430, 68, 110, 28, true);
-            CheckBox chkSep = Tema.Marca(f, "Criar uma peça para cada arquivo (em vez de uma peça com todos)", 20, 128, 520); chkSep.Visible = false;
-            Tema.Rotulo(f, "Nome da peça", 20, 158, 520, 20);
-            TextBox txtNome = Tema.Caixa(f, 20, 180, 520);
-            Tema.Rotulo(f, "Código (opcional, ex.: 2101-0006-0001)", 20, 216, 520, 20);
-            TextBox txtCod = Tema.Caixa(f, 20, 238, 520);
-            Tema.Rotulo(f, "Fabricante", 20, 274, 250, 20);
-            ComboBox cmbFab = Tema.Combo(f, 20, 296, 250, true); cmbFab.Items.AddRange(new object[] { "goBILDA", "REV", "AndyMark", "Outro" }); cmbFab.Text = "Outro";
-            Tema.Rotulo(f, "Tipo de peça", 290, 274, 250, 20);
-            ComboBox cmbTipo = Tema.Combo(f, 290, 296, 250, false); cmbTipo.Items.AddRange(Tipos); cmbTipo.SelectedItem = "Outros";
-            Tema.Rotulo(f, "Grupo (opcional): aparece junto dos fabricantes e como etiqueta", 20, 332, 520, 20);
-            ComboBox cmbGrupo = Tema.Combo(f, 20, 354, 520, true);
+            CheckBox chkSep = Tema.Marca(f, "Criar uma peça para cada arquivo (em vez de uma peça com todos)", 20, 158, 520); chkSep.Visible = false;
+            EditorPartes ed = new EditorPartes(f, lst, 128, false);
+            Tema.Rotulo(f, "Nome da peça", 20, 190, 520, 20);
+            TextBox txtNome = Tema.Caixa(f, 20, 212, 520);
+            Tema.Rotulo(f, "Código (opcional, ex.: 2101-0006-0001)", 20, 248, 520, 20);
+            TextBox txtCod = Tema.Caixa(f, 20, 270, 520);
+            Tema.Rotulo(f, "Fabricante", 20, 306, 250, 20);
+            ComboBox cmbFab = Tema.Combo(f, 20, 328, 250, true); cmbFab.Items.AddRange(new object[] { "goBILDA", "REV", "AndyMark", "Outro" }); cmbFab.Text = "Outro";
+            Tema.Rotulo(f, "Tipo de peça", 290, 306, 250, 20);
+            ComboBox cmbTipo = Tema.Combo(f, 290, 328, 250, false); cmbTipo.Items.AddRange(Tipos); cmbTipo.SelectedItem = "Outros";
+            Tema.Rotulo(f, "Grupo (opcional): aparece junto dos fabricantes e como etiqueta", 20, 364, 520, 20);
+            ComboBox cmbGrupo = Tema.Combo(f, 20, 386, 520, true);
             try { foreach (string g in Listas.Grupos(pastaEq)) cmbGrupo.Items.Add(g); } catch { }
-            Tema.Rotulo(f, "Link da página do produto (opcional)", 20, 390, 520, 20);
-            TextBox txtLink = Tema.Caixa(f, 20, 412, 520);
-            Tema.Rotulo(f, "Foto da peça (opcional, .jpg ou .png)", 20, 448, 520, 20);
-            TextBox txtFoto = Tema.Caixa(f, 20, 470, 400); txtFoto.ReadOnly = true;
-            Button btnFoto = Tema.Botao_(f, "Procurar...", 430, 469, 110, 28, false);
-            Label lp = Tema.Rotulo(f, "Pasta da equipe: " + pastaEq, 20, 508, 520, 20); lp.ForeColor = Tema.Suave;
-            Button ok = Tema.Botao_(f, "Adicionar", 300, 538, 120, 30, false);
-            Button cancel = Tema.Botao_(f, "Cancelar", 430, 538, 110, 30, true);
+            Tema.Rotulo(f, "Link da página do produto (opcional)", 20, 422, 520, 20);
+            TextBox txtLink = Tema.Caixa(f, 20, 444, 520);
+            Tema.Rotulo(f, "Foto da peça (opcional, .jpg ou .png)", 20, 480, 520, 20);
+            TextBox txtFoto = Tema.Caixa(f, 20, 502, 400); txtFoto.ReadOnly = true;
+            Button btnFoto = Tema.Botao_(f, "Procurar...", 430, 501, 110, 28, false);
+            Label lp = Tema.Rotulo(f, "Pasta da equipe: " + pastaEq, 20, 540, 520, 20); lp.ForeColor = Tema.Suave;
+            Button ok = Tema.Botao_(f, "Adicionar", 300, 570, 120, 30, false);
+            Button cancel = Tema.Botao_(f, "Cancelar", 430, 570, 110, 30, true);
             cancel.Click += delegate { f.Close(); };
 
             Action atualizar = delegate
             {
-                chkSep.Visible = lst.Items.Count > 1;
+                chkSep.Visible = lst.Items.Count > 1 && !ed.Ligado;
                 bool sep = chkSep.Visible && chkSep.Checked;
                 txtNome.Enabled = txtCod.Enabled = txtFoto.Enabled = btnFoto.Enabled = !sep;
                 if (lst.Items.Count == 1 && txtNome.Text == "") txtNome.Text = Path.GetFileNameWithoutExtension(((ArqItem)lst.Items[0]).Nome);
             };
             chkSep.CheckedChanged += delegate { atualizar(); };
+            ed.Mudou = delegate { atualizar(); };
             btnArq.Click += delegate
             {
                 using (OpenFileDialog d = new OpenFileDialog())
@@ -801,13 +936,13 @@ namespace FtcCad
                         bool ja = false; foreach (object o in lst.Items) if (string.Equals(((ArqItem)o).Nome, Path.GetFileName(a), StringComparison.OrdinalIgnoreCase)) ja = true;
                         if (!ja) lst.Items.Add(new ArqItem(a, true));
                     }
-                    atualizar();
+                    ed.Atualizar(); atualizar();
                 }
             };
             btnTirar.Click += delegate
             {
                 for (int i = lst.SelectedIndices.Count - 1; i >= 0; i--) lst.Items.RemoveAt(lst.SelectedIndices[i]);
-                atualizar();
+                ed.Atualizar(); atualizar();
             };
             btnFoto.Click += delegate
             {
@@ -844,10 +979,10 @@ namespace FtcCad
                         string nome = txtNome.Text.Trim(), av; bool anexar = false;
                         if (PecaEquipe.Existe(pastaEq, tipo, nome))
                         {
-                            if (Tema.Msg("Já existe a peça '" + nome + "' nesse tipo.\r\n\r\nAdicionar esses arquivos a ela? (arquivos com o mesmo nome serão substituídos)\r\n\r\nO código, a foto, o link e os outros dados dela continuam como estão; para mudar, use \"editar\" no catálogo.", titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                            if (Tema.Msg("Já existe a peça '" + nome + "' nesse tipo.\r\n\r\nAdicionar esses arquivos a ela? (arquivos com o mesmo nome serão substituídos)\r\n\r\nO código, a foto, o link e os outros dados dela continuam como estão; para mudar, use \"editar\" no catálogo." + (ed.Ligado ? " Se ela for uma montagem, os arquivos entram como partes dela." : ""), titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
                             anexar = true;
                         }
-                        PecaEquipe.Criar(pastaEq, nome, txtCod.Text.Trim(), cmbFab.Text.Trim(), cmbGrupo.Text.Trim(), tipo, txtLink.Text.Trim(), txtFoto.Text, arqs.ToArray(), anexar, anexar, out av);
+                        PecaEquipe.Criar(pastaEq, nome, txtCod.Text.Trim(), cmbFab.Text.Trim(), cmbGrupo.Text.Trim(), tipo, txtLink.Text.Trim(), txtFoto.Text, arqs.ToArray(), anexar, anexar, ed.Partes(), out av);
                         if (av != "") avisos.Add(av);
                         feitas = 1;
                     }
@@ -877,36 +1012,39 @@ namespace FtcCad
             Dictionary<string, object> m = p.Meta;
             string foto = Json.Str(m, "foto");
 
-            Form f = Tema.Janela(titulo, 560, 596);
+            Form f = Tema.Janela(titulo, 560, 650);
             Tema.Rotulo(f, "Arquivos da peça", 20, 12, 520, 20);
             ListBox lst = Tema.Lista(f, 20, 34, 400, 88);
             Button btnArq = Tema.Botao_(f, "Adicionar...", 430, 34, 110, 28, false);
             Button btnTirar = Tema.Botao_(f, "Tirar", 430, 68, 110, 28, true);
             Label ldica = Tema.Rotulo(f, "Os arquivos tirados vão para a Lixeira ao salvar.", 20, 126, 520, 20); ldica.ForeColor = Tema.Suave;
-            Tema.Rotulo(f, "Nome da peça", 20, 156, 520, 20);
-            TextBox txtNome = Tema.Caixa(f, 20, 178, 520);
-            Tema.Rotulo(f, "Código (opcional, ex.: 2101-0006-0001)", 20, 214, 520, 20);
-            TextBox txtCod = Tema.Caixa(f, 20, 236, 520);
-            Tema.Rotulo(f, "Fabricante", 20, 272, 250, 20);
-            ComboBox cmbFab = Tema.Combo(f, 20, 294, 250, true); cmbFab.Items.AddRange(new object[] { "goBILDA", "REV", "AndyMark", "Outro" });
-            Tema.Rotulo(f, "Tipo de peça", 290, 272, 250, 20);
-            ComboBox cmbTipo = Tema.Combo(f, 290, 294, 250, false); cmbTipo.Items.AddRange(Adicionar.Tipos);
-            Tema.Rotulo(f, "Grupo (opcional): aparece junto dos fabricantes e como etiqueta", 20, 330, 520, 20);
-            ComboBox cmbGrupo = Tema.Combo(f, 20, 352, 520, true);
+            EditorPartes ed = new EditorPartes(f, lst, 150, p.Montagem);
+            Tema.Rotulo(f, "Nome da peça", 20, 210, 520, 20);
+            TextBox txtNome = Tema.Caixa(f, 20, 232, 520);
+            Tema.Rotulo(f, "Código (opcional, ex.: 2101-0006-0001)", 20, 268, 520, 20);
+            TextBox txtCod = Tema.Caixa(f, 20, 290, 520);
+            Tema.Rotulo(f, "Fabricante", 20, 326, 250, 20);
+            ComboBox cmbFab = Tema.Combo(f, 20, 348, 250, true); cmbFab.Items.AddRange(new object[] { "goBILDA", "REV", "AndyMark", "Outro" });
+            Tema.Rotulo(f, "Tipo de peça", 290, 326, 250, 20);
+            ComboBox cmbTipo = Tema.Combo(f, 290, 348, 250, false); cmbTipo.Items.AddRange(Adicionar.Tipos);
+            Tema.Rotulo(f, "Grupo (opcional): aparece junto dos fabricantes e como etiqueta", 20, 384, 520, 20);
+            ComboBox cmbGrupo = Tema.Combo(f, 20, 406, 520, true);
             try { foreach (string g in Listas.Grupos(pasta)) cmbGrupo.Items.Add(g); } catch { }
-            Tema.Rotulo(f, "Link da página do produto (opcional)", 20, 388, 520, 20);
-            TextBox txtLink = Tema.Caixa(f, 20, 410, 520);
-            Tema.Rotulo(f, "Foto da peça (.jpg ou .png)", 20, 446, 520, 20);
-            TextBox txtFoto = Tema.Caixa(f, 20, 468, 290); txtFoto.ReadOnly = true;
-            Button btnFoto = Tema.Botao_(f, "Trocar...", 320, 467, 100, 28, false);
-            Button btnTirarFoto = Tema.Botao_(f, "Tirar foto", 430, 467, 110, 28, true);
-            Label dica = Tema.Rotulo(f, "Se mudar o tipo, a pasta da peça vai para o novo tipo.", 20, 502, 520, 20); dica.ForeColor = Tema.Suave;
-            Label lp = Tema.Rotulo(f, "Pasta da equipe: " + pasta, 20, 524, 520, 20); lp.ForeColor = Tema.Suave;
-            Button ok = Tema.Botao_(f, "Salvar", 300, 556, 120, 30, false);
-            Button cancel = Tema.Botao_(f, "Cancelar", 430, 556, 110, 30, true);
+            Tema.Rotulo(f, "Link da página do produto (opcional)", 20, 442, 520, 20);
+            TextBox txtLink = Tema.Caixa(f, 20, 464, 520);
+            Tema.Rotulo(f, "Foto da peça (.jpg ou .png)", 20, 500, 520, 20);
+            TextBox txtFoto = Tema.Caixa(f, 20, 522, 290); txtFoto.ReadOnly = true;
+            Button btnFoto = Tema.Botao_(f, "Trocar...", 320, 521, 100, 28, false);
+            Button btnTirarFoto = Tema.Botao_(f, "Tirar foto", 430, 521, 110, 28, true);
+            Label dica = Tema.Rotulo(f, "Se mudar o tipo, a pasta da peça vai para o novo tipo.", 20, 556, 520, 20); dica.ForeColor = Tema.Suave;
+            Label lp = Tema.Rotulo(f, "Pasta da equipe: " + pasta, 20, 578, 520, 20); lp.ForeColor = Tema.Suave;
+            Button ok = Tema.Botao_(f, "Salvar", 300, 610, 120, 30, false);
+            Button cancel = Tema.Botao_(f, "Cancelar", 430, 610, 110, 30, true);
             cancel.Click += delegate { f.Close(); };
 
-            foreach (string a in p.Arquivos()) lst.Items.Add(new ArqItem(a, false));
+            string[] atuais = p.Arquivos(); List<Parte> partes = p.Partes();
+            for (int i = 0; i < atuais.Length; i++) { ArqItem it = new ArqItem(atuais[i], false); it.Parte = partes[i].Nome; it.Qtd = partes[i].Qtd; lst.Items.Add(it); }
+            ed.Atualizar();
             txtNome.Text = p.Nome; txtCod.Text = p.Codigo;
             cmbFab.Text = Json.Str(m, "fab") != "" ? Json.Str(m, "fab") : "Outro";
             string tipoIni = p.Tipo;
@@ -932,8 +1070,11 @@ namespace FtcCad
                             if (!igual.Novo && !remover.Contains(igual.Nome)) remover.Add(igual.Nome);   // o antigo vai para a Lixeira ao salvar (e sai mesmo se o novo for tirado depois)
                             lst.Items.Remove(igual);
                         }
-                        lst.Items.Add(new ArqItem(a, true));
+                        ArqItem novo = new ArqItem(a, true);
+                        if (igual != null) { novo.Parte = igual.Parte; novo.Qtd = igual.Qtd; }      // arquivo trocado continua a mesma parte
+                        lst.Items.Add(novo);
                     }
+                    ed.Atualizar();
                 }
             };
             btnTirar.Click += delegate
@@ -944,6 +1085,7 @@ namespace FtcCad
                     if (!it.Novo) remover.Add(it.Nome);
                     lst.Items.RemoveAt(lst.SelectedIndices[i]);
                 }
+                ed.Atualizar();
             };
             btnFoto.Click += delegate
             {
@@ -962,7 +1104,7 @@ namespace FtcCad
                 {
                     string aviso; List<string> novos = new List<string>();
                     foreach (object o in lst.Items) if (((ArqItem)o).Novo) novos.Add(((ArqItem)o).Caminho);
-                    p.Aplicar(txtNome.Text.Trim(), txtCod.Text.Trim(), cmbFab.Text.Trim(), cmbGrupo.Text.Trim(), Convert.ToString(cmbTipo.SelectedItem), txtLink.Text.Trim(), fotoNova, tirarFoto, novos.ToArray(), remover.ToArray(), out aviso);
+                    p.Aplicar(txtNome.Text.Trim(), txtCod.Text.Trim(), cmbFab.Text.Trim(), cmbGrupo.Text.Trim(), Convert.ToString(cmbTipo.SelectedItem), txtLink.Text.Trim(), fotoNova, tirarFoto, novos.ToArray(), remover.ToArray(), ed.Partes(), out aviso);
                     Listas.Extras(); try { Listas.Estoque(); } catch { }
                     string msg = "Peça atualizada. O catálogo se atualiza sozinho ao voltar para ele (ou aperte F5). O Google Drive envia para a equipe em alguns instantes.";
                     if (aviso != "") msg += "\r\n\r\n" + aviso;
