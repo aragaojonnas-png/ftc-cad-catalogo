@@ -1151,5 +1151,67 @@
  "am-1526 500Hex HD Collar Clamp": {
   "titulo": "AndyMark colar de aperto HD",
   "eixo": "hex 1/2 in"
+ },
+ "am-2005 Pneumatic_Compressor_VIAIR_00090": {
+  "titulo": "AndyMark compressor pneumático VIAIR 090"
+ },
+ "am-2649 574 ml Air Reservoir": {
+  "titulo": "AndyMark reservatório de ar",
+  "medida": "574 ml"
+ },
+ "am-2964a Neverest Classic 40": {
+  "titulo": "AndyMark motor NeveRest Classic",
+  "outros": "redução 40:1"
+ },
+ "am-3376 Fuel REV2": {
+  "titulo": "AndyMark peça de jogo Fuel",
+  "lado": "rev. 2"
+ },
+ "am-3461a NeveRest 4 with Motor REV3": {
+  "titulo": "AndyMark motor NeveRest 4",
+  "lado": "rev. 3"
+ },
+ "am-3563 4IN Compliant Wheel 8mm Nub Bore": {
+  "titulo": "AndyMark roda flexível (Compliant Wheel)",
+  "medida": "4 in",
+  "eixo": "nub 8 mm"
+ },
+ "am-3583 Generic RSL": {
+  "titulo": "AndyMark luz de sinalização do robô (RSL)"
+ },
+ "am-3745 DeCIMate": {
+  "titulo": "AndyMark caixa de redução DeCIMate"
+ },
+ "am-4180 Lamprey Absolute Encoder Magnet Ring": {
+  "titulo": "AndyMark anel magnético do encoder absoluto Lamprey"
+ },
+ "am-4255 - Sensor retrorreflexivo": {
+  "titulo": "AndyMark sensor retrorreflexivo"
+ },
+ "am-4426 Ratchet Sport and Pneumatic Upgrade": {
+  "titulo": "AndyMark catraca e acionamento pneumático para a Sport Gearbox"
+ },
+ "am-4954 AndyMark Programmable Servo": {
+  "titulo": "AndyMark servo programável"
+ },
+ "am-5176 0.5IN Hex Polybelt Roller": {
+  "titulo": "AndyMark rolo para correia redonda (Polybelt Roller)",
+  "eixo": "hex 0,5 in"
+ },
+ "am-5200 Hex Bore Encoder": {
+  "titulo": "AndyMark encoder com furo hexagonal (Hex Bore Encoder)"
+ },
+ "am-5409 Ratchet Sport Servo": {
+  "titulo": "AndyMark catraca acionada por servo para a Sport Gearbox"
+ },
+ "am-5539_4 am-5540_4 FRC Battery Charger 4 Bank": {
+  "titulo": "AndyMark carregador de baterias FRC",
+  "medida": "4 baterias"
+ },
+ "am-5551 2 Stage Powered Elevator": {
+  "titulo": "AndyMark elevador motorizado de 2 estágios"
+ },
+ "am-5754 AMPD Assembly": {
+  "titulo": "AndyMark painel de distribuição de energia AMPD"
  }
 }

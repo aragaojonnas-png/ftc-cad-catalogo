@@ -92,7 +92,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 
 ### Achados na revisão dos títulos das famílias (lotes 13–24) — Claude
 - [ ] Fotos que não carregam: REV-41-1608, Studica 70018, Axon MK2, fusíveis CTR, eixo MAXSpline 47 in (REV-21-2520/6520).
-- [ ] Tamanho 0 no manifesto: REV-41-1846, REV-41-1907, REV-41-1368, REV-21-3640, REV-21-3535, REV-41-1600 (o arquivo baixado tem 37 MB; o cartão mostra 0,1 MB).
+- [ ] Tamanho 0 no manifesto (o cartão mostra 0,1 MB; o arquivo real é maior, ex.: REV-41-1600 tem 37 MB): goBILDA 1309-0016-0004, 1314-0016-0004/0006/0125, 2303-1006-0024, 2320-4008-0024; REV-11-1850, 1852, 1856, 1956; REV-21-2101/2102/2103; REV-31-1153, 1230, 1425, 1462, 1505, 1595, 1596; REV-41-1600, REV-41-2080; roda de tração ION 4 in MAXSpline. (Antes listados: REV-41-1846, 1907, 1368, REV-21-3640, 3535 — não aparecem mais com 0.)
 - [ ] Colares para fuso 3504: os dois arquivos têm 23,1 MB iguais e estão na categoria "Screws".
 - [ ] Open goRAIL usa as mesmas fotos do goRAIL.
 - [ ] Roda dentada 3306-1006-0008: material não informado na página.
@@ -103,3 +103,9 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] Kit UltraPlanetary (REV-41-1600-ALL-PARTS): o arquivo REV-41-1604 é o cartucho de saída antigo (2019). Hoje o kit vem com o REV-41-1615 (saída V2), que tem a mesma forma. Os dois ficaram numa família (V1/V2).
 - [ ] Roda Stealth e rolo Sushi (AndyMark) usam a mesma foto (todas as rodas e rolos juntos). Precisam de foto própria.
 - [ ] Motores NeveRest com eixo hexagonal: eram 3 famílias (eixo de 1, 2 e 3 in); agora são uma só, porque só muda o comprimento do eixo e a redução.
+
+### Revisão das peças avulsas (198 nomes escritos à mão, cartão olhado antes e depois) — Claude
+- [ ] Fotos herdadas: extrator de disjuntor do PDH (foto do PDH), espaçador frontal do UltraPlanetary REV-41-2082 (foto da caixa de 90° Ultra).
+- [ ] WCP-0585 (catraca): a foto parece a placa de retenção de rolamento; conferir.
+- [ ] WCP-0733 e a família de engrenagens de aço com alívio (wcp-gb): a 0733 (18T) ficou avulsa; ver se é do mesmo tipo.
+- [ ] Placas roscadas goBILDA 2814-0016-0008 (M8 × 1,25) e 2814-0016-0250 (1/4-20) agora são uma família.
