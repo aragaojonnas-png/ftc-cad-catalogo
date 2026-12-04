@@ -58,7 +58,7 @@ for e in man:
     rows.append({
         "n": name,
         "p": folder,
-        "s": round(e["s"] / 1048576, 1),
+        "s": round(e["s"] / 1048576, 1) or (0.1 if e["s"] else 0),   # arquivo menor que 50 KB: 0,1 MB (como nas da stemOS), senao o cartao fica sem tamanho
         "i": (photos.get(pg["url"]) or "") if pg else "",
         "t": pg["title"] if pg else "",
         "u": pg["url"] if pg else "",
@@ -76,6 +76,8 @@ for e in _estemos:
     rows.append({"n": fname[:-5], "p": folder, "s": round(e["s"] / 1048576, 1) or 0.1, "i": e["i"], "t": e["t"] + " " + " ".join(e["tags"]),
                  "u": e["w"], "f": e["f"], "m": e["m"], "l": 1, "_e": 1, "_k": _ukq(e["u"])})
 rows += json.load(open("andymark_rows.json", encoding="utf-8"))   # fotos da AndyMark (Stealth e Sushi), guardadas em dados/
+for r in rows:
+    if not r["s"]: r["s"] = 0.1                                          # rolos Sushi tem menos de 50 KB
 # ---- kits que repetem pecas soltas (dados/kits_repetidos.json): a copia do kit sai quando a peca solta existe com o mesmo tamanho ----
 _kits = json.load(open("kits_repetidos.json", encoding="utf-8"))["kits"]
 _iguais = set(json.load(open("kits_repetidos.json", encoding="utf-8")).get("iguais_conferidas", []))     # tamanho diferente, mas o modelo foi aberto e e igual ao da peca solta
@@ -92,6 +94,13 @@ rows = [r for r in rows if id(r) not in _tirar]
 man_ok = [e for e in man_ok if e["d"] not in _dtirar]
 print("copias de kit tiradas (a peca solta existe):", len(_tirar))
 for r in rows: r.pop("_d", None)
+# ---- foto propria de pecas que herdavam a foto do kit ou de outra peca (dados/fotos_pecas.json: nome n -> url; "fotos/x.png" = imagem feita do STEP por foto_do_modelo.py, publicada na raiz do repositorio) ----
+_RAW = "https://raw.githubusercontent.com/aragaojonnas-png/ftc-cad-catalogo/main/"
+_fotos = json.load(open("fotos_pecas.json", encoding="utf-8"))
+for r in rows:
+    f = _fotos.get(r["n"])
+    if f: r["i"] = f if f.startswith("http") else _RAW + urllib.parse.quote(f)
+for k in set(_fotos) - {r["n"] for r in rows}: print("AVISO fotos_pecas.json: chave sem peca:", k)
 for r in rows: r.setdefault("_k", r["n"].upper())
 from tipos import tipo, tipo_stemos
 for r in rows: r["g"] = tipo_stemos(r["p"], r["n"]) if r.pop("_e", 0) else tipo(r["p"], r["n"])
