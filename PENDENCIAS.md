@@ -32,12 +32,12 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 
 **Arquivos / duplicatas**
 - [ ] Nomes de arquivo "Stretched over…" ficam cortados em 120 caracteres.
-- [x] Famílias que são kit/pacote (M4 assortment, goRAIL assortment, U-channel bundle, UltraPlanetary kit, MAXPlanetary kit) trazem peças que também existem soltas → duplicadas. → Saem as cópias com o mesmo tamanho da peça solta (sortimento M4, sortimento goRAIL, U-channel bundle, cartuchos 3:1/4:1/5:1 do kit UltraPlanetary). Ficam só as peças que não existem soltas (parafusos M3, saída V1, placa e pinhão do kit UltraPlanetary) e os cartuchos MAXPlanetary do kit (os soltos estão com tamanho 0).
+- [x] Famílias que são kit/pacote (M4 assortment, goRAIL assortment, U-channel bundle, UltraPlanetary kit, MAXPlanetary kit) trazem peças que também existem soltas → duplicadas. → Saem as cópias com o mesmo tamanho da peça solta (sortimento M4, sortimento goRAIL, U-channel bundle, cartuchos 3:1/4:1/5:1 dos kits UltraPlanetary e MAXPlanetary). Ficam só as peças que não existem soltas (parafusos M3, saída V1, placa e pinhão do kit UltraPlanetary; montagens de 1/2/3 estágios do MAXPlanetary).
 - [x] goBILDA Mecanum 100 mm: as linhas soltas repetem o conteúdo dos conjuntos. → O conjunto 3213-3606-0001 saiu (mesmos arquivos das rodas soltas).
 - [ ] goBILDA odometry pods: 3 poses da mesma montagem, 42,5 MB cada.
 - [x] Vortex: o motor NEO Vortex + SPARK Flex saiu da família do eixo; o eixo REV-21-6801 entrou na família dos eixos Vortex (2849, 2827).
 - [x] Famílias que misturavam peças de aparência diferente foram desfeitas (`"desfazer": true` em `familias_nomes.json`) e reagrupadas por tipo: MAXPlanetary kit (sistemas montados / cartuchos / acopladores / estágio de entrada V1-V2 / saída), Through Bore Encoder (encoder × insertos), MAXPlanetary Input (acoplador × estágio de entrada).
-- [ ] Cartuchos MAXPlanetary REV-21-2101/2102/2103 avulsos estão com tamanho 0 no manifesto; os mesmos cartuchos dentro do kit têm 9–12 MB. O cartão mostra os dois ("arquivo avulso" / "arquivo do kit").
+- [x] Cartuchos MAXPlanetary REV-21-2101/2102/2103 avulsos estão com tamanho 0 no manifesto; os mesmos cartuchos dentro do kit têm 9–12 MB. O cartão mostra os dois ("arquivo avulso" / "arquivo do kit"). → Corrigido: o tamanho real foi lido; é igual ao do kit, então as cópias do kit saíram.
 - [x] Sortimentos goBILDA 3201-0003-0001 (suportes goRAIL) e 3201-0004-0001 (parafusos M4): **todas** as peças deles já existem soltas no catálogo. → Saíram. O Surface Mount do sortimento tinha tamanho diferente, mas o modelo aberto é igual ao da peça solta.
 - [ ] ION Motor Brackets: família com 5 suportes diferentes (ainda vou separar).
 - [x] U-channel bundle: o 18º item (456 mm) não está na descrição de 17 peças da loja. → O bundle saiu (todas as peças existem soltas).
@@ -92,7 +92,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 
 ### Achados na revisão dos títulos das famílias (lotes 13–24) — Claude
 - [ ] Fotos que não carregam: REV-41-1608, Studica 70018, Axon MK2, fusíveis CTR, eixo MAXSpline 47 in (REV-21-2520/6520).
-- [ ] Tamanho 0 no manifesto (o cartão mostra 0,1 MB; o arquivo real é maior, ex.: REV-41-1600 tem 37 MB): goBILDA 1309-0016-0004, 1314-0016-0004/0006/0125, 2303-1006-0024, 2320-4008-0024; REV-11-1850, 1852, 1856, 1956; REV-21-2101/2102/2103; REV-31-1153, 1230, 1425, 1462, 1505, 1595, 1596; REV-41-1600, REV-41-2080; roda de tração ION 4 in MAXSpline. (Antes listados: REV-41-1846, 1907, 1368, REV-21-3640, 3535 — não aparecem mais com 0.)
+- [x] Tamanho 0 no manifesto (o cartão mostra 0,1 MB; o arquivo real é maior, ex.: REV-41-1600 tem 37 MB): goBILDA 1309-0016-0004, 1314-0016-0004/0006/0125, 2303-1006-0024, 2320-4008-0024; REV-11-1850, 1852, 1856, 1956; REV-21-2101/2102/2103; REV-31-1153, 1230, 1425, 1462, 1505, 1595, 1596; REV-41-1600, REV-41-2080; roda de tração ION 4 in MAXSpline. (Antes listados: REV-41-1846, 1907, 1368, REV-21-3640, 3535 — não aparecem mais com 0.) → Corrigido: o site da REV manda o tamanho só no cabeçalho `x-bc-content-length` (o `adicionar_stemos.py` agora lê); os zips da goBILDA foram abertos. Nenhuma entrada sem tamanho.
 - [ ] Colares para fuso 3504: os dois arquivos têm 23,1 MB iguais e estão na categoria "Screws".
 - [ ] Open goRAIL usa as mesmas fotos do goRAIL.
 - [ ] Roda dentada 3306-1006-0008: material não informado na página.

@@ -5254,31 +5254,16 @@
     "outros": "2:1"
    },
    "REV-21-2101": {
-    "outros": "3:1",
-    "lado": "arquivo avulso"
+    "outros": "3:1"
    },
    "REV-21-2102": {
-    "outros": "4:1",
-    "lado": "arquivo avulso"
+    "outros": "4:1"
    },
    "REV-21-2103": {
-    "outros": "5:1",
-    "lado": "arquivo avulso"
+    "outros": "5:1"
    },
    "REV-21-2129": {
     "outros": "9:1"
-   },
-   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2101]": {
-    "outros": "3:1",
-    "lado": "arquivo do kit MAXPlanetary"
-   },
-   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2102]": {
-    "outros": "4:1",
-    "lado": "arquivo do kit MAXPlanetary"
-   },
-   "MAXPlanetary-Cartridges-STEP - MAXPlanetary System Kit [REV-21-2103]": {
-    "outros": "5:1",
-    "lado": "arquivo do kit MAXPlanetary"
    }
   }
  },
