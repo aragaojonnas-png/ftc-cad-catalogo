@@ -1058,6 +1058,14 @@ namespace FtcCad
             lbl.Visible = btn.Visible = chk.Checked; Resumo();      // as partes sao refeitas no primeiro Atualizar (depois de encher a lista)
         }
         public bool Ligado { get { return chk.Checked; } }
+        // arquivos que acabaram de entrar na lista: se algum e um STEP de montagem, liga "Montagem" sozinho (a pessoa pode desligar)
+        public void Novos(IEnumerable<string> caminhos)
+        {
+            if (chk.Checked) return;
+            Cursor ant = Cursor.Current; Cursor.Current = Cursors.WaitCursor;
+            try { foreach (string c in caminhos) if (StepLeitor.EhStep(c) && Ler(c) != null) { chk.Checked = true; return; } }
+            finally { Cursor.Current = ant; }
+        }
         List<PecaStep> Ler(string caminho)
         {
             DateTime t; try { t = File.GetLastWriteTimeUtc(caminho); } catch { return null; }
@@ -1249,7 +1257,7 @@ namespace FtcCad
                         bool ja = false; foreach (object o in lst.Items) if (string.Equals(((ArqItem)o).Nome, Path.GetFileName(a), StringComparison.OrdinalIgnoreCase)) ja = true;
                         if (!ja) lst.Items.Add(new ArqItem(a, true));
                     }
-                    ed.Atualizar(); atualizar();
+                    ed.Novos(d.FileNames); ed.Atualizar(); atualizar();
                 }
             };
             btnTirar.Click += delegate
@@ -1384,7 +1392,7 @@ namespace FtcCad
                         }
                         lst.Items.Add(new ArqItem(a, true));      // arquivo trocado (mesmo nome) continua com as mesmas partes
                     }
-                    ed.Atualizar();
+                    ed.Novos(d.FileNames); ed.Atualizar();
                 }
             };
             btnTirar.Click += delegate
