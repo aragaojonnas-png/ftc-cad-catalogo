@@ -2,6 +2,10 @@
 // Uso: step2stl <entrada.step> <#rotulo do PRODUCT_DEFINITION da parte, ou "-" para o arquivo todo> <saida.stl>
 // Le a parte direto do STEP grande (sem criar um STEP intermediario). Saida em milimetros, STL binario.
 // Codigo de saida: 0 ok, 2 nao leu o STEP, 3 nao achou a parte, 4 parte sem geometria, 5 nao gravou o STL.
+#ifdef _WIN32
+#include <windows.h>
+#include <shellapi.h>
+#endif
 #include <STEPControl_Reader.hxx>
 #include <XSControl_WorkSession.hxx>
 #include <Interface_InterfaceModel.hxx>
@@ -18,10 +22,6 @@
 #include <cmath>
 #include <string>
 #include <vector>
-#ifdef _WIN32
-#include <windows.h>
-#include <shellapi.h>
-#endif
 
 int main(int argc, char** argv0)
 {

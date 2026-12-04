@@ -31,7 +31,7 @@ fi
 ninja -C "$W/occt-win" $TK
 LIBS=""; for t in $TK; do LIBS="$LIBS -l$t"; done
 mkdir -p "$(dirname "$SAIDA")"
-x86_64-w64-mingw32-g++-posix -Os -s -static -std=c++17 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 \
+x86_64-w64-mingw32-g++-posix -Os -s -static -std=gnu++17 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 \
   -I"$W/occt-win/inc" "$AQUI/step2stl.cpp" -o "$SAIDA" \
   -L"$W/occt-win/win64/gcc/lib" -Wl,--start-group $LIBS -Wl,--end-group \
   -lws2_32 -lwsock32 -lpsapi -ladvapi32 -lgdi32 -luser32 -lshell32 -lwinmm -lopengl32
