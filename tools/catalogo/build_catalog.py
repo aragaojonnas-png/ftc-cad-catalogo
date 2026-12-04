@@ -211,32 +211,35 @@ page = """<!doctype html>
 <title>Catálogo FTC_CAD</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Ctext x='32' y='47' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='44' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--bg:#130e22;--bg2:#1a1330;--card:#1e1637;--ink:#eee9fa;--mute:#a79dc8;--line:#33285a;--acc:#b692f6;--accbg:#2c2050;--btn:#7c3aed;--shop:#8af0ac;--shopbg:#1a3a2a;--img:#fff}
+:root{color-scheme:dark;--bg:#130e22;--bg2:#1a1330;--card:#1e1637;--ink:#eee9fa;--mute:#a79dc8;--line:#33285a;--acc:#b692f6;--accbg:#2c2050;--btn:#7c3aed;--shop:#8af0ac;--shopbg:#1a3a2a;--img:#fff;
+ --btnink:#fff;--btnsub:#e6dcff;--hi:#fff;--hdr:#21163f;--ph:#8479ab;--scr:#3a2d68;--chip:#e6dcff;--bd2:#4a3a80;--bd3:#5b4a8f;--hov:#3a2a6a;--dlno:#d6c2ff;--dlnobd:#5b3fa0;--eqbg:#2a1f4d;--okbd:#2c5a42;
+ --rm:#ff9db0;--rmbd:#5a2a3a;--rmhv:#4a1f2e;--rmhvk:#ffc2cf;--exbg:#1e2a4d;--exk:#a9c4ff;--pdk:#ffd9a8;--pdbg:#3a2615;--pdbd:#6b4620;--pdhv:#4d3219;--ovl:rgba(8,5,18,.72);
+ --fonte:system-ui,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
-header{background:linear-gradient(180deg,#21163f 0%,var(--bg2) 100%);border-bottom:1px solid var(--line);padding:12px 16px 10px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--fonte)}
+header{background:linear-gradient(180deg,var(--hdr) 0%,var(--bg2) 100%);border-bottom:1px solid var(--line);padding:12px 16px 10px}
 @media (min-width:700px){header{position:sticky;top:0;z-index:5}}
 .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-h1{font-size:16px;margin:0;font-weight:650;white-space:nowrap;color:#fff}
+h1{font-size:16px;margin:0;font-weight:650;white-space:nowrap;color:var(--hi)}
 #count{color:var(--mute);font-size:13px;margin-left:auto;white-space:nowrap}
 input[type=search],select{height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 input[type=search]{flex:1 1 280px;min-width:0}
-input[type=search]::placeholder{color:#8479ab}
+input[type=search]::placeholder{color:var(--ph)}
 input[type=checkbox]{accent-color:var(--btn)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .filters select{flex:0 1 auto;max-width:100%}
 label{display:flex;gap:6px;align-items:center;color:var(--mute);white-space:nowrap;font-size:13px}
-#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:thin;scrollbar-color:#3a2d68 transparent}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:thin;scrollbar-color:var(--scr) transparent}
 .tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
 .tab:hover{border-color:var(--acc)}
 .tab small{color:var(--mute);margin-left:5px;font-size:12px}
-.tab.on{background:var(--btn);border-color:var(--btn);color:#fff}
-.tab.on small{color:#e6dcff}
+.tab.on{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.tab.on small{color:var(--btnsub)}
 main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 @media (max-width:520px){.filters select{flex:1 1 140px}main{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:border-color .12s,box-shadow .12s,transform .12s}
-.card:hover,.card:focus-visible{border-color:var(--btn);box-shadow:0 4px 18px rgba(124,58,237,.30);transform:translateY(-1px)}
+.card:hover,.card:focus-visible{border-color:var(--btn);box-shadow:0 4px 18px color-mix(in srgb,var(--btn) 30%,transparent);transform:translateY(-1px)}
 .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--img);border-bottom:1px solid var(--line)}
 .ph img{width:100%;height:100%;object-fit:contain;padding:8px}
 .ph.none{color:#8b8aa0;font-size:12px}
@@ -246,38 +249,38 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .path{color:var(--mute);font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:8px;color:var(--mute);font-size:12px}
 .meta .sz{margin-left:auto}
-#add{background:var(--btn);color:#fff;text-decoration:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+#add{background:var(--btn);color:var(--btnink);text-decoration:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
 #add:hover{filter:brightness(1.15)}
 .tag{background:var(--accbg);color:var(--acc);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:600}
 .dl{font-size:11.5px;border-radius:6px;padding:1px 7px;font-weight:600}
-.dl.ok{color:#8af0ac;border:1px solid #2c5a42}
-.dl.no{color:#d6c2ff;border:1px solid #5b3fa0}
-.rm{margin-left:4px;font-size:11.5px;color:#ff9db0;text-decoration:none;border:1px solid #5a2a3a;border-radius:6px;padding:1px 8px}
-.rm:hover{background:#4a1f2e;color:#ffc2cf}
-.ed{margin-left:4px;font-size:11.5px;color:var(--acc);text-decoration:none;border:1px solid #4a3a80;border-radius:6px;padding:1px 8px}
-.ed:hover{background:var(--accbg);color:#fff}
-.es{margin-left:4px;font:inherit;font-size:11.5px;border-radius:6px;padding:1px 8px;cursor:pointer;background:transparent;color:var(--mute);border:1px dashed #5b4a8f}
+.dl.ok{color:var(--shop);border:1px solid var(--okbd)}
+.dl.no{color:var(--dlno);border:1px solid var(--dlnobd)}
+.rm{margin-left:4px;font-size:11.5px;color:var(--rm);text-decoration:none;border:1px solid var(--rmbd);border-radius:6px;padding:1px 8px}
+.rm:hover{background:var(--rmhv);color:var(--rmhvk)}
+.ed{margin-left:4px;font-size:11.5px;color:var(--acc);text-decoration:none;border:1px solid var(--bd2);border-radius:6px;padding:1px 8px}
+.ed:hover{background:var(--accbg);color:var(--hi)}
+.es{margin-left:4px;font:inherit;font-size:11.5px;border-radius:6px;padding:1px 8px;cursor:pointer;background:transparent;color:var(--mute);border:1px dashed var(--bd3)}
 .es:hover{border-color:var(--acc);color:var(--ink)}
-.es.on{background:var(--shopbg);color:var(--shop);border:1px solid #2c5a42}
-.tag.eq{background:#2a1f4d;color:#d6c2ff}
+.es.on{background:var(--shopbg);color:var(--shop);border:1px solid var(--okbd)}
+.tag.eq{background:var(--eqbg);color:var(--dlno)}
 .tag.shop{background:var(--shopbg);color:var(--shop)}
 #more{display:block;margin:4px auto 28px;padding:9px 20px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
 #more[hidden]{display:none}
 #more:hover{border-color:var(--btn)}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--btn);color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;max-width:90vw}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:8px 14px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;max-width:90vw}
 #toast.on{opacity:.97}
 .empty{grid-column:1/-1;color:var(--mute);text-align:center;padding:48px 16px}
 [hidden]{display:none!important}
 .card.fam .name{min-height:0;margin-bottom:2px}
 .card.fam{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--line)}
-.card.fam:hover,.card.fam:focus-visible{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--btn),0 4px 18px rgba(124,58,237,.30)}
+.card.fam:hover,.card.fam:focus-visible{box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--btn),0 4px 18px color-mix(in srgb,var(--btn) 30%,transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.chip{font-size:11.5px;line-height:1.3;background:var(--accbg);color:#e6dcff;border-radius:5px;padding:1px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:11.5px;line-height:1.3;background:var(--accbg);color:var(--chip);border-radius:5px;padding:1px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .chip.more{background:transparent;border:1px dashed var(--line);color:var(--mute)}
 .fl .vl{font-weight:600;flex:0 1 auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl .cd{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #dlg .box.fam{max-width:700px}
-.at{display:inline-block;font-size:11.5px;line-height:1.35;background:var(--accbg);color:#e6dcff;border-radius:5px;padding:1px 6px;margin:0 4px 4px 0;max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
+.at{display:inline-block;font-size:11.5px;line-height:1.35;background:var(--accbg);color:var(--chip);border-radius:5px;padding:1px 6px;margin:0 4px 4px 0;max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
 .at i,.vs i{font-style:normal;color:var(--mute)}
 .at.com{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .vs{font-size:12px;color:var(--ink);margin-top:2px;overflow-wrap:break-word}
@@ -285,23 +288,23 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .views{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
 .vw{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .vw:hover{color:var(--ink)}
-.vw.on{background:var(--btn);color:#fff}
+.vw.on{background:var(--btn);color:var(--btnink)}
 .vw small{margin-left:5px;font-size:12px;opacity:.8}
-.tag.ex{background:#1e2a4d;color:#a9c4ff}
+.tag.ex{background:var(--exbg);color:var(--exk)}
 .tag.n{background:transparent;border:1px solid var(--line);color:var(--mute)}
-#dlg{position:fixed;inset:0;background:rgba(8,5,18,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+#dlg{position:fixed;inset:0;background:var(--ovl);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 #dlg .box{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
-#dlg h2{font-size:15px;margin:0;padding:14px 16px 4px;color:#fff}
+#dlg h2{font-size:15px;margin:0;padding:14px 16px 4px;color:var(--hi)}
 #dlg .sub{padding:0 16px 10px;color:var(--mute);font-size:12.5px}
 #dlg .files{overflow:auto;padding:0 8px;border-top:1px solid var(--line)}
 .fl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
 @media (max-width:520px){.fl .cd{flex:1 1 100%;order:5}.fl .btn2{margin-left:auto}}
 .fl .fn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl .fz{color:var(--mute);font-size:12px;white-space:nowrap}
-.btn2{font:inherit;font-size:12px;color:var(--ink);background:var(--accbg);border:1px solid #4a3a80;border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn2:hover{background:#3a2a6a}
-.pdf{font:inherit;font-size:11px;font-weight:600;color:#ffd9a8;background:#3a2615;border:1px solid #6b4620;border-radius:5px;padding:1px 7px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.pdf:hover{background:#4d3219}
+.btn2{font:inherit;font-size:12px;color:var(--ink);background:var(--accbg);border:1px solid var(--bd2);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn2:hover{background:var(--hov)}
+.pdf{font:inherit;font-size:11px;font-weight:600;color:var(--pdk);background:var(--pdbg);border:1px solid var(--pdbd);border-radius:5px;padding:1px 7px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pdf:hover{background:var(--pdhv)}
 .fl .pdf{font-size:12px;padding:3px 9px;border-radius:6px}
 #dlg .foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
 /* ---- fundo personalizado: imagem ou video atras do catalogo, como o Fundo do Design System Jonnas (sem som)
@@ -311,16 +314,16 @@ html{background:var(--bg)}
 #fundoApp{position:fixed;inset:0;z-index:-1;display:none;overflow:hidden;pointer-events:none}
 body.com-fundo{background:transparent}
 body.com-fundo #fundoApp{display:block}
-.fa-midia>img,.fa-midia>video,.fz-prev .pv-m>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fa-midia>img,.fa-midia>video,.fa-midia>canvas,.fz-prev .pv-m>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fa-pel,.fz-prev .pv-p{position:absolute;inset:0;background:var(--bg);opacity:var(--op-cam)}
 body.com-fundo header,body.com-fundo #dlg .box{background:color-mix(in srgb,var(--bg2) calc(var(--op-pai)*100%),transparent);backdrop-filter:blur(12px)}
 body.com-fundo .card,body.com-fundo .tab:not(.on),body.com-fundo #more{background:color-mix(in srgb,var(--card) calc(var(--op-pai)*100%),transparent)}
 body.com-fundo .card.fam{box-shadow:5px 5px 0 -1px color-mix(in srgb,var(--card) calc(var(--op-pai)*100%),transparent),5px 5px 0 0 var(--line)}
-body.com-fundo .card.fam:hover,body.com-fundo .card.fam:focus-visible{box-shadow:5px 5px 0 -1px color-mix(in srgb,var(--card) calc(var(--op-pai)*100%),transparent),5px 5px 0 0 var(--btn),0 4px 18px rgba(124,58,237,.30)}
+body.com-fundo .card.fam:hover,body.com-fundo .card.fam:focus-visible{box-shadow:5px 5px 0 -1px color-mix(in srgb,var(--card) calc(var(--op-pai)*100%),transparent),5px 5px 0 0 var(--btn),0 4px 18px color-mix(in srgb,var(--btn) 30%,transparent)}
 body.sem-mov *,body.sem-mov *::before,body.sem-mov *::after{animation:none!important;transition:none!important}
 body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
-#fundoBtn{font:inherit;font-size:13px;color:var(--ink);background:var(--accbg);border:1px solid #4a3a80;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
-#fundoBtn:hover{background:#3a2a6a}
+#fundoBtn{font:inherit;font-size:13px;color:var(--ink);background:var(--accbg);border:1px solid var(--bd2);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+#fundoBtn:hover{background:var(--hov)}
 #dlg .box.fundo{max-width:620px}
 .fz-corpo{overflow:auto;padding:4px 16px 14px;border-top:1px solid var(--line)}
 .fz-sec{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 2px}
@@ -350,7 +353,7 @@ body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
 .fz-tile:hover .fz-tira,.fz-tira:focus-visible{opacity:1}
 .fz-foco{display:grid;grid-template-columns:repeat(3,20px);grid-template-rows:repeat(3,13px);gap:3px;padding:4px;border:1px solid var(--line);border-radius:6px}
 .fz-foco button{border:0;padding:0;border-radius:2px;background:var(--accbg);cursor:pointer}
-.fz-foco button:hover{background:#4a3a80}
+.fz-foco button:hover{background:var(--bd2)}
 .fz-foco button.on{background:var(--acc)}
 .fz-rng{width:200px;accent-color:var(--btn);cursor:pointer}
 .fz-val{width:40px;text-align:right;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -360,9 +363,78 @@ body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
 .fz-sw{position:relative;width:38px;height:22px;border-radius:11px;border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0;flex:0 0 auto}
 .fz-sw::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--mute);transition:left .12s}
 .fz-sw.on{background:var(--btn);border-color:var(--btn)}
-.fz-sw.on::after{left:19px;background:#fff}
+.fz-sw.on::after{left:19px;background:var(--btnink)}
 @media (max-width:520px){.fz-l{flex-direction:column;align-items:stretch}.fz-rng{flex:1;width:auto}}
+.fz-abas{display:flex;gap:4px;margin:0 16px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;align-self:flex-start}
+.fz-abas button{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:5px 14px;cursor:pointer}
+.fz-abas button:hover{color:var(--ink)}
+.fz-abas button.on{background:var(--btn);color:var(--btnink)}
+.tm,.tm-meio{position:absolute;inset:0;display:block}
+.tm i{position:absolute;left:0;right:0;top:0;height:22%;border-bottom:1px solid}
+.tm b{position:absolute;top:36%;width:26%;height:50%;border-radius:4px;border:1px solid}
+.tm u{position:absolute;right:7%;top:6%;width:18%;height:10%;border-radius:3px}
+.tm-meio .tm+.tm{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.ap-cores{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ap-cor{position:relative;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer;flex:0 0 auto;display:block}
+.ap-cor:hover{border-color:var(--ink)}
+.ap-cor.on{box-shadow:0 0 0 2px var(--bg2),0 0 0 4px var(--acc);border-color:transparent}
+.ap-cor input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.ap-perso::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px);pointer-events:none}
+.ap-par{display:flex;gap:4px;padding:3px;border:1px dashed var(--line);border-radius:20px}
+.ap-par.on{border:1px solid var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.ap-par .ap-cor{width:26px;height:26px}
+.ap-fn{width:96px}
+.ap-fn .fz-th{height:56px;font-size:24px;color:var(--ink)}
 </style>
+<script>
+// ---- aparencia (tema, cor de destaque, fonte), como no Fluxo. Roda antes de desenhar a pagina para nao piscar na cor errada.
+// Fica so neste computador (localStorage). O padrao (escuro + roxo + Segoe UI) e exatamente o visual de antes.
+const AP0 = {tema: 'escuro', destaque: 'roxo', destPerso: '#ff7a59', fonte: 'segoe'};
+const AP = Object.assign({}, AP0);
+try { Object.assign(AP, JSON.parse(localStorage.getItem('ftccad-aparencia') || '{}')); } catch (e) {}
+const salvaAp = () => { try { localStorage.setItem('ftccad-aparencia', JSON.stringify(AP)); } catch (e) {} };
+// [id, nome, cor no tema escuro (texto/realce), cor do botao]
+const DESTAQUES = [['roxo', 'Roxo', '#b692f6', '#7c3aed'], ['azul', 'Azul', '#5b9cff', '#2f6fe0'], ['agua', 'Verde-água', '#3bb8c4', '#0d8590'], ['verde', 'Verde', '#3fbf7f', '#1a8f58'], ['rosa', 'Rosa', '#e86fb0', '#bd3a82'], ['laranja', 'Laranja', '#ec8f45', '#b95c10']];
+const FONTES = [['segoe', 'Segoe UI', 'system-ui,"Segoe UI",Roboto,sans-serif'], ['calibri', 'Calibri', 'Calibri,"Segoe UI",sans-serif'], ['verdana', 'Verdana', 'Verdana,"Segoe UI",sans-serif'], ['georgia', 'Georgia', 'Georgia,"Segoe UI",serif']];
+// cores que seguem o destaque (o tom gira junto com a cor escolhida): [escuro, claro]
+const TOK_COR = {bg: ['#130e22', '#f5f3fa'], bg2: ['#1a1330', '#ffffff'], card: ['#1e1637', '#ffffff'], ink: ['#eee9fa', '#1c1630'], mute: ['#a79dc8', '#61597c'], line: ['#33285a', '#ddd6ec'],
+  accbg: ['#2c2050', '#efe9fb'], hdr: ['#21163f', '#f0ebfa'], ph: ['#8479ab', '#948cad'], scr: ['#3a2d68', '#cdc3e6'], chip: ['#e6dcff', '#4a2d8f'], bd2: ['#4a3a80', '#cbbfec'],
+  bd3: ['#5b4a8f', '#b3a6d6'], hov: ['#3a2a6a', '#e2d9f7'], dlno: ['#d6c2ff', '#5b2bb5'], dlnobd: ['#5b3fa0', '#c4b2ee'], eqbg: ['#2a1f4d', '#e8e0fa'], hi: ['#ffffff', '#1c1630']};
+// cores com sentido proprio (no PC, remover, PDF, extensao): so mudam com o tema
+const TOK_FIX = {shop: ['#8af0ac', '#18794a'], shopbg: ['#1a3a2a', '#e0f4e8'], okbd: ['#2c5a42', '#a6d9bb'], rm: ['#ff9db0', '#b4234a'], rmbd: ['#5a2a3a', '#efb8c6'], rmhv: ['#4a1f2e', '#fde9ee'],
+  rmhvk: ['#ffc2cf', '#8f1638'], exbg: ['#1e2a4d', '#e1e9fb'], exk: ['#a9c4ff', '#1f4fa8'], pdk: ['#ffd9a8', '#8a4a06'], pdbg: ['#3a2615', '#fdf0e0'], pdbd: ['#6b4620', '#e8c49c'],
+  pdhv: ['#4d3219', '#fae2c4'], ovl: ['rgba(8,5,18,.72)', 'rgba(40,30,70,.38)']};
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hxs = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mixC = (a, b, t) => { const x = hx(a), y = hx(b); return hxs(x.map((v, i) => v + (y[i] - v) * t)); };
+const lum = h => { const c = hx(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+function hsl(h){ const [r, g, b] = hx(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let H = 0, S = 0;
+  if (d) { S = d / (1 - Math.abs(2 * l - 1)); H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) H += 360; }
+  return [H, S, l]; }
+function deHsl(H, S, l){ const c = (1 - Math.abs(2 * l - 1)) * S, x = c * (1 - Math.abs((H / 60) % 2 - 1)), m = l - c / 2;
+  const [r, g, b] = H < 60 ? [c, x, 0] : H < 120 ? [x, c, 0] : H < 180 ? [0, c, x] : H < 240 ? [0, x, c] : H < 300 ? [x, 0, c] : [c, 0, x];
+  return hxs([r + m, g + m, b + m].map(v => v * 255)); }
+const corOk = c => /^#[0-9a-f]{6}$/i.test(c || '');
+const temaClaro = matchMedia('(prefers-color-scheme: light)');
+const claroDe = t => t === 'claro' || (t === 'sistema' && temaClaro.matches);
+function aplicaAparencia(){
+  const claro = claroDe(AP.tema), s = document.documentElement.style, i = claro ? 1 : 0, d = DESTAQUES.find(x => x[0] === AP.destaque);
+  let btn, acc;
+  if (d) { btn = d[3]; acc = claro ? (d[0] === 'roxo' ? '#6d28d9' : mixC(btn, '#000000', 0.12)) : d[2]; }
+  else { btn = corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso; acc = claro ? mixC(btn, '#000000', 0.2) : mixC(btn, '#ffffff', 0.35); }
+  const roxo = !!d && d[0] === 'roxo', h0 = hsl('#7c3aed'), h1 = hsl(btn), dh = h1[0] - h0[0], fs = Math.min(1, h1[1] / h0[1]);
+  for (const k in TOK_COR) { let v = TOK_COR[k][i]; if (!roxo) { const c = hsl(v); v = deHsl((c[0] + dh + 360) % 360, c[1] * fs, c[2]); } s.setProperty('--' + k, v); }
+  for (const k in TOK_FIX) s.setProperty('--' + k, TOK_FIX[k][i]);
+  const ink = lum(btn) > 0.45 ? '#14101f' : '#ffffff';
+  s.setProperty('--btn', btn); s.setProperty('--acc', acc); s.setProperty('--btnink', ink);
+  s.setProperty('--btnsub', roxo && !claro ? '#e6dcff' : mixC(ink, btn, 0.15));
+  s.colorScheme = claro ? 'light' : 'dark';
+  const f = FONTES.find(x => x[0] === AP.fonte);
+  s.setProperty('--fonte', f ? f[2] : '"ftcf-' + AP.fonte + '",' + FONTES[0][2]);
+}
+aplicaAparencia();
+temaClaro.addEventListener('change', () => { if (AP.tema === 'sistema') { aplicaAparencia(); if (typeof fzAberto === 'function' && fzAberto()) fzAbre(); } });
+</script>
 </head>
 <body>
 <div id="fundoApp" aria-hidden="true"><div class="fa-midia" id="faMidia"></div><div class="fa-pel"></div></div>
@@ -372,7 +444,7 @@ body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
     <nav class="views" id="views" aria-label="Visão"><button type="button" class="vw on" data-v="cat">Catálogo</button><button type="button" class="vw" data-v="eq">Peças da equipe<small id="eqcount"></small></button></nav>
     <input id="q" type="search" placeholder="Buscar por nome ou código (ex.: servo, 2101-0006, hub 8mm)" aria-label="Buscar" autofocus>
     <span id="count" aria-live="polite"></span>
-    <button id="fundoBtn" type="button" title="Imagem ou vídeo atrás do catálogo (fica só neste computador)">Fundo</button>
+    <button id="fundoBtn" type="button" title="Tema, cor, fonte e fundo do catálogo (fica só neste computador)">Personalizar</button>
     <a id="add" href="ftccad://adicionar" hidden title="Adicionar uma peça nova à pasta compartilhada da equipe">+ Adicionar peça</a>
   </div>
   <div class="filters">
@@ -391,6 +463,7 @@ body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
 <div id="toast"></div>
 <div id="dlg" hidden></div>
 <input id="fundoArq" type="file" accept="image/*,video/*" hidden>
+<input id="fonteArq" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
 <script id="fundo-ondas" type="text/plain">__ONDAS_MP4__</script>
 <script src="extras.js"></script>
 <script src="baixadas.js"></script>
@@ -623,27 +696,84 @@ $('grid').addEventListener('keydown', ev => { if (ev.target.closest('.es, .rm, .
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3500)}
 $('more').onclick = () => { shown += PAGE; draw(); };
 ['q','mfr','cat','ft','frc','sz','onlydl','onlyest'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', filter));
-// ---- fundo personalizado: imagem ou video atras do catalogo (Fundo do Design System Jonnas, sem som).
-// Fica so neste computador: as midias no IndexedDB do navegador, os ajustes no localStorage (nada vai para a pasta da equipe).
+// ---- personalizar: aparencia (tema, destaque, fonte; o nucleo fica no <head>) e fundo (imagem ou video atras do catalogo, Fundo do Design System Jonnas, sem som).
+// Fica so neste computador: midias e fontes no IndexedDB do navegador, os ajustes no localStorage (nada vai para a pasta da equipe).
 const FOCOS = {nw: '0% 0%', n: '50% 0%', ne: '100% 0%', w: '0% 50%', c: '50% 50%', e: '100% 50%', sw: '0% 100%', s: '50% 100%', se: '100% 100%'};
 const FOCO_NOME = {nw: 'em cima, à esquerda', n: 'em cima', ne: 'em cima, à direita', w: 'à esquerda', c: 'no centro', e: 'à direita', sw: 'embaixo, à esquerda', s: 'embaixo', se: 'embaixo, à direita'};
-const FZ0 = {midia: 'ondas', foco: 'c', pelicula: 50, paineis: 65, fora: 'continuar', bateria: true, movimento: false};   // valores de fabrica do Design System; o catalogo ja abre com o fundo Ondas (quem escolher outro ou "Nenhum" fica com a escolha)
+// o catalogo ja abre com o fundo Ondas, sem pelicula e com paineis em 30% (quem escolher outro ou "Nenhum" fica com a escolha)
+const FZ0 = {midia: 'ondas', foco: 'c', pelicula: 0, paineis: 30, fora: 'continuar', bateria: true, movimento: false, ondaCor: 'azul', onda1: '#0b1d3a', onda2: '#e0569b'};
 const FZ = Object.assign({}, FZ0);
 try { Object.assign(FZ, JSON.parse(localStorage.getItem('ftccad-fundo') || '{}')); } catch (e) {}
 const salvaFz = () => { try { localStorage.setItem('ftccad-fundo', JSON.stringify(FZ)); } catch (e) {} };
 // fundos que ja vem com o catalogo (embutidos no proprio catalogo.html: chegam com a atualizacao e funcionam sem internet)
 const FIXAS = [{id: 'ondas', nome: 'Ondas', tipo: 'video', fixa: true, emb: 'fundo-ondas', capa: 'data:image/jpeg;base64,__ONDAS_JPG__'}];   // video do Fluxo (Design System Jonnas)
 let MIDIAS = FIXAS.slice();                       // + as do usuario: [{id, nome, tipo: 'imagem' | 'video', blob, data}]
+let FONTES_U = [];                                // fontes que a pessoa adicionou: [{id, nome, blob, data}]
 const URLS = new Map();
 function blobEmb(id){ const b = atob(document.getElementById(id).textContent.trim()), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Blob([u], {type: 'video/mp4'}); }
 const urlDe = m => { if (!URLS.has(m.id)) URLS.set(m.id, URL.createObjectURL(m.blob || blobEmb(m.emb))); return URLS.get(m.id); };
 const midiaDe = id => MIDIAS.find(m => m.id === id) || null;
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 let _db = null;
-function db(){ if (!_db) { _db = new Promise((ok, no) => { const q = indexedDB.open('ftccad', 1);
-  q.onupgradeneeded = () => q.result.createObjectStore('fundos', {keyPath: 'id'}); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+function db(){ if (!_db) { _db = new Promise((ok, no) => { const q = indexedDB.open('ftccad', 2);
+  q.onupgradeneeded = () => { const d = q.result; ['fundos', 'fontes'].forEach(n => { if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, {keyPath: 'id'}); }); };
+  q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
   _db.catch(() => { _db = null; }); } return _db; }
-function idb(modo, fn){ return db().then(d => new Promise((ok, no) => { const tx = d.transaction('fundos', modo), r = fn(tx.objectStore('fundos'));
+function idb(modo, fn, loja){ loja = loja || 'fundos'; return db().then(d => new Promise((ok, no) => { const tx = d.transaction(loja, modo), r = fn(tx.objectStore(loja));
   tx.oncomplete = () => ok(r && r.result); tx.onerror = tx.onabort = () => no(tx.error); })); }
+// ---- cores das Ondas: o video original e azul; as outras cores trocam o escuro e o claro da onda (duas cores), desenhando o video num canvas (WebGL)
+const ONDA_CORES = [['azul', 'Azul', '#06203a', '#1e617c'], ['roxo', 'Roxo', '#1a0b33', '#6a3fb5'], ['preto', 'Preto', '#000000', '#3a3a3a'], ['branco', 'Branco', '#bfc6cf', '#ffffff'],
+  ['verde', 'Verde', '#062a1a', '#1f8a55'], ['vermelho', 'Vermelho', '#2a0608', '#a3262c'], ['amarelo', 'Amarelo', '#3a2a00', '#d9a514']];
+const ondaPar = () => { if (FZ.ondaCor === 'perso') return [corOk(FZ.onda1) ? FZ.onda1 : FZ0.onda1, corOk(FZ.onda2) ? FZ.onda2 : FZ0.onda2];
+  const o = ONDA_CORES.find(x => x[0] === FZ.ondaCor); return o && o[0] !== 'azul' ? [o[2], o[3]] : null; };   // null = video original
+const OL0 = 0.12, OL1 = 0.34;   // faixa de brilho do video (medida): o mais escuro vira a 1a cor, o mais claro a 2a
+const tomOnda = (l, a, b) => { const k = Math.max(0, Math.min(1, (l - OL0) / (OL1 - OL0))); return a.map((v, i) => v + (b[i] - v) * k); };
+let ONDA = null, semGL = false;   // {v: video, cv: canvas, gl, c1, c2}
+function glOndas(cv){
+  const gl = cv.getContext('webgl', {preserveDrawingBuffer: true, alpha: false, antialias: false}); if (!gl) return null;
+  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; }, p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a; varying vec2 v; void main(){ v = vec2(a.x * 0.5 + 0.5, 0.5 - a.y * 0.5); gl_Position = vec4(a, 0.0, 1.0); }'));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float; uniform sampler2D t; uniform vec3 c1; uniform vec3 c2; varying vec2 v; void main(){ vec3 c = texture2D(t, v).rgb;'
+    + ' float k = clamp((dot(c, vec3(0.2126, 0.7152, 0.0722)) - ' + OL0.toFixed(3) + ') / ' + (OL1 - OL0).toFixed(3) + ', 0.0, 1.0); gl_FragColor = vec4(mix(c1, c2, k), 1.0); }'));
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+  gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(x => gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]));
+  return {gl: gl, c1: gl.getUniformLocation(p, 'c1'), c2: gl.getUniformLocation(p, 'c2')};
+}
+function pintaOndas(){
+  const o = ONDA, par = ondaPar(); if (!o || !o.gl || !par || o.v.readyState < 2) return;
+  const gl = o.gl, v = o.v;
+  if (o.cv.width !== v.videoWidth || o.cv.height !== v.videoHeight) { o.cv.width = v.videoWidth; o.cv.height = v.videoHeight; gl.viewport(0, 0, o.cv.width, o.cv.height); }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+  gl.uniform3fv(o.c1, hx(par[0]).map(x => x / 255)); gl.uniform3fv(o.c2, hx(par[1]).map(x => x / 255));
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  document.querySelectorAll('.fz-prev canvas').forEach(c => c.getContext('2d').drawImage(o.cv, 0, 0, c.width, c.height));   // a previa da janela copia o quadro
+}
+function lacoOndas(){ const o = ONDA; if (!o) return; pintaOndas();
+  o.cb = o.v.requestVideoFrameCallback ? o.v.requestVideoFrameCallback(lacoOndas) : requestAnimationFrame(lacoOndas); }
+function corOndas(){   // mostra o canvas pintado ou o video original
+  if (!ONDA) return;
+  const par = ondaPar();
+  if (par && !ONDA.gl && !semGL) { semGL = true; toast('Este computador não desenha as cores das ondas (sem WebGL): elas ficam azuis.'); }
+  ONDA.cv.hidden = !(par && ONDA.gl);
+  pintaOndas();
+}
+const CAPAS = new Map();
+let capaImg = null;
+function capaDe(x){   // miniatura das Ondas na cor escolhida (a mesma conta do WebGL, feita na capa)
+  const par = x.id === 'ondas' && ondaPar(); if (!par) return x.capa;
+  const k = par.join(); if (CAPAS.has(k)) return CAPAS.get(k);
+  if (!capaImg) { capaImg = new Image(); capaImg.onload = () => { if (fzAberto()) fzAbre(); }; capaImg.src = x.capa; }
+  if (!capaImg.complete || !capaImg.naturalWidth) return x.capa;
+  const c = document.createElement('canvas'); c.width = 252; c.height = 144;
+  const g = c.getContext('2d'); g.drawImage(capaImg, 0, 0, c.width, c.height);
+  const im = g.getImageData(0, 0, c.width, c.height), d = im.data, a = hx(par[0]), b = hx(par[1]);
+  for (let i = 0; i < d.length; i += 4) { const t = tomOnda((0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255, a, b); d[i] = t[0]; d[i + 1] = t[1]; d[i + 2] = t[2]; }
+  g.putImageData(im, 0, 0); const u = c.toDataURL('image/jpeg', 0.85); CAPAS.set(k, u); return u;
+}
 let foraApp = !document.hasFocus(), bateriaBaixa = false;
 function ctlVideo(){   // o video para com "reduzir movimento", janela escondida, outro programa (se pedido) ou economia de bateria
   const parar = FZ.movimento || document.hidden || (foraApp && FZ.fora === 'pausar') || (FZ.bateria && bateriaBaixa);
@@ -654,21 +784,32 @@ function aplicaFundo(){
   raiz.setProperty('--op-cam', FZ.pelicula / 100); raiz.setProperty('--op-pai', FZ.paineis / 100);
   document.body.classList.toggle('com-fundo', !!m);
   document.body.classList.toggle('sem-mov', !!FZ.movimento);
+  if (!m || caixa.dataset.id !== m.id) {
+    if (ONDA && ONDA.cb) { if (ONDA.v.cancelVideoFrameCallback) ONDA.v.cancelVideoFrameCallback(ONDA.cb); else cancelAnimationFrame(ONDA.cb); }
+    ONDA = null;
+  }
   if (!m) { caixa.innerHTML = ''; caixa.dataset.id = ''; return; }
   if (caixa.dataset.id !== m.id) {
     const el = document.createElement(m.tipo === 'video' ? 'video' : 'img');
     if (m.tipo === 'video') { el.muted = true; el.loop = true; el.playsInline = true; el.onerror = () => toast('Esse vídeo não abre no navegador. Use MP4 ou WebM.'); }
     el.src = urlDe(m); caixa.replaceChildren(el); caixa.dataset.id = m.id;
+    if (m.id === 'ondas') {   // canvas por cima do video, com a cor escolhida
+      const cv = document.createElement('canvas'); cv.hidden = true; caixa.appendChild(cv);
+      ONDA = Object.assign({v: el, cv: cv}, glOndas(cv) || {gl: null});
+      el.addEventListener('loadeddata', () => { pintaOndas(); if (ONDA && !ONDA.cb) lacoOndas(); });
+      el.addEventListener('seeked', pintaOndas);
+    }
   }
-  caixa.firstChild.style.objectPosition = FOCOS[FZ.foco] || FOCOS.c;
+  Array.from(caixa.children).forEach(x => { x.style.objectPosition = FOCOS[FZ.foco] || FOCOS.c; });
+  corOndas();
   ctlVideo();
 }
 function addMidia(f){
   if (!f) return;
   const tipo = f.type.startsWith('image/') ? 'imagem' : f.type.startsWith('video/') ? 'video' : '';
   if (!tipo) { toast('Para o fundo, use uma imagem ou um vídeo.'); return; }
-  const m = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome: f.name.replace(/[.][^.]+$/, ''), tipo: tipo, blob: f, data: Date.now()};
-  idb('readwrite', s => s.put(m)).then(() => { MIDIAS.push(m); FZ.midia = m.id; salvaFz(); aplicaFundo(); if (fzAberto()) fzAbre(); toast('Fundo: ' + m.nome); },
+  const m = {id: novoId(), nome: f.name.replace(/[.][^.]+$/, ''), tipo: tipo, blob: f, data: Date.now()};
+  idb('readwrite', s => s.put(m)).then(() => { MIDIAS.push(m); FZ.midia = m.id; salvaFz(); aplicaFundo(); if (fzAberto()) { PZ_ABA = 'fundo'; fzAbre(); } toast('Fundo: ' + m.nome); },
     e => toast('Não consegui guardar esse arquivo no navegador' + (e && e.name === 'QuotaExceededError' ? ' (sem espaço).' : '.')));
 }
 function tiraMidia(id){
@@ -680,53 +821,117 @@ function tiraMidia(id){
     if (fzAberto()) fzAbre();
   }, () => toast('Não consegui tirar esse arquivo.'));
 }
+// ---- fontes que a pessoa adiciona (TTF, OTF, WOFF, WOFF2): ficam no navegador e entram com o nome "ftcf-<id>"
+const ehFonte = f => /[.](ttf|otf|woff2?)$/i.test(f.name || '');
+const carregaFonte = x => x.blob.arrayBuffer().then(b => new FontFace('ftcf-' + x.id, b).load()).then(ff => { document.fonts.add(ff); return x; });
+function addFonte(f){
+  if (!f) return;
+  if (!ehFonte(f)) { toast('Para a fonte, use um arquivo TTF, OTF, WOFF ou WOFF2.'); return; }
+  const x = {id: novoId(), nome: f.name.replace(/[.][^.]+$/, ''), blob: f, data: Date.now()};
+  carregaFonte(x).then(() => idb('readwrite', s => s.put(x), 'fontes')).then(() => {
+    FONTES_U.push(x); AP.fonte = x.id; salvaAp(); aplicaAparencia(); if (fzAberto()) { PZ_ABA = 'aparencia'; fzAbre(); } toast('Fonte: ' + x.nome);
+  }, e => toast(e && e.name === 'QuotaExceededError' ? 'Não consegui guardar a fonte no navegador (sem espaço).' : 'Esse arquivo de fonte não abre.'));
+}
+function tiraFonte(id){
+  const x = FONTES_U.find(f => f.id === id); if (!x || !confirm('Tirar a fonte "' + x.nome + '" deste computador?')) return;
+  idb('readwrite', s => s.delete(id), 'fontes').then(() => {
+    FONTES_U = FONTES_U.filter(f => f.id !== id);
+    if (AP.fonte === id) { AP.fonte = AP0.fonte; salvaAp(); aplicaAparencia(); }
+    if (fzAberto()) fzAbre();
+  }, () => toast('Não consegui tirar essa fonte.'));
+}
+let PZ_ABA = 'aparencia';
 const fzAberto = () => !$('dlg').hidden && !!$('dlg').querySelector('.box.fundo');
 const fzLinha = (tit, desc, ctl, alto) => '<div class="fz-l' + (alto ? ' alto' : '') + '"><div><b>' + tit + '</b>' + (desc ? '<small>' + desc + '</small>' : '') + '</div><div class="fz-ct">' + ctl + '</div></div>';
 const fzSw = (k, nome) => '<button type="button" class="fz-sw' + (FZ[k] ? ' on' : '') + '" role="switch" aria-checked="' + !!FZ[k] + '" aria-label="' + nome + '" data-fzsw="' + k + '"></button>';
 const fzRng = (k, a, b, nome) => '<input type="range" class="fz-rng" min="' + a + '" max="' + b + '" value="' + FZ[k] + '" data-fzr="' + k + '" aria-label="' + nome + '"><span class="fz-val" id="fzv-' + k + '">' + FZ[k] + '%</span>';
-function fzAbre(){
-  const m = midiaDe(FZ.midia), pos = FOCOS[FZ.foco] || FOCOS.c;
-  const th = x => x.tipo === 'video' ? (x.capa ? '<img src="' + x.capa + '" alt="">' : '<video src="' + esc(urlDe(x)) + '#t=0.5" muted preload="metadata"></video>') + '<span class="fz-vid">vídeo</span>' : '<img src="' + esc(urlDe(x)) + '" alt="">';
+function apCorpo(){
+  const temaTh = i => '<span class="tm" style="background:' + TOK_COR.bg[i] + '"><i style="background:' + TOK_COR.bg2[i] + ';border-color:' + TOK_COR.line[i] + '"></i>'
+    + [0, 1, 2].map(n => '<b style="left:' + (8 + n * 31) + '%;background:' + TOK_COR.card[i] + ';border-color:' + TOK_COR.line[i] + '"></b>').join('') + '<u style="background:var(--btn)"></u></span>';
+  const tema = (id, nome, th) => '<div class="fz-tile' + (AP.tema === id ? ' on' : '') + '" role="button" tabindex="0" data-apt="' + id + '"><span class="fz-th">' + th + '</span><span class="fz-tn">' + nome + '</span></div>';
+  const cor = (id, nome, c) => '<button type="button" class="ap-cor' + (AP.destaque === id ? ' on' : '') + '" data-apd="' + id + '" title="' + nome + '" aria-label="' + nome + '" style="background:' + c + '"></button>';
+  const perso = DESTAQUES.some(d => d[0] === AP.destaque) ? '' : ' on';
+  const fonte = (id, nome, fam, tira) => '<div class="fz-tile ap-fn' + (AP.fonte === id ? ' on' : '') + '" role="button" tabindex="0" data-apf="' + id + '" title="' + esc(nome) + '"><span class="fz-th" style="font-family:' + esc(fam) + '">Aa'
+    + (tira ? '<button type="button" class="fz-tira" data-aptira="' + id + '" title="Tirar deste computador" aria-label="Tirar ' + esc(nome) + '">×</button>' : '') + '</span><span class="fz-tn">' + esc(nome) + '</span></div>';
+  return fzLinha('Tema', '', '<div class="fz-gal">' + tema('escuro', 'Escuro', temaTh(0)) + tema('claro', 'Claro', temaTh(1))
+      + tema('sistema', 'Igual ao Windows', '<span class="tm-meio">' + temaTh(0) + temaTh(1) + '</span>') + '</div>', true)
+    + fzLinha('Cor de destaque', 'Botões, abas selecionadas e realces.', '<div class="ap-cores">' + DESTAQUES.map(d => cor(d[0], d[1], d[3])).join('')
+      + '<label class="ap-cor ap-perso' + perso + '" title="Personalizada" style="background:' + (corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso) + '"><input type="color" data-apc="1" value="' + (corOk(AP.destPerso) ? AP.destPerso : AP0.destPerso) + '" aria-label="Cor personalizada"></label></div>', true)
+    + fzLinha('Fonte', 'Dá pra adicionar uma fonte do computador (TTF, OTF, WOFF ou WOFF2).', '<div class="fz-gal">' + FONTES.map(f => fonte(f[0], f[1], f[2])).join('')
+      + FONTES_U.map(f => fonte(f.id, f.nome, '"ftcf-' + f.id + '",' + FONTES[0][2], true)).join('')
+      + '<div class="fz-tile ap-fn add" role="button" tabindex="0" data-apfadd="1"><span class="fz-th">＋</span><span class="fz-tn">Adicionar fonte…</span></div></div>', true);
+}
+function fundoCorpo(){
+  const m = midiaDe(FZ.midia), pos = FOCOS[FZ.foco] || FOCOS.c, par = m && m.id === 'ondas' && ondaPar() && ONDA && ONDA.gl;
+  const th = x => x.tipo === 'video' ? (x.capa ? '<img src="' + capaDe(x) + '" alt="">' : '<video src="' + esc(urlDe(x)) + '#t=0.5" muted preload="metadata"></video>') + '<span class="fz-vid">vídeo</span>' : '<img src="' + esc(urlDe(x)) + '" alt="">';
   const tile = x => '<div class="fz-tile' + (FZ.midia === x.id ? ' on' : '') + '" role="button" tabindex="0" data-fzm="' + x.id + '" title="' + esc(x.nome) + '"><span class="fz-th">' + th(x)
     + (x.fixa ? '' : '<button type="button" class="fz-tira" data-fztira="' + x.id + '" title="Tirar deste computador" aria-label="Tirar ' + esc(x.nome) + '">×</button>') + '</span><span class="fz-tn">' + esc(x.nome) + '</span></div>';
-  const prev = '<div class="fz-prev" aria-hidden="true">' + (m ? '<div class="pv-m">' + (m.tipo === 'video' ? '<video src="' + esc(urlDe(m)) + '" muted loop playsinline style="object-position:' + pos + '"></video>' : '<img src="' + esc(urlDe(m)) + '" alt="" style="object-position:' + pos + '">') + '</div><div class="pv-p"></div>' : '')
+  const prev = '<div class="fz-prev" aria-hidden="true">' + (m ? '<div class="pv-m">' + (par ? '<canvas width="480" height="270" style="object-position:' + pos + '"></canvas>'
+      : m.tipo === 'video' ? '<video src="' + esc(urlDe(m)) + '" muted loop playsinline style="object-position:' + pos + '"></video>' : '<img src="' + esc(urlDe(m)) + '" alt="" style="object-position:' + pos + '">') + '</div><div class="pv-p"></div>' : '')
     + '<div class="pv-h"></div>' + [5, 29, 53, 77].map(x => '<div class="pv-c" style="left:' + x + '%"></div>').join('') + '</div>';
-  let h = '<div class="box fundo" role="dialog" aria-label="Fundo"><h2>Fundo</h2><div class="sub">Imagem ou vídeo atrás do catálogo. Fica só neste computador (não vai para a pasta da equipe).</div><div class="fz-corpo">' + prev
-    + fzLinha('Imagem ou vídeo', 'Dá pra arrastar uma imagem ou um vídeo do Windows para esta janela.', '<div class="fz-gal"><div class="fz-tile' + (m ? '' : ' on') + '" role="button" tabindex="0" data-fzm=""><span class="fz-th nada"></span><span class="fz-tn">Nenhum</span></div>'
+  let h = prev + fzLinha('Imagem ou vídeo', 'Dá pra arrastar uma imagem ou um vídeo do Windows para esta janela.', '<div class="fz-gal"><div class="fz-tile' + (m ? '' : ' on') + '" role="button" tabindex="0" data-fzm=""><span class="fz-th nada"></span><span class="fz-tn">Nenhum</span></div>'
       + MIDIAS.map(tile).join('') + '<div class="fz-tile add" role="button" tabindex="0" data-fzadd="1"><span class="fz-th">＋</span><span class="fz-tn">Adicionar…</span></div></div>', true);
+  if (m && m.id === 'ondas') {
+    const oc = (id, nome, a, b) => '<button type="button" class="ap-cor' + (FZ.ondaCor === id ? ' on' : '') + '" data-fzoc="' + id + '" title="' + nome + '" aria-label="' + nome + '" style="background:linear-gradient(135deg,' + a + ' 30%,' + b + ')"></button>';
+    const pp = [1, 2].map(i => corOk(FZ['onda' + i]) ? FZ['onda' + i] : FZ0['onda' + i]);
+    h += fzLinha('Cor das ondas', 'Personalizada: escolha a cor do fundo e a cor da onda.', '<div class="ap-cores">' + ONDA_CORES.map(o => oc(o[0], o[1], o[2], o[3])).join('')
+      + '<span class="ap-par' + (FZ.ondaCor === 'perso' ? ' on' : '') + '" title="Personalizada">' + [1, 2].map(i => '<label class="ap-cor" style="background:' + pp[i - 1] + '"><input type="color" data-fzo="' + i + '" value="' + pp[i - 1] + '" aria-label="' + (i === 1 ? 'Cor do fundo' : 'Cor da onda') + '"></label>').join('') + '</span></div>', true);
+  }
   if (m) {
     h += fzLinha('Ponto de foco', 'A parte da imagem que fica sempre à vista quando a janela muda de formato.', '<span class="fz-foco">' + Object.keys(FOCOS).map(f => '<button type="button" data-fzf="' + f + '" class="' + (FZ.foco === f ? 'on' : '') + '" title="' + FOCO_NOME[f] + '" aria-label="Foco ' + FOCO_NOME[f] + '"></button>').join('') + '</span>')
       + fzLinha('Película', 'Cobre a imagem com a cor do tema. Mais forte, mais fácil de ler.', fzRng('pelicula', 0, 100, 'Película'))
-      + fzLinha('Painéis', 'Quanto os painéis cobrem o fundo. Em 100% ficam sólidos.', fzRng('paineis', 30, 100, 'Painéis'));
+      + fzLinha('Painéis', 'Quanto os painéis cobrem o fundo. Em 100% ficam sólidos.', fzRng('paineis', 0, 100, 'Painéis'));
     if (m.tipo === 'video') h += '<div class="fz-sec">Vídeo</div>'
       + fzLinha('Quando você estiver em outro programa', '', '<span class="fz-seg">' + [['continuar', 'Continuar'], ['pausar', 'Pausar']].map(([v, n]) => '<button type="button" data-fzfora="' + v + '" class="' + (FZ.fora === v ? 'on' : '') + '">' + n + '</button>').join('') + '</span>')
       + fzLinha('Pausar na economia de bateria', 'Fora da tomada e com 20% de bateria ou menos.', fzSw('bateria', 'Pausar na economia de bateria'));
   }
-  h += '<div class="fz-sec">Acessibilidade</div>' + fzLinha('Reduzir movimento', 'O vídeo de fundo fica parado e os efeitos que deslizam param.', fzSw('movimento', 'Reduzir movimento'))
+  return h + '<div class="fz-sec">Acessibilidade</div>' + fzLinha('Reduzir movimento', 'O vídeo de fundo fica parado e os efeitos que deslizam param.', fzSw('movimento', 'Reduzir movimento'));
+}
+function fzAbre(){
+  const rolo = fzAberto() ? $('dlg').querySelector('.fz-corpo').scrollTop : 0;
+  const aba = (id, nome) => '<button type="button" role="tab" aria-selected="' + (PZ_ABA === id) + '" class="' + (PZ_ABA === id ? 'on' : '') + '" data-fzaba="' + id + '">' + nome + '</button>';
+  $('dlg').innerHTML = '<div class="box fundo" role="dialog" aria-label="Personalizar"><h2>Personalizar</h2><div class="sub">Fica só neste computador (não vai para a pasta da equipe).</div>'
+    + '<div class="fz-abas" role="tablist">' + aba('aparencia', 'Aparência') + aba('fundo', 'Fundo') + '</div><div class="fz-corpo">' + (PZ_ABA === 'fundo' ? fundoCorpo() : apCorpo())
     + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
-  $('dlg').innerHTML = h; $('dlg').hidden = false; ctlVideo();
+  $('dlg').hidden = false; $('dlg').querySelector('.fz-corpo').scrollTop = rolo; ctlVideo(); pintaOndas();
 }
 $('fundoBtn').addEventListener('click', fzAbre);
 $('fundoArq').addEventListener('change', ev => { addMidia(ev.target.files[0]); ev.target.value = ''; });
+$('fonteArq').addEventListener('change', ev => { addFonte(ev.target.files[0]); ev.target.value = ''; });
 $('dlg').addEventListener('click', ev => {
   if (!fzAberto()) return;
-  const t = ev.target, tira = t.closest('[data-fztira]'), tm = t.closest('[data-fzm]'), fo = t.closest('[data-fzf]'), fr = t.closest('[data-fzfora]'), sw = t.closest('[data-fzsw]');
+  const t = ev.target, q = s => t.closest(s), tira = q('[data-fztira]'), atira = q('[data-aptira]'), tm = q('[data-fzm]'), fo = q('[data-fzf]'), fr = q('[data-fzfora]'), sw = q('[data-fzsw]');
+  const ab = q('[data-fzaba]'), at = q('[data-apt]'), ad = q('[data-apd]'), af = q('[data-apf]'), oc = q('[data-fzoc]');
+  if (ab) { PZ_ABA = ab.dataset.fzaba; fzAbre(); $('dlg').querySelector('.fz-corpo').scrollTop = 0; return; }
   if (tira) { tiraMidia(tira.dataset.fztira); return; }
+  if (atira) { tiraFonte(atira.dataset.aptira); return; }
+  if (at) { AP.tema = at.dataset.apt; salvaAp(); aplicaAparencia(); fzAbre(); return; }
+  if (ad) { AP.destaque = ad.dataset.apd; salvaAp(); aplicaAparencia(); fzAbre(); return; }
+  if (q('[data-apc]')) { if (AP.destaque !== 'perso') { AP.destaque = 'perso'; salvaAp(); aplicaAparencia(); q('.ap-cores').querySelectorAll('.ap-cor').forEach(x => x.classList.toggle('on', x.classList.contains('ap-perso'))); } return; }
+  if (q('[data-apfadd]')) { $('fonteArq').click(); return; }
+  if (af) { AP.fonte = af.dataset.apf; salvaAp(); aplicaAparencia(); fzAbre(); return; }
+  if (oc) { FZ.ondaCor = oc.dataset.fzoc; salvaFz(); aplicaFundo(); fzAbre(); return; }
+  if (q('[data-fzo]')) { if (FZ.ondaCor !== 'perso') { FZ.ondaCor = 'perso'; salvaFz(); aplicaFundo(); } return; }
   if (tm) { FZ.midia = tm.dataset.fzm || null; salvaFz(); aplicaFundo(); fzAbre(); return; }
-  if (t.closest('[data-fzadd]')) { $('fundoArq').click(); return; }
+  if (q('[data-fzadd]')) { $('fundoArq').click(); return; }
   if (fo) { FZ.foco = fo.dataset.fzf; salvaFz(); aplicaFundo(); fzAbre(); return; }
   if (fr) { FZ.fora = fr.dataset.fzfora; salvaFz(); fzAbre(); return; }
   if (sw) { FZ[sw.dataset.fzsw] = !FZ[sw.dataset.fzsw]; salvaFz(); aplicaFundo(); fzAbre(); }
 });
 $('dlg').addEventListener('keydown', ev => { const t = ev.target.closest('.fz-tile'); if (t && ev.target === t && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); t.click(); } });
-$('dlg').addEventListener('input', ev => { const r = ev.target.closest('[data-fzr]'); if (!r) return;
-  FZ[r.dataset.fzr] = +r.value; $('fzv-' + r.dataset.fzr).textContent = r.value + '%'; salvaFz(); aplicaFundo(); });
-// arrastar uma imagem ou um video do Windows para a janela (sem isso o navegador abriria o arquivo no lugar do catalogo)
+$('dlg').addEventListener('input', ev => {   // enquanto arrasta: aplica sem redesenhar a janela (o seletor de cor continua aberto)
+  const t = ev.target, r = t.closest('[data-fzr]');
+  if (r) { FZ[r.dataset.fzr] = +r.value; $('fzv-' + r.dataset.fzr).textContent = r.value + '%'; salvaFz(); aplicaFundo(); return; }
+  if (t.dataset.apc) { AP.destaque = 'perso'; AP.destPerso = t.value; t.parentNode.style.background = t.value; salvaAp(); aplicaAparencia(); return; }
+  if (t.dataset.fzo) { FZ.ondaCor = 'perso'; FZ['onda' + t.dataset.fzo] = t.value; t.parentNode.style.background = t.value; salvaFz(); corOndas(); }
+});
+$('dlg').addEventListener('change', ev => { if (fzAberto() && (ev.target.dataset.apc || ev.target.dataset.fzo)) fzAbre(); });
+// arrastar uma imagem, um video ou uma fonte do Windows para a janela (sem isso o navegador abriria o arquivo no lugar do catalogo)
 const temArquivo = ev => ev.dataTransfer && Array.from(ev.dataTransfer.types || []).includes('Files');
 document.addEventListener('dragover', ev => { if (temArquivo(ev)) { ev.preventDefault(); ev.dataTransfer.dropEffect = 'copy'; } });
 document.addEventListener('drop', ev => { if (!temArquivo(ev)) return; ev.preventDefault();
-  const f = Array.from(ev.dataTransfer.files).find(x => x.type.startsWith('image/') || x.type.startsWith('video/'));
-  if (f) addMidia(f); else toast('Para o fundo, arraste uma imagem ou um vídeo.'); });
+  const fs = Array.from(ev.dataTransfer.files), f = fs.find(x => x.type.startsWith('image/') || x.type.startsWith('video/')), fn = fs.find(ehFonte);
+  if (f) addMidia(f); else if (fn) addFonte(fn); else toast('Para o fundo, arraste uma imagem ou um vídeo (ou um arquivo de fonte).'); });
 window.addEventListener('blur', () => { foraApp = true; ctlVideo(); });
 window.addEventListener('focus', () => { foraApp = false; ctlVideo(); });
 document.addEventListener('visibilitychange', ctlVideo);
@@ -735,6 +940,8 @@ if (navigator.getBattery) navigator.getBattery().then(b => { const v = () => { b
   b.addEventListener('chargingchange', v); b.addEventListener('levelchange', v); v(); }).catch(() => {});
 aplicaFundo();
 idb('readonly', s => s.getAll()).then(l => { MIDIAS = FIXAS.concat((l || []).sort((a, b) => a.data - b.data)); aplicaFundo(); }).catch(() => {});
+idb('readonly', s => s.getAll(), 'fontes').then(l => Promise.all((l || []).sort((a, b) => a.data - b.data).map(x => carregaFonte(x).catch(() => x))))
+  .then(l => { FONTES_U = l; if (fzAberto()) fzAbre(); }).catch(() => {});
 loadDL();
 loadEst();
 mergeExtras();
