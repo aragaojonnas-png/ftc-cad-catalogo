@@ -304,6 +304,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .fl .pq{font-weight:700;color:var(--acc);min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
 .fl .pn{font-weight:600;flex:0 1 auto;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl .fn.arq{color:var(--mute);font-size:12.5px}
+.fsec{padding:10px 8px 2px;font-size:12px;font-weight:600;color:var(--mute)}
 .btn2{font:inherit;font-size:12px;color:var(--ink);background:var(--accbg);border:1px solid var(--bd2);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn2:hover{background:var(--hov)}
 .pdf{font:inherit;font-size:11px;font-weight:600;color:var(--pdk);background:var(--pdbg);border:1px solid var(--pdbd);border-radius:5px;padding:1px 7px;cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -487,7 +488,9 @@ let VIEW = 'cat';
 const inView = r => VIEW === 'eq' ? !!r.x : !r.x;
 const exts = r => r.ex && r.ex.length ? r.ex : ['STEP'];
 const nf = r => (r.fs && r.fs.length) || 1;
-const pecasMt = r => (r.fs || []).reduce((t, f) => t + (f.pq || 1), 0);   // montagem: soma das quantidades
+const partesOf = r => r.pt || (r.fs || []).map(f => ({n: f.pn || f.n, q: f.pq || 1, f: f.n, e: f.e}));   // montagem: partes visiveis (n nome, q qtd, f arquivo, e extensao, d rotulo no STEP)
+const pecasMt = r => partesOf(r).reduce((t, p) => t + (p.q || 1), 0);   // montagem: soma das quantidades
+const npt = r => partesOf(r).length;
 let EXJ = '';
 function buildFilters(){   // fabricantes, categorias e tipos de arquivo so da visao atual
   const rows = D.rows.filter(inView), eq = VIEW === 'eq';
@@ -612,7 +615,7 @@ function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/')
       <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(nomeDe(r, title))}</div>
       ${r.fc || r.va ? '<div class="chips" style="display:block">' + atChips(r.fc || [], 'com') + atChips(r.va || []) + '</div>' : ''}
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
-      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (r.mt ? '<span class="tag n" title="Montagem: ' + pecasMt(r) + ' peças no total">montagem · ' + nf(r) + (nf(r) > 1 ? ' partes' : ' parte') + '</span>' : nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
+      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (r.mt ? '<span class="tag n" title="Montagem: ' + pecasMt(r) + ' peças no total">montagem · ' + npt(r) + (npt(r) > 1 ? ' partes' : ' parte') + '</span>' : nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
     </div>`; }
 const CATORD = ['Medida', 'Eixo/furo', 'Material/dureza', 'Lado/versão/posição', 'Pacote', 'Outros', 'Variação'];
 const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i> ') + esc(p[1]) + '</span>').join('');
@@ -653,18 +656,24 @@ function copyText(t){
     document.body.appendChild(a); a.select(); const r = document.execCommand('copy'); a.remove(); r ? ok() : no(); } catch (e) { no(); } });
 }
 let FILES = null;
-function showFiles(r){   // peca da equipe com varios arquivos (ou montagem: cada arquivo e uma parte, com nome e quantidade): lista, copiar caminho de cada um, abrir a pasta
-  const [code, title] = split(r.n), dir = r.fs[0].a.replace(/[\\\\/][^\\\\/]*$/, '');
+function showFiles(r){   // peca da equipe com varios arquivos, ou montagem (partes com quantidade e STL de cada parte de STEP, mais os arquivos): copiar caminho, abrir a pasta
+  const [code, title] = split(r.n), dir = r.fs[0].a.replace(/[\\/][^\\/]*$/, '');
   FILES = {r: r, dir: dir};
-  const sub = r.mt ? 'Montagem · ' + r.fs.length + (r.fs.length > 1 ? ' partes' : ' parte') + ' · ' + pecasMt(r) + ' peças no total' : r.fs.length + ' arquivos';
+  const pts = r.mt ? partesOf(r) : [], ix = n => r.fs.findIndex(f => f.n === n);
+  const sub = r.mt ? 'Montagem · ' + pts.length + (pts.length > 1 ? ' partes' : ' parte') + ' · ' + pecasMt(r) + ' peças no total' : r.fs.length + ' arquivos';
+  const arqRow = (f, i) => '<div class="fl"><span class="tag ex">' + esc(f.e || '?') + '</span><span class="fn" title="' + esc(f.n) + '">' + esc(f.n) + '</span><span class="fz">' + f.s + ' MB</span><button type="button" class="btn2" data-cp="' + i + '">copiar caminho</button></div>';
+  const parteRow = p => '<div class="fl"><span class="pq">' + (p.q || 1) + '×</span><span class="pn" title="' + esc(p.n) + '">' + esc(p.n) + '</span><span class="fn arq" title="' + esc(p.f) + '">' + esc(p.f) + '</span>'
+    + (p.d ? '<a class="btn2" data-stl="1" href="ftccad://stl?arquivo=' + encodeURIComponent(r.o || r.a) + '&f=' + encodeURIComponent(p.f) + '&pd=' + encodeURIComponent(p.d) + '" title="Gera o STL só desta parte no seu computador (não vai para o Drive) e copia o caminho">STL</a>'
+      : ix(p.f) >= 0 ? '<button type="button" class="btn2" data-cp="' + ix(p.f) + '">copiar caminho</button>' : '') + '</div>';
   $('dlg').innerHTML = '<div class="box" role="dialog" aria-label="' + (r.mt ? 'Partes da montagem' : 'Arquivos da peça') + '"><h2>' + esc(code ? code + ' - ' + title : title) + '</h2><div class="sub">' + sub + (r.s ? ' · ' + r.s + ' MB' + (r.mt ? '' : ' no total') : '') + '</div><div class="files">'
-    + r.fs.map((f, i) => '<div class="fl">' + (r.mt ? '<span class="pq">' + (f.pq || 1) + '×</span><span class="pn" title="' + esc(f.pn || f.n) + '">' + esc(f.pn || f.n) + '</span>' : '') + '<span class="tag ex">' + esc(f.e || '?') + '</span><span class="fn' + (r.mt ? ' arq' : '') + '" title="' + esc(f.n) + '">' + esc(f.n) + '</span><span class="fz">' + f.s + ' MB</span><button type="button" class="btn2" data-cp="' + i + '">copiar caminho</button></div>').join('')
+    + (r.mt ? '<div class="fsec">Partes</div>' + pts.map(parteRow).join('') + '<div class="fsec">Arquivos</div>' : '') + r.fs.map(arqRow).join('')
     + '</div><div class="foot"><a class="btn2" href="ftccad://abrir?arquivo=' + encodeURIComponent(r.o || r.a) + '">Abrir pasta</a><button type="button" class="btn2" data-dir="1">Copiar caminho da pasta</button><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
   $('dlg').hidden = false;
 }
 $('dlg').addEventListener('click', ev => {
   if (ev.target === $('dlg') || ev.target.closest('[data-x]')) { $('dlg').hidden = true; return; }
   if (ev.target.closest('a.pdf')) return;
+  if (ev.target.closest('[data-stl]')) { toast('Gerando o STL... uma janela vai abrir e o caminho é copiado no fim'); return; }
   const pv = ev.target.closest('[data-pv]');
   if (pv) { showPdfs(FAM.rows[+pv.dataset.pv], () => showFamily(FAM)); return; }
   if (ev.target.closest('[data-back]')) { if (PDFV) PDFV(); return; }

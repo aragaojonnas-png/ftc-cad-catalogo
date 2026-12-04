@@ -535,7 +535,9 @@ namespace FtcCad
             return l.ToArray();
         }
 
-        // montagem: o peca.json guarda "partes" = [{arq, nome, qtd}], uma por arquivo da pasta
+        // montagem: o peca.json guarda "partes" = [{arq, nome, qtd, pd, prod, qs, junto}]. Um arquivo comum e uma parte;
+        // um STEP de montagem vira as pecas dele (pd = rotulo da PRODUCT_DEFINITION no STEP, prod = nome do produto, qs = quantidade no STEP).
+        // junto = chave da parte em que esta foi juntada (a mesma peca que veio separada): ela some da lista e a quantidade soma na outra.
         public bool Montagem { get { return Meta.ContainsKey("partes"); } }
         public List<Parte> Partes() { return PartesDe(Arquivos(), LerPartes(Meta)); }
         static List<Parte> LerPartes(Dictionary<string, object> meta)
@@ -546,26 +548,88 @@ namespace FtcCad
             {
                 Dictionary<string, object> d = o as Dictionary<string, object>; if (d == null) continue;
                 int q; if (!int.TryParse(Json.Str(d, "qtd"), out q)) q = 1;
-                if (Json.Str(d, "arq") != "") l.Add(new Parte(Json.Str(d, "arq"), Json.Str(d, "nome"), q));
+                if (Json.Str(d, "arq") == "") continue;
+                Parte p = new Parte(Json.Str(d, "arq"), Json.Str(d, "nome"), q);
+                p.Pd = Json.Str(d, "pd"); p.Prod = Json.Str(d, "prod"); p.Junto = Json.Str(d, "junto");
+                int qs; if (int.TryParse(Json.Str(d, "qs"), out qs) && qs > 0) p.Qs = qs;
+                l.Add(p);
             }
             return l;
         }
-        // uma parte para cada arquivo, na ordem dos arquivos; arquivo sem parte gravada vira parte com o nome do arquivo e quantidade 1
+        // as partes gravadas dos arquivos que existem, na ordem dos arquivos; arquivo sem parte gravada vira uma parte (o arquivo inteiro, quantidade 1)
         public static List<Parte> PartesDe(string[] arquivos, List<Parte> gravadas)
         {
             List<Parte> l = new List<Parte>();
             foreach (string a in arquivos)
             {
-                string n = Path.GetFileName(a); Parte g = null;
-                foreach (Parte x in gravadas) if (string.Equals(x.Arq, n, StringComparison.OrdinalIgnoreCase)) g = x;
-                l.Add(new Parte(n, g != null ? g.Nome : "", g != null ? g.Qtd : 1));
+                string n = Path.GetFileName(a); bool achou = false;
+                foreach (Parte x in gravadas) if (string.Equals(x.Arq, n, StringComparison.OrdinalIgnoreCase)) { Parte c = x.Copia(); c.Arq = n; l.Add(c); achou = true; }
+                if (!achou) l.Add(new Parte(n, "", 1));
             }
+            Fechar(l, null);
             return l;
+        }
+        // refaz as partes a partir dos arquivos (le os STEP de montagem com "ler"), mantendo o que a pessoa ja mudou: nome, juntadas e ajuste de quantidade
+        public static List<Parte> Refazer(string[] caminhos, List<Parte> atuais, Func<string, List<PecaStep>> ler)
+        {
+            Dictionary<string, int> aj = Ajustes(atuais);
+            List<Parte> r = new List<Parte>(); Dictionary<Parte, int> ajNovo = new Dictionary<Parte, int>();
+            foreach (string c in caminhos)
+            {
+                string arq = Path.GetFileName(c);
+                List<PecaStep> folhas = ler != null && StepLeitor.EhStep(c) ? ler(c) : null;
+                List<Parte> novas = new List<Parte>();
+                if (folhas == null) novas.Add(new Parte(arq, "", 1));
+                else foreach (PecaStep ps in folhas) { Parte n = new Parte(arq, ps.Prod, ps.Qtd); n.Pd = ps.Pd; n.Prod = ps.Prod; n.Qs = Math.Max(1, ps.Qtd); novas.Add(n); }
+                foreach (Parte n in novas)
+                {
+                    foreach (Parte v in atuais)
+                        if (v.Chave == n.Chave) { n.Nome = v.Nome; n.Junto = v.Junto; int a; if (aj.TryGetValue(v.Chave, out a)) ajNovo[n] = a; break; }
+                    r.Add(n);
+                }
+            }
+            foreach (Parte n in r) { int a; ajNovo.TryGetValue(n, out a); n.Qtd = n.Qs + a; }
+            Fechar(r, ajNovo);
+            return r;
+        }
+        // quanto a pessoa mudou a quantidade de cada parte alem do STEP e das juntadas
+        static Dictionary<string, int> Ajustes(List<Parte> l)
+        {
+            Dictionary<string, int> aj = new Dictionary<string, int>();
+            foreach (Parte p in l)
+            {
+                int s = p.Qtd - p.Qs;
+                if (p.Junto == "") foreach (Parte h in l) if (h.Junto == p.Chave) s -= h.Qtd;
+                aj[p.Chave] = s;
+            }
+            return aj;
+        }
+        // junto so vale para uma parte visivel que existe; com ajustes != null recalcula as quantidades das partes que receberam juntadas
+        static void Fechar(List<Parte> l, Dictionary<Parte, int> ajustes)
+        {
+            Dictionary<string, Parte> por = new Dictionary<string, Parte>();
+            foreach (Parte p in l) if (!por.ContainsKey(p.Chave)) por[p.Chave] = p;
+            foreach (Parte p in l) { Parte alvo; if (p.Junto != "" && (!por.TryGetValue(p.Junto, out alvo) || alvo == p)) p.Junto = ""; }
+            foreach (Parte p in l) { Parte alvo; if (p.Junto != "" && por.TryGetValue(p.Junto, out alvo) && alvo.Junto != "") p.Junto = ""; }
+            if (ajustes != null)
+                foreach (Parte p in l)
+                {
+                    if (p.Junto != "") continue;
+                    int s = p.Qtd; foreach (Parte h in l) if (h.Junto == p.Chave) s += h.Qtd;
+                    p.Qtd = s;
+                }
+            foreach (Parte p in l) p.Qtd = Math.Max(1, Math.Min(999999, p.Qtd));
         }
         static List<object> PartesJson(List<Parte> l)
         {
             List<object> r = new List<object>();
-            foreach (Parte p in l) { Dictionary<string, object> d = new Dictionary<string, object>(); d["arq"] = p.Arq; d["nome"] = p.Nome; d["qtd"] = p.Qtd; r.Add(d); }
+            foreach (Parte p in l)
+            {
+                Dictionary<string, object> d = new Dictionary<string, object>(); d["arq"] = p.Arq; d["nome"] = p.Nome; d["qtd"] = p.Qtd;
+                if (p.Pd != "") { d["pd"] = p.Pd; d["prod"] = p.Prod; d["qs"] = p.Qs; }
+                if (p.Junto != "") d["junto"] = p.Junto;
+                r.Add(d);
+            }
             return r;
         }
 
@@ -639,7 +703,8 @@ namespace FtcCad
                 if (meta.ContainsKey("partes"))
                 {
                     List<Parte> l = LerPartes(meta);
-                    foreach (Parte np in partes) { l.RemoveAll(delegate(Parte x) { return string.Equals(x.Arq, np.Arq, StringComparison.OrdinalIgnoreCase); }); l.Add(np); }
+                    l.RemoveAll(delegate(Parte x) { return partes.Exists(delegate(Parte np) { return string.Equals(x.Arq, np.Arq, StringComparison.OrdinalIgnoreCase); }); });
+                    l.AddRange(partes);
                     meta["partes"] = PartesJson(PartesDe(ArquivosDe(dir), l));
                     File.WriteAllText(json, Json.S().Serialize(meta), new UTF8Encoding(true));
                 }
@@ -745,15 +810,13 @@ namespace FtcCad
             }
             List<object> fs = new List<object>(); List<object> exts = new List<object>(); double total = 0; StringBuilder nomes = new StringBuilder();
             List<Parte> partes = p.Montagem ? PartesDe(arqs, LerPartes(p.Meta)) : null;
-            for (int k = 0; k < arqs.Length; k++)
+            foreach (string a in arqs)
             {
-                string a = arqs[k];
                 long len = new FileInfo(a).Length; total += len;
                 string ext = Path.GetExtension(a).TrimStart('.').ToUpperInvariant(); if (ext == "STP") ext = "STEP";
                 if (ext != "" && !exts.Contains(ext)) exts.Add(ext);
                 Dictionary<string, object> fi = new Dictionary<string, object>();
                 fi["n"] = Path.GetFileName(a); fi["e"] = ext; fi["s"] = len > 0 ? Math.Max(0.01, Math.Round(len / 1048576.0, 2)) : 0; fi["a"] = a;
-                if (partes != null) { fi["pn"] = partes[k].Nome; fi["pq"] = partes[k].Qtd; nomes.Append(' ').Append(partes[k].Nome); }
                 fs.Add(fi); nomes.Append(' ').Append(Path.GetFileName(a));
             }
             Dictionary<string, object> e = new Dictionary<string, object>();
@@ -763,7 +826,21 @@ namespace FtcCad
             e["u"] = Json.Str(p.Meta, "link"); e["f"] = 0; e["m"] = grupo != "" ? grupo : fab; e["gr"] = grupo;
             e["v"] = fab; e["g"] = tipo; e["x"] = 1; e["b"] = Json.Str(p.Meta, "por");
             e["a"] = arqs[0]; e["o"] = p.Legado ? p.Step : p.ArqJson; e["fs"] = fs; e["ex"] = exts;
-            if (partes != null) e["mt"] = 1;
+            if (partes != null)
+            {
+                // pt = partes visiveis: n nome, q quantidade, f arquivo, e extensao, d rotulo no STEP ("-" = o STEP inteiro; so em STEP, que da para virar STL)
+                List<object> pt = new List<object>();
+                foreach (Parte x in partes)
+                {
+                    if (x.Junto != "") continue;
+                    Dictionary<string, object> d = new Dictionary<string, object>();
+                    string ext = Path.GetExtension(x.Arq).TrimStart('.').ToUpperInvariant(); if (ext == "STP") ext = "STEP";
+                    d["n"] = x.Nome; d["q"] = x.Qtd; d["f"] = x.Arq; d["e"] = ext;
+                    if (StepLeitor.EhStep(x.Arq)) d["d"] = x.Pd != "" ? x.Pd : "-";
+                    pt.Add(d); e["t"] = (string)e["t"] + " " + x.Nome;      // busca acha a montagem pelo nome das partes
+                }
+                e["mt"] = 1; e["pt"] = pt;
+            }
             return e;
         }
     }
@@ -788,83 +865,319 @@ namespace FtcCad
         }
     }
 
-    // item da lista de arquivos nas janelas de adicionar/editar
-    // parte de uma montagem da equipe: o arquivo (nome dentro da pasta da peca), o nome da parte e quantas vao na montagem
-    class Parte
+    // ------------------------------------------------------------------ partes de um STEP de montagem
+    // le so a estrutura do STEP (PRODUCT -> PRODUCT_DEFINITION_FORMATION -> PRODUCT_DEFINITION e NEXT_ASSEMBLY_USAGE_OCCURRENCE),
+    // sem a geometria. Pecas-folha = definicoes que nunca sao "pai" de outra; a quantidade multiplica pelas submontagens.
+    class PecaStep { public string Pd, Prod; public int Qtd; }
+    static class StepLeitor
     {
-        public string Arq, Nome; public int Qtd;
-        public Parte(string arq, string nome, int qtd)
+        static readonly string[] Tipos = { "PRODUCT", "PRODUCT_DEFINITION_FORMATION", "PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE", "PRODUCT_DEFINITION", "PRODUCT_DEFINITION_WITH_ASSOCIATED_DOCUMENTS", "NEXT_ASSEMBLY_USAGE_OCCURRENCE" };
+        public static bool EhStep(string arq) { string e = Path.GetExtension(arq).ToLowerInvariant(); return e == ".step" || e == ".stp"; }
+
+        // null = nao e montagem (peca unica, ou nao deu para ler); senao as pecas-folha na ordem do arquivo
+        public static List<PecaStep> Folhas(string caminho)
         {
-            Arq = arq; Nome = (nome ?? "").Trim(); Qtd = Math.Max(1, Math.Min(999, qtd));
-            if (Nome == "") Nome = Path.GetFileNameWithoutExtension(arq);
+            try { using (StreamReader sr = new StreamReader(caminho, Encoding.UTF8, true, 1 << 16)) return Folhas(sr); }
+            catch { return null; }
+        }
+        public static List<PecaStep> Folhas(TextReader tr)
+        {
+            Dictionary<string, string> prodNome = new Dictionary<string, string>();     // #PRODUCT -> nome
+            Dictionary<string, string> formProd = new Dictionary<string, string>();     // #FORMATION -> #PRODUCT
+            Dictionary<string, string> defForm = new Dictionary<string, string>();      // #DEFINITION -> #FORMATION
+            List<string[]> usos = new List<string[]>();                                 // [pai, filho]
+            List<string> ordem = new List<string>();
+            foreach (KeyValuePair<string, string[]> en in Entidades(tr))
+            {
+                string id = en.Key; string[] a = en.Value; string tipo = a[0];
+                if (tipo == "PRODUCT" && a.Length >= 3) { string n = Texto(a[2]); if (n.Trim() == "") n = Texto(a[1]); prodNome[id] = n.Trim(); }
+                else if (tipo.StartsWith("PRODUCT_DEFINITION_FORMATION") && a.Length >= 4) formProd[id] = a[3].Trim();
+                else if (tipo.StartsWith("PRODUCT_DEFINITION") && a.Length >= 4) { defForm[id] = a[3].Trim(); ordem.Add(id); }
+                else if (tipo == "NEXT_ASSEMBLY_USAGE_OCCURRENCE" && a.Length >= 6) usos.Add(new string[] { a[4].Trim(), a[5].Trim() });
+            }
+            if (usos.Count == 0) return null;
+            HashSet<string> pais = new HashSet<string>(), filhos = new HashSet<string>();
+            foreach (string[] u in usos) { pais.Add(u[0]); filhos.Add(u[1]); }
+            Dictionary<string, long> qtd = new Dictionary<string, long>();
+            List<PecaStep> r = new List<PecaStep>();
+            Dictionary<string, int> vistos = new Dictionary<string, int>();
+            foreach (string pd in ordem)
+            {
+                if (!filhos.Contains(pd) || pais.Contains(pd)) continue;
+                long q = Quantidade(pd, usos, filhos, qtd, new HashSet<string>());
+                if (q <= 0) continue;
+                string form, prod, nome = "";
+                if (defForm.TryGetValue(pd, out form) && formProd.TryGetValue(form, out prod)) prodNome.TryGetValue(prod, out nome);
+                if (string.IsNullOrEmpty(nome)) nome = "Peça " + pd.TrimStart('#');
+                int k; vistos.TryGetValue(nome, out k); vistos[nome] = ++k;        // nomes repetidos ficam "nome [2]" para continuarem distintos
+                PecaStep p = new PecaStep(); p.Pd = pd; p.Prod = k > 1 ? nome + " [" + k + "]" : nome; p.Qtd = (int)Math.Min(q, 999999); r.Add(p);
+            }
+            return r.Count > 0 ? r : null;
+        }
+        static long Quantidade(string pd, List<string[]> usos, HashSet<string> filhos, Dictionary<string, long> memo, HashSet<string> caminho)
+        {
+            long v; if (memo.TryGetValue(pd, out v)) return v;
+            if (!filhos.Contains(pd)) return 1;                 // raiz
+            if (!caminho.Add(pd)) return 0;                     // ciclo (arquivo estragado)
+            long s = 0;
+            foreach (string[] u in usos) if (u[1] == pd) s += Quantidade(u[0], usos, filhos, memo, caminho);
+            caminho.Remove(pd);
+            memo[pd] = s; return s;
+        }
+
+        // entidades simples da secao DATA cujo tipo interessa: (#id, [tipo, arg1, arg2...]); pula as outras sem guardar o texto
+        static IEnumerable<KeyValuePair<string, string[]>> Entidades(TextReader tr)
+        {
+            StringBuilder sb = new StringBuilder(); bool str = false, pular = false, coment = false, dados = false; int c, ant = 0;
+            while ((c = tr.Read()) >= 0)
+            {
+                char ch = (char)c;
+                if (coment) { if (ant == '*' && ch == '/') { coment = false; ch = ' '; } ant = ch; continue; }
+                if (!str && ant == '/' && ch == '*') { coment = true; if (!pular && sb.Length > 0) sb.Length--; ant = 0; continue; }
+                ant = ch;
+                if (ch == '\'') str = !str;
+                if (!str && ch == ';')
+                {
+                    string s = pular ? null : sb.ToString().Trim();
+                    sb.Length = 0; pular = false;
+                    if (s == null) continue;
+                    if (!dados) { if (s == "DATA") dados = true; continue; }
+                    KeyValuePair<string, string[]> e;
+                    if (Entidade(s, out e)) yield return e;
+                    continue;
+                }
+                if (pular) continue;
+                sb.Append(ch);
+                // ja da para saber o tipo? (#123 = TIPO ( ...)
+                if (dados && !str && ch == '(' && sb.Length < 200)
+                {
+                    string ini = sb.ToString(); int eq = ini.IndexOf('=');
+                    if (eq > 0 && ini.IndexOf('(') == ini.Length - 1)
+                    {
+                        string tipo = ini.Substring(eq + 1, ini.Length - eq - 2).Trim();
+                        if (Array.IndexOf(Tipos, tipo) < 0) pular = true;
+                    }
+                }
+            }
+        }
+        static bool Entidade(string s, out KeyValuePair<string, string[]> e)
+        {
+            e = new KeyValuePair<string, string[]>();
+            int eq = s.IndexOf('='); if (eq <= 0 || s[0] != '#') return false;
+            int ab = s.IndexOf('(', eq); if (ab < 0 || !s.EndsWith(")")) return false;
+            string tipo = s.Substring(eq + 1, ab - eq - 1).Trim();
+            if (Array.IndexOf(Tipos, tipo) < 0) return false;
+            List<string> a = new List<string>(); a.Add(tipo);
+            int prof = 0; bool str = false; StringBuilder cur = new StringBuilder();
+            for (int i = ab + 1; i < s.Length - 1; i++)
+            {
+                char ch = s[i];
+                if (ch == '\'') str = !str;
+                if (!str && ch == '(') prof++;
+                if (!str && ch == ')') prof--;
+                if (!str && prof == 0 && ch == ',') { a.Add(cur.ToString()); cur.Length = 0; continue; }
+                cur.Append(ch);
+            }
+            a.Add(cur.ToString());
+            e = new KeyValuePair<string, string[]>(s.Substring(0, eq).Trim(), a.ToArray());
+            return true;
+        }
+        // 'texto' do STEP -> string (aspas dobradas, \X2\hhhh\X0\, \X\hh, \S\c)
+        public static string Texto(string arg)
+        {
+            string s = arg.Trim();
+            if (s.Length < 2 || s[0] != '\'' || s[s.Length - 1] != '\'') return "";
+            s = s.Substring(1, s.Length - 2).Replace("''", "'");
+            StringBuilder r = new StringBuilder();
+            for (int i = 0; i < s.Length; i++)
+            {
+                if (s[i] == '\\' && i + 3 < s.Length)
+                {
+                    if (s.Substring(i, 4) == "\\X2\\")
+                    {
+                        int fim = s.IndexOf("\\X0\\", i + 4); if (fim < 0) fim = s.Length;
+                        string hex = s.Substring(i + 4, fim - i - 4);
+                        for (int k = 0; k + 4 <= hex.Length; k += 4) { int v; if (int.TryParse(hex.Substring(k, 4), System.Globalization.NumberStyles.HexNumber, null, out v)) r.Append((char)v); }
+                        i = Math.Min(s.Length, fim + 4) - 1; continue;
+                    }
+                    if (s.Substring(i, 3) == "\\X\\" && i + 4 < s.Length)
+                    {
+                        int v; if (int.TryParse(s.Substring(i + 3, 2), System.Globalization.NumberStyles.HexNumber, null, out v)) { r.Append((char)v); i += 4; continue; }
+                    }
+                    if (s.Substring(i, 3) == "\\S\\") { r.Append((char)(s[i + 3] + 128)); i += 3; continue; }
+                }
+                if (s[i] == '\\' && i + 1 < s.Length && s[i + 1] == '\\') { r.Append('\\'); i++; continue; }
+                r.Append(s[i]);
+            }
+            return r.ToString();
         }
     }
 
+    // parte de uma montagem da equipe: o arquivo (nome dentro da pasta da peca), o nome da parte e quantas vao na montagem.
+    // De um STEP de montagem: Pd = rotulo da peca dentro do STEP (#123), Prod = nome do produto no STEP, Qs = quantidade que o STEP diz.
+    // Junto = chave da parte em que esta foi juntada ("" = parte normal).
+    class Parte
+    {
+        public string Arq, Nome, Pd = "", Prod = "", Junto = ""; public int Qtd, Qs = 1;
+        public Parte(string arq, string nome, int qtd)
+        {
+            Arq = arq; Nome = (nome ?? "").Trim(); Qtd = Math.Max(1, Math.Min(999999, qtd));
+            if (Nome == "") Nome = Path.GetFileNameWithoutExtension(arq);
+        }
+        public string Chave { get { return Arq.ToLowerInvariant() + "|" + Prod; } }
+        public Parte Copia() { Parte c = new Parte(Arq, Nome, Qtd); c.Pd = Pd; c.Prod = Prod; c.Junto = Junto; c.Qs = Qs; return c; }
+    }
+
+    // item da lista de arquivos nas janelas de adicionar/editar
     class ArqItem
     {
         public string Nome, Caminho; public bool Novo; public long Bytes;
-        public string Parte; public int Qtd = 1; public bool Mont;      // montagem: nome da parte e quantidade
-        public ArqItem(string caminho, bool novo) { Caminho = caminho; Nome = Path.GetFileName(caminho); Novo = novo; Parte = Path.GetFileNameWithoutExtension(Nome); try { Bytes = new FileInfo(caminho).Length; } catch { } }
+        public ArqItem(string caminho, bool novo) { Caminho = caminho; Nome = Path.GetFileName(caminho); Novo = novo; try { Bytes = new FileInfo(caminho).Length; } catch { } }
         public override string ToString()
         {
-            string arq = Nome + "   (" + (Bytes >= 1048576 ? (Bytes / 1048576.0).ToString("0.0") + " MB" : Math.Max(1, Bytes / 1024) + " KB") + ")" + (Novo ? "   [novo]" : "");
-            return Mont ? Qtd + "×  " + Parte + "   —   " + arq : arq;
+            return Nome + "   (" + (Bytes >= 1048576 ? (Bytes / 1048576.0).ToString("0.0") + " MB" : Math.Max(1, Bytes / 1024) + " KB") + ")" + (Novo ? "   [novo]" : "");
         }
     }
 
-    // montagem: cada arquivo da lista e uma parte, com nome e quantidade; os campos embaixo da lista editam a parte selecionada
+    // montagem: marca + resumo + botao "Partes..." embaixo da lista de arquivos. As partes sao refeitas sempre que a lista de arquivos muda
+    // (um STEP de montagem vira as pecas dele), mantendo os nomes, as juntadas e as quantidades que a pessoa mudou.
     class EditorPartes
     {
-        readonly ListBox lst; readonly CheckBox chk; readonly TextBox txt; readonly NumericUpDown num; readonly Label lbl, lq; bool ocupado;
+        readonly ListBox lst; readonly CheckBox chk; readonly Label lbl; readonly Button btn;
+        List<Parte> partes;
+        readonly Dictionary<string, KeyValuePair<DateTime, List<PecaStep>>> cache = new Dictionary<string, KeyValuePair<DateTime, List<PecaStep>>>();
         public Action Mudou = delegate { };
-        public EditorPartes(Form f, ListBox lista, int y, bool montagem)
+        public EditorPartes(Form f, ListBox lista, int y, bool montagem, List<Parte> iniciais)
         {
-            lst = lista;
-            chk = Tema.Marca(f, "Montagem: cada arquivo é uma parte, com nome e quantidade", 20, y, 520); chk.Checked = montagem;
-            lbl = Tema.Rotulo(f, "Parte selecionada", 20, y + 31, 118, 22);
-            txt = Tema.Caixa(f, 140, y + 28, 280);
-            lq = Tema.Rotulo(f, "Qtd.", 430, y + 31, 34, 22);
-            num = new NumericUpDown(); num.SetBounds(466, y + 28, 74, 26); num.Minimum = 1; num.Maximum = 999;
-            num.BackColor = Tema.Campo; num.ForeColor = Tema.Texto; num.BorderStyle = BorderStyle.FixedSingle; f.Controls.Add(num);
+            lst = lista; partes = iniciais ?? new List<Parte>();
+            chk = Tema.Marca(f, "Montagem: as partes vêm do STEP, com nome e quantidade", 20, y, 520); chk.Checked = montagem;
+            lbl = Tema.Rotulo(f, "", 20, y + 31, 400, 22);
+            btn = Tema.Botao_(f, "Partes...", 430, y + 27, 110, 28, false);
             chk.CheckedChanged += delegate { Atualizar(); Mudou(); };
-            lst.SelectedIndexChanged += delegate { if (!ocupado) Carregar(); };
-            txt.TextChanged += delegate { Gravar(); };
-            num.ValueChanged += delegate { Gravar(); };
-            Atualizar();
+            btn.Click += delegate { if (new JanelaPartes(partes).Mostrar(f)) Resumo(); };
+            lbl.Visible = btn.Visible = chk.Checked; Resumo();      // as partes sao refeitas no primeiro Atualizar (depois de encher a lista)
         }
         public bool Ligado { get { return chk.Checked; } }
-        // chamar depois de mexer na lista (itens novos entram no modo atual)
+        List<PecaStep> Ler(string caminho)
+        {
+            DateTime t; try { t = File.GetLastWriteTimeUtc(caminho); } catch { return null; }
+            KeyValuePair<DateTime, List<PecaStep>> c;
+            if (cache.TryGetValue(caminho, out c) && c.Key == t) return c.Value;
+            List<PecaStep> l = StepLeitor.Folhas(caminho); cache[caminho] = new KeyValuePair<DateTime, List<PecaStep>>(t, l); return l;
+        }
+        // chamar depois de mexer na lista de arquivos
         public void Atualizar()
         {
-            ocupado = true;
-            for (int i = 0; i < lst.Items.Count; i++) { ArqItem it = (ArqItem)lst.Items[i]; it.Mont = chk.Checked; lst.Items[i] = it; }
-            if (chk.Checked && lst.SelectedIndices.Count == 0 && lst.Items.Count > 0) lst.SelectedIndex = 0;
-            ocupado = false;
-            lbl.Visible = txt.Visible = lq.Visible = num.Visible = chk.Checked;
-            Carregar();
+            lbl.Visible = btn.Visible = chk.Checked;
+            if (!chk.Checked) return;
+            List<string> cam = new List<string>(); foreach (object o in lst.Items) cam.Add(((ArqItem)o).Caminho);
+            Cursor ant = Cursor.Current; Cursor.Current = Cursors.WaitCursor;
+            try { partes = PecaEquipe.Refazer(cam.ToArray(), partes, Ler); } finally { Cursor.Current = ant; }
+            Resumo();
         }
-        void Carregar()
+        void Resumo()
         {
-            ArqItem it = lst.SelectedIndices.Count == 1 ? (ArqItem)lst.SelectedItem : null;
-            ocupado = true;
-            txt.Enabled = num.Enabled = it != null;
-            txt.Text = it != null ? it.Parte : ""; num.Value = it != null ? Math.Max(1, Math.Min(999, it.Qtd)) : 1;
-            ocupado = false;
-        }
-        void Gravar()
-        {
-            if (ocupado || !chk.Checked || lst.SelectedIndices.Count != 1) return;
-            int i = lst.SelectedIndex; ArqItem it = (ArqItem)lst.Items[i];
-            it.Parte = txt.Text; it.Qtd = (int)num.Value;
-            ocupado = true; lst.Items[i] = it; if (lst.SelectedIndex != i) lst.SelectedIndex = i; ocupado = false;
+            int n = 0, t = 0; foreach (Parte p in partes) if (p.Junto == "") { n++; t += p.Qtd; }
+            lbl.Text = n == 0 ? "Sem partes (adicione os arquivos)" : n + (n > 1 ? " partes" : " parte") + " · " + t + (t > 1 ? " peças" : " peça") + " no total";
+            btn.Enabled = n > 0;
         }
         // null se nao for montagem
         public List<Parte> Partes()
         {
             if (!chk.Checked) return null;
-            List<Parte> l = new List<Parte>();
-            foreach (object o in lst.Items) { ArqItem a = (ArqItem)o; l.Add(new Parte(a.Nome, a.Parte, a.Qtd)); }
-            return l;
+            List<Parte> l = new List<Parte>(); foreach (Parte p in partes) l.Add(p.Copia()); return l;
+        }
+    }
+
+    // janela das partes: nome e quantidade de cada uma; "Juntar" quando a mesma peca veio separada (soma as quantidades); "Separar" desfaz
+    class JanelaPartes
+    {
+        readonly List<Parte> orig; List<Parte> l;
+        public JanelaPartes(List<Parte> partes) { orig = partes; }
+        static List<Parte> Juntadas(List<Parte> l, Parte p) { return l.FindAll(delegate(Parte h) { return h.Junto == p.Chave; }); }
+        public static void Juntar(List<Parte> l, List<Parte> sel)
+        {
+            if (sel.Count < 2) return;
+            Parte alvo = sel[0];
+            for (int i = 1; i < sel.Count; i++)
+            {
+                Parte o = sel[i]; int hq = 0;
+                foreach (Parte h in Juntadas(l, o)) { h.Junto = alvo.Chave; hq += h.Qtd; }
+                o.Qtd = Math.Max(1, o.Qtd - hq); o.Junto = alvo.Chave;
+                alvo.Qtd += o.Qtd + hq;
+            }
+        }
+        public static void Separar(List<Parte> l, Parte p)
+        {
+            foreach (Parte h in Juntadas(l, p)) { p.Qtd -= h.Qtd; h.Junto = ""; }
+            p.Qtd = Math.Max(1, p.Qtd);
+        }
+        public bool Mostrar(IWin32Window dono)
+        {
+            l = new List<Parte>(); foreach (Parte p in orig) l.Add(p.Copia());
+            Form f = Tema.Janela("Partes da montagem - FTC_CAD", 600, 520);
+            Tema.Rotulo(f, "Partes (selecione várias com Ctrl ou Shift para juntar)", 20, 12, 560, 20);
+            ListBox lst = Tema.Lista(f, 20, 34, 560, 300); lst.SelectionMode = SelectionMode.MultiExtended;
+            Tema.Rotulo(f, "Nome", 20, 349, 50, 22);
+            TextBox txt = Tema.Caixa(f, 74, 346, 330);
+            Tema.Rotulo(f, "Qtd.", 418, 349, 36, 22);
+            NumericUpDown num = new NumericUpDown(); num.SetBounds(456, 346, 124, 26); num.Minimum = 1; num.Maximum = 999999;
+            num.BackColor = Tema.Campo; num.ForeColor = Tema.Texto; num.BorderStyle = BorderStyle.FixedSingle; f.Controls.Add(num);
+            Button bJ = Tema.Botao_(f, "Juntar selecionadas", 20, 384, 180, 28, false);
+            Button bS = Tema.Botao_(f, "Separar", 210, 384, 110, 28, true);
+            Label dica = Tema.Rotulo(f, "Juntar: quando a mesma peça veio como partes diferentes. As quantidades somam e o nome fica o da primeira selecionada.", 20, 420, 560, 40); dica.ForeColor = Tema.Suave;
+            Button ok = Tema.Botao_(f, "OK", 340, 474, 120, 30, false);
+            Button cancel = Tema.Botao_(f, "Cancelar", 470, 474, 110, 30, true);
+            bool ocupado = false;
+            Func<Parte, string> texto = delegate(Parte p)
+            {
+                List<string> js = new List<string>(); foreach (Parte h in Juntadas(l, p)) js.Add(h.Nome);
+                return p.Qtd + "×  " + p.Nome + (js.Count > 0 ? "   (+ " + string.Join(", ", js.ToArray()) + ")" : "") + "   —   " + p.Arq;
+            };
+            Action encher = null, carregar = null;
+            encher = delegate
+            {
+                ocupado = true;
+                List<Parte> sel = new List<Parte>(); foreach (object o in lst.SelectedItems) sel.Add((Parte)((KeyValuePair<Parte, string>)o).Key);
+                lst.BeginUpdate(); lst.Items.Clear(); lst.DisplayMember = "Value";
+                foreach (Parte p in l) if (p.Junto == "") lst.Items.Add(new KeyValuePair<Parte, string>(p, texto(p)));
+                for (int i = 0; i < lst.Items.Count; i++) if (sel.Contains(((KeyValuePair<Parte, string>)lst.Items[i]).Key)) lst.SetSelected(i, true);
+                if (lst.SelectedIndices.Count == 0 && lst.Items.Count > 0) lst.SelectedIndex = 0;
+                lst.EndUpdate(); ocupado = false; carregar();
+            };
+            Func<List<Parte>> selecionadas = delegate
+            {
+                List<Parte> s = new List<Parte>(); foreach (int i in lst.SelectedIndices) s.Add(((KeyValuePair<Parte, string>)lst.Items[i]).Key); return s;
+            };
+            carregar = delegate
+            {
+                List<Parte> s = selecionadas(); Parte p = s.Count == 1 ? s[0] : null;
+                ocupado = true;
+                txt.Enabled = num.Enabled = p != null;
+                txt.Text = p != null ? p.Nome : ""; num.Value = p != null ? Math.Max(1, Math.Min(999999, p.Qtd)) : 1;
+                ocupado = false;
+                bJ.Enabled = s.Count >= 2; bS.Enabled = p != null && Juntadas(l, p).Count > 0;
+            };
+            Action gravar = delegate
+            {
+                if (ocupado) return;
+                List<Parte> s = selecionadas(); if (s.Count != 1) return;
+                s[0].Nome = txt.Text.Trim() != "" ? txt.Text.Trim() : s[0].Nome; s[0].Qtd = (int)num.Value;
+                int i = lst.SelectedIndex; ocupado = true; lst.Items[i] = new KeyValuePair<Parte, string>(s[0], texto(s[0])); lst.SetSelected(i, true); ocupado = false;
+            };
+            lst.SelectedIndexChanged += delegate { if (!ocupado) carregar(); };
+            txt.TextChanged += delegate { gravar(); };
+            num.ValueChanged += delegate { gravar(); };
+            bJ.Click += delegate { Juntar(l, selecionadas()); encher(); };
+            bS.Click += delegate { List<Parte> s = selecionadas(); if (s.Count == 1) Separar(l, s[0]); encher(); };
+            bool aceito = false;
+            ok.Click += delegate { aceito = true; f.Close(); };
+            cancel.Click += delegate { f.Close(); };
+            encher();
+            f.ShowDialog(dono);
+            if (!aceito) return false;
+            orig.Clear(); orig.AddRange(l);
+            return true;
         }
     }
 
@@ -894,7 +1207,7 @@ namespace FtcCad
             Button btnArq = Tema.Botao_(f, "Adicionar...", 430, 34, 110, 28, false);
             Button btnTirar = Tema.Botao_(f, "Tirar", 430, 68, 110, 28, true);
             CheckBox chkSep = Tema.Marca(f, "Criar uma peça para cada arquivo (em vez de uma peça com todos)", 20, 158, 520); chkSep.Visible = false;
-            EditorPartes ed = new EditorPartes(f, lst, 128, false);
+            EditorPartes ed = new EditorPartes(f, lst, 128, false, null);
             Tema.Rotulo(f, "Nome da peça", 20, 190, 520, 20);
             TextBox txtNome = Tema.Caixa(f, 20, 212, 520);
             Tema.Rotulo(f, "Código (opcional, ex.: 2101-0006-0001)", 20, 248, 520, 20);
@@ -1018,7 +1331,7 @@ namespace FtcCad
             Button btnArq = Tema.Botao_(f, "Adicionar...", 430, 34, 110, 28, false);
             Button btnTirar = Tema.Botao_(f, "Tirar", 430, 68, 110, 28, true);
             Label ldica = Tema.Rotulo(f, "Os arquivos tirados vão para a Lixeira ao salvar.", 20, 126, 520, 20); ldica.ForeColor = Tema.Suave;
-            EditorPartes ed = new EditorPartes(f, lst, 150, p.Montagem);
+            EditorPartes ed = new EditorPartes(f, lst, 150, p.Montagem, p.Montagem ? p.Partes() : null);
             Tema.Rotulo(f, "Nome da peça", 20, 210, 520, 20);
             TextBox txtNome = Tema.Caixa(f, 20, 232, 520);
             Tema.Rotulo(f, "Código (opcional, ex.: 2101-0006-0001)", 20, 268, 520, 20);
@@ -1042,8 +1355,7 @@ namespace FtcCad
             Button cancel = Tema.Botao_(f, "Cancelar", 430, 610, 110, 30, true);
             cancel.Click += delegate { f.Close(); };
 
-            string[] atuais = p.Arquivos(); List<Parte> partes = p.Partes();
-            for (int i = 0; i < atuais.Length; i++) { ArqItem it = new ArqItem(atuais[i], false); it.Parte = partes[i].Nome; it.Qtd = partes[i].Qtd; lst.Items.Add(it); }
+            foreach (string a in p.Arquivos()) lst.Items.Add(new ArqItem(a, false));
             ed.Atualizar();
             txtNome.Text = p.Nome; txtCod.Text = p.Codigo;
             cmbFab.Text = Json.Str(m, "fab") != "" ? Json.Str(m, "fab") : "Outro";
@@ -1070,9 +1382,7 @@ namespace FtcCad
                             if (!igual.Novo && !remover.Contains(igual.Nome)) remover.Add(igual.Nome);   // o antigo vai para a Lixeira ao salvar (e sai mesmo se o novo for tirado depois)
                             lst.Items.Remove(igual);
                         }
-                        ArqItem novo = new ArqItem(a, true);
-                        if (igual != null) { novo.Parte = igual.Parte; novo.Qtd = igual.Qtd; }      // arquivo trocado continua a mesma parte
-                        lst.Items.Add(novo);
+                        lst.Items.Add(new ArqItem(a, true));      // arquivo trocado (mesmo nome) continua com as mesmas partes
                     }
                     ed.Atualizar();
                 }
@@ -1114,6 +1424,116 @@ namespace FtcCad
                 catch (Exception ex) { Tema.Msg("Não consegui salvar: " + ex.Message, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
             };
             f.ShowDialog();
+        }
+    }
+
+    // ------------------------------------------------------------------ STL de uma parte de montagem da equipe (clique no catalogo)
+    // Converte so aquela parte, direto do STEP da pasta da equipe, com o conversor step2stl (OpenCascade), baixado na primeira vez.
+    // O STL fica no computador (pasta STL ao lado do programa), nunca no Drive; e reaproveitado enquanto o STEP nao mudar.
+    static class GerarStl
+    {
+        public const string Conversor = "step2stl-1.exe";       // versao no nome: conversor novo = nome novo (o antigo nao e reaproveitado)
+        public static string PastaConv { get { return Path.Combine(Program.Root, "ferramentas"); } }
+        public static string PastaStl { get { return Path.Combine(Program.Root, "STL"); } }
+
+        // destino do STL de uma parte (sem gerar)
+        public static string Destino(PecaEquipe p, Parte parte, List<Parte> todas)
+        {
+            int iguais = 0; foreach (Parte x in todas) if (x.Junto == "" && string.Equals(PecaEquipe.NomeSeguro(x.Nome), PecaEquipe.NomeSeguro(parte.Nome), StringComparison.OrdinalIgnoreCase)) iguais++;
+            string n = PecaEquipe.NomeSeguro(parte.Nome);
+            if (iguais > 1) n += " (" + (parte.Pd != "" ? parte.Pd.TrimStart('#') : PecaEquipe.NomeSeguro(Path.GetFileNameWithoutExtension(parte.Arq))) + ")";
+            return Path.Combine(Path.Combine(PastaStl, PecaEquipe.NomeSeguro(p.Nome)), n + ".stl");
+        }
+        public static bool Atual(string stl, string step)
+        {
+            try { return File.Exists(stl) && new FileInfo(stl).Length > 84 && File.GetLastWriteTimeUtc(stl) >= File.GetLastWriteTimeUtc(step); } catch { return false; }
+        }
+        static bool ConversorOk(string exe)
+        {
+            try
+            {
+                if (!File.Exists(exe) || new FileInfo(exe).Length < 1000000) return false;
+                using (FileStream fs = File.OpenRead(exe)) return fs.ReadByte() == 'M' && fs.ReadByte() == 'Z';
+            }
+            catch { return false; }
+        }
+
+        public static void Rodar(string arquivo, string arq, string pd)
+        {
+            string titulo = "STL da parte - FTC_CAD";
+            string pasta = Cfg.PastaEquipe();
+            if (pasta == null) { Tema.Msg("A pasta da equipe não está configurada.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+            if (pd != "-" && !Regex.IsMatch(pd ?? "", @"^#\d+$")) return;
+            PecaEquipe p; string step = null;
+            try { p = PecaEquipe.Abrir(pasta, arquivo); }
+            catch (Exception ex) { Tema.Msg(ex.Message, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+            foreach (string a in p.Arquivos()) if (string.Equals(Path.GetFileName(a), arq, StringComparison.OrdinalIgnoreCase)) step = a;
+            if (step == null || !StepLeitor.EhStep(step)) { Tema.Msg("Não achei o arquivo STEP '" + arq + "' nessa peça. O catálogo pode estar desatualizado: aperte F5.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+            List<Parte> todas = p.Partes();
+            Parte parte = todas.Find(delegate(Parte x) { return string.Equals(x.Arq, arq, StringComparison.OrdinalIgnoreCase) && (pd == "-" ? x.Pd == "" : x.Pd == pd); });
+            if (parte == null) { parte = new Parte(arq, "", 1); parte.Pd = pd == "-" ? "" : pd; }
+            string destino = Destino(p, parte, todas);
+            string exe = Path.Combine(PastaConv, Conversor);
+
+            JanelaProgresso f = new JanelaProgresso(titulo, parte.Nome, 520);
+            bool ok = false; string erro = null;
+            f.Shown += delegate
+            {
+                Thread th = new Thread(delegate()
+                {
+                    string tmpExe = exe + ".baixando", tmpStl = destino + ".gerando";
+                    try
+                    {
+                        if (Atual(destino, step)) ok = true;
+                        else
+                        {
+                            if (!ConversorOk(exe))
+                            {
+                                f.Ui(delegate { f.LDetalhe.Text = "Primeira vez: baixando o conversor de STL (só uma vez)."; });
+                                Directory.CreateDirectory(PastaConv);
+                                if (!Rede.Baixar(Program.Base + "ferramentas/" + Conversor, tmpExe, delegate(long l, long t) { f.Progresso(l, t); return f.Cancelar; })) return;
+                                if (File.Exists(exe)) File.Delete(exe);
+                                File.Move(tmpExe, exe);
+                                if (!ConversorOk(exe)) { try { File.Delete(exe); } catch { } throw new Exception("o conversor baixado veio inválido."); }
+                            }
+                            f.Ui(delegate { f.Barra.Style = ProgressBarStyle.Marquee; f.LStatus.Text = "Convertendo para STL..."; f.LDetalhe.Text = "Lendo " + Path.GetFileName(step) + " (um STEP grande pode demorar)"; });
+                            Directory.CreateDirectory(Path.GetDirectoryName(destino));
+                            ProcessStartInfo si = new ProcessStartInfo(exe, "\"" + step + "\" \"" + (parte.Pd != "" ? parte.Pd : "-") + "\" \"" + tmpStl + "\"");
+                            si.UseShellExecute = false; si.CreateNoWindow = true; si.WorkingDirectory = PastaConv;
+                            using (Process pr = Process.Start(si))
+                            {
+                                while (!pr.WaitForExit(200)) if (f.Cancelar) { try { pr.Kill(); } catch { } return; }
+                                int c = pr.ExitCode;
+                                if (c == 2) throw new Exception("não consegui ler o arquivo STEP.");
+                                if (c == 3) throw new Exception("essa parte não existe mais no STEP (o arquivo foi trocado?). Abra \"editar\" na peça e salve para atualizar as partes.");
+                                if (c == 4) throw new Exception("essa parte não tem forma 3D no STEP.");
+                                if (c != 0 || !File.Exists(tmpStl) || new FileInfo(tmpStl).Length <= 84) throw new Exception("o conversor não conseguiu gerar o STL (código " + c + ").");
+                            }
+                            if (File.Exists(destino)) File.Delete(destino);
+                            File.Move(tmpStl, destino); ok = true;
+                        }
+                    }
+                    catch (Exception ex) { erro = ex.Message; }
+                    finally
+                    {
+                        try { if (File.Exists(tmpExe)) File.Delete(tmpExe); } catch { }
+                        try { if (File.Exists(tmpStl)) File.Delete(tmpStl); } catch { }
+                    }
+                    f.Ui(delegate
+                    {
+                        if (!ok) { f.Close(); return; }
+                        try { Clipboard.SetText(destino); } catch { }
+                        f.Barra.Style = ProgressBarStyle.Blocks; f.Barra.Value = 1000;
+                        f.LStatus.Text = "Pronto! O caminho do STL foi copiado."; f.LDetalhe.Text = destino;
+                        f.Cancelar = false; f.Btn.Enabled = true; f.Btn.Text = "Fechar";
+                        System.Windows.Forms.Timer tm = new System.Windows.Forms.Timer(); tm.Interval = 1800;
+                        tm.Tick += delegate { tm.Stop(); f.Close(); }; tm.Start();
+                    });
+                });
+                th.IsBackground = true; th.Start();
+            };
+            f.ShowDialog();
+            if (!ok && erro != null) Tema.Msg("Não consegui gerar o STL: " + erro, titulo, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -1423,6 +1843,11 @@ namespace FtcCad
                     else if (acao == "remover") { if (arq != null) Remover.Rodar(arq); }
                     else if (acao == "editar") { if (arq != null) Editar.Rodar(arq); }
                     else if (acao == "abrir") { if (arq != null) PastaPeca.Abrir(arq); }
+                    else if (acao == "stl")
+                    {
+                        Match mf = Regex.Match(a, @"[?&]f=([^&]+)"), md = Regex.Match(a, @"[?&]pd=([^&]+)");
+                        if (arq != null && mf.Success && md.Success) GerarStl.Rodar(arq, Uri.UnescapeDataString(mf.Groups[1].Value), Uri.UnescapeDataString(md.Groups[1].Value));
+                    }
                     else if (acao == "estoque")
                     {
                         if (arq != null)
