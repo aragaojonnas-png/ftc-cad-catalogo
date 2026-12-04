@@ -422,7 +422,7 @@ $('more').onclick = () => { shown += PAGE; draw(); };
 // Fica so neste computador: as midias no IndexedDB do navegador, os ajustes no localStorage (nada vai para a pasta da equipe).
 const FOCOS = {nw: '0% 0%', n: '50% 0%', ne: '100% 0%', w: '0% 50%', c: '50% 50%', e: '100% 50%', sw: '0% 100%', s: '50% 100%', se: '100% 100%'};
 const FOCO_NOME = {nw: 'em cima, à esquerda', n: 'em cima', ne: 'em cima, à direita', w: 'à esquerda', c: 'no centro', e: 'à direita', sw: 'embaixo, à esquerda', s: 'embaixo', se: 'embaixo, à direita'};
-const FZ0 = {midia: null, foco: 'c', pelicula: 50, paineis: 65, fora: 'continuar', bateria: true, movimento: false};   // valores de fabrica do Design System
+const FZ0 = {midia: 'ondas', foco: 'c', pelicula: 50, paineis: 65, fora: 'continuar', bateria: true, movimento: false};   // valores de fabrica do Design System; o catalogo ja abre com o fundo Ondas (quem escolher outro ou "Nenhum" fica com a escolha)
 const FZ = Object.assign({}, FZ0);
 try { Object.assign(FZ, JSON.parse(localStorage.getItem('ftccad-fundo') || '{}')); } catch (e) {}
 const salvaFz = () => { try { localStorage.setItem('ftccad-fundo', JSON.stringify(FZ)); } catch (e) {} };
