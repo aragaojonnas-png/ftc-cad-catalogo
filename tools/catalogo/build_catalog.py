@@ -220,6 +220,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--fonte)}
 header{background:linear-gradient(180deg,var(--hdr) 0%,var(--bg2) 100%);border-bottom:1px solid var(--line);padding:12px 16px 10px}
 @media (min-width:700px){header{position:sticky;top:0;z-index:5}}
 .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#tsBadge{font:inherit;font-size:11.5px;font-weight:700;color:var(--pdk);background:var(--pdbg);border:1px solid var(--pdbd);border-radius:6px;padding:2px 8px;cursor:pointer;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.ts-l{display:flex;flex-direction:column;gap:6px}
+.ts-r{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}
+.ts-r:hover{border-color:var(--ink)}
+.ts-r.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.ts-r small{color:var(--mute);font-size:12px}
+.ts-f{display:flex;gap:6px}
+.ts-f input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
 h1{font-size:16px;margin:0;font-weight:650;white-space:nowrap;color:var(--hi)}
 #count{color:var(--mute);font-size:13px;margin-left:auto;white-space:nowrap}
 input[type=search],select{height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
@@ -452,6 +460,7 @@ temaClaro.addEventListener('change', () => { if (AP.tema === 'sistema') { aplica
 <header>
   <div class="top">
     <h1>Catálogo FTC_CAD</h1>
+    <button id="tsBadge" type="button" hidden title="Este computador está usando uma versão em teste. Clique para trocar.">teste</button>
     <nav class="views" id="views" aria-label="Visão"><button type="button" class="vw on" data-v="cat">Catálogo</button><button type="button" class="vw" data-v="eq">Peças da equipe<small id="eqcount"></small></button></nav>
     <input id="q" type="search" placeholder="Buscar por nome ou código (ex.: servo, 2101-0006, hub 8mm)" aria-label="Buscar" autofocus>
     <span id="count" aria-live="polite"></span>
@@ -477,6 +486,7 @@ temaClaro.addEventListener('change', () => { if (AP.tema === 'sistema') { aplica
 <input id="fonteArq" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
 <script id="fundo-ondas" type="text/plain">__ONDAS_MP4__</script>
 <script src="extras.js"></script>
+<script src="teste.js"></script>
 <script src="baixadas.js"></script>
 <script src="estoque.js"></script>
 <script id="data" type="application/json">__DATA__</script>
@@ -547,7 +557,8 @@ function loadScript(src){ return new Promise(ok => { const sc = document.createE
 window.addEventListener('focus', async () => {
   if (Date.now() - _ex < 1500) return; _ex = Date.now();
   window.EXTRAS_ERROS = undefined;
-  await Promise.all([loadScript('extras.js'), loadScript('baixadas.js'), loadScript('estoque.js')]);
+  await Promise.all([loadScript('extras.js'), loadScript('baixadas.js'), loadScript('estoque.js'), loadScript('teste.js')]);
+  tsBadge();
   let mudou = false;
   if (exSig() !== EXJ) { mergeExtras(); mudou = true; }
   if (JSON.stringify(window.BAIXADAS || null) !== DLJ) { loadDL(); mudou = true; }
@@ -944,11 +955,39 @@ function fundoCorpo(){
   }
   return h + '<div class="fz-sec">Acessibilidade</div>' + fzLinha('Reduzir movimento', 'O vídeo de fundo fica parado e os efeitos que deslizam param.', fzSw('movimento', 'Reduzir movimento'));
 }
+let RAMOS = null;   // branches do GitHub: null = ainda nao buscou, 'erro' = falhou
+function carregaRamos(){
+  RAMOS = 'carregando';
+  fetch('https://api.github.com/repos/aragaojonnas-png/ftc-cad-catalogo/branches?per_page=100').then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(l => { RAMOS = l.map(b => b.name).filter(n => n !== 'main'); }, () => { RAMOS = 'erro'; })
+    .then(() => { if (fzAberto() && PZ_ABA === 'teste') fzAbre(); });
+}
+const ramoAtual = () => (window.TESTE && window.TESTE.ramo) || 'main';
+function testeCorpo(){
+  if (RAMOS === null) carregaRamos();
+  const at = ramoAtual();
+  const item = (id, nome, desc) => '<button type="button" class="ts-r' + (at === id ? ' on' : '') + '" data-tsr="' + esc(id) + '"' + (at === id ? ' aria-current="true"' : '') + '><b>' + esc(nome) + (at === id ? ' · em uso' : '') + '</b>' + (desc ? '<small>' + desc + '</small>' : '') + '</button>';
+  const lista = RAMOS === 'carregando' || RAMOS === null ? '<small>Buscando as versões de teste no GitHub...</small>'
+    : RAMOS === 'erro' ? '<small>Não consegui buscar a lista no GitHub. Digite o nome abaixo.</small>'
+    : RAMOS.length ? RAMOS.map(r => item(r, r, '')).join('') : '<small>Nenhuma versão em teste agora.</small>';
+  return fzLinha('Versão do app neste computador', 'O modo teste faz o FTC_CAD deste computador se atualizar por uma versão ainda não publicada. A equipe continua com a publicada. Ao trocar, feche o catálogo e abra o FTC_CAD de novo.',
+      '<div class="ts-l">' + item('main', 'Versão publicada', 'A que toda a equipe usa.') + lista
+      + (at !== 'main' && RAMOS !== 'carregando' && (!Array.isArray(RAMOS) || !RAMOS.includes(at)) ? item(at, at, 'Não está mais no GitHub.') : '') + '</div>', true)
+    + fzLinha('Outra versão', 'Se a versão que você quer não aparece na lista, digite o nome dela.', '<div class="ts-f"><input id="tsNome" type="text" placeholder="nome da versão (branch)" aria-label="Nome da versão" spellcheck="false"><button type="button" class="btn2" data-tsusa="1">Usar</button></div>', true);
+}
+function usaRamo(r){
+  r = (r || '').trim(); if (!r) return;
+  toast(r === 'main' ? 'Voltando para a versão publicada... uma janela vai abrir.' : 'Carregando a versão de teste... uma janela vai abrir.');
+  location.href = 'ftccad://teste?ramo=' + encodeURIComponent(r);
+}
+$('tsBadge').addEventListener('click', () => { PZ_ABA = 'teste'; fzAbre(); });
+function tsBadge(){ const b = $('tsBadge'), r = ramoAtual(); b.hidden = r === 'main'; b.textContent = 'modo teste'; b.title = 'Este computador está usando a versão em teste "' + r + '". Clique para trocar.'; }
+tsBadge();
 function fzAbre(){
   const rolo = fzAberto() ? $('dlg').querySelector('.fz-corpo').scrollTop : 0;
   const aba = (id, nome) => '<button type="button" role="tab" aria-selected="' + (PZ_ABA === id) + '" class="' + (PZ_ABA === id ? 'on' : '') + '" data-fzaba="' + id + '">' + nome + '</button>';
   $('dlg').innerHTML = '<div class="box fundo" role="dialog" aria-label="Personalizar"><h2>Personalizar</h2><div class="sub">Fica só neste computador (não vai para a pasta da equipe).</div>'
-    + '<div class="fz-abas" role="tablist">' + aba('aparencia', 'Aparência') + aba('fundo', 'Fundo') + '</div><div class="fz-corpo">' + (PZ_ABA === 'fundo' ? fundoCorpo() : apCorpo())
+    + '<div class="fz-abas" role="tablist">' + aba('aparencia', 'Aparência') + aba('fundo', 'Fundo') + (window.TESTE ? aba('teste', 'Teste') : '') + '</div><div class="fz-corpo">' + (PZ_ABA === 'fundo' ? fundoCorpo() : PZ_ABA === 'teste' && window.TESTE ? testeCorpo() : apCorpo())
     + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
   $('dlg').hidden = false; $('dlg').querySelector('.fz-corpo').scrollTop = rolo; ctlVideo(); pintaOndas();
 }
@@ -961,6 +1000,9 @@ $('dlg').addEventListener('click', ev => {
   if (q('[data-apc]') || q('[data-fzo]')) return;   // personalizada ja selecionada: o clique abre o seletor de cor
   const ab = q('[data-fzaba]'), at = q('[data-apt]'), ad = q('[data-apd]'), af = q('[data-apf]'), oc = q('[data-fzoc]');
   if (ab) { PZ_ABA = ab.dataset.fzaba; fzAbre(); $('dlg').querySelector('.fz-corpo').scrollTop = 0; return; }
+  const tsr = q('[data-tsr]');
+  if (tsr) { if (tsr.dataset.tsr !== ramoAtual()) usaRamo(tsr.dataset.tsr); return; }
+  if (q('[data-tsusa]')) { usaRamo($('tsNome').value); return; }
   if (tira) { tiraMidia(tira.dataset.fztira); return; }
   if (atira) { tiraFonte(atira.dataset.aptira); return; }
   if (at) { AP.tema = at.dataset.apt; salvaAp(); temaPeloFundo(); aplicaAparencia(); fzAbre(); return; }
@@ -974,6 +1016,7 @@ $('dlg').addEventListener('click', ev => {
   if (fr) { FZ.fora = fr.dataset.fzfora; salvaFz(); fzAbre(); return; }
   if (sw) { FZ[sw.dataset.fzsw] = !FZ[sw.dataset.fzsw]; salvaFz(); aplicaFundo(); fzAbre(); }
 });
+$('dlg').addEventListener('keydown', ev => { if (ev.target.id === 'tsNome' && ev.key === 'Enter') { ev.preventDefault(); usaRamo(ev.target.value); } });
 $('dlg').addEventListener('keydown', ev => { const t = ev.target.closest('.fz-tile, .ap-perso, .ap-par'); if (!t || ev.target !== t || (ev.key !== 'Enter' && ev.key !== ' ')) return;
   ev.preventDefault(); const cor = t.classList.contains('on') && t.querySelector('input[type=color]');
   if (cor) { try { cor.showPicker(); } catch (e) { cor.click(); } } else t.click(); });

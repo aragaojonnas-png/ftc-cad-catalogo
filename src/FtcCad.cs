@@ -197,6 +197,19 @@ namespace FtcCad
             using (WebResponse rs = rq.GetResponse())
             using (StreamReader sr = new StreamReader(rs.GetResponseStream(), Encoding.UTF8)) return sr.ReadToEnd();
         }
+        // commit atual de um branch (API do GitHub, sem login: 60 pedidos por hora, sobra)
+        public static string Sha(string ramo, int timeoutMs)
+        {
+            HttpWebRequest rq = (HttpWebRequest)WebRequest.Create("https://api.github.com/repos/aragaojonnas-png/ftc-cad-catalogo/commits/" + ramo);
+            rq.UserAgent = Rede.Agente; rq.Accept = "application/vnd.github.sha"; rq.Timeout = timeoutMs; rq.ReadWriteTimeout = timeoutMs;
+            using (WebResponse rs = rq.GetResponse())
+            using (StreamReader sr = new StreamReader(rs.GetResponseStream(), Encoding.ASCII))
+            {
+                string v = sr.ReadToEnd().Trim();
+                if (!Regex.IsMatch(v, "^[0-9a-f]{40}$")) throw new Exception("resposta inesperada do GitHub");
+                return v;
+            }
+        }
         public static void Arquivo(string nome, string destino)
         {
             string tmp = destino + ".novo";
@@ -299,7 +312,7 @@ namespace FtcCad
                     catch (Exception ex) { erro(baseDir, "não consegui listar a pasta: " + ex.Message); }
                     foreach (string o in origens)
                     {
-                        string nome = Path.GetFileName(Path.GetDirectoryName(o));
+                        string nome = string.Equals(Path.GetFileName(o), PecaEquipe.NomeJson, StringComparison.OrdinalIgnoreCase) ? Path.GetFileName(Path.GetDirectoryName(o)) : Path.GetFileNameWithoutExtension(o);      // formato antigo: o nome do .step
                         try
                         {
                             Dictionary<string, object> e = PecaEquipe.Linha(pasta, o);
@@ -1558,6 +1571,60 @@ namespace FtcCad
         }
     }
 
+    // ------------------------------------------------------------------ modo teste (so neste computador)
+    // O app passa a se atualizar por um branch do GitHub (versao em teste) em vez da main. A equipe nao e afetada.
+    static class ModoTeste
+    {
+        public static bool Valido(string r) { return r != null && Regex.IsMatch(r, @"^[A-Za-z0-9._/-]{1,100}$") && !r.Contains("..") && !r.StartsWith("/") && !r.EndsWith("/"); }
+        // teste.js: o catalogo mostra a aba "Teste" (so com o app que entende ftccad://teste) e o selo quando esta em teste
+        public static void Js()
+        {
+            Dictionary<string, object> d = new Dictionary<string, object>();
+            d["ramo"] = Program.Ramo; d["ver"] = Program.Ramo == "main" ? "" : Cfg.Get("testeVer");
+            File.WriteAllText(Path.Combine(Program.Root, "teste.js"), "window.TESTE = " + Json.S().Serialize(d) + ";", new UTF8Encoding(false));
+        }
+        public static void Trocar(string ramo)
+        {
+            string titulo = "Modo teste - FTC_CAD";
+            if (!Valido(ramo)) { Tema.Msg("Nome de versão inválido: " + ramo, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+            bool teste = ramo != "main";
+            string remoto = null, erro = null;
+            Form splash = Abrir.Splash(teste ? "Buscando a versão de teste '" + ramo + "'..." : "Voltando para a versão publicada...");
+            Task t = Task.Factory.StartNew(delegate()
+            {
+                try
+                {
+                    if (teste) { remoto = Rede.Sha(ramo, 15000); Program.Ref = remoto; }
+                    else remoto = Rede.Texto("versao.txt", 15000).Trim();
+                }
+                catch (Exception ex) { erro = ex.Message; }
+            });
+            while (!t.IsCompleted) { Application.DoEvents(); Thread.Sleep(30); }
+            if (remoto == null)
+            {
+                splash.Close();
+                Tema.Msg(teste ? "Não achei a versão de teste '" + ramo + "' no GitHub (" + erro + "). Nada foi mudado." : "Sem conexão com o GitHub (" + erro + "). Nada foi mudado.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            string ramoAntes = Cfg.Get("ramo"), verAntes = Cfg.Get("testeVer");
+            Cfg.Set("ramo", ramo); Cfg.Set("testeVer", "");
+            t = Task.Factory.StartNew(delegate() { try { Abrir.Atualizar(remoto); } catch (Exception ex) { erro = ex.Message; } });
+            while (!t.IsCompleted) { Application.DoEvents(); Thread.Sleep(30); }
+            splash.Close();
+            if (erro != null)
+            {
+                Cfg.Set("ramo", ramoAntes); Cfg.Set("testeVer", verAntes);
+                try { File.Delete(Program.Exe + ".novo"); } catch { }
+                Tema.Msg("Não consegui baixar a versão (" + erro + "). Continua a de antes.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            // versao.txt vazio: se a versao de teste for de antes do modo teste (nao sabe dele), ela volta sozinha para a publicada na abertura seguinte
+            if (teste) { try { File.WriteAllText(Path.Combine(Program.Root, "versao.txt"), ""); } catch { } }
+            try { ModoTeste.Js(); Listas.Extras(); } catch { }
+            Tema.Msg((teste ? "Modo teste ligado: versão '" + ramo + "'." : "Modo teste desligado: voltou para a versão publicada.") + "\r\n\r\nFeche a janela do catálogo e abra o FTC_CAD de novo para usar essa versão.", titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+
     // abre o Explorer na pasta da peca da equipe (so a pasta: nunca abre os arquivos, que podem ser qualquer coisa)
     static class PastaPeca
     {
@@ -1751,33 +1818,21 @@ namespace FtcCad
     {
         public static void Rodar()
         {
+            string ramo = Program.Ramo; bool teste = ramo != "main";
             string verArq = Path.Combine(Program.Root, "versao.txt");
-            string remoto = "";
-            try { remoto = Rede.Texto("versao.txt", 4000).Trim(); } catch { }
-            string local = File.Exists(verArq) ? File.ReadAllText(verArq).Trim() : "";
+            string remoto = "", local;
+            if (teste) { try { remoto = Rede.Sha(ramo, 4000); Program.Ref = remoto; } catch { } local = Cfg.Get("testeVer"); }
+            else { try { remoto = Rede.Texto("versao.txt", 4000).Trim(); } catch { } local = File.Exists(verArq) ? File.ReadAllText(verArq).Trim() : ""; }
             if (remoto != "" && remoto != local)
             {
-                Form splash = Splash("Atualizando o catálogo...");
-                Task t = Task.Factory.StartNew(delegate()
-                {
-                    try
-                    {
-                        Rede.Arquivo("catalogo.html", Path.Combine(Program.Root, "catalogo.html"));
-                        Rede.Arquivo("manifesto.json", Path.Combine(Program.Root, "manifesto.json"));
-                        Rede.Arquivo("FTC_CAD.exe", Program.Exe + ".novo");      // troca na proxima abertura
-                        File.WriteAllText(verArq, remoto);
-                        File.AppendAllText(Path.Combine(Program.Root, "atualizacao.log"), DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "  atualizado para " + remoto + "\r\n");
-                    }
-                    catch (Exception ex)
-                    {
-                        try { File.AppendAllText(Path.Combine(Program.Root, "atualizacao.log"), DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "  sem atualização (" + ex.Message + ")\r\n"); } catch { }
-                    }
-                });
+                Form splash = Splash(teste ? "Carregando a versão de teste..." : "Atualizando o catálogo...");
+                Task t = Task.Factory.StartNew(delegate() { try { Atualizar(remoto); } catch { } });
                 while (!t.IsCompleted) { Application.DoEvents(); Thread.Sleep(30); }
                 splash.Close();
                 // modo "tudo": baixa em segundo plano as pecas novas que apareceram
                 if (Cfg.Get("modo") == "tudo") { try { BaixarNovas(); } catch { } }
             }
+            try { ModoTeste.Js(); } catch { }
             try { Sistema.Protocolo(); } catch { }
             try { Listas.Extras(); }
             catch (Exception ex) { try { File.WriteAllText(Path.Combine(Program.Root, "extras.js"), "window.EXTRAS = [];\r\nwindow.EXTRAS_ERROS = " + Json.S().Serialize(new object[] { new Dictionary<string, object> { { "n", "lista das peças da equipe" }, { "e", ex.GetType().Name + ": " + ex.Message } } }) + ";", new UTF8Encoding(false)); } catch { } }
@@ -1785,6 +1840,27 @@ namespace FtcCad
             try { Listas.Estoque(); } catch { }
             try { Sistema.Atalhos(true); } catch { }
             AbrirCatalogo();
+        }
+
+        // baixa catalogo, manifesto e o proprio programa (trocado na proxima abertura) da versao publicada ou do ramo de teste.
+        // remoto = versao.txt publicada, ou o commit do ramo de teste. Lanca excecao se nao conseguir.
+        public static void Atualizar(string remoto)
+        {
+            bool teste = Program.Ramo != "main";
+            string log = Path.Combine(Program.Root, "atualizacao.log");
+            try
+            {
+                Rede.Arquivo("catalogo.html", Path.Combine(Program.Root, "catalogo.html"));
+                Rede.Arquivo("manifesto.json", Path.Combine(Program.Root, "manifesto.json"));
+                Rede.Arquivo("FTC_CAD.exe", Program.Exe + ".novo");      // troca na proxima abertura
+                if (teste) Cfg.Set("testeVer", remoto); else File.WriteAllText(Path.Combine(Program.Root, "versao.txt"), remoto);
+                File.AppendAllText(log, DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "  atualizado para " + (teste ? "teste " + Program.Ramo + " " + remoto.Substring(0, 7) : remoto) + "\r\n");
+            }
+            catch (Exception ex)
+            {
+                try { File.AppendAllText(log, DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "  sem atualização (" + ex.Message + ")\r\n"); } catch { }
+                throw;
+            }
         }
 
         static void BaixarNovas()
@@ -1811,7 +1887,7 @@ namespace FtcCad
             splash.Close();
         }
 
-        static Form Splash(string texto)
+        public static Form Splash(string texto)
         {
             Form f = new Form();
             f.AutoScaleDimensions = new SizeF(96F, 96F); f.AutoScaleMode = AutoScaleMode.Dpi;
@@ -1842,7 +1918,19 @@ namespace FtcCad
     // ------------------------------------------------------------------ programa
     static class Program
     {
-        public const string Base = "https://raw.githubusercontent.com/aragaojonnas-png/ftc-cad-catalogo/main/";
+        public const string Raiz = "https://raw.githubusercontent.com/aragaojonnas-png/ftc-cad-catalogo/";
+        // modo teste (so neste computador): config "ramo" = branch de onde o app se atualiza ("main" = versao publicada)
+        public static string Ramo { get { return ModoTeste.Valido(Cfg.Get("ramo")) ? Cfg.Get("ramo") : "main"; } }
+        public static string Ref;       // commit do ramo de teste lido ao abrir (o raw por commit nao fica em cache velho)
+        public static string Base
+        {
+            get
+            {
+                string r = Ramo; if (r == "main") return Raiz + "main/";
+                string c = Ref ?? Cfg.Get("testeVer");
+                return Raiz + (Regex.IsMatch(c ?? "", "^[0-9a-f]{40}$") ? c : r) + "/";
+            }
+        }
         public static string Root, Exe;
 
         [STAThread]
@@ -1865,6 +1953,11 @@ namespace FtcCad
                     else if (acao == "remover") { if (arq != null) Remover.Rodar(arq); }
                     else if (acao == "editar") { if (arq != null) Editar.Rodar(arq); }
                     else if (acao == "abrir") { if (arq != null) PastaPeca.Abrir(arq); }
+                    else if (acao == "teste")
+                    {
+                        Match mr = Regex.Match(a, @"[?&]ramo=([^&]+)");
+                        if (mr.Success) ModoTeste.Trocar(Uri.UnescapeDataString(mr.Groups[1].Value));
+                    }
                     else if (acao == "stl")
                     {
                         Match mf = Regex.Match(a, @"[?&]f=([^&]+)"), md = Regex.Match(a, @"[?&]pd=([^&]+)");
