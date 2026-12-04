@@ -304,6 +304,9 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .fl .pq{font-weight:700;color:var(--acc);min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
 .fl .pn{font-weight:600;flex:0 1 auto;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl .fn.arq{color:var(--mute);font-size:12.5px}
+.eqerr{grid-column:1/-1;background:var(--rmhv);border:1px solid var(--rmbd);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:13px}
+.eqerr b{color:var(--rm)}
+.eqerr li{margin:3px 0;word-break:break-word}
 .fsec{padding:10px 8px 2px;font-size:12px;font-weight:600;color:var(--mute)}
 .btn2{font:inherit;font-size:12px;color:var(--ink);background:var(--accbg);border:1px solid var(--bd2);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn2:hover{background:var(--hov)}
@@ -510,8 +513,13 @@ function chrome(){   // o que aparece em cada visao
   $('q').placeholder = eq ? 'Buscar nas peças da equipe (nome, código, tipo de arquivo)' : 'Buscar por nome ou código (ex.: servo, 2101-0006, hub 8mm)';
 }
 function setView(v){ VIEW = v; TIPO = ''; document.querySelectorAll('.vw').forEach(b => b.classList.toggle('on', b.dataset.v === v)); buildFilters(); chrome(); filter(); }
+const exSig = () => JSON.stringify([window.EXTRAS || [], window.EXTRAS_ERROS || []]);
+function eqErros(){   // pecas da equipe que o app nao conseguiu ler (extras.js traz o motivo)
+  const e = window.EXTRAS_ERROS || [];
+  return VIEW === 'eq' && e.length ? '<div class="eqerr"><b>Não consegui ler ' + (e.length > 1 ? e.length + ' peças' : '1 peça') + ' da pasta da equipe:</b><ul>' + e.map(x => '<li>' + esc(x.n) + ': ' + esc(x.e) + '</li>').join('') + '</ul></div>' : '';
+}
 function mergeExtras(){
-  const ex = window.EXTRAS || []; EXJ = JSON.stringify(ex);
+  const ex = window.EXTRAS || []; EXJ = exSig();
   D.rows = BASE.rows.concat(ex); D.tipos = BASE.tipos.slice();
   ex.forEach(e => { if (!D.tipos.includes(e.g)) D.tipos.splice(Math.max(0, D.tipos.length - 1), 0, e.g); });
   D.rows.forEach(r => { if (!r.k) r.k = norm(r.n + ' ' + r.p + ' ' + r.t + ' ' + r.g + ' ' + (r.dn || '') + ' ' + (r.vl || '') + ' ' + (r.ft || '') + ' ' + (r.x ? exts(r).join(' ') : '')); });
@@ -538,9 +546,10 @@ function loadScript(src){ return new Promise(ok => { const sc = document.createE
   sc.onload = () => { sc.remove(); ok(); }; sc.onerror = () => { sc.remove(); ok(); }; document.head.appendChild(sc); }); }
 window.addEventListener('focus', async () => {
   if (Date.now() - _ex < 1500) return; _ex = Date.now();
+  window.EXTRAS_ERROS = undefined;
   await Promise.all([loadScript('extras.js'), loadScript('baixadas.js'), loadScript('estoque.js')]);
   let mudou = false;
-  if (JSON.stringify(window.EXTRAS || []) !== EXJ) { mergeExtras(); mudou = true; }
+  if (exSig() !== EXJ) { mergeExtras(); mudou = true; }
   if (JSON.stringify(window.BAIXADAS || null) !== DLJ) { loadDL(); mudou = true; }
   if (JSON.stringify(window.ESTOQUE || null) !== ESTJ) { loadEst(); mudou = true; }
   if (mudou) filter();
@@ -640,7 +649,7 @@ function famHtml(c, i){   // cartao de familia: titulo sem o numero, variacoes e
 }
 function draw(){
   const part = CARDS.slice(0, shown);
-  $('grid').innerHTML = part.length ? part.map((c, i) => c.rows ? famHtml(c, i) : cardHtml(c.r, i)).join('') : '<div class="empty">' + (VIEW === 'eq' && !D.rows.some(inView) ? 'Nenhuma peça da equipe ainda.<br>Use <b>+ Adicionar peça</b> para guardar arquivos (STEP, F3D, STL, PDF...) que ficam compartilhados com a equipe.' : 'Nenhuma peça encontrada. Tente outra palavra ou limpe os filtros.') + '</div>';
+  $('grid').innerHTML = eqErros() + (part.length ? part.map((c, i) => c.rows ? famHtml(c, i) : cardHtml(c.r, i)).join('') : '<div class="empty">' + (VIEW === 'eq' && !D.rows.some(inView) ? 'Nenhuma peça da equipe ainda.<br>Use <b>+ Adicionar peça</b> para guardar arquivos (STEP, F3D, STL, PDF...) que ficam compartilhados com a equipe.' : 'Nenhuma peça encontrada. Tente outra palavra ou limpe os filtros.') + '</div>');
   $('count').textContent = list.length.toLocaleString('pt-BR') + ' peças';
   $('more').hidden = shown >= list.length;
   const on = document.querySelector('.tab.on'); if (on) on.scrollIntoView({inline:'nearest', block:'nearest'});

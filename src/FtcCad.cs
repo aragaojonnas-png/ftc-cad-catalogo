@@ -278,25 +278,38 @@ namespace FtcCad
             string saida = Path.Combine(Program.Root, "extras.js");
             string pasta = Cfg.PastaEquipe();
             List<Dictionary<string, object>> l = new List<Dictionary<string, object>>();
+            List<object> erros = new List<object>();        // pecas que nao deu para ler: o catalogo mostra o motivo (antes sumiam sem aviso)
+            Action<string, string> erro = delegate(string onde, string msg) { Dictionary<string, object> d = new Dictionary<string, object>(); d["n"] = onde; d["e"] = msg; erros.Add(d); };
+            string cfg = Cfg.Get("pastaEquipe");
+            if (pasta == null && cfg != "") erro(cfg, "a pasta da equipe não foi encontrada (o Google Drive está aberto?)");
             if (pasta != null)
             {
                 string baseDir = Path.Combine(pasta, "Pecas");
                 if (Directory.Exists(baseDir))
                 {
                     List<string> origens = new List<string>();
-                    foreach (string j in Directory.GetFiles(baseDir, "*.json", SearchOption.AllDirectories))
+                    try
                     {
-                        if (string.Equals(Path.GetFileName(j), PecaEquipe.NomeJson, StringComparison.OrdinalIgnoreCase)) origens.Add(j);          // formato novo: pasta com peca.json
-                        else if (File.Exists(j.Substring(0, j.Length - 5))) origens.Add(j.Substring(0, j.Length - 5));                                // formato antigo: x.step + x.step.json
+                        foreach (string j in Directory.GetFiles(baseDir, "*.json", SearchOption.AllDirectories))
+                        {
+                            if (string.Equals(Path.GetFileName(j), PecaEquipe.NomeJson, StringComparison.OrdinalIgnoreCase)) origens.Add(j);          // formato novo: pasta com peca.json
+                            else if (File.Exists(j.Substring(0, j.Length - 5))) origens.Add(j.Substring(0, j.Length - 5));                                // formato antigo: x.step + x.step.json
+                        }
                     }
+                    catch (Exception ex) { erro(baseDir, "não consegui listar a pasta: " + ex.Message); }
                     foreach (string o in origens)
                     {
-                        try { Dictionary<string, object> e = PecaEquipe.Linha(pasta, o); if (e != null) l.Add(e); }
-                        catch { }
+                        string nome = Path.GetFileName(Path.GetDirectoryName(o));
+                        try
+                        {
+                            Dictionary<string, object> e = PecaEquipe.Linha(pasta, o);
+                            if (e != null) l.Add(e); else erro(nome, "a pasta da peça ainda não tem arquivos (o Google Drive pode estar sincronizando)");
+                        }
+                        catch (Exception ex) { erro(nome, ex.GetType().Name + ": " + ex.Message); }
                     }
                 }
             }
-            File.WriteAllText(saida, "window.EXTRAS = " + Json.S().Serialize(l) + ";", new UTF8Encoding(false));
+            File.WriteAllText(saida, "window.EXTRAS = " + Json.S().Serialize(l) + ";\r\nwindow.EXTRAS_ERROS = " + Json.S().Serialize(erros) + ";", new UTF8Encoding(false));
             return l.Count;
         }
 
@@ -1766,7 +1779,8 @@ namespace FtcCad
                 if (Cfg.Get("modo") == "tudo") { try { BaixarNovas(); } catch { } }
             }
             try { Sistema.Protocolo(); } catch { }
-            try { Listas.Extras(); } catch { }
+            try { Listas.Extras(); }
+            catch (Exception ex) { try { File.WriteAllText(Path.Combine(Program.Root, "extras.js"), "window.EXTRAS = [];\r\nwindow.EXTRAS_ERROS = " + Json.S().Serialize(new object[] { new Dictionary<string, object> { { "n", "lista das peças da equipe" }, { "e", ex.GetType().Name + ": " + ex.Message } } }) + ";", new UTF8Encoding(false)); } catch { } }
             try { Listas.Baixadas(); } catch { }
             try { Listas.Estoque(); } catch { }
             try { Sistema.Atalhos(true); } catch { }
