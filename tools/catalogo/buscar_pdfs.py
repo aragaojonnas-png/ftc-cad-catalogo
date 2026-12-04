@@ -52,7 +52,9 @@ def andymark(pagina):
     cod = lambda x: (re.match(r"am-[0-9A-Za-z]+", urllib.parse.unquote(x.split("?")[0].rsplit("/", 1)[-1]), re.I) or [""])[0].lower()
     out = {}
     for s in steps:                                  # pagina com muitos arquivos: so os PDFs do mesmo codigo; pagina pequena: todos
-        meus = [p for p in pdfs if cod(p) and cod(p) == cod(s)] or (pdfs if len(pdfs) <= 3 else [])
+        base = lambda c: (re.match(r"am-\d+", c) or [""])[0]   # am-3654g (so a caixa) -> am-3654
+        meus = ([p for p in pdfs if cod(p) and cod(p) == cod(s)] or [p for p in pdfs if cod(p) and base(cod(p)) == base(cod(s))]
+                or (pdfs if len(pdfs) <= 3 else []))
         if meus: out[chave(s)] = [[nome_pdf(p), p] for p in meus]
     return out
 

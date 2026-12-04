@@ -321,7 +321,11 @@ namespace FtcCad
             if (Directory.Exists(b))
                 foreach (string j in Directory.GetFiles(b, "*.json", SearchOption.AllDirectories))
                 {
-                    string x = Json.Str(Json.LerObj(j), "grupo").Trim();
+                    // so os dados das pecas (peca.json, ou x.step.json do formato antigo): uma peca pode ter outros .json entre os arquivos dela
+                    bool dados = string.Equals(Path.GetFileName(j), PecaEquipe.NomeJson, StringComparison.OrdinalIgnoreCase) || File.Exists(j.Substring(0, j.Length - 5));
+                    if (!dados) continue;
+                    string x;
+                    try { x = Json.Str(Json.LerObj(j), "grupo").Trim(); } catch { continue; }     // um arquivo ilegivel nao apaga a lista toda
                     if (x != "" && !g.Contains(x)) g.Add(x);
                 }
             g.Sort(); return g;
@@ -541,13 +545,17 @@ namespace FtcCad
             return r == "" ? "peca" : r;
         }
 
-        static string CopiarFoto(string baseDir, string foto, string raiz)
+        // copia a foto para Pecas\_fotos. atual = foto que a peca ja tem ("" se nenhuma): so ela pode ser sobrescrita;
+        // se o nome ja e de outra peca (mesmo nome em outro tipo), usa "nome (2).jpg", "nome (3).jpg"...
+        static string CopiarFoto(string baseDir, string foto, string raiz, string atual)
         {
             if (foto == null || foto == "" || !File.Exists(foto)) return "";
             string dirFotos = Path.Combine(baseDir, "_fotos"); Directory.CreateDirectory(dirFotos);
-            string fn = raiz + Path.GetExtension(foto), dest = Path.Combine(dirFotos, fn);
+            string ext = Path.GetExtension(foto), fn = raiz + ext, dest = Path.Combine(dirFotos, fn);
+            string atualFull = atual != "" ? Path.Combine(baseDir, atual) : "";
+            for (int i = 2; File.Exists(dest) && !(atualFull != "" && Igual(dest, atualFull)); i++) { fn = raiz + " (" + i + ")" + ext; dest = Path.Combine(dirFotos, fn); }
             if (!Igual(foto, dest)) File.Copy(foto, dest, true);
-            return "_fotos\\" + fn;
+            return Path.Combine("_fotos", fn);          // no Windows: _fotos\nome.jpg
         }
 
         public static bool Existe(string pasta, string tipo, string nome)
@@ -581,7 +589,7 @@ namespace FtcCad
                 if (!temArq) { if (dirNovo) { try { Directory.Delete(dir, true); } catch { } } throw new Exception("Nenhum arquivo foi copiado."); }
                 Dictionary<string, object> meta = new Dictionary<string, object>();
                 meta["nome"] = nome; meta["codigo"] = codigo; meta["fab"] = fab; meta["grupo"] = grupo; meta["tipo"] = tipo; meta["link"] = link;
-                meta["foto"] = CopiarFoto(baseDir, foto, raiz);
+                meta["foto"] = CopiarFoto(baseDir, foto, raiz, "");
                 meta["por"] = Environment.UserName; meta["data"] = DateTime.Now.ToString("yyyy-MM-dd");
                 File.WriteAllText(json, Json.S().Serialize(meta), new UTF8Encoding(true));
             }
@@ -594,7 +602,7 @@ namespace FtcCad
         public string Aplicar(string nome, string codigo, string fab, string grupo, string tipo, string link, string fotoNova, bool tirarFoto, string[] adicionar, string[] remover, out string aviso)
         {
             aviso = ""; if (tipo == "") tipo = "Outros";
-            string tipoAntigo = Tipo, chaveAntiga = Chave;
+            string chaveAntiga = Chave;
             List<string> retirar = new List<string>();      // caminhos atuais que vao para a lixeira
             foreach (string a in Arquivos())
                 foreach (string r in remover) if (string.Equals(Path.GetFileName(a), r, StringComparison.OrdinalIgnoreCase)) { retirar.Add(a); break; }
@@ -608,13 +616,12 @@ namespace FtcCad
             int ficam = Arquivos().Length - retirar.Count + novos.Count;
             if (ficam <= 0) throw new Exception("A peça precisa ter pelo menos um arquivo.");
 
-            string nomePasta = Legado ? NomeSeguro(nome) : Path.GetFileName(Dir);
-            string dirNovo = Dir; bool mover = Legado || !string.Equals(tipo, tipoAntigo, StringComparison.Ordinal);
-            if (mover)
-            {
-                dirNovo = Path.Combine(Path.Combine(BaseDir, tipo), nomePasta);
-                if (Directory.Exists(dirNovo) && !Igual(dirNovo, Dir)) throw new Exception("Já existe uma peça '" + nomePasta + "' no tipo '" + tipo + "'. Nada foi alterado.");
-            }
+            // a pasta acompanha o nome e o tipo (senao, depois de renomear, adicionar uma peca com o nome antigo cairia nesta pasta)
+            string nomePasta = NomeSeguro(nome);
+            string dirNovo = Path.Combine(Path.Combine(BaseDir, tipo), nomePasta);
+            bool mover = Legado || !Igual(dirNovo, Dir);
+            if (!mover) dirNovo = Dir;          // mesma pasta (ou so mudou maiuscula/minuscula, que o Windows nao distingue)
+            else if (Directory.Exists(dirNovo)) throw new Exception("Já existe uma peça '" + nomePasta + "' no tipo '" + tipo + "'. Nada foi alterado.");
 
             if (Legado)
             {
@@ -639,7 +646,7 @@ namespace FtcCad
             string foto = Json.Str(Meta, "foto"), velha = foto != "" ? Path.Combine(BaseDir, foto) : "";
             if (fotoNova != null && fotoNova != "")
             {
-                string nova = CopiarFoto(BaseDir, fotoNova, nomePasta);
+                string nova = CopiarFoto(BaseDir, fotoNova, nomePasta, foto);
                 if (velha != "" && File.Exists(velha) && !Igual(velha, Path.Combine(BaseDir, nova))) Lixeira(velha);
                 foto = nova;
             }
@@ -686,12 +693,12 @@ namespace FtcCad
                 string ext = Path.GetExtension(a).TrimStart('.').ToUpperInvariant(); if (ext == "STP") ext = "STEP";
                 if (ext != "" && !exts.Contains(ext)) exts.Add(ext);
                 Dictionary<string, object> fi = new Dictionary<string, object>();
-                fi["n"] = Path.GetFileName(a); fi["e"] = ext; fi["s"] = Math.Round(len / 1048576.0, 2); fi["a"] = a;
+                fi["n"] = Path.GetFileName(a); fi["e"] = ext; fi["s"] = len > 0 ? Math.Max(0.01, Math.Round(len / 1048576.0, 2)) : 0; fi["a"] = a;
                 fs.Add(fi); nomes.Append(' ').Append(Path.GetFileName(a));
             }
             Dictionary<string, object> e = new Dictionary<string, object>();
             e["n"] = nome; e["p"] = "Equipe/" + tipo;
-            e["s"] = Math.Round(total / 1048576.0, 1);
+            e["s"] = total > 0 ? Math.Max(0.1, Math.Round(total / 1048576.0, 1)) : 0;      // arquivo pequeno (PDF, STL) nao fica sem tamanho no cartao
             e["i"] = foto; e["t"] = nome + " " + fab + " " + grupo + " equipe " + Json.Str(p.Meta, "por") + nomes.ToString();
             e["u"] = Json.Str(p.Meta, "link"); e["f"] = 0; e["m"] = grupo != "" ? grupo : fab; e["gr"] = grupo;
             e["v"] = fab; e["g"] = tipo; e["x"] = 1; e["b"] = Json.Str(p.Meta, "por");
@@ -824,7 +831,7 @@ namespace FtcCad
                             bool anexar = false;
                             if (PecaEquipe.Existe(pastaEq, tipo, nome))
                             {
-                                if (Tema.Msg("Já existe a peça '" + nome + "' nesse tipo. Substituir o arquivo dela?", titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { avisos.Add(nome + " (já existia)"); continue; }
+                                if (Tema.Msg("Já existe a peça '" + nome + "' nesse tipo.\r\n\r\nColocar o arquivo '" + Path.GetFileName(a) + "' nela? (se ela já tiver um arquivo com esse nome, ele é substituído)", titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { avisos.Add(nome + " (já existia)"); continue; }
                                 anexar = true;
                             }
                             PecaEquipe.Criar(pastaEq, nome, "", cmbFab.Text.Trim(), cmbGrupo.Text.Trim(), tipo, txtLink.Text.Trim(), "", new string[] { a }, anexar, anexar, out av);
@@ -837,7 +844,7 @@ namespace FtcCad
                         string nome = txtNome.Text.Trim(), av; bool anexar = false;
                         if (PecaEquipe.Existe(pastaEq, tipo, nome))
                         {
-                            if (Tema.Msg("Já existe a peça '" + nome + "' nesse tipo.\r\n\r\nAdicionar esses arquivos a ela? (arquivos com o mesmo nome serão substituídos)", titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                            if (Tema.Msg("Já existe a peça '" + nome + "' nesse tipo.\r\n\r\nAdicionar esses arquivos a ela? (arquivos com o mesmo nome serão substituídos)\r\n\r\nO código, a foto, o link e os outros dados dela continuam como estão; para mudar, use \"editar\" no catálogo.", titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
                             anexar = true;
                         }
                         PecaEquipe.Criar(pastaEq, nome, txtCod.Text.Trim(), cmbFab.Text.Trim(), cmbGrupo.Text.Trim(), tipo, txtLink.Text.Trim(), txtFoto.Text, arqs.ToArray(), anexar, anexar, out av);
@@ -920,7 +927,9 @@ namespace FtcCad
                         ArqItem igual = null; foreach (object o in lst.Items) if (string.Equals(((ArqItem)o).Nome, Path.GetFileName(a), StringComparison.OrdinalIgnoreCase)) igual = (ArqItem)o;
                         if (igual != null)
                         {
+                            if (string.Equals(Path.GetFullPath(a), Path.GetFullPath(igual.Caminho), StringComparison.OrdinalIgnoreCase)) continue;   // escolheu o proprio arquivo da peca
                             if (Tema.Msg("A peça já tem o arquivo '" + igual.Nome + "'. Substituir?", titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) continue;
+                            if (!igual.Novo && !remover.Contains(igual.Nome)) remover.Add(igual.Nome);   // o antigo vai para a Lixeira ao salvar (e sai mesmo se o novo for tirado depois)
                             lst.Items.Remove(igual);
                         }
                         lst.Items.Add(new ArqItem(a, true));

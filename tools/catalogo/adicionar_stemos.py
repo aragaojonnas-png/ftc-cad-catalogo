@@ -51,7 +51,7 @@ def baixa(url):
     """devolve (tamanho, bytes_do_inicio, caminho_do_arquivo_se_zip). Zip e baixado inteiro; o resto so o comeco."""
     rq = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(rq, timeout=60) as rs:
-        total = int(rs.headers.get("Content-Length") or 0)
+        total = int(rs.headers.get("Content-Length") or rs.headers.get("x-bc-content-length") or 0)      # o site da REV manda o tamanho so em x-bc-content-length
         ini = rs.read(64)
         if ini[:2] == b"PK":
             fd, p = tempfile.mkstemp(dir=TMP, suffix=".zip"); n = len(ini)
