@@ -1053,7 +1053,7 @@
   "comum": {
    "medida": "Ø 12 mm · largura 16 mm",
    "eixo": "REX 8 mm",
-   "material": "30A"
+   "material": "silicone 30A"
   },
   "linhas": {
    "3618-4008-0012 - Intake Roller Wheel (8mm REX, 12mm Diameter, 16mm Width, 30A Durometer) - 8 Pack [3618-4008-0012]": {
@@ -5294,28 +5294,13 @@
   },
   "linhas": {
    "REV-41-1601": {
-    "outros": "3:1",
-    "lado": "arquivo avulso"
+    "outros": "3:1"
    },
    "REV-41-1602": {
-    "outros": "4:1",
-    "lado": "arquivo avulso"
+    "outros": "4:1"
    },
    "REV-41-1603": {
-    "outros": "5:1",
-    "lado": "arquivo avulso"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1601]": {
-    "outros": "3:1",
-    "lado": "arquivo do kit UltraPlanetary"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1602]": {
-    "outros": "4:1",
-    "lado": "arquivo do kit UltraPlanetary"
-   },
-   "REV-41-1600-ALL-PARTS - UltraPlanetary Cartridge - 3 1 [REV-41-1603]": {
-    "outros": "5:1",
-    "lado": "arquivo do kit UltraPlanetary"
+    "outros": "5:1"
    }
   }
  },
@@ -11956,5 +11941,333 @@
     "eixo": "rosca 1/4-20"
    }
   }
+ },
+ "juntar-gb-canal-u": {
+  "juntar": [
+   "gb-cna",
+   "gb-cnb",
+   "gb-cnc"
+  ],
+  "titulo": "goBILDA canal U (U-Channel)"
+ },
+ "juntar-gb-canal-u-baixo": {
+  "juntar": [
+   "gb-cba",
+   "gb-cbb",
+   "gb-cbc"
+  ],
+  "titulo": "goBILDA canal U lado baixo (Low-Side U-Channel)"
+ },
+ "juntar-gb-canal-u-mini": {
+  "juntar": [
+   "gb-cma",
+   "gb-cmb"
+  ],
+  "titulo": "goBILDA canal U mini lado baixo (Mini Low-Side U-Channel)"
+ },
+ "juntar-gb-canal-trilho": {
+  "juntar": [
+   "gb-cra",
+   "gb-crb",
+   "gb-crc"
+  ],
+  "titulo": "goBILDA canal com trilho (Rail-Channel)"
+ },
+ "juntar-gb-viga-l": {
+  "juntar": [
+   "gb-bml-a",
+   "gb-bml-b"
+  ],
+  "titulo": "goBILDA viga L (L-Beam)"
+ },
+ "juntar-gb-viga-u": {
+  "juntar": [
+   "gb-bmu-a",
+   "gb-bmu-b"
+  ],
+  "titulo": "goBILDA viga U (U-Beam)"
+ },
+ "juntar-gb-viga-eixo": {
+  "juntar": [
+   "gb-bmh-a",
+   "gb-bmh-b"
+  ],
+  "titulo": "goBILDA viga de eixo (Shaft Beam)"
+ },
+ "juntar-gb-viga-plana": {
+  "juntar": [
+   "gb-bmf-a",
+   "gb-bmf-b"
+  ],
+  "titulo": "goBILDA viga plana (Flat Beam)"
+ },
+ "juntar-gb-viga-quadrada": {
+  "juntar": [
+   "gb-bms-a",
+   "gb-bms-b"
+  ],
+  "titulo": "goBILDA viga quadrada (Square Beam)"
+ },
+ "juntar-gb-mecanum-70a": {
+  "juntar": [
+   "96mm-mecanum-wheel-set-70a",
+   "140mm-mecanum-wheel-set-70a"
+  ],
+  "titulo": "goBILDA roda Mecanum"
+ },
+ "juntar-am-coroa-placa": {
+  "juntar": [
+   "am-ge",
+   "am-gg"
+  ],
+  "titulo": "AndyMark coroa de placa"
+ },
+ "juntar-am-coroa-simetrica": {
+  "juntar": [
+   "am-gd",
+   "am-gf"
+  ],
+  "titulo": "AndyMark coroa simétrica"
+ },
+ "juntar-gb-calco": {
+  "juntar": [
+   "gbz-069",
+   "gbz-070"
+  ],
+  "titulo": "goBILDA calço (Shim)"
+ },
+ "juntar-gb-cubo-aperto": {
+  "juntar": [
+   "gbz-053",
+   "gbz-055"
+  ],
+  "titulo": "goBILDA cubo de aperto (Clamping Hub)"
+ },
+ "juntar-gb-corrente": {
+  "juntar": [
+   "gb-ch8a",
+   "gb-ch8b"
+  ],
+  "titulo": "goBILDA corrente em anel fechado"
+ },
+ "juntar-gb-disco": {
+  "juntar": [
+   "gbz-111",
+   "gbz-112"
+  ],
+  "titulo": "goBILDA disco (Hub-Mount Disc)"
+ },
+ "juntar-gb-rex-eclip": {
+  "juntar": [
+   "gb-rexe8a",
+   "gb-rexe8b",
+   "gb-rexe8c",
+   "gb-rexe8d",
+   "gb-rex12eclip-a",
+   "gb-rexe12b",
+   "gb-rexe12c"
+  ],
+  "titulo": "goBILDA eixo REX com anel E (E-clip)"
+ },
+ "juntar-gb-eixo-redondo": {
+  "juntar": [
+   "gb-eixo6",
+   "gb-eixo8",
+   "gb-eixo12"
+  ],
+  "titulo": "goBILDA eixo redondo"
+ },
+ "juntar-gb-eng-hub-aluminio": {
+  "juntar": [
+   "gb-alg14",
+   "gb-alg32"
+  ],
+  "titulo": "goBILDA engrenagem com hub (Hub-Mount)"
+ },
+ "juntar-gb-eng-hub-acetal": {
+  "juntar": [
+   "gb-acga",
+   "gb-acgb",
+   "gb-acgc"
+  ],
+  "titulo": "goBILDA engrenagem com hub (Hub-Mount)"
+ },
+ "juntar-gb-eng-servo": {
+  "juntar": [
+   "gbz-018",
+   "gbz-017"
+  ],
+  "titulo": "goBILDA engrenagem de servo"
+ },
+ "juntar-gb-pinhao-latao": {
+  "juntar": [
+   "gbz-098",
+   "gbz-097"
+  ],
+  "titulo": "goBILDA engrenagem pinhão"
+ },
+ "juntar-gb-pinhao-aco": {
+  "juntar": [
+   "gbz-099",
+   "gbz-100"
+  ],
+  "titulo": "goBILDA engrenagem pinhão"
+ },
+ "juntar-gb-espacador-aco": {
+  "juntar": [
+   "gbz-066",
+   "gbz-065"
+  ],
+  "titulo": "goBILDA espaçador"
+ },
+ "juntar-gb-spacer-1502": {
+  "juntar": [
+   "gb-esp46-a",
+   "gb-esp46-b",
+   "gb-esp46-c"
+  ],
+  "titulo": "goBILDA espaçador (Spacer)"
+ },
+ "juntar-gb-spacer-6-8": {
+  "juntar": [
+   "gb-esp68",
+   "gb-esp810"
+  ],
+  "titulo": "goBILDA espaçador (Spacer)"
+ },
+ "juntar-gb-gotube": {
+  "juntar": [
+   "gb-gotube-a",
+   "gb-gotube-b",
+   "gb-gotube-c"
+  ],
+  "titulo": "goBILDA goTUBE"
+ },
+ "juntar-gb-saturn": {
+  "juntar": [
+   "gb-saturn24",
+   "gb-saturn80"
+  ],
+  "titulo": "goBILDA motor Saturn (planetário)"
+ },
+ "juntar-gb-yellow-jacket": {
+  "juntar": [
+   "gb-yj-b",
+   "gb-yj-c",
+   "gb-yj-d"
+  ],
+  "titulo": "goBILDA motor Yellow Jacket"
+ },
+ "juntar-gb-parafuso-button": {
+  "juntar": [
+   "gb-bhca",
+   "gb-bhcb",
+   "gb-bhcc"
+  ],
+  "titulo": "goBILDA parafuso de cabeça abaulada (button)"
+ },
+ "juntar-gb-parafuso-low": {
+  "juntar": [
+   "gb-lpca",
+   "gb-lpcb",
+   "gb-lpcc"
+  ],
+  "titulo": "goBILDA parafuso de cabeça baixa (low profile)"
+ },
+ "juntar-gb-parafuso-socket": {
+  "juntar": [
+   "gb-m3s",
+   "gb-tsca",
+   "gb-tscb",
+   "gb-tscc"
+  ],
+  "titulo": "goBILDA parafuso de cabeça cilíndrica (socket)"
+ },
+ "juntar-gb-open-gorail": {
+  "juntar": [
+   "gb-ogorail-a",
+   "gb-ogorail-b",
+   "gb-ogorail-c"
+  ],
+  "titulo": "goBILDA perfil Open goRAIL"
+ },
+ "juntar-gb-gorail": {
+  "juntar": [
+   "gb-gorail-a",
+   "gb-gorail-b",
+   "gb-gorail-c"
+  ],
+  "titulo": "goBILDA perfil goRAIL"
+ },
+ "juntar-gb-grade-policarbonato": {
+  "juntar": [
+   "gb-gp2",
+   "gb-gp3"
+  ],
+  "titulo": "goBILDA placa de grade (Grid Plate)"
+ },
+ "juntar-gb-placa-padrao": {
+  "juntar": [
+   "gb-pp43",
+   "gb-pp48",
+   "gb-pp96"
+  ],
+  "titulo": "goBILDA placa de padrão (Pattern Plate)"
+ },
+ "juntar-gb-roda-dentada-aluminio": {
+  "juntar": [
+   "gbz-083",
+   "gbz-084"
+  ],
+  "titulo": "goBILDA roda dentada Hub-Mount"
+ },
+ "juntar-gb-roda-dentada-acetal": {
+  "juntar": [
+   "gbz-081",
+   "gbz-082"
+  ],
+  "titulo": "goBILDA roda dentada Hub-Mount"
+ },
+ "juntar-gb-rolamento-flange": {
+  "juntar": [
+   "gb-rolfl614",
+   "gbz-072"
+  ],
+  "titulo": "goBILDA rolamento com flange"
+ },
+ "juntar-gb-rolo-intake": {
+  "juntar": [
+   "8mm-rex-12mm-diameter",
+   "8mm-rex-16mm-diameter"
+  ],
+  "titulo": "goBILDA rolo de intake (Intake Roller Wheel)"
+ },
+ "juntar-gb-tubo-aluminio": {
+  "juntar": [
+   "gb-tb8",
+   "gb-tb10",
+   "gb-tb12",
+   "gb-tb14",
+   "gb-tb32"
+  ],
+  "titulo": "goBILDA tubo de alumínio"
+ },
+ "juntar-gb-standoff-rex": {
+  "juntar": [
+   "gb-sr8a",
+   "gb-sr8b",
+   "gb-sr8c",
+   "gb-sr8d"
+  ],
+  "titulo": "goBILDA standoff"
+ },
+ "juntar-gb-standoff-m4": {
+  "juntar": [
+   "gb-so4a",
+   "gb-so4b",
+   "gb-so4c",
+   "gb-so4d"
+  ],
+  "titulo": "goBILDA standoff"
  }
 }

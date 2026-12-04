@@ -1,0 +1,13 @@
+{
+ "_comentario": "Kits e sortimentos cujas pecas tambem existem soltas no catalogo. A copia do kit sai quando a peca solta com o mesmo codigo tem o mesmo tamanho (build_catalog.py). O que so existe no kit continua.",
+ "kits": [
+  "3201-0004-0001",
+  "3201-0003-0001",
+  "3203-1120-0001",
+  "3213-3606-0001",
+  "REV-41-1600-ALL-PARTS"
+ ],
+ "iguais_conferidas": [
+  "3201-0003-0001 - goRAIL Bracket Assortment Pack (202 Pcs) [1208-0001-0001]"
+ ]
+}

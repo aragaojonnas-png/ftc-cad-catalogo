@@ -121,51 +121,76 @@ def agrupar(linhas, alt=None):
                     fam[k] = [r for r in fam[k] if id(r) not in ids]
                     if len(fam[k]) < 2: del fam[k]
             fam[("m", g["fab"], chave)] = v
-    saida = {}
+    juntar = {}                                                   # "juntar": [chaves] -> familias do mesmo produto que a loja divide em paginas por faixa de tamanho viram um cartao so
+    for chave, a in ajustes.items():
+        for c in a.get("juntar", []):
+            for k in fam:
+                if c in "|".join(k): juntar[k] = chave
+    saida, partes = {}, collections.defaultdict(list)
     for k, v in fam.items():
         fid = "|".join(k)
-        tit, rot = _nome_familia(v)
-        pag = _titulo_pagina(v)
-        if len(tit) < 4:                                          # pagina mistura produtos: titulo da pagina e rotulo = nome inteiro
-            tit = pag or tit
-            rot = [codigo_e_titulo(r)[1] for r in v]
-        cods = [codigo_e_titulo(r)[0] for r in v]
-        com_alt = [i for i, r in enumerate(v) if id(r) in alt]
-        if len(com_alt) > 1 and any(not rot[i] or _parece_codigo(rot[i]) for i in com_alt):                     # nome do catalogo e so um codigo: usa o nome da loja
-            r2 = _nome_familia([v[i] for i in com_alt], [alt[id(v[i])] for i in com_alt])[1]
-            for i, x in zip(com_alt, r2):
-                if x and (not rot[i] or _parece_codigo(rot[i])): rot[i] = x
         aj = next((a for chave, a in ajustes.items() if chave in fid), {})
-        titulos = [codigo_e_titulo(r)[1] for r in v]
-        for i, r in enumerate(v):                                 # ajustes feitos a mao (regras e rotulos fixos)
-            novo = None
-            if aj.get("regex"): novo = _aplica_regras(aj["regex"], titulos[i])
-            if novo is None and aj.get("regex_cod"): novo = _aplica_regras(aj["regex_cod"], cods[i])
-            for chave in (r["n"], cods[i], _sufixo_codigo(r, cods[i])):
-                if chave in aj.get("rotulos", {}): novo = aj["rotulos"][chave]; break
-            if novo: rot[i] = novo
-        sem = [_CODIGO.sub("", x).strip() if _CODIGO.match(x) else x for x in rot]      # "5000-0002-0001 assembly" -> "assembly" (so onde sobra algo e nao repete)
-        cont_sem = collections.Counter(sem)
-        rot = [n if n and cont_sem[n] == 1 else x for x, n in zip(rot, sem)]
-        vazios = [i for i, x in enumerate(rot) if not x]
-        for i in vazios:                                          # rotulo vazio: codigo da peca; se so uma fica sem nome, e a versao padrao
-            rot[i] = "Padrão" if len(vazios) == 1 and not _sufixo_codigo(v[i], cods[i]) else (_sufixo_codigo(v[i], cods[i]) or "variação %d" % (i + 1))
-        if len(set(rot)) < len(rot):
-            cont = collections.Counter(rot)
-            rot = [x if cont[x] == 1 else (x + " · " + _sufixo_codigo(r, c)).strip(" ·") for x, r, c in zip(rot, v, cods)]
-        tit = aj.get("titulo", tit)
-        nomes = aj.get("nomes", {})                               # nome proprio para a categoria nas linhas (ex.: "outros" -> "Redução")
-        comum = [[nome, aj["comum"][k]] for k, nome in CATEGORIAS if aj.get("comum", {}).get(k)]      # nome proprio so vale para o que muda de peca para peca
-        linhas_aj = aj.get("linhas", {})
-        va = []
-        for i, r in enumerate(v):                                 # atributos escritos a mao, um lugar para cada coisa
-            lin = next((linhas_aj[c] for c in (r["n"], cods[i], _sufixo_codigo(r, cods[i])) if c in linhas_aj), None)
-            va.append([[nomes.get(k, nome), lin[k]] for k, nome in CATEGORIAS if lin and lin.get(k)] if lin else [])
-            if va[-1]: rot[i] = " · ".join(x[1] for x in va[-1])
-        rot = [re.sub(r"%20", " ", x) for x in rot]
-        ordem = {i: n for n, i in enumerate(sorted(range(len(rot)), key=lambda i: _natural(rot[i])))}
-        for i, r in enumerate(v): saida[id(r)] = (fid, tit, rot[i], ordem[i], comum, va[i])
+        tit, rot, comum, va = _nomeia(v, aj, alt)
+        if k in juntar: partes[juntar[k]].append((v, rot, comum, va)); continue
+        _grava(saida, fid, tit, v, rot, comum, va)
+    for chave, ps in partes.items():                              # cada parte guarda os rotulos e atributos que ja tinha; o que nao e igual em todas sai do cartao e vai para cada linha
+        comum = [c for c in ps[0][2] if all(c in p[2] for p in ps)]
+        v, rot, va = [], [], []
+        for pv, prot, pcomum, pva in ps:
+            extra = [c for c in pcomum if c not in comum]
+            for i, r in enumerate(pv):
+                v.append(r); va.append(extra + pva[i])
+                rot.append(" · ".join(x[1] for x in va[-1]) if extra else prot[i])
+        _grava(saida, "j|" + chave, ajustes[chave]["titulo"], v, rot, comum, va)
     return saida
+
+
+def _grava(saida, fid, tit, v, rot, comum, va):
+    ordem = {i: n for n, i in enumerate(sorted(range(len(rot)), key=lambda i: _natural(rot[i])))}
+    for i, r in enumerate(v): saida[id(r)] = (fid, tit, rot[i], ordem[i], comum, va[i])
+
+
+def _nomeia(v, aj, alt):
+    """titulo, rotulos, atributos comuns e atributos de cada linha de uma familia (ajustes a mao em aj)"""
+    tit, rot = _nome_familia(v)
+    pag = _titulo_pagina(v)
+    if len(tit) < 4:                                          # pagina mistura produtos: titulo da pagina e rotulo = nome inteiro
+        tit = pag or tit
+        rot = [codigo_e_titulo(r)[1] for r in v]
+    cods = [codigo_e_titulo(r)[0] for r in v]
+    com_alt = [i for i, r in enumerate(v) if id(r) in alt]
+    if len(com_alt) > 1 and any(not rot[i] or _parece_codigo(rot[i]) for i in com_alt):                     # nome do catalogo e so um codigo: usa o nome da loja
+        r2 = _nome_familia([v[i] for i in com_alt], [alt[id(v[i])] for i in com_alt])[1]
+        for i, x in zip(com_alt, r2):
+            if x and (not rot[i] or _parece_codigo(rot[i])): rot[i] = x
+    titulos = [codigo_e_titulo(r)[1] for r in v]
+    for i, r in enumerate(v):                                 # ajustes feitos a mao (regras e rotulos fixos)
+        novo = None
+        if aj.get("regex"): novo = _aplica_regras(aj["regex"], titulos[i])
+        if novo is None and aj.get("regex_cod"): novo = _aplica_regras(aj["regex_cod"], cods[i])
+        for chave in (r["n"], cods[i], _sufixo_codigo(r, cods[i])):
+            if chave in aj.get("rotulos", {}): novo = aj["rotulos"][chave]; break
+        if novo: rot[i] = novo
+    sem = [_CODIGO.sub("", x).strip() if _CODIGO.match(x) else x for x in rot]      # "5000-0002-0001 assembly" -> "assembly" (so onde sobra algo e nao repete)
+    cont_sem = collections.Counter(sem)
+    rot = [n if n and cont_sem[n] == 1 else x for x, n in zip(rot, sem)]
+    vazios = [i for i, x in enumerate(rot) if not x]
+    for i in vazios:                                          # rotulo vazio: codigo da peca; se so uma fica sem nome, e a versao padrao
+        rot[i] = "Padrão" if len(vazios) == 1 and not _sufixo_codigo(v[i], cods[i]) else (_sufixo_codigo(v[i], cods[i]) or "variação %d" % (i + 1))
+    if len(set(rot)) < len(rot):
+        cont = collections.Counter(rot)
+        rot = [x if cont[x] == 1 else (x + " · " + _sufixo_codigo(r, c)).strip(" ·") for x, r, c in zip(rot, v, cods)]
+    tit = aj.get("titulo", tit)
+    nomes = aj.get("nomes", {})                               # nome proprio para a categoria nas linhas (ex.: "outros" -> "Redução")
+    comum = [[nome, aj["comum"][k]] for k, nome in CATEGORIAS if aj.get("comum", {}).get(k)]      # nome proprio so vale para o que muda de peca para peca
+    linhas_aj = aj.get("linhas", {})
+    va = []
+    for i, r in enumerate(v):                                 # atributos escritos a mao, um lugar para cada coisa
+        lin = next((linhas_aj[c] for c in (r["n"], cods[i], _sufixo_codigo(r, cods[i])) if c in linhas_aj), None)
+        va.append([[nomes.get(k, nome), lin[k]] for k, nome in CATEGORIAS if lin and lin.get(k)] if lin else [])
+        if va[-1]: rot[i] = " · ".join(x[1] for x in va[-1])
+    rot = [re.sub(r"%20", " ", x) for x in rot]
+    return tit, rot, comum, va
 
 
 def _sufixo_codigo(r, cod):

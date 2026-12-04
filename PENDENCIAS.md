@@ -16,7 +16,7 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [x] FTC Field Link (am-2580a): são 3 **revisões** da mesma peça, geometria igual exceto o furo (conferido renderizando os 3 STEP). O cartão agora mostra "rev. 3 · 2018 / rev. 4 · 2021 / rev. 6/7 · 2023" e o furo de cada uma.
 - [ ] Engrenagens da AndyMark que ainda não entram em nenhuma família.
 - [ ] Fusíveis CTR só com código no nome; ION Traction REV-21-3280 sem nome.
-- [ ] Pacotes da goBILDA são conteúdo de kit; conferir se devem aparecer como peça.
+- [x] Pacotes da goBILDA são conteúdo de kit; conferir se devem aparecer como peça. → As cópias de kit iguais às peças soltas saíram (`dados/kits_repetidos.json`, 45 arquivos).
 - [ ] HLS12 Hardware Accessory Pack aparece como variação do servo linear; é um acessório, não um servo.
 
 ## Revisão das famílias
@@ -32,15 +32,15 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 
 **Arquivos / duplicatas**
 - [ ] Nomes de arquivo "Stretched over…" ficam cortados em 120 caracteres.
-- [ ] Famílias que são kit/pacote (M4 assortment, goRAIL assortment, U-channel bundle, UltraPlanetary kit, MAXPlanetary kit) trazem peças que também existem soltas → duplicadas; decidir se saem ou se marcam como "conteúdo de kit".
-- [ ] goBILDA Mecanum 100 mm: as linhas soltas repetem o conteúdo dos conjuntos.
+- [x] Famílias que são kit/pacote (M4 assortment, goRAIL assortment, U-channel bundle, UltraPlanetary kit, MAXPlanetary kit) trazem peças que também existem soltas → duplicadas. → Saem as cópias com o mesmo tamanho da peça solta (sortimento M4, sortimento goRAIL, U-channel bundle, cartuchos 3:1/4:1/5:1 do kit UltraPlanetary). Ficam só as peças que não existem soltas (parafusos M3, saída V1, placa e pinhão do kit UltraPlanetary) e os cartuchos MAXPlanetary do kit (os soltos estão com tamanho 0).
+- [x] goBILDA Mecanum 100 mm: as linhas soltas repetem o conteúdo dos conjuntos. → O conjunto 3213-3606-0001 saiu (mesmos arquivos das rodas soltas).
 - [ ] goBILDA odometry pods: 3 poses da mesma montagem, 42,5 MB cada.
 - [x] Vortex: o motor NEO Vortex + SPARK Flex saiu da família do eixo; o eixo REV-21-6801 entrou na família dos eixos Vortex (2849, 2827).
 - [x] Famílias que misturavam peças de aparência diferente foram desfeitas (`"desfazer": true` em `familias_nomes.json`) e reagrupadas por tipo: MAXPlanetary kit (sistemas montados / cartuchos / acopladores / estágio de entrada V1-V2 / saída), Through Bore Encoder (encoder × insertos), MAXPlanetary Input (acoplador × estágio de entrada).
 - [ ] Cartuchos MAXPlanetary REV-21-2101/2102/2103 avulsos estão com tamanho 0 no manifesto; os mesmos cartuchos dentro do kit têm 9–12 MB. O cartão mostra os dois ("arquivo avulso" / "arquivo do kit").
-- [ ] Sortimentos goBILDA 3201-0003-0001 (suportes goRAIL) e 3201-0004-0001 (parafusos M4): **todas** as peças deles já existem soltas no catálogo. Decidir se os sortimentos saem.
+- [x] Sortimentos goBILDA 3201-0003-0001 (suportes goRAIL) e 3201-0004-0001 (parafusos M4): **todas** as peças deles já existem soltas no catálogo. → Saíram. O Surface Mount do sortimento tinha tamanho diferente, mas o modelo aberto é igual ao da peça solta.
 - [ ] ION Motor Brackets: família com 5 suportes diferentes (ainda vou separar).
-- [ ] U-channel bundle: o 18º item (456 mm) não está na descrição de 17 peças da loja.
+- [x] U-channel bundle: o 18º item (456 mm) não está na descrição de 17 peças da loja. → O bundle saiu (todas as peças existem soltas).
 - [x] Hitec: o pacote de acessórios do HLS12 virou peça avulsa ("acessórios de montagem"); o servo de 50 mm voltou para a família dos HLS12 (12 servos).
 - [ ] Sport Shaft Motor Block: a foto mostra o kit, não só o bloco.
 - [ ] REV-21-6534 (escova do conveyor): tamanho do arquivo aparece em branco na lista.
@@ -109,3 +109,8 @@ Problemas que **não são de nome** e que apareceram enquanto eu olhava as peça
 - [ ] WCP-0585 (catraca): a foto parece a placa de retenção de rolamento; conferir.
 - [ ] WCP-0733 e a família de engrenagens de aço com alívio (wcp-gb): a 0733 (18T) ficou avulsa; ver se é do mesmo tipo.
 - [ ] Placas roscadas goBILDA 2814-0016-0008 (M8 × 1,25) e 2814-0016-0250 (1/4-20) agora são uma família.
+
+### Famílias juntadas (mesma peça dividida em páginas por faixa de tamanho) — Claude
+- [x] 43 grupos de famílias com o mesmo nome viraram um cartão só (400 → 330 famílias): canais e vigas goBILDA, goRAIL e Open goRAIL, goTUBE, parafusos, standoffs, espaçadores, eixos, tubos, correntes, engrenagens, rodas dentadas, motores Saturn e Yellow Jacket (24/80 mm), rodas Mecanum 96/140 mm, coroas AndyMark #25/#35. Opção `"juntar"` em `dados/familias_nomes.json`; o que era igual em todas as partes fica no cartão e o resto vai para cada variação.
+- Ficaram separadas as de aparência diferente: mancais e suportes de aperto (1/2 lados, 1/2 postes), placas de grade de alumínio × aço, rodas Omni, polias HTD 3 × 5 mm, engrenagens REV 20DP (spline, hex, MAXSpline), suportes Motion plástico × metal, coroas WCP aço × alumínio, eixo REX aço × alumínio, coroas DUO, espaçadores de alumínio × aço × plástico.
+

@@ -65,6 +65,7 @@ for e in man:
         "f": 1 if frc else 0,
         "m": d.split("/")[0],
         "_k": _ukq(e["u"]),
+        "_d": d,
         **_loja(e, fname),
     })
 man_ok += json.load(open("andymark_manifesto.json", encoding="utf-8"))
@@ -75,6 +76,22 @@ for e in _estemos:
     rows.append({"n": fname[:-5], "p": folder, "s": round(e["s"] / 1048576, 1) or 0.1, "i": e["i"], "t": e["t"] + " " + " ".join(e["tags"]),
                  "u": e["w"], "f": e["f"], "m": e["m"], "l": 1, "_e": 1, "_k": _ukq(e["u"])})
 rows += json.load(open("andymark_rows.json", encoding="utf-8"))   # fotos da AndyMark (Stealth e Sushi), guardadas em dados/
+# ---- kits que repetem pecas soltas (dados/kits_repetidos.json): a copia do kit sai quando a peca solta existe com o mesmo tamanho ----
+_kits = json.load(open("kits_repetidos.json", encoding="utf-8"))["kits"]
+_iguais = set(json.load(open("kits_repetidos.json", encoding="utf-8")).get("iguais_conferidas", []))     # tamanho diferente, mas o modelo foi aberto e e igual ao da peca solta
+_soltas = {}
+for r in rows:
+    if not any(r["n"].startswith(k + " - ") for k in _kits): _soltas.setdefault(r["n"].split(" - ")[0], []).append(r["s"])
+_tirar = set()
+for r in rows:
+    m = re.search(r"\[([^\]\s]+)[^\]]*\]$", r["n"])
+    if m and any(r["n"].startswith(k + " - ") for k in _kits) and any(abs(x - r["s"]) <= 0.1 or r["n"] in _iguais for x in _soltas.get(m.group(1), [])):
+        _tirar.add(id(r))
+_dtirar = {r.get("_d") for r in rows if id(r) in _tirar}
+rows = [r for r in rows if id(r) not in _tirar]
+man_ok = [e for e in man_ok if e["d"] not in _dtirar]
+print("copias de kit tiradas (a peca solta existe):", len(_tirar))
+for r in rows: r.pop("_d", None)
 for r in rows: r.setdefault("_k", r["n"].upper())
 from tipos import tipo, tipo_stemos
 for r in rows: r["g"] = tipo_stemos(r["p"], r["n"]) if r.pop("_e", 0) else tipo(r["p"], r["n"])
