@@ -6,6 +6,14 @@ man = json.load(open("manifesto_full.json"))          # d (relativo a FTC_CAD), 
 pages = json.load(open("manifest.json"))               # url, title, bc, links, site
 photos = json.load(open("photos.json"))                # url da pagina -> foto
 
+# ---- goBILDA: produtos novos do site (dados/gobilda_novos.json, buscar_gobilda.py): com STEP entram como os do manifesto;
+# sem STEP entram mais abaixo, marcados "sem STEP" (so para ver, marcar "+ tenho" e abrir o PDF/a pagina; o app nao baixa nada) ----
+_gbn = json.load(open("gobilda_novos.json", encoding="utf-8")) if os.path.exists("gobilda_novos.json") else []
+for _x in _gbn:
+    if not _x["step"]: continue
+    pages.append({"site": "https://www.gobilda.com", "url": _x["url"], "title": _x["titulo"], "bc": _x["bc"], "links": sorted({e["u"] for e in _x["step"]})})
+    photos[_x["url"]] = _x["img"]
+    man += [{"u": e["u"], "c": e["c"], "d": e["d"], "s": e["s"]} for e in _x["step"]]
 by_link = {}
 for pg in pages:
     for l in pg["links"]:
@@ -34,6 +42,10 @@ for _x in _st:
     for _l in set(re.findall(r'href=\\?"([^"\\]+)"', _x["description"])):
         _l = html.unescape(_l); _l = _alinks.get(_l, _l)
         if re.search(r"\.(step|stp|zip)$", _l.split("?")[0], re.I): _liberados.add(_ukq(_l))
+# goBILDA novos: o filtro de kits olha a categoria do site, nao o nome ("Prism RGB LED Light Kit" e uma peca, nao um robo)
+_KITCAT = re.compile(r"kit|bundle|chassis|platform|starter", re.I)
+for _x in _gbn:
+    if not _KITCAT.search("/".join(_x["bc"])): _liberados |= {_ukq(e["u"]) for e in _x["step"]}
 def _loja(e, name):
     x = _byurl.get(_ukey(e["u"]))
     if not x:
@@ -78,6 +90,11 @@ for e in _estemos:
 rows += json.load(open("andymark_rows.json", encoding="utf-8"))   # fotos da AndyMark (Stealth e Sushi), guardadas em dados/
 for r in rows:
     if not r["s"]: r["s"] = 0.1                                          # rolos Sushi tem menos de 50 KB
+for _x in _gbn:                                                          # goBILDA sem STEP: cartao sem arquivo (ns = sem STEP, tamanho 0)
+    if _x["step"]: continue
+    _p = "goBILDA/" + "/".join(_x["bc"])
+    if _KITCAT.search(_p): excl += 1; continue
+    rows.append({"n": _x["nome"], "p": _p, "s": 0, "i": _x["img"], "t": _x["titulo"], "u": _x["url"], "f": 0, "m": "goBILDA", "ns": 1, "_k": _x["sku"].upper()})
 # ---- kits que repetem pecas soltas (dados/kits_repetidos.json): a copia do kit sai quando a peca solta existe com o mesmo tamanho ----
 _kits = json.load(open("kits_repetidos.json", encoding="utf-8"))["kits"]
 _iguais = set(json.load(open("kits_repetidos.json", encoding="utf-8")).get("iguais_conferidas", []))     # tamanho diferente, mas o modelo foi aberto e e igual ao da peca solta
@@ -125,6 +142,9 @@ for g in _grupos.values():
 # ---- PDFs (desenhos, datasheets): pdfs.json (REV e AndyMark, por arquivo STEP; buscar_pdfs.py) + os PDFs que a stemOS poe na pagina do produto ----
 from buscar_pdfs import nome_pdf
 _pdfs = json.load(open("pdfs.json", encoding="utf-8"))
+for _x in _gbn:                                       # goBILDA novos: ficha tecnica, manual... da pagina do produto
+    for _kk in {_x["sku"].upper()} | {_ukq(e["u"]) for e in _x["step"]}:
+        _pdfs.setdefault(_kk, []).extend([nome_pdf(u), u] for u in _x["pdf"])
 _prod_do_step = {}                                    # chave do STEP -> produto da stemOS (para as pecas que entraram pelos links da loja)
 for _x in _st:
     for _l in set(re.findall(r'href=\\?"([^"\\]+)"', _x["description"])):
@@ -167,7 +187,7 @@ for r in rows:
 print("pecas com PDF:", sum(1 for r in rows if "pdf" in r))
 # ---- familias: variacoes do mesmo produto (18T/20T/22T, 440mm/408mm...) viram um cartao so (ver familias.py e dados/familias_nomes.json) ----
 import familias
-_fam = familias.agrupar(rows, {id(r): r["_sn"] for r in rows if "_sn" in r})
+_fam = familias.agrupar([r for r in rows if not r.get("ns")], {id(r): r["_sn"] for r in rows if "_sn" in r})      # sem STEP nao entra em familia (a lista de variacoes e para baixar)
 _ids = {}
 for r in rows:
     f = _fam.get(id(r))
@@ -300,6 +320,7 @@ main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200
 .vw small{margin-left:5px;font-size:12px;opacity:.8}
 .tag.ex{background:var(--exbg);color:var(--exk)}
 .tag.n{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.tag.ns{background:transparent;border:1px dashed var(--line);color:var(--mute)}
 #dlg{position:fixed;inset:0;background:var(--ovl);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 #dlg .box{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
 #dlg h2{font-size:15px;margin:0;padding:14px 16px 4px;color:var(--hi)}
@@ -548,7 +569,7 @@ function mergeExtras(){
 const DL = new Set();
 const dlMode = () => Array.isArray(window.BAIXADAS);
 const keyOf = r => (r.p + '/' + r.n).toLowerCase().replace(/\.(step|stp)$/, '');
-const isDL = r => r.x || !dlMode() || DL.has(keyOf(r));
+const isDL = r => !r.ns && (r.x || !dlMode() || DL.has(keyOf(r)));
 // estoque da equipe (estoque.js gerado pelo app a partir do estoque.json da pasta compartilhada): chave -> quantidade (0 = sem quantidade)
 const EST = new Map();
 const estMode = () => !!window.ESTOQUE && typeof window.ESTOQUE === 'object';
@@ -638,12 +659,12 @@ let PDFV = null;
 // titulo do cartao solto: peca de familia que ficou sozinha no filtro = titulo da familia (as etiquetas dizem a variacao); avulsa = nome escrito a mao (dn) ou o da loja
 const nomeDe = (r, title) => r.fa ? r.ft : (r.dn || title);
 function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/').pop();
-    return `<div class="card" data-i="${i}" tabindex="0" role="button" title="${r.x && nf(r) > 1 ? 'Clique para ver os arquivos da peça' : 'Clique para copiar o caminho do arquivo'}">
+    return `<div class="card" data-i="${i}" tabindex="0" role="button" title="${r.ns ? 'A goBILDA não publica arquivo STEP desta peça. Clique para abrir a página do produto' : r.x && nf(r) > 1 ? 'Clique para ver os arquivos da peça' : 'Clique para copiar o caminho do arquivo'}">
       <div class="ph ${r.i ? '' : 'none'}">${r.i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.i)}" alt="">` : 'sem foto'}</div>
       <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(nomeDe(r, title))}</div>
       ${r.fc || r.va ? '<div class="chips" style="display:block">' + atChips(r.fc || [], 'com') + atChips(r.va || []) + '</div>' : ''}
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
-      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (r.mt ? '<span class="tag n" title="Montagem: ' + pecasMt(r) + ' peças no total">montagem · ' + npt(r) + (npt(r) > 1 ? ' partes' : ' parte') + '</span>' : nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
+      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (r.mt ? '<span class="tag n" title="Montagem: ' + pecasMt(r) + ' peças no total">montagem · ' + npt(r) + (npt(r) > 1 ? ' partes' : ' parte') + '</span>' : nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${r.ns ? '<span class="tag ns" title="A goBILDA não publica arquivo STEP desta peça">sem STEP</span>' : dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
     </div>`; }
 const CATORD = ['Medida', 'Eixo/furo', 'Material/dureza', 'Lado/versão/posição', 'Pacote', 'Outros', 'Variação'];
 const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i> ') + esc(p[1]) + '</span>').join('');
@@ -724,6 +745,7 @@ function copyCard(c){
   const k = CARDS[+c.dataset.i];
   if (k.rows) { showFamily(k); return; }
   const r = k.r;
+  if (r.ns) { if (r.u) window.open(r.u, '_blank', 'noopener'); return; }      // sem STEP: abre a pagina do produto
   if (r.x && (nf(r) > 1 || r.mt)) { showFiles(r); return; }
   copyRow(r);
 }

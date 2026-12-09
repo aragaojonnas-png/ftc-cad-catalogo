@@ -1,0 +1,387 @@
+{
+"https://www.gobilda.com/roboclaw-2x30a-motor-controller/": {
+"id": 892,
+"titulo": "RoboClaw 2x30A Motor Controller",
+"sku": "IMC413",
+"cat": [
+"MOTION/Motors/Motor Controllers"
+],
+"url": "https://www.gobilda.com/roboclaw-2x30a-motor-controller/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/892/15154/IMC413-Roboclaw-2x30A-Motor-Controller__27434.1755896074.jpg?c=1",
+"down": {
+"PDF_Spec Sheet": [
+"https://downloads.basicmicro.com/docs/roboclaw_datasheet_2x30A.pdf"
+],
+"PDF_User Manual": [
+"https://downloads.basicmicro.com/docs/roboclaw_user_manual.pdf"
+],
+"Basic Micro Motion Studio": [
+"https://downloads.basicmicro.com/software/BMStudio/setup.exe"
+],
+"ZIP_Python for Raspberry Pi, OSX, Linux, Windows": [
+"https://downloads.basicmicro.com/code/roboclaw_python.zip"
+],
+"ZIP_Roboclaw C# Class Library Source Code": [
+"https://downloads.basicmicro.com/code/RoboclawClassLib.zip"
+],
+"ZIP_USB Roboclaw Windows Driver": [
+"https://downloads.basicmicro.com/code/USBRoboclawVirtualComport.zip"
+],
+"ZIP_Arduino Library and Examples": [
+"https://downloads.basicmicro.com/code/arduino.zip"
+],
+"External_Robot Operating System Driver": [
+"https://github.com/sonyccd/roboclaw_ros"
+],
+"Lab View Driver": [
+"https://downloads.basicmicro.com/code/Roboclaw_LabViewInstrDriver.zip"
+]
+},
+"opcoes": 0
+},
+"https://www.gobilda.com/xt30-fh-mc-to-2-pos-tjc8-power-connector-mh-fc-adaptor-60mm-length/": {
+"id": 1322,
+"titulo": "XT30 [FH-MC] to 2-Pos TJC8 Power Connector [MH-FC] Adaptor (60mm Length)",
+"sku": "3801-0121-0060",
+"cat": [
+"ELECTRONICS/Wiring/Connector Style: TJC8 Power",
+"ELECTRONICS/Wiring/Connector Style: XT30"
+],
+"url": "https://www.gobilda.com/xt30-fh-mc-to-2-pos-tjc8-power-connector-mh-fc-adaptor-60mm-length/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1322/16709/3801-0121-0060__04903.1779135378.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/3412-series-5mm-htd-pitch-timing-belt-9mm-width-320mm-pitch-length-64-tooth/": {
+"id": 1337,
+"titulo": "5mm Pitch HTD Timing Belt (9mm Width, 320mm Pitch Length, 64 Tooth)",
+"sku": "3412-0009-0320",
+"cat": [
+"MOTION/Timing Belts & Pulleys/5mm HTD Timing Belts"
+],
+"url": "https://www.gobilda.com/3412-series-5mm-htd-pitch-timing-belt-9mm-width-320mm-pitch-length-64-tooth/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1337/6568/3412-0009-0320__97552__22210.1701992893.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/anderson-powerpole-to-3-5mm-bullet-mh-fc-adaptor-100mm-length/": {
+"id": 1024,
+"titulo": "Anderson Powerpole to 3.5mm Bullet [MH-FC] Adaptor (100mm Length)",
+"sku": "3801-0513-0100",
+"cat": [
+"ELECTRONICS/Wiring/Connector Style: 3.5mm Bullet",
+"ELECTRONICS/Wiring/Connector Style: Anderson Powerpole"
+],
+"url": "https://www.gobilda.com/anderson-powerpole-to-3-5mm-bullet-mh-fc-adaptor-100mm-length/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1024/4997/3801-0513-0100__59296__71821.1701992392.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-504mm-pitch-length-252-tooth/": {
+"id": 2109,
+"titulo": "2mm Pitch GT2 Timing Belt (6mm Width, 504mm Pitch Length, 252 Tooth)",
+"sku": "3423-0006-0504",
+"cat": [
+"MOTION/Timing Belts & Pulleys/2mm GT2 Timing Belts"
+],
+"url": "https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-504mm-pitch-length-252-tooth/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2109/11521/3423-0006-0504__17896.1712244079.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/8mm-pitch-steel-chain/": {
+"erro": "nao e pagina de produto"
+},
+"https://www.gobilda.com/belt-drive-upgrade-pack-for-3210-0002-0002-cable-driven-2-stage-viper-slide-kit/": {
+"id": 2031,
+"titulo": "Belt-Drive Upgrade Pack for 3210-0002-0002 Cable-Driven 2 Stage Viper-Slide Kit",
+"sku": "3429-0002-0002",
+"cat": [],
+"url": "https://www.gobilda.com/belt-drive-upgrade-pack-for-3210-0002-0002-cable-driven-2-stage-viper-slide-kit/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2031/12165/3429-0002-0002__16058.1718374312.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/gripforce-mecanum-wheel-roller-pack-40a/": {
+"id": 2263,
+"titulo": "GripForce™ Mecanum Wheel Roller Pack (40A)",
+"sku": "3611-0040-0104",
+"cat": [
+"MOTION/Wheels & Tires/Mecanum Wheels"
+],
+"url": "https://www.gobilda.com/gripforce-mecanum-wheel-roller-pack-40a/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2263/15256/Ang1__84089.1758917484.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/xt60-to-xt30-y-harness-single-fh-mc-xt60-to-dual-mh-fc-xt30-150mm-length/": {
+"id": 1559,
+"titulo": "XT60 to XT30 Y-Harness (Single FH-MC XT60 to Dual MH-FC XT30, 150mm Length)",
+"sku": "3805-1602-0150",
+"cat": [
+"ELECTRONICS/Wiring/Connector Style: XT30",
+"ELECTRONICS/Wiring/Connector Style: XT60"
+],
+"url": "https://www.gobilda.com/xt60-to-xt30-y-harness-single-fh-mc-xt60-to-dual-mh-fc-xt30-150mm-length/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1559/8158/3805-1602-0150__81979__14616.1701993376.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/3-pos-tjc8-servo-y-harness-single-mh-fc-to-dual-fh-mc-600mm-length/": {
+"id": 893,
+"titulo": "3-Pos TJC8 Servo Y-Harness (Single MH-FC to Dual FH-MC, 600mm Length)",
+"sku": "3805-1718-0600",
+"cat": [
+"ELECTRONICS/Wiring/Connector Style: TJC8 Servo"
+],
+"url": "https://www.gobilda.com/3-pos-tjc8-servo-y-harness-single-mh-fc-to-dual-fh-mc-600mm-length/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/893/4780/3805-1718-0600__53313__12875.1701992302.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/1145-series-threaded-square-beam-13-hole-104mm-length/": {
+"id": 2595,
+"titulo": "1145 Series Threaded Square Beam (13 Hole, 104mm Length)",
+"sku": "1145-0013-0104",
+"cat": [
+"STRUCTURE/Beams/1145 Series Threaded Square Beams"
+],
+"url": "https://www.gobilda.com/1145-series-threaded-square-beam-13-hole-104mm-length/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2595/17500/1145-0013-0104__36330.1796672555.1280.1280__91015.1796760592.jpg?c=1",
+"down": {
+"Spec Sheet": [
+"/content/spec_sheets/1145-0013-0104_spec-sheet.pdf"
+],
+"STEP File": [
+"/content/step_files/1145-0013-0104.zip"
+]
+},
+"opcoes": 0
+},
+"https://www.gobilda.com/anderson-powerpole-to-female-xt30-adaptor/": {
+"id": 2427,
+"titulo": "Anderson Powerpole to Female XT30 Adaptor",
+"sku": "3801-0502-0060",
+"cat": [
+"ELECTRONICS/Wiring/Connector Style: XT30",
+"ELECTRONICS/Wiring/Connector Style: Anderson Powerpole"
+],
+"url": "https://www.gobilda.com/anderson-powerpole-to-female-xt30-adaptor/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2427/15250/anderson-power-pole-to-female-xt30-adaptor-3000px_2__05079.1568244312.1280.1280__11334__23454.1758806290.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/3412-series-5mm-htd-pitch-timing-belt-9mm-width-840mm-pitch-length-168-tooth/": {
+"id": 1295,
+"titulo": "5mm Pitch HTD Timing Belt (9mm Width, 840mm Pitch Length, 168 Tooth)",
+"sku": "3412-0009-0840",
+"cat": [
+"MOTION/Timing Belts & Pulleys/5mm HTD Timing Belts"
+],
+"url": "https://www.gobilda.com/3412-series-5mm-htd-pitch-timing-belt-9mm-width-840mm-pitch-length-168-tooth/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1295/6394/3412-0009-0840__93234__74464.1701992837.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/servo-gear-set-for-2000-series-super-speed-servo/": {
+"id": 1956,
+"titulo": "Servo Gear Set for 2000 Series 'Super Speed' Servo",
+"sku": "2310-2000-0004",
+"cat": [
+"MOTION/Servos/Servo Replacement Parts"
+],
+"url": "https://www.gobilda.com/servo-gear-set-for-2000-series-super-speed-servo/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1956/10565/2310-2000-0004__98652__53011.1701994149.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/stingray-5-servo-gearbox-0-85-sec-60-1750-oz-in-torque-360-rotation/": {
+"erro": "nao e pagina de produto"
+},
+"https://www.gobilda.com/encoder-breakout-cable-4-pos-jst-xh-mh-fc-to-4-x-1-pos-tjc8-mh-fc-300mm-length/": {
+"id": 1211,
+"titulo": "Encoder Breakout Cable (4-Pos JST XH [MH-FC] to 4 x 1-Pos TJC8 [MH-FC], 300mm Length)",
+"sku": "3801-0919-0300",
+"cat": [
+"ELECTRONICS/Wiring/Jumper Wires",
+"ELECTRONICS/Wiring/Jumper Wires/Jumper Wire Adaptors",
+"ELECTRONICS/Wiring/Connector Style: JST XH Series"
+],
+"url": "https://www.gobilda.com/encoder-breakout-cable-4-pos-jst-xh-mh-fc-to-4-x-1-pos-tjc8-mh-fc-300mm-length/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1211/6048/3801-0919-0300__22115__11537.1701992731.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/tamiya-lead-mh-fc-100mm-length/": {
+"id": 1200,
+"titulo": "Tamiya Lead (MH-FC, 100mm Length)",
+"sku": "3800-0003-0100",
+"cat": [
+"ELECTRONICS/Wiring/Connector Style: Tamiya"
+],
+"url": "https://www.gobilda.com/tamiya-lead-mh-fc-100mm-length/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1200/5996/3800-0003-0100__07737__63128.1701992715.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/dual-5a-pwm-switch/": {
+"id": 1750,
+"titulo": "Dual 5A PWM Switch",
+"sku": "3108-0102-0201",
+"cat": [
+"ELECTRONICS/Switches/PWM Switches"
+],
+"url": "https://www.gobilda.com/dual-5a-pwm-switch/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1750/9252/3108-0102-0201__19061__98876.1701993727.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-264mm-pitch-length-132-tooth/": {
+"id": 2117,
+"titulo": "2mm Pitch GT2 Timing Belt (6mm Width, 264mm Pitch Length, 132 Tooth)",
+"sku": "3423-0006-0264",
+"cat": [
+"MOTION/Timing Belts & Pulleys/2mm GT2 Timing Belts"
+],
+"url": "https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-264mm-pitch-length-132-tooth/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2117/11558/3423-0006-0264__92770.1712246850.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/5mm-pitch-htd-timing-belt-9mm-width-215mm-pitch-length-43-tooth/": {
+"id": 1290,
+"titulo": "5mm Pitch HTD Timing Belt (9mm Width, 215mm Pitch Length, 43 Tooth)",
+"sku": "3412-0009-0215",
+"cat": [
+"MOTION/Timing Belts & Pulleys/5mm HTD Timing Belts"
+],
+"url": "https://www.gobilda.com/5mm-pitch-htd-timing-belt-9mm-width-215mm-pitch-length-43-tooth/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1290/6374/3412-0009-0215__05176__02624.1701992831.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/gripforce-vector-intake-mecanum-wheel-48mm-left-slant-30a-durometer-rollers-8mm-rex-bore/": {
+"id": 2590,
+"titulo": "GripForce® Vector Intake Mecanum Wheel (Ø48mm, Left-Slant, 30A Durometer Rollers, 8mm REX® Bore)",
+"sku": "3629-0100-0048",
+"cat": [
+"MOTION/Wheels & Tires/Mecanum Wheels",
+"MOTION/Wheels & Tires/Intake Wheels",
+"New Products"
+],
+"url": "https://www.gobilda.com/gripforce-vector-intake-mecanum-wheel-48mm-left-slant-30a-durometer-rollers-8mm-rex-bore/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2590/17397/3629-0100-0048_Ang1__87207.1795192842.1280.1280__93054.1795205797.jpg?c=1",
+"down": {
+"Spec Sheet": [
+"/content/spec_sheets/3629-0100-0048_spec-sheet.pdf"
+],
+"STEP File": [
+"/content/step_files/3629-0100-0048.zip"
+]
+},
+"opcoes": 0
+},
+"https://www.gobilda.com/synthetic-cable-1mm-diameter-5-meter-length/": {
+"id": 2014,
+"titulo": "Synthetic Cable (1mm Diameter, 5 meter Length)",
+"sku": "2908-0100-0005",
+"cat": [
+"MOTION/Cable & Pulleys",
+"HARDWARE/Cable"
+],
+"url": "https://www.gobilda.com/synthetic-cable-1mm-diameter-5-meter-length/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2014/11038/2908-0100-0005__76483__84444.1701994299.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/3405-series-round-belt-5mm-cord-diameter-533mm-circumference/": {
+"id": 873,
+"titulo": "3405 Series Round Belt (5mm Cord Diameter, 533mm Circumference)",
+"sku": "3405-0005-0533",
+"cat": [
+"MOTION/Round Belts & Pulleys/Round Belts"
+],
+"url": "https://www.gobilda.com/3405-series-round-belt-5mm-cord-diameter-533mm-circumference/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/873/4745/3405-0005-0533__92433__14104.1701992286.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-408mm-pitch-length-204-tooth/": {
+"id": 2114,
+"titulo": "2mm Pitch GT2 Timing Belt (6mm Width, 408mm Pitch Length, 204 Tooth)",
+"sku": "3423-0006-0408",
+"cat": [
+"MOTION/Timing Belts & Pulleys/2mm GT2 Timing Belts"
+],
+"url": "https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-408mm-pitch-length-204-tooth/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2114/11542/3423-0006-0408__75218.1712245561.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/3405-series-round-belt-5mm-cord-diameter-653mm-circumference/": {
+"id": 878,
+"titulo": "3405 Series Round Belt (5mm Cord Diameter, 653mm Circumference)",
+"sku": "3405-0005-0653",
+"cat": [
+"MOTION/Round Belts & Pulleys/Round Belts"
+],
+"url": "https://www.gobilda.com/3405-series-round-belt-5mm-cord-diameter-653mm-circumference/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/878/4762/3405-0005-0653__02175__04484.1701992291.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/wera-tools-2-5mm-ball-end-hex-plus-l-key/": {
+"id": 655,
+"titulo": "Wera Tools 2.5mm Ball-End Hex-Plus L-Key",
+"sku": "5027103001",
+"cat": [
+"HARDWARE/Tools"
+],
+"url": "https://www.gobilda.com/wera-tools-2-5mm-ball-end-hex-plus-l-key/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/655/3898/5027103001__16679__51165.1701992040.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/stingray-2-servo-gearbox-30-rpm-700-oz-in-torque-continuous-rotation/": {
+"erro": "nao e pagina de produto"
+},
+"https://www.gobilda.com/3405-series-round-belt-5mm-cord-diameter-95mm-circumference/": {
+"id": 861,
+"titulo": "3405 Series Round Belt (5mm Cord Diameter, 95mm Circumference)",
+"sku": "3405-0005-0095",
+"cat": [
+"MOTION/Round Belts & Pulleys/Round Belts"
+],
+"url": "https://www.gobilda.com/3405-series-round-belt-5mm-cord-diameter-95mm-circumference/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/861/4700/3405-0005-0095__49753__76362.1701992273.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/3412-series-5mm-htd-pitch-timing-belt-9mm-width-265mm-pitch-length-53-tooth/": {
+"id": 2042,
+"titulo": "5mm Pitch HTD Timing Belt (9mm Width, 265mm Pitch Length, 53 Tooth)",
+"sku": "3412-0009-0265",
+"cat": [
+"MOTION/Timing Belts & Pulleys/5mm HTD Timing Belts"
+],
+"url": "https://www.gobilda.com/3412-series-5mm-htd-pitch-timing-belt-9mm-width-265mm-pitch-length-53-tooth/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/2042/11189/3412-0009-0265__96686__02261.1702330584.jpg?c=1",
+"down": {},
+"opcoes": 0
+},
+"https://www.gobilda.com/shark-5-servo-gearbox-0-70-sec-60-2360-oz-in-torque-504-rotation/": {
+"erro": "nao e pagina de produto"
+},
+"https://www.gobilda.com/wera-tools-2-5mm-hex-plus-t-handle/": {
+"id": 1608,
+"titulo": "Wera Tools 2.5mm Hex-Plus T-Handle",
+"sku": "5023332001",
+"cat": [
+"HARDWARE/Tools"
+],
+"url": "https://www.gobilda.com/wera-tools-2-5mm-hex-plus-t-handle/",
+"img": "https://cdn11.bigcommerce.com/s-x56mtydx1w/images/stencil/386x513/products/1608/8427/5023332001__50826__62252.1701993462.jpg?c=1",
+"down": {},
+"opcoes": 0
+}
+}
