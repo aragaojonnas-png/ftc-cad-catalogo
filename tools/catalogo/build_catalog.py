@@ -44,8 +44,9 @@ for _x in _st:
         if re.search(r"\.(step|stp|zip)$", _l.split("?")[0], re.I): _liberados.add(_ukq(_l))
 # goBILDA novos: o filtro de kits olha a categoria do site, nao o nome ("Prism RGB LED Light Kit" e uma peca, nao um robo)
 _KITCAT = re.compile(r"kit|bundle|chassis|platform|starter", re.I)
+_gbkit = lambda x: bool(_KITCAT.search("/".join(x["bc"])) or (x["bc"][0] == "_SEM CATEGORIA" and EXCL.search(x["titulo"])))   # sem categoria no site (fora de linha): vale o nome
 for _x in _gbn:
-    if not _KITCAT.search("/".join(_x["bc"])): _liberados |= {_ukq(e["u"]) for e in _x["step"]}
+    if not _gbkit(_x): _liberados |= {_ukq(e["u"]) for e in _x["step"]}
 def _loja(e, name):
     x = _byurl.get(_ukey(e["u"]))
     if not x:
@@ -93,7 +94,7 @@ for r in rows:
 for _x in _gbn:                                                          # goBILDA sem STEP: cartao sem arquivo (ns = sem STEP, tamanho 0)
     if _x["step"]: continue
     _p = "goBILDA/" + "/".join(_x["bc"])
-    if _KITCAT.search(_p): excl += 1; continue
+    if _gbkit(_x): excl += 1; continue
     rows.append({"n": _x["nome"], "p": _p, "s": 0, "i": _x["img"], "t": _x["titulo"], "u": _x["url"], "f": 0, "m": "goBILDA", "ns": 1, "_k": _x["sku"].upper()})
 # ---- kits que repetem pecas soltas (dados/kits_repetidos.json): a copia do kit sai quando a peca solta existe com o mesmo tamanho ----
 _kits = json.load(open("kits_repetidos.json", encoding="utf-8"))["kits"]
@@ -380,7 +381,7 @@ body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
 .fz-tile{position:relative;width:126px;display:flex;flex-direction:column;gap:6px;cursor:pointer;font-size:12.5px;color:var(--mute)}
 .fz-tile:hover,.fz-tile.on{color:var(--ink)}
 .fz-th{position:relative;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;color:var(--mute);font-size:22px}
-.fz-th>img,.fz-th>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fz-th>img,.fz-th>video,.fz-th>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fz-th.nada{background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:9px 9px}
 .fz-tile.on .fz-th{box-shadow:0 0 0 2px var(--acc);border-color:transparent}
 .fz-tile.add .fz-th{border-style:dashed;background:transparent}
@@ -417,12 +418,9 @@ body.sem-mov .card:hover,body.sem-mov .card:focus-visible{transform:none}
 .ap-cor:hover{border-color:var(--ink)}
 .ap-cor.on{box-shadow:0 0 0 2px var(--bg2),0 0 0 4px var(--acc);border-color:transparent}
 .ap-cor input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
-.ap-perso:not(.on) input,.ap-par:not(.on) input{pointer-events:none}
-.ap-par{cursor:pointer}
+.ap-perso:not(.on) input{pointer-events:none}
+.fz-est{font-size:12px;color:var(--mute);min-height:1.2em;margin:2px 0 6px}
 .ap-perso::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px);pointer-events:none}
-.ap-par{display:flex;gap:4px;padding:3px;border:1px dashed var(--line);border-radius:20px}
-.ap-par.on{border:1px solid var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.ap-par .ap-cor{width:26px;height:26px}
 .ap-fn{width:96px}
 .ap-fn .fz-th{height:56px;font-size:24px;color:var(--ink)}
 </style>
@@ -507,7 +505,7 @@ temaClaro.addEventListener('change', () => { if (AP.tema === 'sistema') { aplica
 <div id="dlg" hidden></div>
 <input id="fundoArq" type="file" accept="image/*,video/*" hidden>
 <input id="fonteArq" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
-<script id="fundo-ondas" type="text/plain">__ONDAS_MP4__</script>
+<script>__ONDAS_JS__</script>
 <script src="extras.js"></script>
 <script src="teste.js"></script>
 <script src="baixadas.js"></script>
@@ -769,18 +767,21 @@ $('more').onclick = () => { shown += PAGE; draw(); };
 const FOCOS = {nw: '0% 0%', n: '50% 0%', ne: '100% 0%', w: '0% 50%', c: '50% 50%', e: '100% 50%', sw: '0% 100%', s: '50% 100%', se: '100% 100%'};
 const FOCO_NOME = {nw: 'em cima, à esquerda', n: 'em cima', ne: 'em cima, à direita', w: 'à esquerda', c: 'no centro', e: 'à direita', sw: 'embaixo, à esquerda', s: 'embaixo', se: 'embaixo, à direita'};
 // o catalogo ja abre com o fundo Ondas, sem pelicula e com paineis em 30% (quem escolher outro ou "Nenhum" fica com a escolha)
-const FZ0 = {midia: 'ondas', foco: 'c', pelicula: 0, paineis: 30, fora: 'continuar', bateria: true, movimento: false, ondaCor: 'roxo', onda1: '#0b1d3a', onda2: '#e0569b'};
-const FZ = Object.assign({}, FZ0);
-try { Object.assign(FZ, JSON.parse(localStorage.getItem('ftccad-fundo') || '{}')); } catch (e) {}
+const FZ0 = {midia: 'ondas', foco: 'c', pelicula: 0, paineis: 30, fora: 'continuar', bateria: true, movimento: false, ondaCor: 'roxo', ondaPerso: '#e0569b', ondaFps: '30', ondaRes: 'tela'};
+let _fz = {};
+try { _fz = JSON.parse(localStorage.getItem('ftccad-fundo') || '{}') || {}; } catch (e) {}
+if (!_fz.ondaPerso && corOk(_fz.onda2)) _fz.ondaPerso = _fz.onda2;   // a versao anterior tinha 2 cores na personalizada (fundo e onda): fica a da onda
+if (_fz.ondaCor === 'preto' || _fz.ondaCor === 'branco') _fz.ondaCor = 'cinza';   // com a cor do Fluxo, preto e branco davam o mesmo cinza
+delete _fz.onda1; delete _fz.onda2;
+const FZ = Object.assign({}, FZ0, _fz);
 if (!FZ.ondaEscolha) FZ.ondaCor = FZ0.ondaCor;   // as ondas abrem roxas ate a pessoa escolher uma cor (a versao anterior gravava "azul" sem ela escolher)
 const salvaFz = () => { try { localStorage.setItem('ftccad-fundo', JSON.stringify(FZ)); } catch (e) {} };
 // fundos que ja vem com o catalogo (embutidos no proprio catalogo.html: chegam com a atualizacao e funcionam sem internet)
-const FIXAS = [{id: 'ondas', nome: 'Ondas', tipo: 'video', fixa: true, emb: 'fundo-ondas', capa: 'data:image/jpeg;base64,__ONDAS_JPG__'}];   // video do Fluxo (Design System Jonnas)
+const FIXAS = [{id: 'ondas', nome: 'Ondas', tipo: 'ondas', fixa: true}];   // Ondas do Fluxo (Design System Jonnas): geradas neste PC pelo motor "Ondas" (dados/fundos/ondas.js)
 let MIDIAS = FIXAS.slice();                       // + as do usuario: [{id, nome, tipo: 'imagem' | 'video', blob, data}]
 let FONTES_U = [];                                // fontes que a pessoa adicionou: [{id, nome, blob, data}]
 const URLS = new Map();
-function blobEmb(id){ const b = atob(document.getElementById(id).textContent.trim()), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Blob([u], {type: 'video/mp4'}); }
-const urlDe = m => { if (!URLS.has(m.id)) URLS.set(m.id, URL.createObjectURL(m.blob || blobEmb(m.emb))); return URLS.get(m.id); };
+const urlDe = m => { if (!URLS.has(m.id)) URLS.set(m.id, URL.createObjectURL(m.blob)); return URLS.get(m.id); };
 const midiaDe = id => MIDIAS.find(m => m.id === id) || null;
 const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 let _db = null;
@@ -790,63 +791,31 @@ function db(){ if (!_db) { _db = new Promise((ok, no) => { const q = indexedDB.o
   _db.catch(() => { _db = null; }); } return _db; }
 function idb(modo, fn, loja){ loja = loja || 'fundos'; return db().then(d => new Promise((ok, no) => { const tx = d.transaction(loja, modo), r = fn(tx.objectStore(loja));
   tx.oncomplete = () => ok(r && r.result); tx.onerror = tx.onabort = () => no(tx.error); })); }
-// ---- cores das Ondas: o video original e azul; as outras cores trocam o escuro e o claro da onda (duas cores), desenhando o video num canvas (WebGL)
-const ONDA_CORES = [['azul', 'Azul', '#06203a', '#1e617c'], ['roxo', 'Roxo', '#1a0b33', '#6a3fb5'], ['preto', 'Preto', '#000000', '#3a3a3a'], ['branco', 'Branco', '#bfc6cf', '#ffffff'],
-  ['verde', 'Verde', '#062a1a', '#1f8a55'], ['vermelho', 'Vermelho', '#2a0608', '#a3262c'], ['amarelo', 'Amarelo', '#3a2a00', '#d9a514']];
-const ondaPar = () => { if (FZ.ondaCor === 'perso') return [corOk(FZ.onda1) ? FZ.onda1 : FZ0.onda1, corOk(FZ.onda2) ? FZ.onda2 : FZ0.onda2];
-  const o = ONDA_CORES.find(x => x[0] === FZ.ondaCor); return o && o[0] !== 'azul' ? [o[2], o[3]] : null; };   // null = video original
-const OL0 = 0.12, OL1 = 0.34;   // faixa de brilho do video (medida): o mais escuro vira a 1a cor, o mais claro a 2a
-const tomOnda = (l, a, b) => { const k = Math.max(0, Math.min(1, (l - OL0) / (OL1 - OL0))); return a.map((v, i) => v + (b[i] - v) * k); };
-let ONDA = null, semGL = false;   // {v: video, cv: canvas, gl, c1, c2}
-function glOndas(cv){
-  const gl = cv.getContext('webgl', {preserveDrawingBuffer: true, alpha: false, antialias: false}); if (!gl) return null;
-  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; }, p = gl.createProgram();
-  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a; varying vec2 v; void main(){ v = vec2(a.x * 0.5 + 0.5, 0.5 - a.y * 0.5); gl_Position = vec4(a, 0.0, 1.0); }'));
-  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float; uniform sampler2D t; uniform vec3 c1; uniform vec3 c2; varying vec2 v; void main(){ vec3 c = texture2D(t, v).rgb;'
-    + ' float k = clamp((dot(c, vec3(0.2126, 0.7152, 0.0722)) - ' + OL0.toFixed(3) + ') / ' + (OL1 - OL0).toFixed(3) + ', 0.0, 1.0); gl_FragColor = vec4(mix(c1, c2, k), 1.0); }'));
-  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
-  gl.useProgram(p);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(x => gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]));
-  return {gl: gl, c1: gl.getUniformLocation(p, 'c1'), c2: gl.getUniformLocation(p, 'c2')};
+// ---- Ondas: o fundo padrao do Fluxo (dados/fundos/ondas.js, embutido no catalogo.html como "Ondas"). Este PC gera uma vez um video SEM COR (claridade da onda),
+// na resolucao e nos quadros por segundo escolhidos, e guarda no navegador (IndexedDB 'ftccad-ondas'); enquanto gera, as ondas aparecem ao vivo.
+// A cor entra na hora de tocar (filtro de matriz, conta em OKLCH): trocar de cor nao gera nada. A claridade segue o tema (no claro, as ondas ficam claras).
+const ONDA_CORES = [['azul', 'Azul', '#2f83b5'], ['roxo', 'Roxo', '#7d55d8'], ['cinza', 'Cinza', '#8b919c'], ['verde', 'Verde', '#3fa565'], ['vermelho', 'Vermelho', '#cf4a4a'], ['amarelo', 'Amarelo', '#d9a514']];
+const ONDA_RES = [['tela', 'Igual à tela'], ['720', '720p'], ['1080', '1080p'], ['1440', '1440p'], ['2160', '4K']];
+let ONDA_FPS = ['24', '30', '60'];   // + a taxa da tela, se passar de 60 Hz (medida pelo motor)
+Ondas.telaHz.then(hz => { ONDA_FPS = Ondas.opFps(hz); if (fzAberto() && PZ_ABA === 'fundo') fzAbre(); });
+const ondaCor = () => { if (FZ.ondaCor === 'perso') return corOk(FZ.ondaPerso) ? FZ.ondaPerso : FZ0.ondaPerso;
+  const o = ONDA_CORES.find(x => x[0] === FZ.ondaCor); return o ? o[2] : ONDA_CORES[1][2]; };
+let ondaChave = '', ondaEst = null;   // ultimo pedido ao motor (so pede de novo se mudar algo) e o estado da geracao
+function ondaEstTxt(){ const s = ondaEst; return !s ? '' : s.falhou ? 'Este computador não conseguiu gerar o vídeo nessa combinação: as ondas ficam ao vivo, o que gasta mais.'
+  : s.mb ? 'Vídeo pronto neste computador · ' + (s.mb < 10 ? s.mb.toFixed(1).replace('.', ',') : Math.round(s.mb)) + ' MB' : 'Gerando o vídeo das ondas neste computador… ' + Math.round((s.p || 0) * 100) + '%'; }
+function ondasAplica(){
+  const claro = claroDe(AP.tema); Ondas.claro(claro);   // tambem vale para as miniaturas da janela
+  if (FZ.midia !== 'ondas') return;
+  const o = {cor: ondaCor(), efeito: 'agua', fps: FZ.ondaFps, res: FZ.ondaRes}, k = [o.cor, o.fps, o.res, claro].join('|');
+  if (k === ondaChave) return; ondaChave = k;
+  Ondas.fundo($('faMidia'), o, {estado: s => { ondaEst = s; const e = $('fzOndaEst'); if (e) e.textContent = ondaEstTxt(); if (s && s.mb) ctlVideo(); }});
 }
-function pintaOndas(){
-  const o = ONDA, par = ondaPar(); if (!o || !o.gl || !par || o.v.readyState < 2) return;
-  const gl = o.gl, v = o.v;
-  if (o.cv.width !== v.videoWidth || o.cv.height !== v.videoHeight) { o.cv.width = v.videoWidth; o.cv.height = v.videoHeight; gl.viewport(0, 0, o.cv.width, o.cv.height); }
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
-  gl.uniform3fv(o.c1, hx(par[0]).map(x => x / 255)); gl.uniform3fv(o.c2, hx(par[1]).map(x => x / 255));
-  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  document.querySelectorAll('.fz-prev canvas').forEach(c => c.getContext('2d').drawImage(o.cv, 0, 0, c.width, c.height));   // a previa da janela copia o quadro
-}
-function lacoOndas(){ const o = ONDA; if (!o) return; pintaOndas();
-  o.cb = o.v.requestVideoFrameCallback ? o.v.requestVideoFrameCallback(lacoOndas) : requestAnimationFrame(lacoOndas); }
-function corOndas(){   // mostra o canvas pintado ou o video original
-  if (!ONDA) return;
-  const par = ondaPar();
-  if (par && !ONDA.gl && !semGL) { semGL = true; toast('Este computador não desenha as cores das ondas (sem WebGL): elas ficam azuis.'); }
-  ONDA.cv.hidden = !(par && ONDA.gl);
-  pintaOndas();
-}
-const CAPAS = new Map();
-let capaImg = null;
-function capaDe(x){   // miniatura das Ondas na cor escolhida (a mesma conta do WebGL, feita na capa)
-  const par = x.id === 'ondas' && ondaPar(); if (!par) return x.capa;
-  const k = par.join(); if (CAPAS.has(k)) return CAPAS.get(k);
-  if (!capaImg) { capaImg = new Image(); capaImg.onload = () => { if (fzAberto()) fzAbre(); }; capaImg.src = x.capa; }
-  if (!capaImg.complete || !capaImg.naturalWidth) return x.capa;
-  const c = document.createElement('canvas'); c.width = 252; c.height = 144;
-  const g = c.getContext('2d'); g.drawImage(capaImg, 0, 0, c.width, c.height);
-  const im = g.getImageData(0, 0, c.width, c.height), d = im.data, a = hx(par[0]), b = hx(par[1]);
-  for (let i = 0; i < d.length; i += 4) { const t = tomOnda((0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255, a, b); d[i] = t[0]; d[i + 1] = t[1]; d[i + 2] = t[2]; }
-  g.putImageData(im, 0, 0); const u = c.toDataURL('image/jpeg', 0.85); CAPAS.set(k, u); return u;
-}
+const _aplicaAparencia = aplicaAparencia;   // trocar o tema muda a claridade das ondas
+aplicaAparencia = function(){ _aplicaAparencia(); ondasAplica(); };
 // tema Automatico: mede a cor media do fundo e o contraste do texto sobre os paineis em cada tema
 function corDoFundo(){   // '' = sem fundo; null = a imagem ou o video ainda nao carregou
   const m = midiaDe(FZ.midia); if (!m) return '';
-  if (m.id === 'ondas') { const par = ondaPar(); return par ? mixC(par[0], par[1], 0.5) : '#11425d'; }   // azul: cor mediana do video
+  if (m.id === 'ondas') return '';   // as ondas seguem o tema (claras no claro, escuras no escuro): fica o tema do Windows
   const el = $('faMidia').firstChild; if (!el) return null;
   if (el.tagName === 'IMG' ? !(el.complete && el.naturalWidth) : el.readyState < 2) return null;
   try {   // media de uma miniatura
@@ -870,34 +839,32 @@ function temaPeloFundo(){
   if (r !== AP.autoTema) { AP.autoTema = r; salvaAp(); aplicaAparencia(); }
 }
 let foraApp = !document.hasFocus(), bateriaBaixa = false;
+const deveParar = () => FZ.movimento || document.hidden || (foraApp && FZ.fora === 'pausar') || (FZ.bateria && bateriaBaixa);
 function ctlVideo(){   // o video para com "reduzir movimento", janela escondida, outro programa (se pedido) ou economia de bateria
-  const parar = FZ.movimento || document.hidden || (foraApp && FZ.fora === 'pausar') || (FZ.bateria && bateriaBaixa);
-  document.querySelectorAll('#faMidia video, .fz-prev video').forEach(v => { if (parar) { if (!v.paused) v.pause(); } else if (v.paused) v.play().catch(() => {}); });
+  const parar = deveParar(), caixa = $('faMidia'), vd = v => { if (parar) { if (!v.paused) v.pause(); } else if (v.paused) v.play().catch(() => {}); };
+  if (caixa.dataset.id === 'ondas') Array.from(caixa.children).forEach(c => { if (c.toca) c.toca(!parar); });   // Ondas: dois tocadores que se revezam na volta; quem decide qual toca e a camada
+  else caixa.querySelectorAll('video').forEach(vd);
+  document.querySelectorAll('.fz-prev video').forEach(vd);
+  if (parar) { const l = document.querySelectorAll('canvas[data-onda]'); if (l.length) { Ondas.minis(); l.forEach(c => c.removeAttribute('data-onda')); } }   // miniaturas das ondas: um quadro parado
 }
 function aplicaFundo(){
   const m = midiaDe(FZ.midia), caixa = $('faMidia'), raiz = document.documentElement.style;
   raiz.setProperty('--op-cam', FZ.pelicula / 100); raiz.setProperty('--op-pai', FZ.paineis / 100);
   document.body.classList.toggle('com-fundo', !!m);
   document.body.classList.toggle('sem-mov', !!FZ.movimento);
-  if (!m || caixa.dataset.id !== m.id) {
-    if (ONDA && ONDA.cb) { if (ONDA.v.cancelVideoFrameCallback) ONDA.v.cancelVideoFrameCallback(ONDA.cb); else cancelAnimationFrame(ONDA.cb); }
-    ONDA = null;
+  if (caixa.dataset.id && (!m || caixa.dataset.id !== m.id)) {   // saiu o fundo anterior
+    if (caixa.dataset.id === 'ondas') { Ondas.para(); ondaChave = ''; ondaEst = null; }
+    caixa.querySelectorAll('video').forEach(v => v.pause()); caixa.replaceChildren(); caixa.dataset.id = '';
   }
-  if (!m) { caixa.innerHTML = ''; caixa.dataset.id = ''; temaPeloFundo(); return; }
+  if (!m) { temaPeloFundo(); return; }
+  if (m.id === 'ondas') { caixa.dataset.id = 'ondas'; ondasAplica(); temaPeloFundo(); ctlVideo(); return; }
   if (caixa.dataset.id !== m.id) {
     const el = document.createElement(m.tipo === 'video' ? 'video' : 'img');
     if (m.tipo === 'video') { el.muted = true; el.loop = true; el.playsInline = true; el.onerror = () => toast('Esse vídeo não abre no navegador. Use MP4 ou WebM.'); }
     el.addEventListener(m.tipo === 'video' ? 'loadeddata' : 'load', temaPeloFundo);
     el.src = urlDe(m); caixa.replaceChildren(el); caixa.dataset.id = m.id;
-    if (m.id === 'ondas') {   // canvas por cima do video, com a cor escolhida
-      const cv = document.createElement('canvas'); cv.hidden = true; caixa.appendChild(cv);
-      ONDA = Object.assign({v: el, cv: cv}, glOndas(cv) || {gl: null});
-      el.addEventListener('loadeddata', () => { pintaOndas(); if (ONDA && !ONDA.cb) lacoOndas(); });
-      el.addEventListener('seeked', pintaOndas);
-    }
   }
   Array.from(caixa.children).forEach(x => { x.style.objectPosition = FOCOS[FZ.foco] || FOCOS.c; });
-  corOndas();
   temaPeloFundo();
   ctlVideo();
 }
@@ -959,29 +926,37 @@ function apCorpo(){
       + '<div class="fz-tile ap-fn add" role="button" tabindex="0" data-apfadd="1"><span class="fz-th">＋</span><span class="fz-tn">Adicionar fonte…</span></div></div>', true);
 }
 function fundoCorpo(){
-  const m = midiaDe(FZ.midia), pos = FOCOS[FZ.foco] || FOCOS.c, par = m && m.id === 'ondas' && ondaPar() && ONDA && ONDA.gl;
-  const th = x => x.tipo === 'video' ? (x.capa ? '<img src="' + capaDe(x) + '" alt="">' : '<video src="' + esc(urlDe(x)) + '#t=0.5" muted preload="metadata"></video>') + '<span class="fz-vid">vídeo</span>' : '<img src="' + esc(urlDe(x)) + '" alt="">';
+  const m = midiaDe(FZ.midia), pos = FOCOS[FZ.foco] || FOCOS.c, onda = (w, h) => '<canvas width="' + w + '" height="' + h + '" data-onda="' + ondaCor() + '" data-modo="agua"></canvas>';   // o motor das Ondas desenha
+  const th = x => x.tipo === 'ondas' ? onda(252, 144) + '<span class="fz-vid">vídeo</span>' : x.tipo === 'video' ? '<video src="' + esc(urlDe(x)) + '#t=0.5" muted preload="metadata"></video><span class="fz-vid">vídeo</span>' : '<img src="' + esc(urlDe(x)) + '" alt="">';
   const tile = x => '<div class="fz-tile' + (FZ.midia === x.id ? ' on' : '') + '" role="button" tabindex="0" data-fzm="' + x.id + '" title="' + esc(x.nome) + '"><span class="fz-th">' + th(x)
     + (x.fixa ? '' : '<button type="button" class="fz-tira" data-fztira="' + x.id + '" title="Tirar deste computador" aria-label="Tirar ' + esc(x.nome) + '">×</button>') + '</span><span class="fz-tn">' + esc(x.nome) + '</span></div>';
-  const prev = '<div class="fz-prev" aria-hidden="true">' + (m ? '<div class="pv-m">' + (par ? '<canvas width="480" height="270" style="object-position:' + pos + '"></canvas>'
+  const prev = '<div class="fz-prev" aria-hidden="true">' + (m ? '<div class="pv-m">' + (m.tipo === 'ondas' ? onda(480, 270)
       : m.tipo === 'video' ? '<video src="' + esc(urlDe(m)) + '" muted loop playsinline style="object-position:' + pos + '"></video>' : '<img src="' + esc(urlDe(m)) + '" alt="" style="object-position:' + pos + '">') + '</div><div class="pv-p"></div>' : '')
     + '<div class="pv-h"></div>' + [5, 29, 53, 77].map(x => '<div class="pv-c" style="left:' + x + '%"></div>').join('') + '</div>';
   let h = prev + fzLinha('Imagem ou vídeo', 'Dá pra arrastar uma imagem ou um vídeo do Windows para esta janela.', '<div class="fz-gal"><div class="fz-tile' + (m ? '' : ' on') + '" role="button" tabindex="0" data-fzm=""><span class="fz-th nada"></span><span class="fz-tn">Nenhum</span></div>'
       + MIDIAS.map(tile).join('') + '<div class="fz-tile add" role="button" tabindex="0" data-fzadd="1"><span class="fz-th">＋</span><span class="fz-tn">Adicionar…</span></div></div>', true);
   if (m && m.id === 'ondas') {
-    const oc = (id, nome, a, b) => '<button type="button" class="ap-cor' + (FZ.ondaCor === id ? ' on' : '') + '" data-fzoc="' + id + '" title="' + nome + '" aria-label="' + nome + '" style="background:linear-gradient(135deg,' + a + ' 30%,' + b + ')"></button>';
-    const pp = [1, 2].map(i => corOk(FZ['onda' + i]) ? FZ['onda' + i] : FZ0['onda' + i]);
-    h += fzLinha('Cor das ondas', 'Personalizada: escolha a cor do fundo e a cor da onda.', '<div class="ap-cores">' + ONDA_CORES.map(o => oc(o[0], o[1], o[2], o[3])).join('')
-      + '<span class="ap-par' + (FZ.ondaCor === 'perso' ? ' on' : '') + '" role="button" tabindex="0" data-fzoc="perso" title="Personalizada' + (FZ.ondaCor === 'perso' ? ': clique numa das cores para trocar' : '') + '" aria-label="Personalizada">'
-      + [1, 2].map(i => '<span class="ap-cor" style="background:' + pp[i - 1] + '"><input type="color" tabindex="-1" data-fzo="' + i + '" value="' + pp[i - 1] + '" aria-label="' + (i === 1 ? 'Cor do fundo' : 'Cor da onda') + '"></span>').join('') + '</span></div>', true);
+    const oc = (id, nome, c) => '<button type="button" class="ap-cor' + (FZ.ondaCor === id ? ' on' : '') + '" data-fzoc="' + id + '" title="' + nome + '" aria-label="' + nome + '" style="background:' + c + '"></button>';
+    const pc = corOk(FZ.ondaPerso) ? FZ.ondaPerso : FZ0.ondaPerso, perso = FZ.ondaCor === 'perso' ? ' on' : '';
+    h += fzLinha('Cor das ondas', 'A claridade segue o tema: no tema claro, as ondas ficam claras.', '<div class="ap-cores">' + ONDA_CORES.map(o => oc(o[0], o[1], o[2])).join('')
+      + '<span class="ap-cor ap-perso' + perso + '" role="button" tabindex="0" data-fzoc="perso" title="Personalizada' + (perso ? ': clique para trocar a cor' : '') + '" aria-label="Personalizada" style="background:' + pc + '">'
+      + '<input type="color" tabindex="-1" data-fzo="1" value="' + pc + '" aria-label="Escolher a cor das ondas"></span></div>', true);
   }
   if (m) {
-    h += fzLinha('Ponto de foco', 'A parte da imagem que fica sempre à vista quando a janela muda de formato.', '<span class="fz-foco">' + Object.keys(FOCOS).map(f => '<button type="button" data-fzf="' + f + '" class="' + (FZ.foco === f ? 'on' : '') + '" title="' + FOCO_NOME[f] + '" aria-label="Foco ' + FOCO_NOME[f] + '"></button>').join('') + '</span>')
-      + fzLinha('Película', 'Cobre a imagem com a cor do tema. Mais forte, mais fácil de ler.', fzRng('pelicula', 0, 100, 'Película'))
+    if (m.tipo !== 'ondas') h += fzLinha('Ponto de foco', 'A parte da imagem que fica sempre à vista quando a janela muda de formato.', '<span class="fz-foco">' + Object.keys(FOCOS).map(f => '<button type="button" data-fzf="' + f + '" class="' + (FZ.foco === f ? 'on' : '') + '" title="' + FOCO_NOME[f] + '" aria-label="Foco ' + FOCO_NOME[f] + '"></button>').join('') + '</span>');
+    h += fzLinha('Película', 'Cobre a imagem com a cor do tema. Mais forte, mais fácil de ler.', fzRng('pelicula', 0, 100, 'Película'))
       + fzLinha('Painéis', 'Quanto os painéis cobrem o fundo. Em 100% ficam sólidos.', fzRng('paineis', 0, 100, 'Painéis'));
-    if (m.tipo === 'video') h += '<div class="fz-sec">Vídeo</div>'
+    if (m.tipo === 'video' || m.tipo === 'ondas') h += '<div class="fz-sec">Vídeo</div>'
       + fzLinha('Quando você estiver em outro programa', '', '<span class="fz-seg">' + [['continuar', 'Continuar'], ['pausar', 'Pausar']].map(([v, n]) => '<button type="button" data-fzfora="' + v + '" class="' + (FZ.fora === v ? 'on' : '') + '">' + n + '</button>').join('') + '</span>')
       + fzLinha('Pausar na economia de bateria', 'Fora da tomada e com 20% de bateria ou menos.', fzSw('bateria', 'Pausar na economia de bateria'));
+    if (m.tipo === 'ondas') {   // Avancado (como no Fluxo): o video e gerado de novo neste PC ao mudar
+      const seg = (k, l, v) => '<span class="fz-seg">' + l.map(([x, n]) => '<button type="button" data-' + k + '="' + x + '" class="' + (v === x ? 'on' : '') + '">' + n + '</button>').join('') + '</span>';
+      const tr = Ondas.telaRes();
+      h += '<div class="fz-sec">Avançado</div>'
+        + fzLinha('Quadros por segundo', 'Mais quadros, movimento mais suave. Ao mudar, o vídeo é gerado de novo neste computador.', seg('fzfps', ONDA_FPS.map(x => [x, x]), String(FZ.ondaFps)))
+        + fzLinha('Resolução', 'Igual à tela: a do seu monitor (agora ' + (tr === 2160 ? '4K' : tr + 'p') + ').', seg('fzres', ONDA_RES, String(FZ.ondaRes)))
+        + '<div class="fz-est" id="fzOndaEst" aria-live="polite">' + ondaEstTxt() + '</div>';
+    }
   }
   return h + '<div class="fz-sec">Acessibilidade</div>' + fzLinha('Reduzir movimento', 'O vídeo de fundo fica parado e os efeitos que deslizam param.', fzSw('movimento', 'Reduzir movimento'));
 }
@@ -1019,7 +994,7 @@ function fzAbre(){
   $('dlg').innerHTML = '<div class="box fundo" role="dialog" aria-label="Personalizar"><h2>Personalizar</h2><div class="sub">Fica só neste computador (não vai para a pasta da equipe).</div>'
     + '<div class="fz-abas" role="tablist">' + aba('aparencia', 'Aparência') + aba('fundo', 'Fundo') + (window.TESTE ? aba('teste', 'Teste') : '') + '</div><div class="fz-corpo">' + (PZ_ABA === 'fundo' ? fundoCorpo() : PZ_ABA === 'teste' && window.TESTE ? testeCorpo() : apCorpo())
     + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
-  $('dlg').hidden = false; $('dlg').querySelector('.fz-corpo').scrollTop = rolo; ctlVideo(); pintaOndas();
+  $('dlg').hidden = false; $('dlg').querySelector('.fz-corpo').scrollTop = rolo; ctlVideo();
 }
 $('fundoBtn').addEventListener('click', fzAbre);
 $('fundoArq').addEventListener('change', ev => { addMidia(ev.target.files[0]); ev.target.value = ''; });
@@ -1040,6 +1015,9 @@ $('dlg').addEventListener('click', ev => {
   if (q('[data-apfadd]')) { $('fonteArq').click(); return; }
   if (af) { AP.fonte = af.dataset.apf; salvaAp(); aplicaAparencia(); fzAbre(); return; }
   if (oc) { FZ.ondaCor = oc.dataset.fzoc; FZ.ondaEscolha = true; salvaFz(); aplicaFundo(); fzAbre(); return; }
+  const ofp = q('[data-fzfps]'), ors = q('[data-fzres]');
+  if (ofp) { FZ.ondaFps = ofp.dataset.fzfps; salvaFz(); ondasAplica(); fzAbre(); return; }
+  if (ors) { FZ.ondaRes = ors.dataset.fzres; salvaFz(); ondasAplica(); fzAbre(); return; }
   if (tm) { FZ.midia = tm.dataset.fzm || null; salvaFz(); aplicaFundo(); fzAbre(); return; }
   if (q('[data-fzadd]')) { $('fundoArq').click(); return; }
   if (fo) { FZ.foco = fo.dataset.fzf; salvaFz(); aplicaFundo(); fzAbre(); return; }
@@ -1047,14 +1025,15 @@ $('dlg').addEventListener('click', ev => {
   if (sw) { FZ[sw.dataset.fzsw] = !FZ[sw.dataset.fzsw]; salvaFz(); aplicaFundo(); fzAbre(); }
 });
 $('dlg').addEventListener('keydown', ev => { if (ev.target.id === 'tsNome' && ev.key === 'Enter') { ev.preventDefault(); usaRamo(ev.target.value); } });
-$('dlg').addEventListener('keydown', ev => { const t = ev.target.closest('.fz-tile, .ap-perso, .ap-par'); if (!t || ev.target !== t || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+$('dlg').addEventListener('keydown', ev => { const t = ev.target.closest('.fz-tile, .ap-perso'); if (!t || ev.target !== t || (ev.key !== 'Enter' && ev.key !== ' ')) return;
   ev.preventDefault(); const cor = t.classList.contains('on') && t.querySelector('input[type=color]');
   if (cor) { try { cor.showPicker(); } catch (e) { cor.click(); } } else t.click(); });
 $('dlg').addEventListener('input', ev => {   // enquanto arrasta: aplica sem redesenhar a janela (o seletor de cor continua aberto)
   const t = ev.target, r = t.closest('[data-fzr]');
   if (r) { FZ[r.dataset.fzr] = +r.value; $('fzv-' + r.dataset.fzr).textContent = r.value + '%'; salvaFz(); aplicaFundo(); return; }
   if (t.dataset.apc) { AP.destaque = 'perso'; AP.destPerso = t.value; t.parentNode.style.background = t.value; salvaAp(); aplicaAparencia(); return; }
-  if (t.dataset.fzo) { FZ.ondaCor = 'perso'; FZ.ondaEscolha = true; FZ['onda' + t.dataset.fzo] = t.value; t.parentNode.style.background = t.value; salvaFz(); corOndas(); temaPeloFundo(); }
+  if (t.dataset.fzo) { FZ.ondaCor = 'perso'; FZ.ondaEscolha = true; FZ.ondaPerso = t.value; t.parentNode.style.background = t.value; salvaFz(); ondasAplica();
+    document.querySelectorAll('canvas[data-onda]').forEach(c => { c.dataset.onda = t.value; }); }
 });
 $('dlg').addEventListener('change', ev => { if (fzAberto() && (ev.target.dataset.apc || ev.target.dataset.fzo)) fzAbre(); });
 // arrastar uma imagem, um video ou uma fonte do Windows para a janela (sem isso o navegador abriria o arquivo no lugar do catalogo)
@@ -1084,8 +1063,8 @@ filter();
 """
 open(os.path.abspath("../../../manifesto.json"), "w", encoding="utf-8").write(json.dumps(man_ok, ensure_ascii=False, separators=(",", ":")))
 OUT = os.path.abspath("../../../catalogo.html")
-import base64
-_fundo = lambda f: base64.b64encode(open(os.path.join("fundos", f), "rb").read()).decode()      # dados/fundos: fundos que vem com o catalogo
-page = page.replace("__ONDAS_MP4__", _fundo("ondas.mp4")).replace("__ONDAS_JPG__", _fundo("ondas.jpg"))
+_ondas = open(os.path.join("fundos", "ondas.js"), encoding="utf-8").read()   # dados/fundos/ondas.js: o motor das Ondas, copiado do Fluxo
+assert "</script" not in _ondas.lower()
+page = page.replace("__ONDAS_JS__", _ondas)
 open(OUT, "w", encoding="utf-8").write(page.replace("__DATA__", data))
 print("catalogo.html: %.2f MB" % (os.path.getsize(OUT) / 1e6))
