@@ -9,6 +9,12 @@ photos = json.load(open("photos.json"))                # url da pagina -> foto
 # ---- goBILDA: produtos novos do site (dados/gobilda_novos.json, buscar_gobilda.py): com STEP entram como os do manifesto;
 # sem STEP entram mais abaixo, marcados "sem STEP" (so para ver, marcar "+ tenho" e abrir o PDF/a pagina; o app nao baixa nada) ----
 _gbn = json.load(open("gobilda_novos.json", encoding="utf-8")) if os.path.exists("gobilda_novos.json") else []
+_gbcat = json.load(open("gobilda_categorias.json", encoding="utf-8"))   # sem categoria no site: a categoria escolhida a mao
+for _x in _gbn:
+    if _x["bc"][0] == "_SEM CATEGORIA" and _x["sku"] in _gbcat: _x["bc"] = _gbcat[_x["sku"]].split("/")
+_gbcods = {e["d"].split("/")[-1].split(" - ")[0] for e in man} | {_x["sku"] for _x in _gbn}
+_pacote = lambda x: len(x["step"]) > 1 and all((re.search(r"\[([^\]]+)\]\.step$", e["d"]) or [0, ""])[1] in _gbcods - {x["sku"]} for e in x["step"])
+_gbn = [_x for _x in _gbn if not _pacote(_x)]   # pacote em que toda peca ja tem cartao proprio (ex.: Threaded Square Beam Bundle): sai inteiro
 for _x in _gbn:
     if not _x["step"]: continue
     pages.append({"site": "https://www.gobilda.com", "url": _x["url"], "title": _x["titulo"], "bc": _x["bc"], "links": sorted({e["u"] for e in _x["step"]})})
@@ -183,7 +189,7 @@ for r in rows:
         k = urllib.parse.unquote(u.split("?")[0].rsplit("/", 1)[-1]).replace("+", " ").lower()
         if k not in vistos: vistos.add(k); fim.append([n, u])
     fim = _so_do_codigo(r, fim)
-    if fim: r["pdf"] = fim
+    if fim: r["pdf"] = [[n, u.replace("#", "%23")] for n, u in fim]   # "#" no nome do arquivo (AndyMark "#35 Chain...") cortava o link
     r.pop("_k", None); r.pop("_x", None)
 print("pecas com PDF:", sum(1 for r in rows if "pdf" in r))
 # ---- familias: variacoes do mesmo produto (18T/20T/22T, 440mm/408mm...) viram um cartao so (ver familias.py e dados/familias_nomes.json) ----

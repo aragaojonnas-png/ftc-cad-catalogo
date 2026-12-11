@@ -5,7 +5,7 @@ categoria, foto, arquivos para baixar) e grava dados/gobilda_novos.json:
 Respeita o robots.txt da goBILDA (10 s entre pedidos), entao demora. Pode ser interrompido e rodado de novo: as paginas ja lidas
 ficam em dados/gobilda_paginas.json e os zips ja conferidos em dados/gobilda_novos.json. Precisa de internet.
 Uso: python3 buscar_gobilda.py [pasta_temporaria]"""
-import json, os, re, sys, tempfile, time, urllib.request, zipfile
+import io, json, os, re, sys, tempfile, time, urllib.request, zipfile
 from adicionar_stemos import baixa, steps_no_zip, UA, EXCL
 
 AQUI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dados")
@@ -50,6 +50,12 @@ def limpa(t):
 
 def absoluto(u):
     return u if u.startswith("http") else SITE + u
+
+
+def tamanho(zf, c):
+    """tamanho do STEP de dentro do zip (como no manifesto antigo: o app usa para pular os grandes e somar o progresso)"""
+    for e in c[:-1]: zf = zipfile.ZipFile(io.BytesIO(zf.read(e)))
+    return zf.getinfo(c[-1]).file_size
 
 
 def categoria(cat):
@@ -108,15 +114,15 @@ if __name__ == "__main__":
             finally: _ultimo[0] = time.time()
             try:
                 if arq:
-                    with zipfile.ZipFile(arq) as zf: cadeias = steps_no_zip(zf, [])
-                elif b"ISO-10303" in ini: cadeias = [[]]
+                    with zipfile.ZipFile(arq) as zf: cadeias = [(c, tamanho(zf, c)) for c in steps_no_zip(zf, [])]
+                elif b"ISO-10303" in ini: cadeias = [([], n)]
                 else: cadeias = []
             finally:
                 if arq and os.path.exists(arq): os.remove(arq)
-            for c in cadeias:
+            for c, tam in cadeias:
                 stem = re.sub(r"\.(step|stp)$", "", (c[-1] if c else z).split("/")[-1], flags=re.I)
                 d = "goBILDA/" + "/".join(bc) + "/" + nome + (" [" + stem + "]" if len(cadeias) > 1 else "") + ".step"
-                item["step"].append({"u": z, "c": c, "d": d, "s": n})
+                item["step"].append({"u": z, "c": c, "d": d, "s": tam})
             print("  zip", sku, len(cadeias), "STEP", flush=True)
         novos.append(item)
     novos.sort(key=lambda x: x["sku"])

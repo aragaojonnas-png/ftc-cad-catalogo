@@ -12254,5 +12254,77 @@
    "gb-so4d"
   ],
   "titulo": "goBILDA standoff"
+ },
+ "gb-viga-1145": {
+  "titulo": "goBILDA viga quadrada rosqueada (Threaded Square Beam)",
+  "agrupar": {
+   "fab": "goBILDA",
+   "regex_cod": "^1145-\\d{4}-\\d{4}$"
+  },
+  "linhas": {
+   "1145-0002-0016": {
+    "medida": "2 furos · 16 mm"
+   },
+   "1145-0003-0024": {
+    "medida": "3 furos · 24 mm"
+   },
+   "1145-0004-0032": {
+    "medida": "4 furos · 32 mm"
+   },
+   "1145-0005-0040": {
+    "medida": "5 furos · 40 mm"
+   },
+   "1145-0006-0048": {
+    "medida": "6 furos · 48 mm"
+   },
+   "1145-0007-0056": {
+    "medida": "7 furos · 56 mm"
+   },
+   "1145-0008-0064": {
+    "medida": "8 furos · 64 mm"
+   },
+   "1145-0009-0072": {
+    "medida": "9 furos · 72 mm"
+   },
+   "1145-0010-0080": {
+    "medida": "10 furos · 80 mm"
+   },
+   "1145-0011-0088": {
+    "medida": "11 furos · 88 mm"
+   },
+   "1145-0012-0096": {
+    "medida": "12 furos · 96 mm"
+   },
+   "1145-0013-0104": {
+    "medida": "13 furos · 104 mm"
+   },
+   "1145-0015-0120": {
+    "medida": "15 furos · 120 mm"
+   },
+   "1145-0017-0136": {
+    "medida": "17 furos · 136 mm"
+   },
+   "1145-0019-0152": {
+    "medida": "19 furos · 152 mm"
+   },
+   "1145-0021-0168": {
+    "medida": "21 furos · 168 mm"
+   },
+   "1145-0023-0184": {
+    "medida": "23 furos · 184 mm"
+   },
+   "1145-0029-0232": {
+    "medida": "29 furos · 232 mm"
+   },
+   "1145-0033-0264": {
+    "medida": "33 furos · 264 mm"
+   },
+   "1145-0035-0280": {
+    "medida": "35 furos · 280 mm"
+   },
+   "1145-0041-0328": {
+    "medida": "41 furos · 328 mm"
+   }
+  }
  }
 }
