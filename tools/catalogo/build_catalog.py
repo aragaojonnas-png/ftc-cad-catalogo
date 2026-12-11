@@ -192,6 +192,22 @@ for r in rows:
     if fim: r["pdf"] = [[n, u.replace("#", "%23")] for n, u in fim]   # "#" no nome do arquivo (AndyMark "#35 Chain...") cortava o link
     r.pop("_k", None); r.pop("_x", None)
 print("pecas com PDF:", sum(1 for r in rows if "pdf" in r))
+# ---- goBILDA: desenhos com as medidas (imagens "Schematic" / "View Sheet" da pagina do produto; buscar_desenhos.py) -> "ds" = [[rotulo, url], ...] ----
+_gimg = json.load(open("gobilda_imagens.json", encoding="utf-8")) if os.path.exists("gobilda_imagens.json") else {}
+_TIPO_DES = [(re.compile(r"view.?sheet", re.I), "Folha de vistas"), (re.compile(r"schematic", re.I), "Desenho com medidas")]
+for r in rows:
+    if r.get("m") != "goBILDA" or r.get("x"): continue
+    cod = _cod_tit(r["n"])[0]
+    lst = []
+    for alt, u in _gimg.get(r.get("u") or "", {}).get("imgs", []):
+        t = alt + " " + urllib.parse.unquote(u.split("?")[0].rsplit("/", 1)[-1])
+        rot = next((n for rx, n in _TIPO_DES if rx.search(t)), None)
+        if not rot: continue
+        cods = set(re.findall(r"\d{4}-\d{4}-\d{4}", t))
+        if cods and cod not in cods: continue         # desenho de outra variacao da mesma pagina
+        if u not in [x[1] for x in lst]: lst.append([rot, u])
+    if lst: r["ds"] = lst
+print("pecas com desenho:", sum(1 for r in rows if "ds" in r))
 # ---- familias: variacoes do mesmo produto (18T/20T/22T, 440mm/408mm...) viram um cartao so (ver familias.py e dados/familias_nomes.json) ----
 import familias
 _fam = familias.agrupar([r for r in rows if not r.get("ns")], {id(r): r["_sn"] for r in rows if "_sn" in r})      # sem STEP nao entra em familia (a lista de variacoes e para baixar)
@@ -651,11 +667,15 @@ function setEstRow(r){
 function pdfChip(r, at){ const l = r.pdf; if (!l || !l.length) return '';
   return l.length === 1 ? '<a class="pdf" href="' + esc(l[0][1]) + '" target="_blank" rel="noopener" title="Abrir ' + esc(l[0][0]) + ' (PDF)">PDF</a>'
     : '<button type="button" class="pdf pdfm"' + (at ? ' ' + at : '') + ' title="' + l.length + ' PDFs desta peça">PDF · ' + l.length + '</button>'; }
-function showPdfs(r, volta){
+// desenho com as medidas (goBILDA: imagem da pagina do produto): um so vira link direto; varios abrem a lista
+function desChip(r, at){ const l = r.ds; if (!l || !l.length) return '';
+  return l.length === 1 ? '<a class="pdf" href="' + esc(l[0][1]) + '" target="_blank" rel="noopener" title="Abrir o ' + esc(l[0][0].toLowerCase()) + ' (imagem do site da goBILDA)">Desenho</a>'
+    : '<button type="button" class="pdf pdfm" data-ds="1"' + (at ? ' ' + at : '') + ' title="' + l.length + ' desenhos desta peça">Desenho · ' + l.length + '</button>'; }
+function showPdfs(r, volta, ds){
   PDFV = volta || null;
-  const [code, title] = split(r.n);
-  $('dlg').innerHTML = '<div class="box" role="dialog" aria-label="PDFs"><h2>' + esc(nomeDe(r, title)) + '</h2><div class="sub">' + (code ? esc(code) + ' · ' : '') + r.pdf.length + ' PDFs (abrem no navegador)</div><div class="files">'
-    + r.pdf.map(p => '<div class="fl"><span class="fn" title="' + esc(p[0]) + '">' + esc(p[0]) + '</span><a class="pdf" href="' + esc(p[1]) + '" target="_blank" rel="noopener">abrir PDF</a></div>').join('')
+  const [code, title] = split(r.n), l = ds ? r.ds : r.pdf;
+  $('dlg').innerHTML = '<div class="box" role="dialog" aria-label="' + (ds ? 'Desenhos' : 'PDFs') + '"><h2>' + esc(nomeDe(r, title)) + '</h2><div class="sub">' + (code ? esc(code) + ' · ' : '') + l.length + (ds ? ' desenhos (imagens do site da goBILDA, abrem no navegador)' : ' PDFs (abrem no navegador)') + '</div><div class="files">'
+    + l.map(p => '<div class="fl"><span class="fn" title="' + esc(p[0]) + '">' + esc(p[0]) + '</span><a class="pdf" href="' + esc(p[1]) + '" target="_blank" rel="noopener">' + (ds ? 'abrir' : 'abrir PDF') + '</a></div>').join('')
     + '</div><div class="foot">' + (volta ? '<button type="button" class="btn2" data-back="1">Voltar</button>' : '') + '<button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
   $('dlg').hidden = false;
 }
@@ -668,7 +688,7 @@ function cardHtml(r, i){ const [code, title] = split(r.n), last = r.p.split('/')
       <div class="b">${code ? `<div class="code">${esc(code)}</div>` : ''}<div class="name">${esc(nomeDe(r, title))}</div>
       ${r.fc || r.va ? '<div class="chips" style="display:block">' + atChips(r.fc || [], 'com') + atChips(r.va || []) + '</div>' : ''}
       <div class="path">${esc(r.m)} · ${esc(r.g === last ? r.p.split('/').slice(-2).join(' / ') : last)}</div>
-      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (r.mt ? '<span class="tag n" title="Montagem: ' + pecasMt(r) + ' peças no total">montagem · ' + npt(r) + (npt(r) > 1 ? ' partes' : ' parte') + '</span>' : nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${r.ns ? '<span class="tag ns" title="A goBILDA não publica arquivo STEP desta peça">sem STEP</span>' : dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
+      <div class="meta">${r.l ? '<span class="tag shop">stemOS</span>' : ''}${r.x ? '<span class="tag eq" title="Adicionada por ' + esc(r.b || 'alguém da equipe') + '">' + esc(r.gr || 'Equipe') + '</span>' + exts(r).map(e => '<span class="tag ex">' + esc(e) + '</span>').join('') + (r.mt ? '<span class="tag n" title="Montagem: ' + pecasMt(r) + ' peças no total">montagem · ' + npt(r) + (npt(r) > 1 ? ' partes' : ' parte') + '</span>' : nf(r) > 1 ? '<span class="tag n">' + nf(r) + ' arquivos</span>' : '') : ''}${r.f ? '<span class="tag">FRC</span>' : ''}${r.ns ? '<span class="tag ns" title="A goBILDA não publica arquivo STEP desta peça">sem STEP</span>' : dlMode() && !r.x ? (isDL(r) ? '<span class="dl ok" title="Este arquivo já está na sua pasta">no PC</span>' : '<span class="dl no" title="Clique no cartão para baixar só esta peça">baixar</span>') : ''}${pdfChip(r)}${desChip(r)}${r.x ? '<a class="ed" href="ftccad://editar?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Editar nome, tipo, foto etc. desta peça da equipe">editar</a>' : ''}${r.x ? '<a class="rm" href="ftccad://remover?arquivo=' + encodeURIComponent(r.o || r.a) + '" title="Remover esta peça da pasta da equipe">remover</a>' : ''}${estMode() ? estChip(r) : ''}<span class="sz">${r.s ? r.s + ' MB' : ''}</span></div></div>
     </div>`; }
 const CATORD = ['Medida', 'Eixo/furo', 'Material/dureza', 'Lado/versão/posição', 'Pacote', 'Outros', 'Variação'];
 const atChips = (pares, cls) => pares.map(p => '<span class="at ' + (cls || '') + '">' + (p[0] === 'Variação' ? '' : '<i>' + esc(p[0]) + '</i> ') + esc(p[1]) + '</span>').join('');
@@ -728,7 +748,7 @@ $('dlg').addEventListener('click', ev => {
   if (ev.target.closest('a.pdf')) return;
   if (ev.target.closest('[data-stl]')) { toast('Gerando o STL... uma janela vai abrir e o caminho é copiado no fim'); return; }
   const pv = ev.target.closest('[data-pv]');
-  if (pv) { showPdfs(FAM.rows[+pv.dataset.pv], () => showFamily(FAM)); return; }
+  if (pv) { showPdfs(FAM.rows[+pv.dataset.pv], () => showFamily(FAM), !!pv.dataset.ds); return; }
   if (ev.target.closest('[data-back]')) { if (PDFV) PDFV(); return; }
   const cv = ev.target.closest('[data-cv]'), vi = ev.target.closest('[data-vi]');
   if (cv) { copyRow(FAM.rows[+cv.dataset.cv]); return; }
@@ -758,12 +778,12 @@ function showFamily(c){   // lista das variacoes: rotulo, codigo, tamanho, estad
   FAM = c;
   $('dlg').innerHTML = '<div class="box fam" role="dialog" aria-label="Variações"><h2>' + esc(c.ft) + '</h2><div class="sub">' + esc(c.rows[0].m) + ' · ' + c.rows.length + ' variações<div style="margin-top:6px">' + atChips(c.rows[0].fc || [], 'com') + '</div></div><div class="files">'
     + c.rows.map((r, i) => '<div class="fl"><span class="ats">' + atChips(r.va || []) + '</span><span class="cd" title="' + esc(r.n) + '">' + esc(codeOf(r)) + '</span><span class="fz">' + (r.s ? r.s + ' MB' : '') + '</span>'
-      + (dlMode() ? (isDL(r) ? '<span class="dl ok">no PC</span>' : '<span class="dl no">baixar</span>') : '') + (estMode() ? estChip(r, 'data-vi="' + i + '"') : '') + pdfChip(r, 'data-pv="' + i + '"')
+      + (dlMode() ? (isDL(r) ? '<span class="dl ok">no PC</span>' : '<span class="dl no">baixar</span>') : '') + (estMode() ? estChip(r, 'data-vi="' + i + '"') : '') + pdfChip(r, 'data-pv="' + i + '"') + desChip(r, 'data-pv="' + i + '"')
       + '<button type="button" class="btn2" data-cv="' + i + '">' + (isDL(r) ? 'copiar caminho' : 'baixar') + '</button></div>').join('')
     + '</div><div class="foot"><button type="button" class="btn2" data-x="1">Fechar</button></div></div>';
   $('dlg').hidden = false;
 }
-$('grid').addEventListener('click', ev => { if (ev.target.closest('.rm, .ed, a.pdf')) return; const pm = ev.target.closest('.pdfm'); if (pm) { showPdfs(CARDS[+pm.closest('.card').dataset.i].r); return; } const es = ev.target.closest('.es'); if (es) { setEst(es.closest('.card')); return; } copyCard(ev.target.closest('.card')); });
+$('grid').addEventListener('click', ev => { if (ev.target.closest('.rm, .ed, a.pdf')) return; const pm = ev.target.closest('.pdfm'); if (pm) { showPdfs(CARDS[+pm.closest('.card').dataset.i].r, null, !!pm.dataset.ds); return; } const es = ev.target.closest('.es'); if (es) { setEst(es.closest('.card')); return; } copyCard(ev.target.closest('.card')); });
 $('grid').addEventListener('keydown', ev => { if (ev.target.closest('.es, .rm, .ed, .pdf')) return; if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); copyCard(ev.target.closest('.card')); } });
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3500)}
 $('more').onclick = () => { shown += PAGE; draw(); };
